@@ -111,7 +111,7 @@ class ImportParser
    */
   ImportParser( boolean apply_declination ) // throws ParserException
   {
-    mDate  = TDUtil.currentDate(); // TODO check how the parsers handle mDate
+    mDate  = TDUtil.currentDate(); // TODO parsers should overwrite this
     shots  = new ArrayList<>();
     splays = new ArrayList<>();
     mApplyDeclination = apply_declination;
@@ -232,4 +232,24 @@ class ImportParser
     return TDMath.in360( ber );
   }
 
+  /** @return true if the input is a finite number
+   * @param x  input float
+   */
+  protected static boolean isNumber( float x ) 
+  {
+    return ! ( Float.isInfinite(x) || Float.isNaN(x) );
+  }
+
+  /** @return true if the input is a finite number
+   * @param s  input string
+   */
+  protected static boolean isFloat( String s )
+  {
+    try {
+      float f = Float.parseFloat( s );
+      return ! ( Float.isNaN( f ) || Float.isInfinite( f ) );
+    } catch ( NumberFormatException e ) {
+      return false;
+    }
+  }
 }

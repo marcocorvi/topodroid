@@ -2530,7 +2530,7 @@ public class TDExporter
   //       // skip splays too close to shot direction // FIXME setting
   //       // this test aims to use only splays that are "orthogonal" to the shot
   //       if ( TDSetting.mOrthogonalLRUD ) {
-  //         float cbb1 = sc*sc0*(sb*sb0 + cb*cb0) + cc*cc0; // cosine of angle between block and item
+  //         float cbb1 = cc*cc0*(sb*sb0 + cb*cb0) + sc*sc0; // cosine of angle between block and item
   //         if ( Math.abs( cbb1 ) > TDSetting.mOrthogonalLRUDCosine ) continue; 
   //       }
   // 
@@ -2600,7 +2600,7 @@ public class TDExporter
           //       [1] LR must be almost horizontal: |clino| < threshold
           //       [2] UD must be vertical: |clino| > threshold
           if ( TDSetting.mOrthogonalLRUD ) {
-            float cbb1 = sc*sc0*(sb*sb0 + cb*cb0) + cc*cc0; // cosine of angle between block and item
+            float cbb1 = cc*cc0*(sb*sb0 + cb*cb0) + sc*sc0; // cosine of angle between block and item
             if ( Math.abs( cbb1 ) > TDSetting.mOrthogonalLRUDCosine ) continue; 
           }
 
@@ -2645,7 +2645,7 @@ public class TDExporter
           //       [1] LR must be almost horizontal: |clino| < threshold
           //       [2] UD must be vertical: |clino| > threshold
           if ( TDSetting.mOrthogonalLRUD ) {
-            float cbb1 = sc*sc0*(sb*sb0 + cb*cb0) + cc*cc0; // cosine of angle between block and item
+            float cbb1 = cc*cc0*(sb*sb0 + cb*cb0) + sc*sc0; // cosine of angle between block and item
             if ( Math.abs( cbb1 ) > TDSetting.mOrthogonalLRUDCosine ) continue; 
           }
           float z1 = len * sc;

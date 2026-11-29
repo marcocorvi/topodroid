@@ -9,27 +9,11 @@
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * ----------------------------------------------------------
-          Behaviours to be aware of (not bugs)
-
-A line that has AZM2/INC2 columns while the header format says N has those two numbers go into the comment.
-Compass spec’s second sample is exactly this case.
-If you want to tolerate it, parse the next two tokens as backsight whenever both are numeric, regardless of the B flag.
-The risk is a comment that starts with two numbers.
-
-A flag glued to its comment, such as #|PC#Room, is treated as one flag token and the comment is lost.
-The spec’s samples have a space, so this is probably fine.
-
-A comment that starts with # but isn’t a flag is read as a flag.
-This is harmless, since only L and X are looked at.
-
-With apply_declination off, mDeclination ends up as the last survey’s value, and it is applied to every shot in the file.
-That is only wrong for files whose surveys have different declinations.
-
-A cave-name line with 9 or more words is tried as a shot.
-It fails on parseFloat and logs one error.
-
-X→surface and L→duplicate are still a mapping choice on your side,
-and isC and isNoPlot stay unused. That’s fine as you said.
+ * This class has been chcaked with Clause using the Compass Format Specs retrieved 2026-11-21
+ * Notes:
+ *  - redundant backsights are on if FORMAT has 'B' or the column-label line lists AZM2
+ *  - with apply_declination off, mDeclination is the last survey's value and applies to the whole file
+ *  - flags: L -> duplicate, X -> surface; P and C are ignored
  */
 package com.topodroid.inport;
 
@@ -60,7 +44,7 @@ class ParserCompass extends ImportParser
   private boolean mLrud;
   private boolean mOnlyShot = false;
   private boolean mLegFirst;
-  private static final Pattern mPatternSS = Pattern.compile( ".+ss\\d+$" );
+  private static final Pattern mPatternSS = Pattern.compile( ".+ss\\d+$" ); // pattern for TopoDroid old Compass exports 
 
   private float mCorLen  = 0;
   private float mCorBer  = 0;
@@ -98,6 +82,8 @@ class ParserCompass extends ImportParser
 
   private boolean isSurface( String flag ) { return ( flag != null && flag.indexOf('X') >= 0 ); }
 
+  private boolean isSplay( String flag ) { return ( flag != null && flag.indexOf('S') >= 0 ); }
+
   // compass has no flag for backshot, therefore this is always false
   private boolean isBackshot( String flag ) { return false; }
 
@@ -128,6 +114,8 @@ class ParserCompass extends ImportParser
   {
     // lengths in meters
     // angles  in degrees
+    String the_date = null;
+    boolean in_shot = false;
     float mLength, mBearing, mClino, mLeft, mUp, mDown, mRight;
     String mFlag=null, mComment=null, mFrom=null, mTo=null;
 
@@ -140,6 +128,7 @@ class ParserCompass extends ImportParser
         line = line.trim();
         // TDLog.v( line );
         if ( line.startsWith("SURVEY NAME") ) {
+          in_shot = false;
           if ( mName == null ) {
             int pos = line.indexOf( ':' );
             if ( pos >= 0 ) {
@@ -150,12 +139,16 @@ class ParserCompass extends ImportParser
         } else if ( line.startsWith("SURVEY DATE") ) {
           String[] vals = splitLine(line); // line.split( "\\s+" );
           if ( vals.length > 4 ) {
-            if ( mDate == null ) {
+            if ( the_date == null ) {
               try {
                 int year = Integer.parseInt( vals[4] ); 
                 if ( year < 50 ) { year += 2000; }
                 else if ( year < 100 ) { year += 1900; }
-                mDate = String.format(Locale.US, "%04d.%02d.%02d", year, Integer.parseInt( vals[2] ), Integer.parseInt( vals[3] ) );
+                int month = Integer.parseInt( vals[2] );
+                int day   = Integer.parseInt( vals[3] );
+                if ( month > 0 && month <= 12 && day > 0 && day <= 31 ) {
+                  the_date = String.format(Locale.US, "%04d.%02d.%02d", year, month, day );
+                }
               } catch ( NumberFormatException e ) {
                 TDLog.e("Non-integer date value");
               }
@@ -171,11 +164,10 @@ class ParserCompass extends ImportParser
             mTeam = team.trim();
           }
         } else if ( line.startsWith("DECLINATION") ) {
+          in_shot = true;
           String[] vals = splitLine(line); // line.split( "\\s+" );
           if ( vals.length > 1 ) {
-            try { 
-              mDeclination = Float.parseFloat( vals[1] );
-            } catch ( NumberFormatException e ) { }
+            mDeclination = parseAngle( vals[1] );
             // TDLog.v("Declination " + mDeclination );
             int k = 2;
             while ( vals.length > k+1 ) {
@@ -184,28 +176,29 @@ class ParserCompass extends ImportParser
                 k += 2;
                 // TODO handle format
               } else if ( vals[k].equals("CORRECTIONS:") && k+3 < vals.length ) {
-                try {
-                  mCorBer = Float.parseFloat( vals[k+1] ); // degrees
-                  mCorCln = Float.parseFloat( vals[k+2] ); // degrees
-                  mCorLen = Float.parseFloat( vals[k+3] ) * TDUtil.FT2M;
-                } catch ( NumberFormatException e ) { }
+                mCorBer = parseAngle( vals[k+1] ); // degrees
+                mCorCln = parseAngle( vals[k+2] ); // degrees
+                mCorLen = parseDimension( vals[k+3] );
                 k += 4;
               } else if ( vals[k].equals("CORRECTIONS2:") && k+2 < vals.length ) {
-                try {
-                  mCorBBer = Float.parseFloat( vals[k+1] );
-                  mCorBCln = Float.parseFloat( vals[k+2] );
-                } catch ( NumberFormatException e ) { }
+                mCorBBer = parseAngle( vals[k+1] );
+                mCorBCln = parseAngle( vals[k+2] );
                 k += 3;
               } else {
                 ++k;
               }
             }
           }
-        } else if ( line.length() > 8 ) {
-          String[] vals = splitLine(line); // line.split( "\\s+" );
+        } else if ( in_shot && line.length() > 8 ) {
+          String[] vals = splitLine(line);
           int k = 0;
           int kmax = vals.length;
-          if ( kmax >= 9 && ! vals[0].equals("FROM") ) {
+          if ( vals[0].equals("FROM") ) {
+            // column-label line: the survey has redundant backsights if it lists AZM2
+            for ( int j = 1; j < kmax; ++j ) {
+              if ( vals[j].equals("AZM2") ) { mRedundantBacksight = true; break; }
+            }
+          } else if ( kmax >= 9 && isShotLine( vals ) ) {
             mBearing = -999;
             mClino   = -999;
             mLength = -1;
@@ -214,99 +207,148 @@ class ParserCompass extends ImportParser
             mFrom = vals[k]; ++k;
             mTo   = vals[k]; ++k;
             if ( mTo.startsWith(")") || mTo.endsWith(")") || mPatternSS.matcher( mTo ).matches() ) mTo=TDString.EMPTY;
-            try {
-              float vlen = Float.parseFloat( vals[k++] );
-              float vber = Float.parseFloat( vals[k++] );
-              float vcln = Float.parseFloat( vals[k++] );
-              mLength  = vlen * TDUtil.FT2M + mCorLen;
-              mBearing = ( vber < -900 )? -999 : TDMath.in360( vber + mCorBer );
-              mClino   = ( vcln < -900 )? -999 : vcln + mCorCln;
-              mLeft  = Float.parseFloat( vals[k++] ) * TDUtil.FT2M;
-              mUp    = Float.parseFloat( vals[k++] ) * TDUtil.FT2M;
-              mDown  = Float.parseFloat( vals[k++] ) * TDUtil.FT2M;
-              mRight = Float.parseFloat( vals[k++] ) * TDUtil.FT2M;
-              mFlag = null;
-              mComment = "";
-              if ( mRedundantBacksight && k+1 < kmax && ! vals[k].startsWith("#") ) {
-                try { 
-                  float b = Float.parseFloat( vals[k++] );
-                  float c = Float.parseFloat( vals[k++] );
-                  if ( b > -900 ) {
-                    float bb = TDMath.add180( b + mCorBBer );
-                    if ( mBearing < -900 )                       mBearing = bb;
-                    else if ( Math.abs( mBearing - bb ) > 180 )  mBearing = TDMath.in360( ( mBearing + bb + 360 ) / 2 );
-                    else                                         mBearing = ( mBearing + bb ) / 2;
-                  }
-                  if ( c > -900 ) {
-                    float bc = - ( c + mCorBCln );
-                    mClino = ( mClino < -900 )? bc : ( mClino + bc ) / 2;
-                  }
-                } catch ( NumberFormatException e ) { }
+            float vlen = parseDimension( vals[k++], mCorLen );
+            float vber = parseAngle( vals[k++], mCorBer);
+            float vcln = parseAngle( vals[k++], mCorCln );
+            mLength  = vlen;
+            mBearing = ( vber < -900 )? vber : TDMath.in360( vber );
+            mClino   = vcln;
+            mLeft  = parseDimension( vals[k++] );
+            mUp    = parseDimension( vals[k++] );
+            mDown  = parseDimension( vals[k++] );
+            mRight = parseDimension( vals[k++] );
+            mFlag = null;
+            mComment = "";
+            if ( mRedundantBacksight && k+1 < kmax && isFloat( vals[k] ) && isFloat( vals[k+1] ) ) {
+              float b = parseAngle( vals[k++], mCorBBer );
+              float c = parseAngle( vals[k++], mCorBCln );
+              if ( b > -900 ) {
+                float bb = TDMath.in360( b + 180 );
+                if ( mBearing < -900 )                       mBearing = bb;
+                else if ( Math.abs( mBearing - bb ) > 180 )  mBearing = TDMath.in360( ( mBearing + bb + 360 ) / 2 );
+                else                                         mBearing = TDMath.in360( ( mBearing + bb ) / 2 );
               }
-              if ( k < kmax && vals[k].startsWith("#") ) {
-                 mFlag = vals[k++];
+              if ( c > -900 ) {
+                float bc = - c;
+                mClino = ( mClino < -900 )? bc : ( mClino + bc ) / 2;
               }
-              if ( k < kmax ) mComment = TDUtil.concat( vals, k );
-              if ( mBearing < -900 ) mBearing = 0;
-              if ( mClino   < -900 ) mClino   = 0;
-              mBearing = checkApplyDeclination( mBearing, mDeclination );
-
-              if ( ! mOnlyShot ) {
-                // got shot+LRUD
-                int extend = 0;
-                if ( mLegFirst ) {
-                  extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
-                  shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
-                             extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
-                }
-                if ( mLrud ) {
-                  String station = ( mAtTo && ! mTo.isEmpty() )? mTo : mFrom;
-                  if ( mLeft > 0 ) {
-                    float ber = TDMath.in360( mBearing + 270 );
-                    extend = ( TDSetting.mLRExtend )? (int)TDAzimuth.computeSplayExtend( ber ) : EXTEND_SPLAY;
-                    // FIXME splays in the shots array to keep them interleaved with legs, but have leg flag 2
-                    shots.add( new ParserShot( station, TDString.EMPTY, mLeft, ber, 0.0f, 0.0f, extend, LegType.XSPLAY, false, false, false, "" ) );
-                  }
-                  if ( mRight > 0 ) {
-                    float ber = TDMath.in360( mBearing + 90 );
-                    extend = ( TDSetting.mLRExtend )? (int)TDAzimuth.computeSplayExtend( ber ) : EXTEND_SPLAY;
-                    shots.add( new ParserShot( station, TDString.EMPTY, mRight, ber, 0.0f, 0.0f, extend, LegType.XSPLAY, false, false, false, "" ) );
-                  }
-                  if ( mUp > 0 ) {
-                    shots.add( new ParserShot( station, TDString.EMPTY, mUp, 0.0f, 90.0f, 0.0f, ExtendType.EXTEND_VERT, LegType.XSPLAY, false, false, false, "" ) );
-                  }
-                  if ( mDown > 0 ) {
-                    shots.add( new ParserShot( station, TDString.EMPTY, mDown, 0.0f, -90.0f, 0.0f, ExtendType.EXTEND_VERT, LegType.XSPLAY, false, false, false, "" ) );
-                  }
-                }
-                if ( ! mLegFirst ) {
-                  extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
-                  shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
-                             extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
-                }
-              } else { // got only shot
-                int extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
-                shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
-                                 extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
-              }
-            } catch ( NumberFormatException e ) {
-              TDLog.e( "ERROR " + mLineCnt + ": " + line + e.getMessage() );
             }
+            if ( k < kmax ) {
+              if ( vals[k].startsWith("#|") && vals[k].indexOf('#', 2) > 0 ) {
+                int pos = vals[k].indexOf('#', 2);
+                mFlag = vals[k].substring( 2, pos );
+                String rest = vals[k].substring( pos+1 );
+                ++k;
+                mComment = ( rest + " " + TDUtil.concat( vals, k ) ).trim();
+              } else {
+                mComment = TDUtil.concat( vals, k );   // plain comment, or a '#' that is not a flag
+              }
+            }
+            if ( mBearing < -900 ) mBearing = 0;
+            if ( mClino   < -900 ) mClino   = 0;
+            mBearing = checkApplyDeclination( mBearing, mDeclination );
+
+            if ( ! mOnlyShot ) {
+              // got shot+LRUD
+              int extend = 0;
+              if ( mLegFirst ) {
+                extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
+                shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
+                           extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
+              }
+              if ( mLrud ) {
+                String station = ( mAtTo && ! mTo.isEmpty() )? mTo : mFrom;
+                if ( mLeft > 0 ) {
+                  float ber = TDMath.in360( mBearing + 270 );
+                  extend = ( TDSetting.mLRExtend )? (int)TDAzimuth.computeSplayExtend( ber ) : EXTEND_SPLAY;
+                  // FIXME splays in the shots array to keep them interleaved with legs, but have leg flag 2
+                  shots.add( new ParserShot( station, TDString.EMPTY, mLeft, ber, 0.0f, 0.0f, extend, LegType.XSPLAY, false, false, false, "" ) );
+                }
+                if ( mRight > 0 ) {
+                  float ber = TDMath.in360( mBearing + 90 );
+                  extend = ( TDSetting.mLRExtend )? (int)TDAzimuth.computeSplayExtend( ber ) : EXTEND_SPLAY;
+                  shots.add( new ParserShot( station, TDString.EMPTY, mRight, ber, 0.0f, 0.0f, extend, LegType.XSPLAY, false, false, false, "" ) );
+                }
+                if ( mUp > 0 ) {
+                  shots.add( new ParserShot( station, TDString.EMPTY, mUp, 0.0f, 90.0f, 0.0f, ExtendType.EXTEND_VERT, LegType.XSPLAY, false, false, false, "" ) );
+                }
+                if ( mDown > 0 ) {
+                  shots.add( new ParserShot( station, TDString.EMPTY, mDown, 0.0f, -90.0f, 0.0f, ExtendType.EXTEND_VERT, LegType.XSPLAY, false, false, false, "" ) );
+                }
+              }
+              if ( ! mLegFirst ) {
+                extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
+                shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
+                           extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
+              }
+            } else { // got only shot
+              int extend = ( mBearing < 90 || mBearing > 270 )? 1 : -1;
+              shots.add( new ParserShot( mFrom, mTo, mLength, mBearing, mClino, 0.0f,
+                               extend, LegType.NORMAL, isDuplicate( mFlag ), isSurface(mFlag), isBackshot(mFlag), mComment ) );
+            }
+          } else {
+            TDLog.e( "Compass: skipped line " + mLineCnt + ": " + line );
           }
         }
-        line = nextLine( br );
+        // line = nextLine( br );
+        line = br.readLine();            // null at EOF
+        if ( line != null ) {
+          ++mLineCnt;
+          if ( line.indexOf('\f') >= 0 ) in_shot = false;
+        }
       }
     } catch ( IOException e ) {
       // TODO
       TDLog.e( "ERROR " + mLineCnt + ": " + line );
       throw new ParserException();
     }
-    if ( mDate == null ) {
-      mDate = TDUtil.currentDate();
-    }
+    if ( the_date != null ) mDate = the_date;
     // TDLog.Log( TDLog.LOG_THERION, "Parser Compass shots "+ shots.size() +" splays "+ splays.size()  );
     // TDLog.v( "Parser Compass shots "+ shots.size() + " splays "+ splays.size() );
   }
+
+  private static float parseDimension( String val ) { return parseDimension( val, 0 ); }
+
+  private static float parseDimension( String val, float cor )
+  {
+    try {
+      float f = Float.parseFloat( val );
+      if ( isNumber(f) ) return f * TDUtil.FT2M + cor;
+    } catch ( NumberFormatException e ) { }
+    return 0;
+  }
+
+  private static float parseAngle( String val ) 
+  {
+    try {
+      float f = Float.parseFloat( val );
+      if ( isAngle(f) ) return f;
+    } catch ( NumberFormatException e ) { }
+    return 0;
+  }
+
+  private static float parseAngle( String val, float cor ) 
+  {
+    try {
+      float f = Float.parseFloat( val );
+      if ( isAngle(f) && f > -900 ) return f + cor;
+    } catch ( NumberFormatException e ) { }
+    return -999;
+  }
+
+  private static boolean isAngle( float x ) 
+  {
+    return isNumber(x) && Math.abs(x) < 1000;
+  }
+ 
+  /** length, bearing, inclination, left, up, down, right must all be numbers */
+  private static boolean isShotLine( String[] vals )
+  {
+    if ( vals.length < 9 ) return false;
+    for ( int j = 2; j < 9; ++j ) if ( ! isFloat( vals[j] ) ) return false;
+    return true;
+  }
+
 
   // int parseExtend( String extend, int old_extend )
   // {

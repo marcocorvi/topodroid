@@ -5,15 +5,16 @@
  *
  * @brief TopoDroid Survex parser
  *
- * Station names are hierarchical: a station written in a survey (*begin ... *end)
- * is named with the path of the survey, "survey.subsurvey.station".
- * The parser sets the "partial" flag whenever something in the file could not
- * be imported faithfully.
- *
  * --------------------------------------------------------
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * ----------------------------------------------------------
+ * This class has been checked with Claude against Survex format 1.4.24
+ *
+ * Station names are hierarchical: a station written in a survey (*begin ... *end)
+ * is named with the path of the survey, "survey.subsurvey.station".
+ * The parser sets the "partial" flag whenever something in the file could not
+ * be imported faithfully.
  */
 package com.topodroid.inport;
 

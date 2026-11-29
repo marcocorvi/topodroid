@@ -9,9 +9,7 @@
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * ----------------------------------------------------------
- *
- * mod HB HBTc
- *
+ * This class has been checked with Claude against Therion format (ThBook) 6.4.1
  */
 package com.topodroid.inport;
 

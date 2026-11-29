@@ -8200,7 +8200,7 @@ public class DataHelper extends DataSetObservable
             +   " extend INTEGER, " // LEFT VERT RIGHT IGNORE etc.
             +   " flag INTEGER, "   // NONE DUPLICATE SURFACE COMMENTED etc.
             +   " leg INTEGER, "    // MAIN SEC SPLAY XSPLAY BACK ... @see LegType
-            +   " status INTEGER, " // NORMAL DELETED OVERSHOOT
+            +   " status INTEGER, " // 0: NORMAL 1: DELETED, 2: OVERSHOOT, 3: CHECK, 4: BLUNDER
             +   " comment TEXT, "
             +   " type INTEGER, "     // DISTOX MANUAL
             +   " millis INTEGER, "   // timestamp [s]
