@@ -193,7 +193,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="calib_ave_std">Точност: %1$.2f ± %2$.2f °</string>
     <string name="calib_precision">Прецизност</string>
     <string name="calib_iter">Повторения: %1$d</string>
-    <string name="calib_dip">Магнитна точност: %1$.1f °</string>
+    <string name="calib_dip">Магнитна инклинация: %1$.1f °</string>
     <string name="calib_roll">Разлика: %1$.2f °</string>
     <string name="calib_reset">Нулиране на DistoX калибрацията \?</string>
     <string name="calib_min_error">Минимална грешка</string>
@@ -201,7 +201,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="calib_acc_thr">Аксел. [&#x25;]</string>
     <string name="calib_mag_thr">Маг. [&#x25;]</string>
     <string name="calib_dip_thr">Наклон [&#xb0;]</string>
-    <string name="magn_dip">Магнитна точност …</string>
+    <string name="magn_dip">Магнитна инклинация …</string>
     <string name="auto_calib">Автоматична калибрация</string>
     <string name="autocalib_not_supported">Изисква се изчисление на калибрирането</string>
     <string name="recalibrate_with">Преизчисляване на измерванията с %1$s</string>
