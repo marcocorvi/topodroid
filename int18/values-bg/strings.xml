@@ -350,11 +350,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="label_text">Въведете заглавие</string>
     <!-- UNUSED string name="altitude">Надморска височина </string -->
     <!-- UNUSED string name="h_ellipsoid">Височинен елипсоид </string -->
-    <string name="h_geoid">Височинен геоид </string>
+    <string name="h_geoid">Височина над геоида </string>
     <string name="latitude">Географска ширина </string>
     <string name="longitude">Географска дължина </string>
     <!-- UNUSED string name="h_ellipsoid_hint">Височинен елипсоид [m]</string -->
-    <string name="h_geoid_hint">Височинен геоид [m]</string>
+    <string name="h_geoid_hint">Височина над геоида [m]</string>
     <string name="accuracy_hint">Точност [m]</string>
     <string name="latitude_hint">Географска ширина dd:mm:ss.sss</string>
     <string name="longitude_hint">Географска дължина dd:mm:ss.sss</string>
@@ -740,7 +740,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="station_base">проверка на репер</string -->
     <!-- UNUSED string name="station_next">следващ репер</string -->
     <!-- UNUSED string name="station_viewed">проверен репер</string -->
-    <string name="survey_exists">Дублирай името на картировката</string>
+    <string name="survey_exists">Дублирано име на картировка</string>
     <!-- UNUSED string name="survey_date">yyyy.mm.dd</string -->
     <string name="survey_delete">Изтриване на картировката \?</string>
     <string name="survey_move">Преместване на измерванията в картировка %1$s \?</string>
@@ -1250,7 +1250,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_delete_item">Изтриване на елемент от скицата</string>
     <string name="help_section_type">Тип сечение за скицата</string>
     <string name="help_section_item">Елемент от сечението за скицата</string>
-    <string name="help_select_clear">Изчистване на сечението в скицата</string>
+    <string name="help_select_clear">Изчистване на избраните елементи в скицата</string>
     <string name="help_range">Преместване на част от линията</string>
     <!-- UNUSED string name="help_clear">Clear selection</string -->
     <string name="help_eraser">Режим на изтриване</string>
@@ -1258,8 +1258,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_erase_mode">Инструмент за изтриване</string>
     <string name="help_erase_size">Размер на гумата [S/M/L]</string>
     <string name="help_select_size">Избери размер на инструмента [S/M/L]</string>
-    <string name="help_previous">Предишен елемент в сечение</string>
-    <string name="help_next">Следващ елемент в сечение</string>
+    <string name="help_previous">Предишен избран елемент</string>
+    <string name="help_next">Следващ избран елемент</string>
     <string name="help_recover">Презареждане на скица от резервно копие</string>
     <string name="help_reload_prev">Показване на по-ново резервно копие</string>
     <string name="help_reload_next">Показване на по-старо резервно копие</string>
@@ -1592,7 +1592,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_import_datamode_title">Импортирай режим на данни</string>
   <string name="pref_import_datamode_summary">Режим на данни за импортиране на картировки</string>
 
-  <string name="pref_therion_config_title">Therion config</string>
+  <string name="pref_therion_config_title">Конфигурация на Therion</string>
   <string name="pref_therion_config_summary">Вгради команди в Therion config</string>
   <string name="pref_therion_maps_title">Картите Therion най-отгоре</string>
   <string name="pref_therion_maps_summary">Сложи картите Therion преди данните за картировката</string>
@@ -1671,7 +1671,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_survex_lrud_summary">Добави ляво/дясно/горе/долу в експорта в Survex/Therion</string>
   <string name="pref_survex_epsg_title">EPSG "cs out"</string>
   <string name="pref_survex_epsg_summary">EPSG номер за Survex "cs out"</string>
-  <string name="pref_svg_program_title">SVG program</string>
+  <string name="pref_svg_program_title">Програма за SVG</string>
   <string name="pref_svg_program_summary">Насочи програмата SVG</string>
   <string name="pref_svg_grid_title">Решетка</string>
   <string name="pref_svg_grid_summary">Добави решетка за експорт в SVG</string>
@@ -1709,7 +1709,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_csv_raw_summary">Експортирай всичките данни в CSV</string>
   <string name="pref_csv_sep_title">Разделител за CSV</string>
   <string name="pref_csv_sep_summary">Разделител за полетата в CSV</string>
-  <string name="pref_csv_eol_title">CSV eol</string>
+  <string name="pref_csv_eol_title">Край на реда в CSV</string>
   <string name="pref_csv_eol_summary">Разделител за записите в CSV</string>
   <string name="pref_gpx_single_track_title">Единичен трак в GPX</string>
   <string name="pref_gpx_single_track_summary">Експортирай картировките в проекта като единичен трак в GPX</string>
@@ -1766,8 +1766,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_bric_zero_length_summary">Запиши измерване с нулева дължина с BRIC</string>
   <string name="pref_bric_index_is_id_title">Индексът на BRIC за ID</string>
   <string name="pref_bric_index_is_id_summary">Използвай индексът на BRIC като ID на измерването</string>
-  <string name="pref_sap5_bit16_bug_title">SAP5 bit-16 bug</string>
-  <string name="pref_sap5_bit16_bug_summary">SAP5 bit-16 bug workaround</string>
+  <string name="pref_sap5_bit16_bug_title">Грешка в бит 16 на SAP5</string>
+  <string name="pref_sap5_bit16_bug_summary">Заобикаляне на грешката в бит 16 на SAP5</string>
   <string name="pref_cvwy_abs_title" copyable="all">Cavway ABS праг</string>
   <string name="pref_cvwy_abs_summary" copyable="bg">Абсолютна лимитирана грешка за точност на измерването с Cavway</string>
   <string name="pref_cvwy_dip_title" copyable="all">Cavway Dip праг</string>
@@ -1885,7 +1885,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_bitmap_bgcolor_summary">Background color of PNG image of sketches</string -->
   <string name="pref_acad_version_title">Версия DXF</string>
   <string name="pref_acad_version_summary">Версия DXF</string>
-  <string name="pref_acad_spline_title">DXF splines</string>
+  <string name="pref_acad_spline_title">Сплайнове в DXF</string>
   <string name="pref_acad_spline_summary">Интерполирани кубици DXF</string>
   <string name="pref_acad_layer_title">Слоеве на отрязъци</string>
   <string name="pref_acad_layer_summary">DXF слоеве по отрязъци</string>
