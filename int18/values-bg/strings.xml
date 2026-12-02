@@ -410,7 +410,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="error_station_number">Грешен брой на реперите</string>
     <!-- UNUSED string name="error_name_duplicate">Дублирано име</string -->
     <string name="error_no_section_in_section">Сечение в сечение не е позволено</string>
-    <string name="error_profile_slant_section">Наклоненото сечение не е активирано в плана</string>
+    <string name="error_profile_slant_section">Наклонените сечения не са разрешени в разреза</string>
     <string name="error_team_required">Изисква се екип</string>
 
     <!-- UNUSED string name="error_dir_exists">Directory already exists</string -->
@@ -871,13 +871,13 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- THESE MUST AGREE WITH THE FMT STRINGS -->
     <!-- UNUSED string name="plan" copyable="fr">ПЛАН</string -->
     <string name="extended">РАЗРЕЗ</string>
-    <string name="profile">ПЛАН</string>
+    <string name="profile">ПРОЕКЦИЯ</string>
     <string name="fmt_plan">%1$s: ПЛАН</string>
     <string name="fmt_extended">%1$s: РАЗРЕЗ</string>
-    <string name="fmt_profile">%1$s: ПЛАН</string>
+    <string name="fmt_profile">%1$s: ПРОЕКЦИЯ</string>
 
     <!-- UNUSED string name="extended_profile">Разрез</string -->
-    <string name="projected_profile">Проектиран план</string>
+    <string name="projected_profile">Вертикална проекция</string>
     <!-- UNUSED string name="x_section">X-SECTION</string -->
     <!-- UNUSED string name="v_section">V-SECTION</string -->
     <!-- UNUSED string name="h_section">H-SECTION</string -->
@@ -1626,13 +1626,13 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_bezier_step_title">Разстояние между точките</string>
   <string name="pref_bezier_step_summary">Макс. разстояние между точките (полилиния приблизително на криви) [m]</string>
   <string name="pref_leg_shots_title">Минимални странични измервания за отсечка</string>
-  <string name="pref_leg_shots_summary">Брой минимални странични измервания за отсечка</string>
+  <string name="pref_leg_shots_summary">Минимален брой измервания за отсечка</string>
   <string name="pref_backsight_splay_title">Странични измервания за обратен азимут</string>
   <string name="pref_backsight_splay_summary">Проверка на първото странично измерване за обратен азимут</string>
   <string name="pref_recent_timeout_title">Изтичане на времето за скорошни данни</string>
   <string name="pref_recent_timeout_summary">Времето, след което данните повече не се смятат за скорошни [s]</string>
   <string name="pref_triple_shot_title">Сигнал при разпознаване на отсечка</string>
-  <string name="pref_triple_shot_summary">Обратна връзка за разпознаването на странични измервания в отсечката</string>
+  <string name="pref_triple_shot_summary">Сигнал при разпознаване на измерванията за отсечка</string>
   <string name="pref_connect_feedback_title">Индикация за успешна връзка</string>
   <string name="pref_connect_feedback_summary">Начин за индикиране при успешно свързване на устройството</string>
   <string name="pref_unnamed_device_title">Неназовани устройства</string> <!-- KEEP -->
@@ -1648,7 +1648,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_ply_lrud_title">Полигон ЛДГД</string>
   <string name="pref_ply_lrud_summary">Полигон ляво/дясно/горе/долу</string>
   <string name="pref_ply_minus_title">Полигон минус</string>
-  <string name="pref_ply_minus_summary">Имена на страничните измервания в полигон</string>
+  <string name="pref_ply_minus_summary">Тире или номер за страничните измервания в полигон</string>
   <string name="pref_vtopo_splays_title">Странични измервания във VisualTopo</string>
   <string name="pref_vtopo_splays_summary">Експортирай файлове със странични измервания в VisualTopo</string>
   <string name="pref_vtopo_lrud_title">Ляво/дясно/горе/долу ОТ</string>
@@ -1676,7 +1676,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_svg_grid_title">Решетка</string>
   <string name="pref_svg_grid_summary">Добави решетка за експорт в SVG</string>
   <string name="pref_svg_roundtrip_title">Двупосочен обмен на SVG</string>
-  <string name="pref_svg_roundtrip_summary">Отиване и връщане в готовност за експорт в SVG</string>
+  <string name="pref_svg_roundtrip_summary">Експорт в SVG, позволяващ обратен импорт</string>
   <string name="pref_svg_splays_title">Странични измервания в SVG</string>
   <string name="pref_svg_splays_summary">Включи странични измервания в експорта в SVG</string>
   <string name="pref_svg_groups_title">Тип групи</string>
@@ -1684,7 +1684,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_svg_in_html_title">SVG in HTML</string -->
   <!-- UNUSED string name="pref_svg_in_html_summary">Embed SVG export in HTML</string -->
   <string name="pref_svg_pointstroke_title">Дебелина на контура</string>
-  <string name="pref_svg_pointstroke_summary">Големина на символа на химикалка</string>
+  <string name="pref_svg_pointstroke_summary">Дебелина на контура на точковите символи</string>
   <string name="pref_svg_labelstroke_title">Размер на етикета</string>
   <string name="pref_svg_labelstroke_summary">Дебелина на контура на надписите</string>
   <string name="pref_svg_linestroke_title">Размер на линиите</string>
@@ -1802,15 +1802,15 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_pointing_title">Толеранс на посочване</string -->
   <!-- UNUSED string name="pref_pointing_message">Допустимо отклонение при докосване надолу/повдигане за избор на точка</string -->
   <string name="pref_dash_splay_title">Пунктирни странични измервания</string>
-  <string name="pref_dash_splay_message">Начертаване на измерване по план, разрез или независимо</string>
+  <string name="pref_dash_splay_message">Пунктирни странични измервания в план, разрез или независимо</string>
   <string name="pref_vert_splay_title">Ограничения по наклона на начертано измерване</string>
-  <string name="pref_vert_splay_message">Минимален наклон при начертани измервания</string>
+  <string name="pref_vert_splay_message">Минимален наклон за пунктирни странични измервания</string>
   <string name="pref_horiz_splay_title">Ограничения по азимута на начертано измерване</string>
-  <string name="pref_horiz_splay_message">Минимален азимут на начертани измервания</string>
+  <string name="pref_horiz_splay_message">Минимално отклонение по азимут за пунктирни странични измервания</string>
   <string name="pref_section_splay_title">Ограничения по ъгъла на начертано измерване</string>
   <string name="pref_section_splay_message">Минимален ъгъл към равнината на сечението при начертани измервания</string>
   <string name="pref_splay_dash_color_title">Цвят на начертаните странични измервания</string>
-  <string name="pref_splay_dash_color_summary">Цвят на чертата на начертано странично измерване</string>
+  <string name="pref_splay_dash_color_summary">Цвят на пунктирните странични измервания</string>
   <string name="pref_splay_dot_color_title">Цвят на точката на странично измерване</string>
   <string name="pref_splay_dot_color_summary">Цвят на чертата на начертано странично измерване</string>
   <string name="pref_splay_latest_color_title">Цвят на последното странично измерване</string>
@@ -1928,7 +1928,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_graph_paper_scale_title">Милиметрова хартия в мащаб</string>
   <string name="pref_graph_paper_scale_summary">Настройка на мащаба на милиметровата хартия</string>
   <string name="pref_slant_xsection_title">Наклонени сечения</string>
-  <string name="pref_slant_xsection_summary">Разрез на наклонени сечения</string>
+  <string name="pref_slant_xsection_summary">Наклонени сечения в разреза</string>
   <string name="pref_oblique_projection_title">Проектиран наклон</string>
   <string name="pref_oblique_projection_summary">Максимален ъгъл на проектирания наклон</string>
   <string name="pref_weeddistance_title">Разстояние на точките по линия</string>
