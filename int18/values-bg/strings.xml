@@ -183,7 +183,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="connect_failed">Няма връзка</string -->
     <!-- UNUSED string name="data"> данни</string -->
     <string name="using_a">Използвани %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
+    <string name="using_b">Алтернативен %1$s</string>
     <string name="cali_err">грешка: средно %1$.2f&#xb0;, стандартно %2$.2f&#xb0;. максимално %3$.2f&#xb0;</string>
     <string name="cali_time">Калибрация: %1$s</string>
     <string name="calib_error">Средна грешка: %1$.2f ° (BH delta %2$.3f)</string>
@@ -217,11 +217,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
    
     <!-- UNUSED string name="device_algo_failed">Автоматичното определяне е невъзможно\nИзползвайте линеен алгоритъм</string -->
     <string name="device_address">Адрес %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Свързването на устройството е неуспешно</string>
+    <string name="device_command_failed">Командата към устройството е неуспешна</string>
+    <string name="device_switching">Превключване към устройство %1$s</string>
+    <string name="device_operation_busy">Устройството е заето</string>
+    <string name="device_pair_duplicate">Дублиране на устройство</string>
     <string name="address">Адрес</string>
     <string name="model_invalid">грешен номер</string>
     <string name="model_missing">липсващ номер</string>
@@ -290,7 +290,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="export_tdconfig_title">Експортиране на картировка</string>
     <!-- UNUSED string name="import_wait">Импортира се файл &#8230; моля, изчакайте &#8230;</string -->
     <string name="import_already">Картировката е вече импортирана</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_partial">Частично импортиран файл</string>
     <string name="import_bad">Невалиден файл</string>
     <string name="import_none">Няма файлове за импортиране</string>
     <string name="import_failed">Файлът не е импортиран</string>
@@ -372,18 +372,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="location_start_fine">Начална добра позиция</string>
     <string name="location_enabled">Уверете се, че LOCATION (местоположението) е активиран.</string>
     <string name="location_no_permission">Няма разрешение за достъп до местоположението</string>
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_permission_setting">Задаване на разрешение за МЕСТОПОЛОЖЕНИЕ?</string>
+    <string name="no_gps_hardware">Няма GPS устройство</string>
     <!-- UNUSED string name="depth_error">Warning. Data depth error</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
+    <string name="bt_scan_in_progress">Извършва се BT сканиране. Изчакайте. &#8230;</string>
+    <string name="bt_scan_no_permission">За сканиране за Bluetooth устройства е необходимо разрешение.</string>
+    <string name="bt_scan_permission_setting">Задаване на разрешение за BT сканиране?</string>
     <string name="discovery_error">Грешка при откриване на BT: %1$s</string>
     <string name="depth_format">Дълбочина %1$.1f</string>
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="camera_no_permission">Необходимо е разрешение за КАМЕРА, за да направите снимка</string>
+    <string name="camera_permission_setting">Задаване на разрешение за КАМЕРА?</string>
+    <string name="audio_no_permission">Необходимо е разрешение за достъп до аудио, за да се записва звук</string>
+    <string name="audio_permission_setting">Задаване на разрешение за АУДИО?</string>
 
     <string name="error_azimuth_required">Необходим азимут</string>
     <string name="error_length_required">Необходима дължина</string>
@@ -611,7 +611,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="popup_store">Запази</string>
     <string name="popup_restore">Възстанови</string>
 
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Обръщане</string>
     <string name="popup_erase_all">Изтрий всичко</string>
     <string name="popup_erase_point">Изтрий точки</string>
     <string name="popup_erase_line">Изтрий линии</string>
@@ -624,11 +624,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="popup_select_shot">Избери отсечки</string>
     <string name="popup_select_station">Избери репери</string>
 
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Цвят по подразбиране</string>
+    <string name="popup_color_survey">Оцветяване според скицата</string>
+    <string name="popup_color_depth">Оцветяване според дълбочината</string>
+    <string name="popup_color_surface">Според дълбочината от повърхността</string>
+    <string name="popup_color_distance">По разстояние по повърхността</string>
     <!-- UNUSED string name="popup_cont_none">Без</string -->
     <!-- UNUSED string name="popup_cont_start">Начална точка</string -->
     <!-- UNUSED string name="popup_cont_end">Крайна точка</string -->
@@ -927,8 +927,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="button_empty">Празно</string>
     <string name="button_settime">Настроване на време</string>
     <string name="button_surface">Повърхност</string>
-    <!-- TODO string name="button_splay" copyable="all">Splay</string -->
-    <!-- TODO string name="button_scan" copyable="all">Scan</string -->
+    <string name="button_splay" copyable="all">Странични замервания</string>
+    <string name="button_scan" copyable="all">Сканиране</string>
     <string name="button_no_extend">Без удължаване</string>
     <string name="button_eval">Необработен</string>
     <string name="button_evalg">G</string>
@@ -1028,12 +1028,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
     <string name="mode_grid">Решетка</string>
     <string name="mode_fixed">Коригиране на референции</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Справка</string>
+    <string name="mode_axes">Само антени</string>
+    <string name="mode_names">Имена</string>
+    <string name="mode_endpoints">Крайни точки</string>
+    <string name="mode_surface">Повърхност</string>
+    <string name="mode_photo">Снимки</string>
     <string name="mode_scrap">Само текущ отрязък</string>
     <string name="mode_outline">Само контур</string>
     <string name="mode_scale_ref">Лента за мащаб</string>
@@ -1538,8 +1538,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 
   <string name="pref_bulk_export_title">Експортиране на групови данни</string>
   <string name="pref_bulk_export_summary">Експортиране на групови данни от всички картировки</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_zip_save_title">Автоматично запазване в ZIP</string>
+  <string name="pref_zip_save_summary">Запазване в ZIP файл при затваряне на картировката</string>
   <string name="pref_export_plot_title">Формат за експортиране на скица</string>
   <string name="pref_export_plot_summary">Формат по подразбиране за експортиране на скици</string>
   <string name="pref_export_shots_title">Формат за експортиране на данни</string>
@@ -2577,7 +2577,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="help_surface_3d">Терен</string -->
     <string name="help_color_3d">Цветове</string>
     <!-- UNUSED string name="help_frame_3d">Рамка</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Показване на отсечка</string>
 
    
 </resources>
