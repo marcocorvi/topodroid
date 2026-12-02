@@ -201,7 +201,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="calib_acc_thr">Аксел. [&#x25;]</string>
     <string name="calib_mag_thr">Маг. [&#x25;]</string>
     <string name="calib_dip_thr">Наклон [&#xb0;]</string>
-    <string name="magn_dip">Магнитна инклинация …</string>
+    <string name="magn_dip">Магнитна инклинация °</string>
     <string name="auto_calib">Автоматична калибрация</string>
     <string name="autocalib_not_supported">Изисква се изчисление на калибрирането</string>
     <string name="recalibrate_with">Преизчисляване на измерванията с %1$s</string>
@@ -829,7 +829,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="stat_devices">Устройства %1$d: %2$s</string>
     <string name="stat_stddev_m">M stddev %1$.1f %%</string>
     <string name="stat_stddev_g">G stddev %1$.1f %%</string>
-    <string name="stat_stddev_dip">Dip stddev %1$.1f deg. (average %2$.1f deg.)</string>
+    <string name="stat_stddev_dip">Стандартно отклонение на магнитната инклинация %1$.1f deg. (average %2$.1f deg.)</string>
     <string name="stat_component">Компоненти %1$d</string>
     <string name="stat_depth">Денивелация на скица %1$.1f %2$s %3$.1f %4$s\"</string>
     <string name="stat_duplicate">Дублирани измервания %1$d # %2$d %3$.1f %4$s</string>
@@ -1029,7 +1029,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="mode_grid">Решетка</string>
     <string name="mode_fixed">Коригиране на референции</string>
     <string name="mode_reference">Справка</string>
-    <string name="mode_axes">Само антени</string>
+    <string name="mode_axes">Само оси</string>
     <string name="mode_names">Имена</string>
     <string name="mode_endpoints">Крайни точки</string>
     <string name="mode_surface">Повърхност</string>
@@ -1041,7 +1041,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="mode_walls">Стени</string>
     <string name="mode_refs">Рамка</string>
 
-    <string name="layer_floor">Етаж</string>
+    <string name="layer_floor">Под</string>
     <string name="layer_fill">Образувания</string>
     <string name="layer_ceil">Таван</string>
     <string name="layer_arti">Артефакти</string>
@@ -1569,7 +1569,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_orientation_title">Ориентация на екрана</string>
   <string name="pref_orientation_summary">Ориентация на екрана на приложението</string>
   <string name="pref_single_back_title">Еднократно натискане на „Назад“</string>
-  <string name="pref_single_back_summary">Затвори прозорците с единично докосване</string>
+  <string name="pref_single_back_summary">Затваряне на прозорците с еднократно натискане на „Назад“</string>
   <string name="pref_hide_navbar_title">Навигационна лента</string>
   <string name="pref_hide_navbar_summary">Скрита. Показване с плъзгане нагоре</string>
   <string name="pref_analytics_title">Споделяне на анализи</string>
@@ -1625,7 +1625,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 
   <string name="pref_bezier_step_title">Разстояние между точките</string>
   <string name="pref_bezier_step_summary">Макс. разстояние между точките (полилиния приблизително на криви) [m]</string>
-  <string name="pref_leg_shots_title">Минимални странични измервания за отсечка</string>
+  <string name="pref_leg_shots_title">Минимални измервания за отсечка</string>
   <string name="pref_leg_shots_summary">Минимален брой измервания за отсечка</string>
   <string name="pref_backsight_splay_title">Странични измервания за обратен азимут</string>
   <string name="pref_backsight_splay_summary">Проверка на първото странично измерване за обратен азимут</string>
@@ -1725,9 +1725,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_comm_retry_summary">Connection retries number</string -->
   <!-- UNUSED string name="pref_comm_retry_dialogtitle">Connection retries number</string -->
   <string name="pref_wait_laser_title">Пауза на лазера</string>
-  <string name="pref_wait_laser_summary">Спри лазера след [ms]</string>
+  <string name="pref_wait_laser_summary">Пауза след включване на лазера [ms]</string>
   <string name="pref_wait_shot_title">Пауза на измервания</string>
-  <string name="pref_wait_shot_summary">Спри измерването след [ms]</string>
+  <string name="pref_wait_shot_summary">Пауза след измерване [ms]</string>
   <string name="pref_wait_data_title">Пауза на данните</string>
   <string name="pref_wait_data_summary">Пауза след изтеглянето на данни [ms]</string>
   <string name="pref_wait_conn_title">Закъснение за изчакване до готовност на данните</string>
@@ -2275,8 +2275,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="cmenu_frame">Frame</string -->
     <!-- UNUSED string name="cmenu_color">Color</string -->
     <string name="cmenu_info">ИНФОРМАЦИЯ</string>
-    <string name="cmenu_ico">3D ДИАГРАМА НА РОЗАТА</string>
-    <string name="cmenu_rose">ДИАГРАМА НА РОЗАТА</string>
+    <string name="cmenu_ico">3D РОЗА НА НАПРАВЛЕНИЯТА</string>
+    <string name="cmenu_rose">РОЗА НА НАПРАВЛЕНИЯТА</string>
     <string name="cmenu_wall">СТЕНИ</string>
     <string name="cmenu_search">ТЪРСЕНЕ</string>
     <!-- UNUSED string name="cmenu_sketch">SKETCHES</string -->
@@ -2294,12 +2294,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="info_station">Репери</string>
     <string name="info_length">Дължина на пещерата</string>
     <string name="info_surface">Дължина на повърхността</string>
-    <string name="info_depth">Денивилация</string>
+    <string name="info_depth">Денивелация</string>
     <string name="info_volume">Обем</string>
     <string name="info_east">Изток</string>
     <string name="info_north">Север</string>
     <string name="info_z">Надморска височина</string>
-    <string name="info_origin">Произход</string>
+    <string name="info_origin">Начало на координатната система</string>
     <string name="info_lonlat">координати</string>
     <string name="info_radii">радиуси</string>
     <string name="info_grid_value">%1$.0f m</string>
@@ -2367,7 +2367,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="sketch_ok">Read sketch data</string -->
 
     <string name="ctitle">%1$s  Наклон: %2$.0f  Азимут: %3$.0f</string>
-    <string name="ctitle_surface_alpha">Модел на повърността</string>
+    <string name="ctitle_surface_alpha">Модел на повърхността</string>
     <!-- UNUSED string name="ctitle_sketches">Sketches</string -->
     <string name="ctitle_sketch_h">[H]</string>
     <string name="ctitle_sketch_v">[V]</string>
@@ -2421,7 +2421,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="view_zoom">Увеличение 1</string>
 
     <string name="walls_title">СТЕНИ</string>
-    <string name="walls_convexhull">Изпъкнало тяло</string>
+    <string name="walls_convexhull">Изпъкнала обвивка</string>
     <string name="walls_hull">Тяло</string>
     <string name="walls_bubble">Балон</string>
     <string name="walls_tube">Тръба</string>
@@ -2467,9 +2467,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="warning_cavway_info">Неуспешно получаване на информация за Cavway</string>
     <string name="no_permissions">Приложението не може да работи без необходимите разрешения</string>
     <string name="cavway_sync_failed">Синхронизирането на Cavway не бе успешно</string>
-    <string name="cavway_synchronized">Синхронизиране с Cavway</string>
-    <string name="cavway_sync_ok">Синхронизирано с Cavway</string>
-    <string name="cavway_sync_offset">Отместване в Cavway: %1$d [мин]</string>
+    <string name="cavway_synchronized">Синхронизиране на часовника на Cavway</string>
+    <string name="cavway_sync_ok">Часовникът на Cavway е синхронизиран</string>
+    <string name="cavway_sync_offset">Времево отместване на Cavway: %1$d [мин]</string>
 
     <string name="done_convexhull">Стените на изпъкналото тяло са готови</string>
     <string name="fail_convexhull">Стените на изпъкналото тяло не могат да бъдат завършени</string>
@@ -2560,7 +2560,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_export_3d">Експортирай 3D файл</string>
     <string name="help_info_3d">3D информация</string>
     <string name="help_ico_3d">разпределение на 3D отсечки</string>
-    <string name="help_rose_3d">Диаграма на розата</string>
+    <string name="help_rose_3d">Роза на направленията</string>
     <string name="help_reset_3d">Нулиране на 3D изгледа</string>
     <string name="help_viewpoint_3d">3D гледна точка</string>
     <string name="help_alpha_3d">Дигитален модел на височините (D.E.M.)</string>
@@ -2577,7 +2577,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="help_surface_3d">Терен</string -->
     <string name="help_color_3d">Цветове</string>
     <!-- UNUSED string name="help_frame_3d">Рамка</string -->
-    <string name="help_legs">Показване на отсечка</string>
+    <string name="help_legs">Показване на отсечките</string>
 
    
 </resources>
