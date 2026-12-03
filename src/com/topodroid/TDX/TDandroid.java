@@ -666,36 +666,36 @@ public class TDandroid
     } catch ( PackageManager.NameNotFoundException e ) {
       // TDLog.e( "TD android " + e.getMessage() );
     }
-    try {
-      PackageInfo pi = pm.getPackageInfo( "nz.ac.elec.gpsapp", 0 );
-      ret |= FixedActivity.FLAG_GPS_POSITION;
-    } catch ( PackageManager.NameNotFoundException e ) {
-      // TDLog.e( "TD android " + e.getMessage() );
-    }
-    try {
-      PackageInfo pi = pm.getPackageInfo( "com.doitintuitively.gpxrecorder", 0 );
-      ret |= FixedActivity.FLAG_GPX_RECORDER;
-    } catch ( PackageManager.NameNotFoundException e ) {
-      // TDLog.e( "TD android " + e.getMessage() );
-    }
+    // try {
+    //   PackageInfo pi = pm.getPackageInfo( "nz.ac.elec.gpsapp", 0 );
+    //   ret |= FixedActivity.FLAG_GPS_POSITION;
+    // } catch ( PackageManager.NameNotFoundException e ) {
+    //   // TDLog.e( "TD android " + e.getMessage() );
+    // }
+    // try {
+    //   PackageInfo pi = pm.getPackageInfo( "com.doitintuitively.gpxrecorder", 0 );
+    //   ret |= FixedActivity.FLAG_GPX_RECORDER;
+    // } catch ( PackageManager.NameNotFoundException e ) {
+    //   // TDLog.e( "TD android " + e.getMessage() );
+    // }
     try {
       PackageInfo pi = pm.getPackageInfo( "com.android.gpstest", 0 );
       ret |= FixedActivity.FLAG_GPS_TEST;
     } catch ( PackageManager.NameNotFoundException e ) {
       // TDLog.e( "TD android " + e.getMessage() );
     }
-    try {
-      PackageInfo pi = pm.getPackageInfo( "eu.basicairdata.graziano.gpslogger", 0 );
-      ret |= FixedActivity.FLAG_GPS_LOGGER;
-    } catch ( PackageManager.NameNotFoundException e ) {
-      // TDLog.e( "TD android " + e.getMessage() );
-    }
-    try {
-      PackageInfo pi = pm.getPackageInfo( "sk.grecnar.gpspoint", 0 );
-      ret |= FixedActivity.FLAG_GPS_POINT;
-    } catch ( PackageManager.NameNotFoundException e ) {
-      // TDLog.e( "TD android " + e.getMessage() );
-    }
+    // try {
+    //   PackageInfo pi = pm.getPackageInfo( "eu.basicairdata.graziano.gpslogger", 0 );
+    //   ret |= FixedActivity.FLAG_GPS_LOGGER;
+    // } catch ( PackageManager.NameNotFoundException e ) {
+    //   // TDLog.e( "TD android " + e.getMessage() );
+    // }
+    // try {
+    //   PackageInfo pi = pm.getPackageInfo( "sk.grecnar.gpspoint", 0 );
+    //   ret |= FixedActivity.FLAG_GPS_POINT;
+    // } catch ( PackageManager.NameNotFoundException e ) {
+    //   // TDLog.e( "TD android " + e.getMessage() );
+    // }
     TDLog.v("GPS apps support flag " + ret );
     return ret;
   }

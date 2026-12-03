@@ -41,7 +41,7 @@ class ShotDeleteDialog extends MyDialog
   // private TextView mTVstations;
   // private TextView mTVdata;
   private Button   mButtonDelete;
-  private CheckBox mCBleg;
+  // private CheckBox mCBleg; // 20261202
   private Button   mButtonCancel;
 
   /**
@@ -69,8 +69,8 @@ class ShotDeleteDialog extends MyDialog
     mButtonDelete = (Button) findViewById(R.id.shot_delete );
     mButtonCancel = (Button) findViewById(R.id.button_cancel );
 
-    mCBleg = (CheckBox) findViewById( R.id.leg );
-    mCBleg.setChecked( false );
+    // mCBleg = (CheckBox) findViewById( R.id.leg ); // 20261202
+    // mCBleg.setChecked( false );
 
     TextView mTVstations = (TextView) findViewById( R.id.shot_shot_stations );
     TextView mTVdata = (TextView) findViewById( R.id.shot_shot_data );
@@ -84,7 +84,7 @@ class ShotDeleteDialog extends MyDialog
     mButtonDelete.setOnClickListener( this );
     mButtonCancel.setOnClickListener( this );
 
-    if ( ! mBlk.isLeg() ) mCBleg.setVisibility( View.GONE );
+    // if ( ! mBlk.isLeg() ) mCBleg.setVisibility( View.GONE ); // 20261202
 
   }
 
@@ -93,7 +93,7 @@ class ShotDeleteDialog extends MyDialog
   {
     Button b = (Button) v;
     if ( b == mButtonDelete ) {
-      mParent.doDeleteShot( mBlk.mId, mBlk, TDStatus.DELETED, mCBleg.isChecked() );
+      mParent.doDeleteShot( mBlk.mId, mBlk, TDStatus.DELETED, true /* mCBleg.isChecked() */ ); // 20261202
     // } else if ( b == mButtonCancel ) {
     }
     dismiss();

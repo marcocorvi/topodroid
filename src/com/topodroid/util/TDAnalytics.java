@@ -112,11 +112,11 @@ public class TDAnalytics
   public static final String PLOT_SCAN    = "Pscan";
   public static final String PLOT_SHOT    = "Pshot";
   public static final String MOB_TOP = "Smobtop";
-  public static final String GPX_REC = "Sgpxrec";
-  public static final String GPS_POS = "Sgpspos";
+  // public static final String GPX_REC = "Sgpxrec";
+  // public static final String GPS_POS = "Sgpspos";
   public static final String GPS_TST = "Sgpstst";
-  public static final String GPS_LOG = "Sgpslog";
-  public static final String GPS_PT  = "Sgpspt";
+  // public static final String GPS_LOG = "Sgpslog";
+  // public static final String GPS_PT  = "Sgpspt";
 
   public static final String CAL_NEW  = "Cnew";
   public static final String CAL_COMP = "Ccomp";
@@ -377,6 +377,8 @@ public class TDAnalytics
     if ( mCT != null ) return mCT;
     return "--";
   }
+
+  public static boolean ff() { return mCT != "--"; }
 
 } 
 

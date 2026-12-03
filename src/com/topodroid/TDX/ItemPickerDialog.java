@@ -66,10 +66,10 @@ class ItemPickerDialog extends MyDialog
   private  Button mBTpoint;
   private  Button mBTline;
   private  Button mBTarea;
+  private  Button mBTcancel;
   // private  Button mBTsize;     // FIXME_SCALE
   // private  Button mBTleft;
   // private  Button mBTright;
-  // private  Button mBTcancel;
   // private  Button mBTok;
   // private SeekBar mSeekBar;     // FIXME_ORIENTATION
   // private LinearLayout mLayoutProperties; // FIXME_SCALE FIXME_ORIENTATION
@@ -202,7 +202,7 @@ class ItemPickerDialog extends MyDialog
     // mLayoutProperties = (LinearLayout) findViewById( R.id.layout_properties ); // FIXME_SCALE FIXME_ORIENTATION
     // mBTleft  = (Button) findViewById(R.id.item_left );
     // mBTright = (Button) findViewById(R.id.item_right );
-    // mBTcancel  = (Button) findViewById(R.id.item_cancel );
+    mBTcancel  = (Button) findViewById(R.id.item_cancel );
     // mBTok    = (Button) findViewById(R.id.item_ok   );
 
     // if ( TDSetting.mPickerType == TDSetting.PICKER_GRID_3 ) {
@@ -247,8 +247,8 @@ class ItemPickerDialog extends MyDialog
     //   // mBTright.setVisibility( View.GONE );
     //   mSeekBar.setVisibility( View.GONE );
     // }
-    // mBTcancel.setOnClickListener( this );
     // mBTok.setOnClickListener( this );
+    mBTcancel.setOnClickListener( this );
 
     // TDLog.v( "ItemPickerDialog ... createAdapters" );
     updateList();
@@ -689,20 +689,20 @@ class ItemPickerDialog extends MyDialog
       case SymbolType.POINT: 
         // if ( TDLevel.overBasic )
         if ( mParent.get() != null && ! mParent.get().isFinishing() ) {
-          // TDLog.v( "item picker selected point " + mSelectedPoint );
+          TDLog.v( "item picker selected point " + mSelectedPoint );
           mParent.get().pointSelected( mSelectedPoint, true ); // true = update tools toolbar
         }
         break;
       case SymbolType.LINE: 
         if ( mParent.get() != null && ! mParent.get().isFinishing() ) {
-          // TDLog.v( "item picker selected line " + mSelectedLine );
+          TDLog.v( "item picker selected line " + mSelectedLine );
           mParent.get().lineSelected( mSelectedLine, true ); 
 	}
         break;
       case SymbolType.AREA: 
         // if ( TDLevel.overBasic )
         if ( mParent.get() != null && ! mParent.get().isFinishing() ) {
-          // TDLog.v( "item picker selected area " + mSelectedArea );
+          TDLog.v( "item picker selected area " + mSelectedArea );
           mParent.get().areaSelected( mSelectedArea, true );
         }
         break;
@@ -712,7 +712,7 @@ class ItemPickerDialog extends MyDialog
   @Override
   public void onClick(View view)
   {
-    // TDLog.v( "ItemPicker onClick()" );
+    TDLog.v( "ItemPicker onClick()" );
     int vid = view.getId();
     if ( vid == R.id.item_point ) {
       // if ( TDLevel.overBasic )
@@ -741,6 +741,8 @@ class ItemPickerDialog extends MyDialog
           setTypeFromCurrent( );
         }
       }
+    } else if ( vid == R.id.item_cancel ) { // BUTTON CANCEL - no change
+      dismiss();
     // } else if ( vid == R.id.size ) { // FIXME_SCALE
     //   ++ mScale;
     //   if ( mScale > PointScale.SCALE_XL ) {
@@ -811,29 +813,30 @@ class ItemPickerDialog extends MyDialog
   //    if ( mAdapter != null ) mAdapter.doClick( view );
   // }
 
-  private void setRecent( int k )
-  {
-    if ( mItemType == SymbolType.POINT ) {
-      mSelectedPoint = setRecentSymbol( ItemDrawer.mRecentPoint[k] );
-    } else if ( mItemType == SymbolType.LINE ) {
-      mSelectedLine  = setRecentSymbol( ItemDrawer.mRecentLine[k] );
-    } else if ( mItemType == SymbolType.AREA ) {
-      mSelectedArea  = setRecentSymbol( ItemDrawer.mRecentArea[k] );
-    }
-  }
+  // private void setRecent( int k )
+  // {
+  //   TDLog.v("Item Picker type " + mItemType + " recent " + k );
+  //   if ( mItemType == SymbolType.POINT ) {
+  //     mSelectedPoint = setRecentSymbol( ItemDrawer.mRecentPoint[k] );
+  //   } else if ( mItemType == SymbolType.LINE ) {
+  //     mSelectedLine  = setRecentSymbol( ItemDrawer.mRecentLine[k] );
+  //   } else if ( mItemType == SymbolType.AREA ) {
+  //     mSelectedArea  = setRecentSymbol( ItemDrawer.mRecentArea[k] );
+  //   }
+  // }
 
-  private int setRecentSymbol( Symbol p )
-  {
-    // TDLog.v("set recent symbol ");
-    int index = -1;
-    if ( p != null ) {
-      if ( mAdapter != null ) {
-        index = mAdapter.setSelectedItem( p ); // selected symbol index
-      }
-      setSeekBarProgress(); // FIXME_SCALE
-    }
-    return index;
-  } 
+  // private int setRecentSymbol( Symbol p )
+  // {
+  //   TDLog.v("set recent symbol " + p.getThName() );
+  //   int index = -1;
+  //   if ( p != null ) {
+  //     if ( mAdapter != null ) {
+  //       index = mAdapter.setSelectedItem( p ); // selected symbol index
+  //     }
+  //     setSeekBarProgress(); // FIXME_SCALE
+  //   }
+  //   return index;
+  // } 
 
   /** set the selected type and close the dialog
    * @note IItemPicker implementation

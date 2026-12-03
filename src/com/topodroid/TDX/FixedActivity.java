@@ -106,12 +106,12 @@ public class FixedActivity extends MyActivity
   // private Button mBtClose;
 
   final static int FLAG_MOBILE_TOPOGRAPHER =  1;
-  final static int FLAG_GPX_RECORDER       =  2;
-  final static int FLAG_GPS_POSITION       =  4;
+  // final static int FLAG_GPX_RECORDER       =  2;
+  // final static int FLAG_GPS_POSITION       =  4;
   final static int FLAG_GPS_TEST           =  8;
-  final static int FLAG_GPS_LOGGER         = 16;
-  final static int FLAG_GPS_POINT          = 32;
-  private final static int FLAG_GPS_MAX    = FLAG_GPS_POINT;
+  // final static int FLAG_GPS_LOGGER         = 16;
+  // final static int FLAG_GPS_POINT          = 32;
+  private final static int FLAG_GPS_MAX    = FLAG_GPS_TEST; // FLAG_GPS_POINT;
 
   private boolean hasGps = false;
   private boolean hasGPSTest = false;
@@ -157,11 +157,11 @@ public class FixedActivity extends MyActivity
   private String getGpsAppName( int k ) 
   {
     if ( k == FLAG_MOBILE_TOPOGRAPHER ) { return "MobileTopographer"; }
-    if ( k == FLAG_GPX_RECORDER       ) { return "GPX Recorder"; }
-    if ( k == FLAG_GPS_POSITION       ) { return "GPS position"; }
+    // if ( k == FLAG_GPX_RECORDER       ) { return "GPX Recorder"; }
+    // if ( k == FLAG_GPS_POSITION       ) { return "GPS position"; }
     if ( k == FLAG_GPS_TEST           ) { return "GPStest"; }
-    if ( k == FLAG_GPS_LOGGER         ) { return "GPS logger"; }
-    if ( k == FLAG_GPS_POINT          ) { return "GPS point"; }
+    // if ( k == FLAG_GPS_LOGGER         ) { return "GPS logger"; }
+    // if ( k == FLAG_GPS_POINT          ) { return "GPS point"; }
     return "unknown";
   }
 
@@ -191,11 +191,11 @@ public class FixedActivity extends MyActivity
       // TDLog.v("FIXED activity: import app [2] " + app );
       if ( app == 0 ) {
         if ( ( mImportFlag & FLAG_MOBILE_TOPOGRAPHER ) > 0 ) { app =  1; }
-        else if ( ( mImportFlag & FLAG_GPX_RECORDER  ) > 0 ) { app =  2; }
-        else if ( ( mImportFlag & FLAG_GPS_POSITION  ) > 0 ) { app =  4; }
+        // else if ( ( mImportFlag & FLAG_GPX_RECORDER  ) > 0 ) { app =  2; }
+        // else if ( ( mImportFlag & FLAG_GPS_POSITION  ) > 0 ) { app =  4; }
         else if ( ( mImportFlag & FLAG_GPS_TEST      ) > 0 ) { app =  8; }
-        else if ( ( mImportFlag & FLAG_GPS_LOGGER    ) > 0 ) { app = 16; }
-        else if ( ( mImportFlag & FLAG_GPS_POINT     ) > 0 ) { app = 32; }
+        // else if ( ( mImportFlag & FLAG_GPS_LOGGER    ) > 0 ) { app = 16; }
+        // else if ( ( mImportFlag & FLAG_GPS_POINT     ) > 0 ) { app = 32; }
         TDSetting.setGeoImportApp( this, app );
         // setTheTitle();
       }
@@ -262,21 +262,21 @@ public class FixedActivity extends MyActivity
       case FLAG_MOBILE_TOPOGRAPHER:
         setTitle( R.string.title_fixed_mt );
         break;
-      case FLAG_GPX_RECORDER:
-        setTitle( R.string.title_fixed_gpx_rec );
-        break;
-      case FLAG_GPS_POSITION:
-        setTitle( R.string.title_fixed_gps_pos );
-        break;
+      // case FLAG_GPX_RECORDER:
+      //   setTitle( R.string.title_fixed_gpx_rec );
+      //   break;
+      // case FLAG_GPS_POSITION:
+      //   setTitle( R.string.title_fixed_gps_pos );
+      //   break;
       case FLAG_GPS_TEST:
         setTitle( R.string.title_fixed_gps_test );
         break;
-      case FLAG_GPS_LOGGER:
-        setTitle( R.string.title_fixed_gps_logger );
-        break;
-      case FLAG_GPS_POINT:
-        setTitle( R.string.title_fixed_gps_point );
-        break;
+      // case FLAG_GPS_LOGGER:
+      //   setTitle( R.string.title_fixed_gps_logger );
+      //   break;
+      // case FLAG_GPS_POINT:
+      //   setTitle( R.string.title_fixed_gps_point );
+      //   break;
       default:
         setTitle( R.string.title_fixed );
     }
@@ -548,26 +548,26 @@ public class FixedActivity extends MyActivity
       TopoDroidApp.updateAnalytic( TDAnalytics.MOB_TOP );
       intent.setType( "application/octet-stream" );
       request = TDRequest.REQUEST_MOBILE_TOPOGRAPHER;
-    } else if ( TDSetting.mGeoImportApp == FLAG_GPX_RECORDER  ) { // gpx
-      TopoDroidApp.updateAnalytic( TDAnalytics.GPX_REC );
-      intent.setType( "application/octet-stream" );
-      request = TDRequest.REQUEST_GPX_RECORDER;
-    } else if (  TDSetting.mGeoImportApp == FLAG_GPS_POSITION ) { // csv
-      TopoDroidApp.updateAnalytic( TDAnalytics.GPS_POS );
-      intent.setType( "text/*" );
-      request = TDRequest.REQUEST_GPS_POSITION;
+    // } else if ( TDSetting.mGeoImportApp == FLAG_GPX_RECORDER  ) { // gpx
+    //   TopoDroidApp.updateAnalytic( TDAnalytics.GPX_REC );
+    //   intent.setType( "application/octet-stream" );
+    //   request = TDRequest.REQUEST_GPX_RECORDER;
+    // } else if (  TDSetting.mGeoImportApp == FLAG_GPS_POSITION ) { // csv
+    //   TopoDroidApp.updateAnalytic( TDAnalytics.GPS_POS );
+    //   intent.setType( "text/*" );
+    //   request = TDRequest.REQUEST_GPS_POSITION;
     } else if (  TDSetting.mGeoImportApp == FLAG_GPS_TEST ) { // csv
       TopoDroidApp.updateAnalytic( TDAnalytics.GPS_TST );
       intent.setType( "text/*" );
       request = TDRequest.REQUEST_GPS_TEST;
-    } else if (  TDSetting.mGeoImportApp == FLAG_GPS_LOGGER ) { // csv
-      TopoDroidApp.updateAnalytic( TDAnalytics.GPS_LOG );
-      intent.setType( "text/*" );
-      request = TDRequest.REQUEST_GPS_LOGGER;
-    } else if (  TDSetting.mGeoImportApp == FLAG_GPS_POINT ) { // plain text
-      TopoDroidApp.updateAnalytic( TDAnalytics.GPS_PT );
-      intent.setType( "text/*" );
-      request = TDRequest.REQUEST_GPS_POINT;
+    // } else if (  TDSetting.mGeoImportApp == FLAG_GPS_LOGGER ) { // csv
+    //   TopoDroidApp.updateAnalytic( TDAnalytics.GPS_LOG );
+    //   intent.setType( "text/*" );
+    //   request = TDRequest.REQUEST_GPS_LOGGER;
+    // } else if (  TDSetting.mGeoImportApp == FLAG_GPS_POINT ) { // plain text
+    //   TopoDroidApp.updateAnalytic( TDAnalytics.GPS_PT );
+    //   intent.setType( "text/*" );
+    //   request = TDRequest.REQUEST_GPS_POINT;
     }
     intent.addCategory(Intent.CATEGORY_OPENABLE);
     intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION); // API_19
@@ -735,104 +735,108 @@ public class FixedActivity extends MyActivity
         }
       // } else if ( reqCode == TDRequest.REQUEST_GPSTEST ) {
       //   (new FixedAddDialog( mContext, this, true )).show();
-      } else if ( reqCode == TDRequest.REQUEST_GPS_LOGGER ) { // csv format: type, date-time, lat, long, accur, alt, ...
-        Uri uri = intent.getData();
-        try { 
-          boolean ok = true;
-          InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
-          BufferedReader br = new BufferedReader( isr );
-          String data_line = null;
-          String line;
-          while ( ( line = br.readLine() ) != null ) data_line = line;
-          isr.close();
-          if ( data_line != null ) {
-            TDLog.v("GPS Logger: " + data_line );
-            String[] vals = data_line.split(",");
-            double lat = Double.parseDouble( vals[2] );
-            double lng = Double.parseDouble( vals[3] );
-            double acc = Double.parseDouble( vals[4] );
-            double alt = Double.parseDouble( vals[5] );
-            addFixedPoint( FixedInfo.SRC_GPX_RECORDER, lng, lat, alt, acc );
-          } else {
-            TDToast.makeBad( R.string.GPX_record_none );
-          }
-        } catch ( FileNotFoundException e ) {
-          TDLog.e( "File not found " + e.getMessage() );
-        } catch ( IOException e ) { 
-          TDLog.e( "IO exception " + e.getMessage() );
-        }
-      } else if ( reqCode == TDRequest.REQUEST_GPX_RECORDER ) { 
-        Uri uri = intent.getData();
-        try { 
-          boolean ok = true;
-          InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
-          BufferedReader br = new BufferedReader( isr );
-          String line = br.readLine();
-          if ( line != null ) {
-            // TDLog.v( "read " + line );
-            if ( line.startsWith("<?xml ") ) { // GPX recorder
-              String trkpt_line = null;
-              // while ( ( line = br.readLine() ) != null && line.indexOf("<trkseg>") < 0 ) /* nothing */ ;
-              while ( ( line = br.readLine() ) != null ) {
-                if ( line.indexOf("</trkpt") > 0 ) trkpt_line = line;
-              }
-              if ( trkpt_line != null ) {
-                String[] vals = trkpt_line.split("\"");
-                double lat = Double.parseDouble( vals[1] );
-                double lng = Double.parseDouble( vals[3] );
-                int pos  = vals[4].indexOf("<ele>");
-                int qos = vals[4].indexOf("</ele>");
-                double alt = Double.parseDouble( vals[4].substring( pos+5, qos ) );
-                addFixedPoint( FixedInfo.SRC_GPX_RECORDER, lng, lat, alt, -1 );
-              } else {
-                TDToast.makeBad( R.string.GPX_record_none );
-              }
-            }
-          }
-          isr.close();
-        } catch ( FileNotFoundException e ) {
-          TDLog.e( "File not found " + e.getMessage() );
-        } catch ( IOException e ) { 
-          TDLog.e( "IO exception " + e.getMessage() );
-        }
-      } else if ( reqCode == TDRequest.REQUEST_GPS_POSITION ) {
-        Uri uri = intent.getData();
-        try { 
-          boolean ok = true;
-          InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
-          BufferedReader br = new BufferedReader( isr );
-          String line = br.readLine();
-          if ( line != null ) {
-            // TDLog.v( "read " + line );
-            if ( line.startsWith("\"{manufacturer") ) { // GPS position estimate
-              line = br.readLine(); // time,latitude,longitude,altitude, ...
-              double lat = 0;
-              double lng = 0;
-              double alt = 0;
-              int cnt = 0;
-              while ( ( line = br.readLine() ) != null ) {
-                String[] vals = line.split(",");
-                lat += Double.parseDouble( vals[1] );
-                lng += Double.parseDouble( vals[2] );
-                alt += Double.parseDouble( vals[3] );
-                cnt ++;
-              }
-              if ( cnt > 0 ) {
-                lat /= cnt;
-                lng /= cnt;
-                alt /= cnt;
-                addFixedPoint( FixedInfo.SRC_GPS_POSITION, lng, lat, alt, -1 );
-              } else {
-                TDToast.makeBad( R.string.GPS_position_none );
-              }
-            }
-          }
-          isr.close();
-        } catch ( FileNotFoundException e ) {
-          TDLog.e( "File not found " + e.getMessage() );
-        } catch ( IOException e ) { 
-          TDLog.e( "IO exception " + e.getMessage() );
-        }
+
+      // } else if ( reqCode == TDRequest.REQUEST_GPS_LOGGER ) { // csv format: type, date-time, lat, long, accur, alt, ...
+      //   Uri uri = intent.getData();
+      //   try { 
+      //     boolean ok = true;
+      //     InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
+      //     BufferedReader br = new BufferedReader( isr );
+      //     String data_line = null;
+      //     String line;
+      //     while ( ( line = br.readLine() ) != null ) data_line = line;
+      //     isr.close();
+      //     if ( data_line != null ) {
+      //       TDLog.v("GPS Logger: " + data_line );
+      //       String[] vals = data_line.split(",");
+      //       double lat = Double.parseDouble( vals[2] );
+      //       double lng = Double.parseDouble( vals[3] );
+      //       double acc = Double.parseDouble( vals[4] );
+      //       double alt = Double.parseDouble( vals[5] );
+      //       addFixedPoint( FixedInfo.SRC_GPS_LOGGER, lng, lat, alt, acc );
+      //     } else {
+      //       TDToast.makeBad( R.string.GPX_record_none );
+      //     }
+      //   } catch ( FileNotFoundException e ) {
+      //     TDLog.e( "File not found " + e.getMessage() );
+      //   } catch ( IOException e ) { 
+      //     TDLog.e( "IO exception " + e.getMessage() );
+      //   }
+
+      // } else if ( reqCode == TDRequest.REQUEST_GPX_RECORDER ) { 
+      //   Uri uri = intent.getData();
+      //   try { 
+      //     boolean ok = true;
+      //     InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
+      //     BufferedReader br = new BufferedReader( isr );
+      //     String line = br.readLine();
+      //     if ( line != null ) {
+      //       // TDLog.v( "read " + line );
+      //       if ( line.startsWith("<?xml ") ) { // GPX recorder
+      //         String trkpt_line = null;
+      //         // while ( ( line = br.readLine() ) != null && line.indexOf("<trkseg>") < 0 ) /* nothing */ ;
+      //         while ( ( line = br.readLine() ) != null ) {
+      //           if ( line.indexOf("</trkpt") > 0 ) trkpt_line = line;
+      //         }
+      //         if ( trkpt_line != null ) {
+      //           String[] vals = trkpt_line.split("\"");
+      //           double lat = Double.parseDouble( vals[1] );
+      //           double lng = Double.parseDouble( vals[3] );
+      //           int pos  = vals[4].indexOf("<ele>");
+      //           int qos = vals[4].indexOf("</ele>");
+      //           double alt = Double.parseDouble( vals[4].substring( pos+5, qos ) );
+      //           addFixedPoint( FixedInfo.SRC_GPX_RECORDER, lng, lat, alt, -1 );
+      //         } else {
+      //           TDToast.makeBad( R.string.GPX_record_none );
+      //         }
+      //       }
+      //     }
+      //     isr.close();
+      //   } catch ( FileNotFoundException e ) {
+      //     TDLog.e( "File not found " + e.getMessage() );
+      //   } catch ( IOException e ) { 
+      //     TDLog.e( "IO exception " + e.getMessage() );
+      //   }
+
+      // } else if ( reqCode == TDRequest.REQUEST_GPS_POSITION ) {
+      //   Uri uri = intent.getData();
+      //   try { 
+      //     boolean ok = true;
+      //     InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
+      //     BufferedReader br = new BufferedReader( isr );
+      //     String line = br.readLine();
+      //     if ( line != null ) {
+      //       // TDLog.v( "read " + line );
+      //       if ( line.startsWith("\"{manufacturer") ) { // GPS position estimate
+      //         line = br.readLine(); // time,latitude,longitude,altitude, ...
+      //         double lat = 0;
+      //         double lng = 0;
+      //         double alt = 0;
+      //         int cnt = 0;
+      //         while ( ( line = br.readLine() ) != null ) {
+      //           String[] vals = line.split(",");
+      //           lat += Double.parseDouble( vals[1] );
+      //           lng += Double.parseDouble( vals[2] );
+      //           alt += Double.parseDouble( vals[3] );
+      //           cnt ++;
+      //         }
+      //         if ( cnt > 0 ) {
+      //           lat /= cnt;
+      //           lng /= cnt;
+      //           alt /= cnt;
+      //           addFixedPoint( FixedInfo.SRC_GPS_POSITION, lng, lat, alt, -1 );
+      //         } else {
+      //           TDToast.makeBad( R.string.GPS_position_none );
+      //         }
+      //       }
+      //     }
+      //     isr.close();
+      //   } catch ( FileNotFoundException e ) {
+      //     TDLog.e( "File not found " + e.getMessage() );
+      //   } catch ( IOException e ) { 
+      //     TDLog.e( "IO exception " + e.getMessage() );
+      //   }
+
       } else if ( reqCode == TDRequest.REQUEST_GPS_TEST ) {
         Uri uri = intent.getData();
         try { 
@@ -859,50 +863,52 @@ public class FixedActivity extends MyActivity
         } catch ( IOException e ) { 
           TDLog.e( "IO exception " + e.getMessage() );
         }
-      } else if ( reqCode == TDRequest.REQUEST_GPS_POINT ) { // csv format: type, date-time, lat, long, accur, alt, ...
-        Uri uri = intent.getData();
-        try { 
-          double lat=0, lng=0, alt=-1000, acc=-1;
-          InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
-          BufferedReader br = new BufferedReader( isr );
-          String data_line = null;
-          String line;
-          int k = 0;
-          for ( ; k<3; ++k ) {
-            if ( ( line = br.readLine() ) == null ) break;
-          } 
-          if ( k == 3 ) {
-            for ( ; k<6; ++k ) {
-              if ( (data_line = br.readLine()) == null) break;
-              if ( data_line != null ) {
-                // TDLog.v("GPS Point: " + data_line );
-                String[] vals = data_line.split(" ");
-                switch ( k ) {
-                  case 3: 
-                    lat = Double.parseDouble( vals[0] );
-                    lng = Double.parseDouble( vals[1] );
-                    break;
-                  case 4:
-                    alt = Double.parseDouble( vals[1] );
-                    break;
-                  case 5:
-                    acc = Double.parseDouble( vals[1] );
-                    break;
-                }
-              }
-            }
-          }
-          isr.close();
-          if ( k == 6 ) {
-            addFixedPoint( FixedInfo.SRC_GPS_POINT, lng, lat, alt, acc );
-          } else {
-            TDToast.makeBad( R.string.GPX_record_none );
-          }
-        } catch ( FileNotFoundException e ) {
-          TDLog.e( "File not found " + e.getMessage() );
-        } catch ( IOException e ) { 
-          TDLog.e( "IO exception " + e.getMessage() );
-        }
+
+      // } else if ( reqCode == TDRequest.REQUEST_GPS_POINT ) { // csv format: type, date-time, lat, long, accur, alt, ...
+      //   Uri uri = intent.getData();
+      //   try { 
+      //     double lat=0, lng=0, alt=-1000, acc=-1;
+      //     InputStreamReader isr = new InputStreamReader( this.getContentResolver().openInputStream( uri ) );
+      //     BufferedReader br = new BufferedReader( isr );
+      //     String data_line = null;
+      //     String line;
+      //     int k = 0;
+      //     for ( ; k<3; ++k ) {
+      //       if ( ( line = br.readLine() ) == null ) break;
+      //     } 
+      //     if ( k == 3 ) {
+      //       for ( ; k<6; ++k ) {
+      //         if ( (data_line = br.readLine()) == null) break;
+      //         if ( data_line != null ) {
+      //           // TDLog.v("GPS Point: " + data_line );
+      //           String[] vals = data_line.split(" ");
+      //           switch ( k ) {
+      //             case 3: 
+      //               lat = Double.parseDouble( vals[0] );
+      //               lng = Double.parseDouble( vals[1] );
+      //               break;
+      //             case 4:
+      //               alt = Double.parseDouble( vals[1] );
+      //               break;
+      //             case 5:
+      //               acc = Double.parseDouble( vals[1] );
+      //               break;
+      //           }
+      //         }
+      //       }
+      //     }
+      //     isr.close();
+      //     if ( k == 6 ) {
+      //       addFixedPoint( FixedInfo.SRC_GPS_POINT, lng, lat, alt, acc );
+      //     } else {
+      //       TDToast.makeBad( R.string.GPX_record_none );
+      //     }
+      //   } catch ( FileNotFoundException e ) {
+      //     TDLog.e( "File not found " + e.getMessage() );
+      //   } catch ( IOException e ) { 
+      //     TDLog.e( "IO exception " + e.getMessage() );
+      //   }
+
       } else if ( reqCode == TDRequest.REQUEST_MOBILE_TOPOGRAPHER ) {
         Uri uri = intent.getData();
         try { 

@@ -164,7 +164,7 @@ class ShotEditDialog extends MyDialog
   // private EditText mETdown;
   // private Button mBTlrud  = null;
   // private boolean mHasLRUD = false; // could be replaced by (mBTlrud != null)
-  private CheckBox mCBleg = null;
+  // private CheckBox mCBleg = null; // 20261202
 
   // private MyCheckBox mButtonPlot;
   private MyCheckBox mButtonPhoto  = null;
@@ -1145,7 +1145,7 @@ class ShotEditDialog extends MyDialog
         new DialogInterface.OnClickListener() {
           @Override
           public void onClick( DialogInterface dialog, int btn ) {
-            mParent.doDeleteShot( mBlk.mId, mBlk, TDStatus.DELETED, (mCBleg != null && mCBleg.isChecked()) );
+            mParent.doDeleteShot( mBlk.mId, mBlk, TDStatus.DELETED, true /* (mCBleg != null && mCBleg.isChecked()) */ ); // 20261202
             dismiss();
           }
         } );
@@ -1305,10 +1305,10 @@ class ShotEditDialog extends MyDialog
     layout4b.addView( mButtonDelete );
     mButtonDelete.setLayoutParams( lp );
 
-    mCBleg = new CheckBox( mContext );
-    mCBleg.setText( R.string.delete_whole_leg );
-    layout4b.addView( mCBleg );
-    mCBleg.setLayoutParams( lp );
+    // mCBleg = new CheckBox( mContext ); // 20261202
+    // mCBleg.setText( R.string.delete_whole_leg );
+    // layout4b.addView( mCBleg );
+    // mCBleg.setLayoutParams( lp );
   }
 
   private void updateDeleteCheckButtons()
@@ -1330,14 +1330,14 @@ class ShotEditDialog extends MyDialog
       }
     }
 
-    if ( mCBleg != null ) {
-      if ( mBlk.isMainLeg() ) {
-        mCBleg.setChecked( false );
-        mCBleg.setVisibility( View.VISIBLE );
-      } else {
-        mCBleg.setVisibility( View.GONE );
-      }
-    }
+    // if ( mCBleg != null ) { // 20261202
+    //   if ( mBlk.isMainLeg() ) {
+    //     mCBleg.setChecked( false );
+    //     mCBleg.setVisibility( View.VISIBLE );
+    //   } else {
+    //     mCBleg.setVisibility( View.GONE );
+    //   }
+    // }
 
     if ( mButtonCheck != null ) {
       if ( mBlk.isMainLeg() ) {
