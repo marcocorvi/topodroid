@@ -33,7 +33,7 @@
   <!-- UNUSED string name="r_dialog_1">
 On Android-11+ storage access must be granted to TopoDroid.\nYou can do this with the PC program "adb".\nOn Android: enable developer settings and usb-debug.\nConnect Android to the PC with a USB cable.\nOn the PC type "adb shell appops set com.topodroid.TDX MANAGE_EXTERNAL_STORAGE allow".
   </string -->
-  <string name="r_dialog">С Android-13 TopoDroid трябва да съхранява картировките в отделна папка в „Android/data“. Имайте предвид, че тази папка обикновено се изтрива, когато деинсталирате приложението. За да потвърдите, въведете\n\"%1$s\"\в полето по-долу и натиснете бутона</string>
+  <string name="r_dialog">С Android-13 TopoDroid трябва да съхранява картировките в отделна папка в „Android/data“. Имайте предвид, че тази папка обикновено се изтрива, когато деинсталирате приложението. За да потвърдите, въведете\n\"%1$s\"\nв полето по-долу и натиснете бутона</string>
   <!-- UNUSED string name="r_checkboxes">You must confirm the checkbox to continue.</string -->
   <!-- UNUSED string name="r_disclaimer">I agree that the app author(s) are not liable for any damage or loss of data.</string -->
   <string name="r_continue">ПРОДЪЛЖИ</string>
@@ -183,7 +183,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="connect_failed">Няма връзка</string -->
     <!-- UNUSED string name="data"> данни</string -->
     <string name="using_a">Използвани %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
+    <string name="using_b">Алтернативен %1$s</string>
     <string name="cali_err">грешка: средно %1$.2f&#xb0;, стандартно %2$.2f&#xb0;. максимално %3$.2f&#xb0;</string>
     <string name="cali_time">Калибрация: %1$s</string>
     <string name="calib_error">Средна грешка: %1$.2f ° (BH delta %2$.3f)</string>
@@ -193,7 +193,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="calib_ave_std">Точност: %1$.2f ± %2$.2f °</string>
     <string name="calib_precision">Прецизност</string>
     <string name="calib_iter">Повторения: %1$d</string>
-    <string name="calib_dip">Магнитна точност: %1$.1f °</string>
+    <string name="calib_dip">Магнитна инклинация: %1$.1f °</string>
     <string name="calib_roll">Разлика: %1$.2f °</string>
     <string name="calib_reset">Нулиране на DistoX калибрацията \?</string>
     <string name="calib_min_error">Минимална грешка</string>
@@ -201,7 +201,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="calib_acc_thr">Аксел. [&#x25;]</string>
     <string name="calib_mag_thr">Маг. [&#x25;]</string>
     <string name="calib_dip_thr">Наклон [&#xb0;]</string>
-    <string name="magn_dip">Магнитна точност …</string>
+    <string name="magn_dip">Магнитна инклинация °</string>
     <string name="auto_calib">Автоматична калибрация</string>
     <string name="autocalib_not_supported">Изисква се изчисление на калибрирането</string>
     <string name="recalibrate_with">Преизчисляване на измерванията с %1$s</string>
@@ -217,11 +217,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
    
     <!-- UNUSED string name="device_algo_failed">Автоматичното определяне е невъзможно\nИзползвайте линеен алгоритъм</string -->
     <string name="device_address">Адрес %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Свързването на устройството е неуспешно</string>
+    <string name="device_command_failed">Командата към устройството е неуспешна</string>
+    <string name="device_switching">Превключване към устройство %1$s</string>
+    <string name="device_operation_busy">Устройството е заето</string>
+    <string name="device_pair_duplicate">Дублиране на устройство</string>
     <string name="address">Адрес</string>
     <string name="model_invalid">грешен номер</string>
     <string name="model_missing">липсващ номер</string>
@@ -290,7 +290,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="export_tdconfig_title">Експортиране на картировка</string>
     <!-- UNUSED string name="import_wait">Импортира се файл &#8230; моля, изчакайте &#8230;</string -->
     <string name="import_already">Картировката е вече импортирана</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_partial">Частично импортиран файл</string>
     <string name="import_bad">Невалиден файл</string>
     <string name="import_none">Няма файлове за импортиране</string>
     <string name="import_failed">Файлът не е импортиран</string>
@@ -324,7 +324,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="bad_manifest_file">Неуспешно: отваряне на манифест</string>
     <string name="bad_manifest_missing">Неуспешно: липсващ манифест</string>
     <string name="bad_manifest_error">Неуспешно: грешка при четене</string>
-    <string name="bad_manifest_other">Неуспешно: неочаквана грешкаr</string>
+    <string name="bad_manifest_other">Неуспешно: неочаквана грешка</string>
     <string name="archive_reset_color">Внимание. Персонализираните цветове са нулирани</string>
  
     <string name="pleasewait">Моля, изчакайте</string>
@@ -350,11 +350,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="label_text">Въведете заглавие</string>
     <!-- UNUSED string name="altitude">Надморска височина </string -->
     <!-- UNUSED string name="h_ellipsoid">Височинен елипсоид </string -->
-    <string name="h_geoid">Височинен геоид </string>
+    <string name="h_geoid">Височина над геоида </string>
     <string name="latitude">Географска ширина </string>
     <string name="longitude">Географска дължина </string>
     <!-- UNUSED string name="h_ellipsoid_hint">Височинен елипсоид [m]</string -->
-    <string name="h_geoid_hint">Височинен геоид [m]</string>
+    <string name="h_geoid_hint">Височина над геоида [m]</string>
     <string name="accuracy_hint">Точност [m]</string>
     <string name="latitude_hint">Географска ширина dd:mm:ss.sss</string>
     <string name="longitude_hint">Географска дължина dd:mm:ss.sss</string>
@@ -372,18 +372,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="location_start_fine">Начална добра позиция</string>
     <string name="location_enabled">Уверете се, че LOCATION (местоположението) е активиран.</string>
     <string name="location_no_permission">Няма разрешение за достъп до местоположението</string>
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_permission_setting">Задаване на разрешение за МЕСТОПОЛОЖЕНИЕ?</string>
+    <string name="no_gps_hardware">Няма GPS устройство</string>
     <!-- UNUSED string name="depth_error">Warning. Data depth error</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
+    <string name="bt_scan_in_progress">Извършва се BT сканиране. Изчакайте. &#8230;</string>
+    <string name="bt_scan_no_permission">За сканиране за Bluetooth устройства е необходимо разрешение.</string>
+    <string name="bt_scan_permission_setting">Задаване на разрешение за BT сканиране?</string>
     <string name="discovery_error">Грешка при откриване на BT: %1$s</string>
     <string name="depth_format">Дълбочина %1$.1f</string>
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="camera_no_permission">Необходимо е разрешение за КАМЕРА, за да направите снимка</string>
+    <string name="camera_permission_setting">Задаване на разрешение за КАМЕРА?</string>
+    <string name="audio_no_permission">Необходимо е разрешение за достъп до аудио, за да се записва звук</string>
+    <string name="audio_permission_setting">Задаване на разрешение за АУДИО?</string>
 
     <string name="error_azimuth_required">Необходим азимут</string>
     <string name="error_length_required">Необходима дължина</string>
@@ -410,7 +410,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="error_station_number">Грешен брой на реперите</string>
     <!-- UNUSED string name="error_name_duplicate">Дублирано име</string -->
     <string name="error_no_section_in_section">Сечение в сечение не е позволено</string>
-    <string name="error_profile_slant_section">Наклоненото сечение не е активирано в плана</string>
+    <string name="error_profile_slant_section">Наклонените сечения не са разрешени в разреза</string>
     <string name="error_team_required">Изисква се екип</string>
 
     <!-- UNUSED string name="error_dir_exists">Directory already exists</string -->
@@ -487,7 +487,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="no_device_found">Не е намерено устройство</string -->
     <string name="no_feature_audio">Аудиото не се поддържа</string>
     <!-- UNUSED string name="no_feature_pdf">PDF не се поддържа</string -->
-    <string name="no_gms">Калибрацията на съдържа данни.\nИзползвайте бутона за изтегляне на данни</string>
+    <string name="no_gms">Калибрацията не съдържа данни.\nИзползвайте бутона за изтегляне на данни</string>
     <string name="no_geo_station">Грешка: няма георефериран репер</string>
     <!-- UNUSED string name="no_geopoint_app">Няма приложение за GNSS</string -->
     <string name="no_leg_first">Изборът не започва с отсечка</string>
@@ -606,12 +606,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="popup_multiselect">Мултиселекция</string>
     <string name="popup_finish">Завършване</string>
     <string name="popup_delete">Изтриване</string>
-    <string name="popup_decimate">Унищожи</string>
+    <string name="popup_decimate">Опрости линията</string>
     <string name="popup_join">Присъединяване</string>
     <string name="popup_store">Запази</string>
     <string name="popup_restore">Възстанови</string>
 
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Обръщане</string>
     <string name="popup_erase_all">Изтрий всичко</string>
     <string name="popup_erase_point">Изтрий точки</string>
     <string name="popup_erase_line">Изтрий линии</string>
@@ -624,11 +624,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="popup_select_shot">Избери отсечки</string>
     <string name="popup_select_station">Избери репери</string>
 
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Цвят по подразбиране</string>
+    <string name="popup_color_survey">Оцветяване според картировката</string>
+    <string name="popup_color_depth">Оцветяване според дълбочината</string>
+    <string name="popup_color_surface">Според дълбочината от повърхността</string>
+    <string name="popup_color_distance">По разстояние по повърхността</string>
     <!-- UNUSED string name="popup_cont_none">Без</string -->
     <!-- UNUSED string name="popup_cont_start">Начална точка</string -->
     <!-- UNUSED string name="popup_cont_end">Крайна точка</string -->
@@ -664,7 +664,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="scanset_delete">Изтриване на измерването в %1$s ?</string>
     <string name="plot_duplicate_name">Дублирано име на скица</string>
     <string name="plot_dangling">Висяща скица</string>
-    <string name="plot_name">Име на картировката</string>
+    <string name="plot_name">Име на скицата</string>
     <string name="plot_new">Нова скица</string>
     <string name="plot_not_found">Скицата не е намерена</string>
     <!-- UNUSED string name="plot_null_name">Липсва име на скицата</string -->
@@ -719,8 +719,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="shot_delete">Изтриване на измерването \?</string>
     <string name="shots_delete">Изтриване на измерванията \?</string>
     <string name="shots_delete_unsafe">Репери, посочени от xsections.\nИзтриване на измерванията \?</string>
-    <string name="shot_rename_unsafe">|||UNTRANSLATED_CONTENT_START|||Stations referenced by xsections:%1$s.\nRename shot \?|||UNTRANSLATED_CONTENT_END|||</string>
-    <string name="shots_rename_unsafe">|||UNTRANSLATED_CONTENT_START|||Stations referenced by xsections:\n%1$s.\nRename shots \?|||UNTRANSLATED_CONTENT_END|||</string>
+    <string name="shot_rename_unsafe">Репери със свързани напречни сечения: %1$s.\nДа се преименува ли отсечката\?</string>
+    <string name="shots_rename_unsafe">Репери със свързани напречни сечения:\n%1$s.\nДа се преименуват ли отсечките\?</string>
     <string name="shot_check">Маркиране на измерването като контролно\?</string>
     <string name="shot_from">от</string>
     <string name="shot_info">Въвеждане на данни за измерването</string>
@@ -740,7 +740,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="station_base">проверка на репер</string -->
     <!-- UNUSED string name="station_next">следващ репер</string -->
     <!-- UNUSED string name="station_viewed">проверен репер</string -->
-    <string name="survey_exists">Дублирай името на картировката</string>
+    <string name="survey_exists">Дублирано име на картировка</string>
     <!-- UNUSED string name="survey_date">yyyy.mm.dd</string -->
     <string name="survey_delete">Изтриване на картировката \?</string>
     <string name="survey_move">Преместване на измерванията в картировка %1$s \?</string>
@@ -762,8 +762,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="toporobot_warning">Политиката на TopoRobot е експериментална !</string>
     <string name="anomaly_warning">Компенсацията на магнитната аномалия е експертна !</string>
     <string name="tripod_warning">Настройката за статив е разширена !</string>
-    <string name="coverage_warning">Покритие на ъгъла под коефициентите за %1$d %%\nзапис\?</string>
-    <string name="delta_warning">Средна грешка над %1$.1f\ u00b0Коефициенти на\nзапис\?</string>
+    <string name="coverage_warning">Ъглово покритие под %1$d %%\nзаписване на коефициентите\?</string>
+    <string name="delta_warning">Средна грешка над %1$.1f\u00b0Коефициенти на\nзапис\?</string>
     <!-- UNUSED string name="sap_warning">Warning\n\nSAP surveys attain only UISv2 grade 3.</string -->
     
 
@@ -771,7 +771,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="cover_calib">Калибрирано разпределение на данните: %1$.2f %%</string>
     <string name="cover_g">G разпределение: %1$.2f %%</string>
     <string name="cover_m">М разпределение: %1$.2f %%</string>
-    <string name="cover_r">Разпределение на ролката: %1$.2f %%</string>
+    <string name="cover_r">Разпределение на ъглите на завъртане: %1$.2f %%</string>
 
     <string name="accuracy_low">Ниска точност Необходимо е калибриране</string>
     <string name="accuracy_medium">Ниска точност</string>
@@ -793,7 +793,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="undelete_text">Възстановяване</string>
     <string name="shot_paste_text">Постави измерването</string>
     <string name="undelete_shot">Измервания</string>
-    <string name="undelete_overshoot">Повишени измервания</string>
+    <string name="undelete_overshoot">Измервания над допустимата дължина</string>
     <string name="undelete_check">Проверки</string>
     <string name="undelete_blunder">Грешки</string>
     <string name="undelete_plot">Скици</string>
@@ -829,11 +829,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="stat_devices">Устройства %1$d: %2$s</string>
     <string name="stat_stddev_m">M stddev %1$.1f %%</string>
     <string name="stat_stddev_g">G stddev %1$.1f %%</string>
-    <string name="stat_stddev_dip">Dip stddev %1$.1f deg. (average %2$.1f deg.)</string>
+    <string name="stat_stddev_dip">Стандартно отклонение на магнитната инклинация %1$.1f&#xb0; (средно %2$.1f&#xb0;)</string>
     <string name="stat_component">Компоненти %1$d</string>
     <string name="stat_depth">Денивелация на скица %1$.1f %2$s %3$.1f %4$s\"</string>
     <string name="stat_duplicate">Дублирани измервания %1$d # %2$d %3$.1f %4$s</string>
-    <string name="stat_leg" tools:ignore="PluralsCandidate">Отсечки %1$d Дължина %2$.1f %3$.1f Дълбочина %4$.1f %5$s</string>
+    <string name="stat_leg" tools:ignore="PluralsCandidate">Отсечки %1$d Дължина %2$.1f %3$.1f Хоризонтална дължина %4$.1f %5$s</string>
     <string name="stat_length">Дължина на скицата %1$.1f %2$s</string>
     <string name="stat_extlen">3D дължина %1$.1f %2$s</string>
     <string name="stat_projlen">Дължина на плана %1$.1f %2$s</string>
@@ -871,13 +871,13 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- THESE MUST AGREE WITH THE FMT STRINGS -->
     <!-- UNUSED string name="plan" copyable="fr">ПЛАН</string -->
     <string name="extended">РАЗРЕЗ</string>
-    <string name="profile">ПЛАН</string>
+    <string name="profile">ПРОЕКЦИЯ</string>
     <string name="fmt_plan">%1$s: ПЛАН</string>
     <string name="fmt_extended">%1$s: РАЗРЕЗ</string>
-    <string name="fmt_profile">%1$s: ПЛАН</string>
+    <string name="fmt_profile">%1$s: ПРОЕКЦИЯ</string>
 
     <!-- UNUSED string name="extended_profile">Разрез</string -->
-    <string name="projected_profile">Проектиран план</string>
+    <string name="projected_profile">Вертикална проекция</string>
     <!-- UNUSED string name="x_section">X-SECTION</string -->
     <!-- UNUSED string name="v_section">V-SECTION</string -->
     <!-- UNUSED string name="h_section">H-SECTION</string -->
@@ -925,22 +925,22 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="button_delete">Изтрий</string>
     <string name="button_duplicate">Дубликат</string>
     <string name="button_empty">Празно</string>
-    <string name="button_settime">Настроване на време</string>
+    <string name="button_settime">Настройване на часа</string>
     <string name="button_surface">Повърхност</string>
-    <!-- TODO string name="button_splay" copyable="all">Splay</string -->
-    <!-- TODO string name="button_scan" copyable="all">Scan</string -->
+    <string name="button_splay" copyable="all">Странични замервания</string>
+    <string name="button_scan" copyable="all">Сканиране</string>
     <string name="button_no_extend">Без удължаване</string>
     <string name="button_eval">Необработен</string>
     <string name="button_evalg">G</string>
     <string name="button_evalm">M</string>
-    <string name="button_evalroll">Руло</string>
+    <string name="button_evalroll">Завъртане</string>
     <string name="button_eval_cal">Калибриран</string>
     <string name="button_gps_start">GPS</string>
     <!-- UNUSED string name="button_gps_stop"  >Stop</string -->
     <!-- UNUSED INCLINED_LEG string name="button_leg">Proj</string -->
     <string name="button_manual">Ръководство за потребителя</string>
     <!-- UNUSED string name="button_measure"   >Measure</string -->
-    <string name="button_photo">Photo</string>
+    <string name="button_photo">Снимка</string>
     <!-- UNUSED string name="button_sensor"  >Sensors</string -->
     <!-- UNUSED string name="button_direction">Azimuth/Clino</string -->
     <!-- UNUSED string name="button_azimuth">Azimuth</string -->
@@ -971,7 +971,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="button_regroup"   >Regroup   </string -->
     <string name="button_dump">Изхвърляне</string>
     <string name="button_renumber">Преномериране</string>
-    <string name="button_bedding">Монтаж pla33ne</string>
+    <string name="button_bedding">Апроксимираща равнина</string>
     <string name="button_replace">Замяна</string>
     <string name="button_reset">Нулиране</string>
     <string name="button_left">ЛЯВО</string>
@@ -1028,12 +1028,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
     <string name="mode_grid">Решетка</string>
     <string name="mode_fixed">Коригиране на референции</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Справка</string>
+    <string name="mode_axes">Само оси</string>
+    <string name="mode_names">Имена</string>
+    <string name="mode_endpoints">Крайни точки</string>
+    <string name="mode_surface">Повърхност</string>
+    <string name="mode_photo">Снимки</string>
     <string name="mode_scrap">Само текущ отрязък</string>
     <string name="mode_outline">Само контур</string>
     <string name="mode_scale_ref">Лента за мащаб</string>
@@ -1041,7 +1041,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="mode_walls">Стени</string>
     <string name="mode_refs">Рамка</string>
 
-    <string name="layer_floor">Етаж</string>
+    <string name="layer_floor">Под</string>
     <string name="layer_fill">Образувания</string>
     <string name="layer_ceil">Таван</string>
     <string name="layer_arti">Артефакти</string>
@@ -1123,7 +1123,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="hint_to">до</string>
     <string name="hint_azimuth">азимут</string>
     <string name="hint_clino">наклон</string>
-    <string name="hint_roll">ролка</string>
+    <string name="hint_roll">ъгъл на завъртане</string>
     <string name="hint_year">година</string>
     <string name="hint_month">месец</string>
     <string name="hint_day">ден</string>
@@ -1175,7 +1175,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="help_manual">Ръководство за потребителя</string -->
     <string name="help_measure">Измерване на разстоянията</string>
     <string name="help_measure_type">Режим на измерване: фиксирана точка или полилиния</string>
-    <string name="help_measure_undo">Пуснете последната точка на полилинията</string>
+    <string name="help_measure_undo">Премахване на последната точка на полилинията</string>
     
     <string name="help_audio">Списък с аудио записи</string>
     <!-- UNUSED string name="help_backups">Delete sketch backups</string -->
@@ -1250,7 +1250,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_delete_item">Изтриване на елемент от скицата</string>
     <string name="help_section_type">Тип сечение за скицата</string>
     <string name="help_section_item">Елемент от сечението за скицата</string>
-    <string name="help_select_clear">Изчистване на сечението в скицата</string>
+    <string name="help_select_clear">Изчистване на избраните елементи в скицата</string>
     <string name="help_range">Преместване на част от линията</string>
     <!-- UNUSED string name="help_clear">Clear selection</string -->
     <string name="help_eraser">Режим на изтриване</string>
@@ -1258,8 +1258,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_erase_mode">Инструмент за изтриване</string>
     <string name="help_erase_size">Размер на гумата [S/M/L]</string>
     <string name="help_select_size">Избери размер на инструмента [S/M/L]</string>
-    <string name="help_previous">Предишен елемент в сечение</string>
-    <string name="help_next">Следващ елемент в сечение</string>
+    <string name="help_previous">Предишен избран елемент</string>
+    <string name="help_next">Следващ избран елемент</string>
     <string name="help_recover">Презареждане на скица от резервно копие</string>
     <string name="help_reload_prev">Показване на по-ново резервно копие</string>
     <string name="help_reload_next">Показване на по-старо резервно копие</string>
@@ -1538,8 +1538,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 
   <string name="pref_bulk_export_title">Експортиране на групови данни</string>
   <string name="pref_bulk_export_summary">Експортиране на групови данни от всички картировки</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_zip_save_title">Автоматично запазване в ZIP</string>
+  <string name="pref_zip_save_summary">Запазване в ZIP файл при затваряне на картировката</string>
   <string name="pref_export_plot_title">Формат за експортиране на скица</string>
   <string name="pref_export_plot_summary">Формат по подразбиране за експортиране на скици</string>
   <string name="pref_export_shots_title">Формат за експортиране на данни</string>
@@ -1568,8 +1568,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_locale_summary">Език на приложението</string>
   <string name="pref_orientation_title">Ориентация на екрана</string>
   <string name="pref_orientation_summary">Ориентация на екрана на приложението</string>
-  <string name="pref_single_back_title">Единично докосване</string>
-  <string name="pref_single_back_summary">Затвори прозорците с единично докосване</string>
+  <string name="pref_single_back_title">Еднократно натискане на „Назад“</string>
+  <string name="pref_single_back_summary">Затваряне на прозорците с еднократно натискане на „Назад“</string>
   <string name="pref_hide_navbar_title">Навигационна лента</string>
   <string name="pref_hide_navbar_summary">Скрита. Показване с плъзгане нагоре</string>
   <string name="pref_analytics_title">Споделяне на анализи</string>
@@ -1592,7 +1592,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_import_datamode_title">Импортирай режим на данни</string>
   <string name="pref_import_datamode_summary">Режим на данни за импортиране на картировки</string>
 
-  <string name="pref_therion_config_title">Therion config</string>
+  <string name="pref_therion_config_title">Конфигурация на Therion</string>
   <string name="pref_therion_config_summary">Вгради команди в Therion config</string>
   <string name="pref_therion_maps_title">Картите Therion най-отгоре</string>
   <string name="pref_therion_maps_summary">Сложи картите Therion преди данните за картировката</string>
@@ -1625,14 +1625,14 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 
   <string name="pref_bezier_step_title">Разстояние между точките</string>
   <string name="pref_bezier_step_summary">Макс. разстояние между точките (полилиния приблизително на криви) [m]</string>
-  <string name="pref_leg_shots_title">Минимални странични измервания за отсечка</string>
-  <string name="pref_leg_shots_summary">Брой минимални странични измервания за отсечка</string>
+  <string name="pref_leg_shots_title">Минимални измервания за отсечка</string>
+  <string name="pref_leg_shots_summary">Минимален брой измервания за отсечка</string>
   <string name="pref_backsight_splay_title">Странични измервания за обратен азимут</string>
   <string name="pref_backsight_splay_summary">Проверка на първото странично измерване за обратен азимут</string>
   <string name="pref_recent_timeout_title">Изтичане на времето за скорошни данни</string>
   <string name="pref_recent_timeout_summary">Времето, след което данните повече не се смятат за скорошни [s]</string>
-  <string name="pref_triple_shot_title">Обратна връзка за странични измервания в отсечката</string>
-  <string name="pref_triple_shot_summary">Обратна връзка за разпознаването на странични измервания в отсечката</string>
+  <string name="pref_triple_shot_title">Сигнал при разпознаване на отсечка</string>
+  <string name="pref_triple_shot_summary">Сигнал при разпознаване на измерванията за отсечка</string>
   <string name="pref_connect_feedback_title">Индикация за успешна връзка</string>
   <string name="pref_connect_feedback_summary">Начин за индикиране при успешно свързване на устройството</string>
   <string name="pref_unnamed_device_title">Неназовани устройства</string> <!-- KEEP -->
@@ -1648,7 +1648,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_ply_lrud_title">Полигон ЛДГД</string>
   <string name="pref_ply_lrud_summary">Полигон ляво/дясно/горе/долу</string>
   <string name="pref_ply_minus_title">Полигон минус</string>
-  <string name="pref_ply_minus_summary">Полигон минус</string>
+  <string name="pref_ply_minus_summary">Тире или номер за страничните измервания в полигон</string>
   <string name="pref_vtopo_splays_title">Странични измервания във VisualTopo</string>
   <string name="pref_vtopo_splays_summary">Експортирай файлове със странични измервания в VisualTopo</string>
   <string name="pref_vtopo_lrud_title">Ляво/дясно/горе/долу ОТ</string>
@@ -1671,22 +1671,22 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_survex_lrud_summary">Добави ляво/дясно/горе/долу в експорта в Survex/Therion</string>
   <string name="pref_survex_epsg_title">EPSG "cs out"</string>
   <string name="pref_survex_epsg_summary">EPSG номер за Survex "cs out"</string>
-  <string name="pref_svg_program_title">SVG program</string>
+  <string name="pref_svg_program_title">Програма за SVG</string>
   <string name="pref_svg_program_summary">Насочи програмата SVG</string>
   <string name="pref_svg_grid_title">Решетка</string>
   <string name="pref_svg_grid_summary">Добави решетка за експорт в SVG</string>
-  <string name="pref_svg_roundtrip_title">Отиване и връщане в SVG</string>
-  <string name="pref_svg_roundtrip_summary">Отиване и връщане в готовност за експорт в SVG</string>
+  <string name="pref_svg_roundtrip_title">Двупосочен обмен на SVG</string>
+  <string name="pref_svg_roundtrip_summary">Експорт в SVG, позволяващ обратен импорт</string>
   <string name="pref_svg_splays_title">Странични измервания в SVG</string>
   <string name="pref_svg_splays_summary">Включи странични измервания в експорта в SVG</string>
   <string name="pref_svg_groups_title">Тип групи</string>
   <string name="pref_svg_groups_summary">Групирай елементи по тип в експорта в SVG </string>
   <!-- UNUSED string name="pref_svg_in_html_title">SVG in HTML</string -->
   <!-- UNUSED string name="pref_svg_in_html_summary">Embed SVG export in HTML</string -->
-  <string name="pref_svg_pointstroke_title">Дебелина на химикалката</string>
-  <string name="pref_svg_pointstroke_summary">Големина на символа на химикалка</string>
+  <string name="pref_svg_pointstroke_title">Дебелина на контура</string>
+  <string name="pref_svg_pointstroke_summary">Дебелина на контура на точковите символи</string>
   <string name="pref_svg_labelstroke_title">Размер на етикета</string>
-  <string name="pref_svg_labelstroke_summary">Дебелина на химикалката в етикета</string>
+  <string name="pref_svg_labelstroke_summary">Дебелина на контура на надписите</string>
   <string name="pref_svg_linestroke_title">Размер на линиите</string>
   <string name="pref_svg_linestroke_summary">Ширина на линиите</string>
   <string name="pref_svg_gridstroke_title">Размер на решетката</string>
@@ -1709,7 +1709,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_csv_raw_summary">Експортирай всичките данни в CSV</string>
   <string name="pref_csv_sep_title">Разделител за CSV</string>
   <string name="pref_csv_sep_summary">Разделител за полетата в CSV</string>
-  <string name="pref_csv_eol_title">CSV eol</string>
+  <string name="pref_csv_eol_title">Край на реда в CSV</string>
   <string name="pref_csv_eol_summary">Разделител за записите в CSV</string>
   <string name="pref_gpx_single_track_title">Единичен трак в GPX</string>
   <string name="pref_gpx_single_track_summary">Експортирай картировките в проекта като единичен трак в GPX</string>
@@ -1725,9 +1725,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_comm_retry_summary">Connection retries number</string -->
   <!-- UNUSED string name="pref_comm_retry_dialogtitle">Connection retries number</string -->
   <string name="pref_wait_laser_title">Пауза на лазера</string>
-  <string name="pref_wait_laser_summary">Спри лазера след [ms]</string>
+  <string name="pref_wait_laser_summary">Пауза след включване на лазера [ms]</string>
   <string name="pref_wait_shot_title">Пауза на измервания</string>
-  <string name="pref_wait_shot_summary">Спри измерването след [ms]</string>
+  <string name="pref_wait_shot_summary">Пауза след измерване [ms]</string>
   <string name="pref_wait_data_title">Пауза на данните</string>
   <string name="pref_wait_data_summary">Пауза след изтеглянето на данни [ms]</string>
   <string name="pref_wait_conn_title">Закъснение за изчакване до готовност на данните</string>
@@ -1754,7 +1754,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_neg_altitude_summary">Позволи отрицателна надморска височина</string>
   <string name="pref_edit_altitude_title">Изменяема надморска височина</string>
   <string name="pref_edit_altitude_summary">Позволи изменяне на надморската височина</string>
-  <string name="pref_fine_location_title">Фина позиция</string>
+  <string name="pref_fine_location_title">Прецизно позициониране</string>
   <string name="pref_fine_location_summary">Време за фина позиция в секунди</string>
   <string name="pref_geoimport_app_title">Приложение за ГНСС</string>
   <string name="pref_geoimport_app_summary">Външно приложение за ГНСС</string>
@@ -1766,8 +1766,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_bric_zero_length_summary">Запиши измерване с нулева дължина с BRIC</string>
   <string name="pref_bric_index_is_id_title">Индексът на BRIC за ID</string>
   <string name="pref_bric_index_is_id_summary">Използвай индексът на BRIC като ID на измерването</string>
-  <string name="pref_sap5_bit16_bug_title">SAP5 bit-16 bug</string>
-  <string name="pref_sap5_bit16_bug_summary">SAP5 bit-16 bug workaround</string>
+  <string name="pref_sap5_bit16_bug_title">Грешка в бит 16 на SAP5</string>
+  <string name="pref_sap5_bit16_bug_summary">Заобикаляне на грешката в бит 16 на SAP5</string>
   <string name="pref_cvwy_abs_title" copyable="all">Cavway ABS праг</string>
   <string name="pref_cvwy_abs_summary" copyable="bg">Абсолютна лимитирана грешка за точност на измерването с Cavway</string>
   <string name="pref_cvwy_dip_title" copyable="all">Cavway Dip праг</string>
@@ -1801,18 +1801,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_min_shift_message">Максимална скорост на отметстване [pxl/стъпка]</string -->
   <!-- UNUSED string name="pref_pointing_title">Толеранс на посочване</string -->
   <!-- UNUSED string name="pref_pointing_message">Допустимо отклонение при докосване надолу/повдигане за избор на точка</string -->
-  <string name="pref_dash_splay_title">Начертаване на измерване</string>
-  <string name="pref_dash_splay_message">Начертаване на измерване по план, разрез или независимо</string>
+  <string name="pref_dash_splay_title">Пунктирни странични измервания</string>
+  <string name="pref_dash_splay_message">Пунктирни странични измервания в план, разрез или независимо</string>
   <string name="pref_vert_splay_title">Ограничения по наклона на начертано измерване</string>
-  <string name="pref_vert_splay_message">Минимален наклон при начертани измервания</string>
+  <string name="pref_vert_splay_message">Минимален наклон за пунктирни странични измервания</string>
   <string name="pref_horiz_splay_title">Ограничения по азимута на начертано измерване</string>
-  <string name="pref_horiz_splay_message">Минимален азимут на начертани измервания</string>
-  <string name="pref_section_splay_title">Ограничения по ъгъла на начертано измерване</string>
-  <string name="pref_section_splay_message">Минимален ъгъл към равнината на сечението при начертани измервания</string>
-  <string name="pref_splay_dash_color_title">Цвят на начертаните странични измервания</string>
-  <string name="pref_splay_dash_color_summary">Цвят на чертата на начертано странично измерване</string>
-  <string name="pref_splay_dot_color_title">Цвят на точката на странично измерване</string>
-  <string name="pref_splay_dot_color_summary">Цвят на чертата на начертано странично измерване</string>
+  <string name="pref_horiz_splay_message">Минимално отклонение по азимут за пунктирни странични измервания</string>
+  <string name="pref_section_splay_title">Ъглов праг за пунктирни странични измервания</string>
+  <string name="pref_section_splay_message">Минимален ъгъл спрямо равнината на сечението за пунктирни странични измервания</string>
+  <string name="pref_splay_dash_color_title">Цвят на пунктирните странични измервания</string>
+  <string name="pref_splay_dash_color_summary">Цвят на пунктирните странични измервания</string>
+  <string name="pref_splay_dot_color_title">Цвят на точковите странични измервания</string>
+  <string name="pref_splay_dot_color_summary">Цвят на страничните измервания, изобразени с точки</string>
   <string name="pref_splay_latest_color_title">Цвят на последното странично измерване</string>
   <string name="pref_splay_latest_color_summary">Цвят на последните линии на странично измерване</string>
   
@@ -1822,8 +1822,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_editable_stations_summary">Имена на репери, които подлежат на промяна, в списъка с измервания</string -->
   <string name="pref_zipped_symbols_title">Архивирани файлове със символи</string>
   <string name="pref_zipped_symbols_summary">Съхраняване/зареждане на файлове със символи в/от zip архив</string>
-  <string name="pref_fixed_origin_title">Произход на скицата</string>
-  <string name="pref_fixed_origin_summary">Фиксиран произход на скицата</string>
+  <string name="pref_fixed_origin_title">Начало на скицата</string>
+  <string name="pref_fixed_origin_summary">Фиксирано начало на скицата</string>
   <!-- UNUSED string name="pref_shared_xsections_title">Споделени сечения</string -->
   <!-- UNUSED string name="pref_shared_xsections_summary">Сеченията на репера се споделят сред другите скици</string -->
   <!-- UNUSED string name="xsections_shared">Споделени сечения</string -->
@@ -1834,17 +1834,17 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 
   <string name="pref_survey_stations_title">Правила за репери</string>
   <string name="pref_survey_stations_summary">Правила за автоматично наименуване на репери</string>
-  <string name="pref_accel_thr_title">Допустимо ускорение</string>
+  <string name="pref_accel_thr_title">Допустимо отклонение на ускорението</string>
   <string name="pref_accel_thr_summary">Процентно допустимо отклонение за ускорението на измерванията [%]</string>
   <string name="pref_mag_thr_title">Допустимо отклонение на магнитното поле</string>
   <string name="pref_mag_thr_summary">Процентно допустимо отклонение за магнитното поле за измерванията [%]</string>
-  <string name="pref_dip_thr_title">Допустимо магнитно отклонение</string>
-  <string name="pref_dip_thr_summary">Допустимо магнитно отклонение за измерванията [градуси]</string>
-  <string name="pref_sibling_thr_title">Ограничение за двойни измервания</string>
-  <string name="pref_sibling_thr_summary">Ограничение за правене на повече от едно измервания [%]</string>
+  <string name="pref_dip_thr_title">Допустимо отклонение на магнитната инклинация</string>
+  <string name="pref_dip_thr_summary">Допустимо отклонение на магнитната инклинация при измерванията [g]</string>
+  <string name="pref_sibling_thr_title">Допустимо отклонение при повторно измерени отсечки</string>
+  <string name="pref_sibling_thr_summary">Допустима разлика между повторно измерени отсечки [%]</string>
 
-  <string name="pref_leg_title">Допустимост за отсечка</string>
-  <string name="pref_leg_summary">Допустимост измежду измерваинята в отсечка</string>
+  <string name="pref_leg_title">Допустимо отклонение за отсечка</string>
+  <string name="pref_leg_summary">Допустимо отклонение между измерванията в една отсечка</string>
   <string name="pref_max_shot_title">Максимална дължина на измервания</string>
   <string name="pref_max_shot_summary">Максимална дължина на измерване [m]</string>
   <string name="pref_min_leg_title">Минимална дължина на отсечка</string>
@@ -1857,18 +1857,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_prev_next_summary">Бутоните предишен/следващ в диалоговия прозорец за измерването</string>
   <!-- UNUSED string name="pref_mag_anomaly_title">Magnetic Anomaly</string -->
   <!-- UNUSED string name="pref_mag_anomaly_summary">Compensate Local Magnetic Anomaly</string -->
-  <string name="pref_azimuth_manual_title">Фиксирана референция „Разширяване“</string>
-  <string name="pref_azimuth_manual_summary">Фиксирана референция \"разширяване\" по ляво/дясно или с настройка</string>
+  <string name="pref_azimuth_manual_title">Ръчно задаване на посоката на разгъване</string>
+  <string name="pref_azimuth_manual_summary">Ръчен избор на разгъване наляво/надясно или задаване на референтна посока</string>
 
   <string name="pref_team_title">Екип</string>
   <string name="pref_team_summary">Картировачен екип по подразбиране</string>
   <string name="pref_team_names_title">Имена на екип</string>
-  <string name="pref_team_names_summary">Имена на екип в Therion</string>
+  <string name="pref_team_names_summary">Имена на екипа в Therion/Survex</string>
 
-  <string name="pref_ethr_title">Ограничение на вертикално разширено измерване</string>
-  <string name="pref_ethr_summary">Азимут, ортогонален към референция с вертикално разширение</string>
+  <string name="pref_ethr_title">Ъглов праг за вертикално разгъване на отсечката</string>
+  <string name="pref_ethr_summary">Вертикално разгъване при азимут, перпендикулярен на референтната посока</string>
   <string name="pref_vthr_title">Ограничение WENS за отсечката</string>
-  <string name="pref_vthr_summary">Ограничение за наклона ляво/дясно/горе/долу/WENS на отсечката (ръчновъведени данни)</string>
+  <string name="pref_vthr_summary">Ограничение за наклона ляво/дясно/горе/долу/WENS на отсечката (ръчно въведени данни)</string>
 
   <string name="pref_plan_vthr_title">Ограничение за странични измервания в планов изглед</string>
   <string name="pref_plan_vthr_summary">Скрий страничните измервания с голяма инклинация в плановия изглед</string>
@@ -1877,7 +1877,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_station_names_title">Имена на репери</string>
   <string name="pref_station_names_summary">Вид имена на репери</string>
 
-  <string name="pref_hthr_title">Ограничение по вертикал на сечение</string>
+  <string name="pref_hthr_title">Праг за хоризонтално сечение</string>
   <string name="pref_hthr_summary">Ограничение по хоризонтал на сечение</string>
   <!-- UNUSED string name="pref_bitmap_scale_title">Resolution</string NO_PNG -->
   <!-- UNUSED string name="pref_bitmap_scale_summary">Resolution of PNG image of sketches</string -->
@@ -1885,8 +1885,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_bitmap_bgcolor_summary">Background color of PNG image of sketches</string -->
   <string name="pref_acad_version_title">Версия DXF</string>
   <string name="pref_acad_version_summary">Версия DXF</string>
-  <string name="pref_acad_spline_title">DXF splines</string>
-  <string name="pref_acad_spline_summary">Интерполирани кубици DXF</string>
+  <string name="pref_acad_spline_title">Сплайнове в DXF</string>
+  <string name="pref_acad_spline_summary">Кубична интерполация на кривите в DXF</string>
   <string name="pref_acad_layer_title">Слоеве на отрязъци</string>
   <string name="pref_acad_layer_summary">DXF слоеве по отрязъци</string>
   <string name="pref_dxf_reference_title">DXF референция</string>
@@ -1905,8 +1905,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_beep_volume_summary">Сила на звука на таймера в проценти</string>
   <string name="pref_beep_length_title">Продължителност на звуковия сигнал на таймера</string>
   <string name="pref_beep_length_summary">Продължителност на звуковия сигнал [msec]</string>
-  <string name="pref_extend_frac_title">Фракционно разширение</string>
-  <string name="pref_extend_frac_summary">\"разширението\" може да има точка</string>
+  <string name="pref_extend_frac_title">Дробен коефициент на разгъване</string>
+  <string name="pref_extend_frac_summary">Коефициентът на разгъване може да има дробна част</string>
   <string name="pref_recent_shot_title">Скорошни измервания</string>
   <string name="pref_recent_shot_summary">Акцентирайте върху последните измервания</string>
   <string name="pref_drawing_unit_title">Мащаб на инструменти за точки</string>
@@ -1928,9 +1928,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_graph_paper_scale_title">Милиметрова хартия в мащаб</string>
   <string name="pref_graph_paper_scale_summary">Настройка на мащаба на милиметровата хартия</string>
   <string name="pref_slant_xsection_title">Наклонени сечения</string>
-  <string name="pref_slant_xsection_summary">Разрез на наклонени сечения</string>
-  <string name="pref_oblique_projection_title">Проектиран наклон</string>
-  <string name="pref_oblique_projection_summary">Максимален ъгъл на проектирания наклон</string>
+  <string name="pref_slant_xsection_summary">Наклонени сечения в разреза</string>
+  <string name="pref_oblique_projection_title">Коса проекция</string>
+  <string name="pref_oblique_projection_summary">Максимален ъгъл на косата проекция</string>
   <string name="pref_weeddistance_title">Разстояние на точките по линия</string>
   <string name="pref_weeddistance_summary">Максимално разстояние от сегмента до точките по линия</string>
   <string name="pref_weedlength_title">Дължина на сегмента от линията</string>
@@ -1939,18 +1939,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_weedbuffer_summary">Буфер около сегмент от линия [pxl]</string>
   <!-- UNUSED string name="pref_calib_algo_title">Algorithm</string -->
   <!-- UNUSED string name="pref_calib_algo_summary">Calibration algorithm</string -->
-  <string name="pref_group_by_title">Групови правила</string>
-  <string name="pref_group_by_summary">Правила за групова калибрация на данни</string>
+  <string name="pref_group_by_title">Правила за групиране</string>
+  <string name="pref_group_by_summary">Правила за групиране на данните за калибрация</string>
   <string name="pref_group_title">Групова допустимост</string>
   <string name="pref_group_summary">Допустимо отклонение при измервания в една група</string>
   <string name="pref_error_title">Грешка в алгоритъма</string>
   <string name="pref_error_summary">Грешка в алгоритъма при калибрацията</string>
-  <string name="pref_iter_title">Повтаряемост на алгоритъма</string>
+  <string name="pref_iter_title">Брой повторения на алгоритъма</string>
   <string name="pref_iter_summary">Максимален брой повторения</string>
   <string name="pref_label_size_title">Размер на етикетите</string>
   <string name="pref_label_size_summary">Размер на етикетите</string>
   <string name="pref_scalable_label_title">Мащаб на етикетите</string>
-  <string name="pref_scalable_label_summary">Мащабабиране на етикетите при приближаване</string>
+  <string name="pref_scalable_label_summary">Мащабиране на етикетите при приближаване</string>
   <string name="pref_xsection_offset_title">Изместване на сечения</string>
   <string name="pref_xsection_offset_summary">Изместване на точките в сечение</string>
   <string name="pref_plot_cache_title">Кеш на скицата</string>
@@ -1988,7 +1988,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_stylus_size_title">Рисуване само с писалка</string>
   <string name="pref_stylus_size_summary">Максимален размер на писалката [pxl, 0: игнориране]</string>
   <string name="pref_line_ends_title">Изрязване в края на линията</string>
-  <string name="pref_line_ends_summary">Брой линии-точки за пускане от краищата [0]</string>
+  <string name="pref_line_ends_summary">Брой точки за премахване от краищата на линията [0]</string>
   <!-- UNUSED string name="pref_zoom_lower_bound_title">Zoom bound</string -->
   <!-- UNUSED string name="pref_zoom_lower_bound_summary">Zoom-fit minimum scale [0.1]</string -->
   <string name="pref_fixed_thickness_title">Дебелина на линиите в картировката</string>
@@ -1997,10 +1997,10 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_device_summary">DistoX address name</string -->
   <string name="pref_checkBT_title">Bluetooth</string>
   <string name="pref_checkBT_summary">Активирай проверка на Bluetooth при старт</string>
-  <string name="pref_checkAttached_title">Проверка на средната линия</string>
+  <string name="pref_checkAttached_title">Проверка на основния полигон</string>
   <string name="pref_checkAttached_summary">Проверете дали реперите са прикачени</string>
-  <string name="pref_checkExtend_title">Проверка за разширение на отсечката</string>
-  <string name="pref_checkExtend_summary">Провери дали е зададена проверка за разширение на отсечката</string>
+  <string name="pref_checkExtend_title">Проверка на разгъването на отсечките</string>
+  <string name="pref_checkExtend_summary">Проверка дали е зададено разгъването на отсечките</string>
   <string name="pref_toolbarSize_title">Размер на лентата с инструменти</string>
   <string name="pref_toolbarSize_summary">Размер на лентата с инструменти за рисуване</string>
   <string name="pref_backup_number_title">Брой резервни копия</string>
@@ -2024,7 +2024,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_saved_stations_title">Запазени репери</string>
   <string name="pref_saved_stations_summary">Оцвети запазените репери в оранжево</string>
   <string name="pref_legonly_update_title">Опресни само отсечките</string>
-  <string name="pref_legonly_update_summary">Пренарисувай средната линия само при изтегляне на отсечките</string>
+  <string name="pref_legonly_update_summary">Обновяване на основния полигон само при изтегляне на отсечки</string>
   <string name="pref_full_affine_title">Афинна трансформация</string>
   <string name="pref_full_affine_summary">Активирай афинна трансформация на скица</string>
   <string name="pref_loopClosure_title">Затваряне на полигон</string>
@@ -2035,8 +2035,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_splayExtend_summary">Estimate splay extend</string -->
   <string name="pref_swapLR_title">Размяна на ляво и дясно в Compass</string>
   <string name="pref_swapLR_summary">Размени ляво и дясно при експорт в Compass</string>
-  <string name="pref_LRExtend_title">Оцени разширението ляво/дясно</string>
-  <string name="pref_LRExtend_summary">Оцени разширението ляво/дясно (Compass/VisualTopo import)</string>
+  <string name="pref_LRExtend_title">Определяне на разгъването наляво/надясно</string>
+  <string name="pref_LRExtend_summary">Определяне на разгъването наляво/надясно при импортиране от Compass/VisualTopo</string>
   <string name="pref_diving_mode_title">Подводен режим</string>
   <string name="pref_diving_mode_summary">Активирай подводен режим</string>
   <string name="pref_shot_tampering_title">Поправяне на измерването</string>
@@ -2168,13 +2168,14 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="welcome_db_version">База данни версия %1$d, %2$d</string>
     <string name="welcome_text">
 \nБлагодарим Ви, че избрахте TopoDroid.
-\n\nTopoDroid е приложение с Open Source за Android за картиране на пещери с помощта на DistoX, BRIC и SAP.
-\n\nБез гаранция:Докато използвате приложението, се съгласявате, че разработчикът не носи отговорност за каквато и да е загуба на данни, която може да възникне, или за каквито и да е щети.
+\n\nTopoDroid е приложение с отворен код за Android за картиране на пещери с помощта на електронни измервателни устройства.
+\nПоддържани устройства: DistoX, Cavway, BRIC, SAP, DiscoX и JedEye.
+\n\nБез гаранция: Използвайки приложението, Вие се съгласявате, че разработчикът не носи отговорност за загуба на данни или възникнали щети.
 \n\nПомощ: меню \"ПОМОЩ\"
-\nОсновни страници: Иконката с книжка в диалоговия прозорец \"Помощ\"
+\nРъководство за работа: Иконата с книжка в прозореца \"Помощ\"
 \nДокументи: http://sites.google.com/site/speleoapps
 \nПолитика за поверителност: http://marcocorvi.altervista.org/policy/TopoDroid-PrivacyPolicy.txt
-\nКоментари, съобщения за грешки, искания за функционалности: marco.corvi@gmail.com
+\nКоментари, сигнали за грешки и предложения за нови функции: marco.corvi@gmail.com
 \nПревод на български език - Анри Хаздай, за коментари и препоръки: anri.m.hazday@gmail.com
     </string>
 
@@ -2183,7 +2184,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="firmware_file_title">Файлове на фърмуера</string>
   <string name="firmware_text">ПРОЧЕТЕТЕ ПОМОЩТА, ПРЕДИ ДА СЕ ОПИТАТЕ ДА КАЧИТЕ ФЪРМУЕР
 \nТова е само напомняне:
-\n[1] Изберете дали да качите фърмуер или да свалите фърмуера във файл.\n[2] Изберете файла за качване или запазване. Файловете на фърмуера са в кошчето.
+\n[1] Изберете дали да качите фърмуер или да свалите фърмуера във файл.\n[2] Изберете файла за качване или запазване. Файловете на фърмуера са в bin.
 \n[3] Уверете се, че версията на фърмуера за качване е съвместима с хардуерната версия на DistoX.\n[4] Поставете DistoX2 в режим на зареждане: натиснете ПЛЮС и МИНУС, докато включвате с клавиша DIST.\n[5] Натиснете бутона OK.\n[6] Прочетете съобщението, преди да потвърдите, че искате да продължите.\n[7] Изчакайте, докато процесът приключи. Отнема известно време.
 \n[8] Изключете DistoX2 с клавиша CLR.
 \n </string>
@@ -2202,7 +2203,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
    <string name="firmware_upload_bad_sign">Несъвместим хардуер на DistoX</string>
    <!-- UNUSED string name="firmware_file_dumped">Saved firmware file %1$s size %2$d</string -->
    <string name="firmware_file_uploaded">Каченият файл на фърмуера е %1$s записан %2$d / %3$d</string>
-   <string name="firmware_file_downloaded">Каченият файл на фърмуера е %1$s прочетен %2$d</string>
+   <string name="firmware_file_downloaded">Изтегленият файл на фърмуера е %1$s прочетен %2$d</string>
    <!-- UNUSED string name="firmware_file_dump_fail">Failed firmware dump</string -->
    <string name="firmware_file_upload_fail">Неуспешно качване на фърмуера</string>
    <string name="firmware_file_download_fail">Неуспешно изтегляне на фърмуера</string>
@@ -2275,8 +2276,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="cmenu_frame">Frame</string -->
     <!-- UNUSED string name="cmenu_color">Color</string -->
     <string name="cmenu_info">ИНФОРМАЦИЯ</string>
-    <string name="cmenu_ico">3D ДИАГРАМА НА РОЗАТА</string>
-    <string name="cmenu_rose">ДИАГРАМА НА РОЗАТА</string>
+    <string name="cmenu_ico">3D РОЗА НА НАПРАВЛЕНИЯТА</string>
+    <string name="cmenu_rose">РОЗА НА НАПРАВЛЕНИЯТА</string>
     <string name="cmenu_wall">СТЕНИ</string>
     <string name="cmenu_search">ТЪРСЕНЕ</string>
     <!-- UNUSED string name="cmenu_sketch">SKETCHES</string -->
@@ -2294,12 +2295,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="info_station">Репери</string>
     <string name="info_length">Дължина на пещерата</string>
     <string name="info_surface">Дължина на повърхността</string>
-    <string name="info_depth">Денивилация</string>
+    <string name="info_depth">Денивелация</string>
     <string name="info_volume">Обем</string>
     <string name="info_east">Изток</string>
     <string name="info_north">Север</string>
     <string name="info_z">Надморска височина</string>
-    <string name="info_origin">Произход</string>
+    <string name="info_origin">Начало на координатната система</string>
     <string name="info_lonlat">координати</string>
     <string name="info_radii">радиуси</string>
     <string name="info_grid_value">%1$.0f m</string>
@@ -2367,7 +2368,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="sketch_ok">Read sketch data</string -->
 
     <string name="ctitle">%1$s  Наклон: %2$.0f  Азимут: %3$.0f</string>
-    <string name="ctitle_surface_alpha">Модел на повърността</string>
+    <string name="ctitle_surface_alpha">Модел на повърхността</string>
     <!-- UNUSED string name="ctitle_sketches">Sketches</string -->
     <string name="ctitle_sketch_h">[H]</string>
     <string name="ctitle_sketch_v">[V]</string>
@@ -2421,7 +2422,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="view_zoom">Увеличение 1</string>
 
     <string name="walls_title">СТЕНИ</string>
-    <string name="walls_convexhull">Изпъкнало тяло</string>
+    <string name="walls_convexhull">Изпъкнала обвивка</string>
     <string name="walls_hull">Тяло</string>
     <string name="walls_bubble">Балон</string>
     <string name="walls_tube">Тръба</string>
@@ -2467,9 +2468,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="warning_cavway_info">Неуспешно получаване на информация за Cavway</string>
     <string name="no_permissions">Приложението не може да работи без необходимите разрешения</string>
     <string name="cavway_sync_failed">Синхронизирането на Cavway не бе успешно</string>
-    <string name="cavway_synchronized">Синхронизиране с Cavway</string>
-    <string name="cavway_sync_ok">Синхронизирано с Cavway</string>
-    <string name="cavway_sync_offset">Отместване в Cavway: %1$d [мин]</string>
+    <string name="cavway_synchronized">Синхронизиране на часовника на Cavway</string>
+    <string name="cavway_sync_ok">Часовникът на Cavway е синхронизиран</string>
+    <string name="cavway_sync_offset">Времево отместване на Cavway: %1$d [мин]</string>
 
     <string name="done_convexhull">Стените на изпъкналото тяло са готови</string>
     <string name="fail_convexhull">Стените на изпъкналото тяло не могат да бъдат завършени</string>
@@ -2560,7 +2561,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_export_3d">Експортирай 3D файл</string>
     <string name="help_info_3d">3D информация</string>
     <string name="help_ico_3d">разпределение на 3D отсечки</string>
-    <string name="help_rose_3d">Диаграма на розата</string>
+    <string name="help_rose_3d">Роза на направленията</string>
     <string name="help_reset_3d">Нулиране на 3D изгледа</string>
     <string name="help_viewpoint_3d">3D гледна точка</string>
     <string name="help_alpha_3d">Дигитален модел на височините (D.E.M.)</string>
@@ -2577,7 +2578,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <!-- UNUSED string name="help_surface_3d">Терен</string -->
     <string name="help_color_3d">Цветове</string>
     <!-- UNUSED string name="help_frame_3d">Рамка</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Показване на отсечките</string>
 
    
 </resources>
