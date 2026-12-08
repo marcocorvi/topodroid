@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name strata_horizontal
+name-bg хоризонтални_пластове
 name-de Horizontale_Bank
 name-es estrato_horizontal
 name-fr strate_horizontale

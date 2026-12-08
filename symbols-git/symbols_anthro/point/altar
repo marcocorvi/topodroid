@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name altar
+name-bg олтар
 name-de Altar
 name-hu oltár
 name-pt altar

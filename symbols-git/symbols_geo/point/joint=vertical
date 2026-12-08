@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name joint_vertical
+name-bg вертикална_пукнатина
 name-de Vertikale_Kluft
 name-es diaclasa_vertical
 name-fr diaclase_verticale

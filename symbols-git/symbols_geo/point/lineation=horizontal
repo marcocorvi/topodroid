@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name lineation_horizontal
+name-bg хоризонтална_линеация
 name-de Horizontale_Bänderung
 name-es lineación_horizontal
 name-fr linéation_horizontale

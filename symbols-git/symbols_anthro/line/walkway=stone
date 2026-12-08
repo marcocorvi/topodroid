@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name walkway_stone
+name-bg каменна_пътека
 name-de Fußweg_aus_Stein
 name-hu kő_járda
 name-pt passarela_de_pedra

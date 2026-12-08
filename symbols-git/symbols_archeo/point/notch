@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name notch
+name-bg прорез
 name-de Kerbe
 name-es muesca
 name-fr entaille

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name wall-handhold
+name-bg опора_за_ръка_в_стената
 name-de Wand-Handgriff
 name-hu kéztámasz
 name-pt apoio_para_mão_na_parede

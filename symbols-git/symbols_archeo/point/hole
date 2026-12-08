@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name hole
+name-bg отвор
 name-de Loch
 name-es agujero
 name-fr trou_ou_ouverture

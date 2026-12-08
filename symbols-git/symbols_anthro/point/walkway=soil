@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name walkway_soil
+name-bg земна_пътека
 name-de Fußweg_aus_Erde
 name-hu járda_földes
 name-pt passarela_de_terra

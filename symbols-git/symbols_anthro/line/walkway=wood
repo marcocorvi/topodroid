@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name walkway_wood
+name-bg дървена_пътека
 name-de Fußweg_aus_Holz
 name-hu fa_járda
 name-pt passarela_de_madeira

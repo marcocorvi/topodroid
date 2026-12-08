@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name walkway_metalic
+name-bg метална_пътека
 name-de Fußweg_aus_Metall
 name-hu járda_fém
 name-pt passarela_metálica

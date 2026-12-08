@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name foliation_horizontal
+name-bg хоризонтална_фолиация
 name-de Blätterung
 name-es foliación_orizontal
 name-fr schistosité_horizontale

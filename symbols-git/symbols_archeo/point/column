@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name column
+name-bg колона
 name-de Säule
 name-es columna
 name-fr colonne

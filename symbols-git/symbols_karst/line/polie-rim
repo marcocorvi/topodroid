@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name polie-rim
+name-bg ръб_на_полие
 name-cs okraj_pole
 name-de Polierter_Rand
 name-es aro_pulido

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name masonry-shaft
+name-bg зидана_шахта
 name-de Gemauerter_Schacht
 name-es hueco_de_obra
 name-fr puits_maçonné

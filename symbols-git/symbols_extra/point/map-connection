@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name map-connection
+name-bg връзка_с_друга_карта
 name-cs spojení_map
 name-hu térkép csatlakozás
 th_name map-connection

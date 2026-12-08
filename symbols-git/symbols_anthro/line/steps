@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name steps
+name-bg стъпала
 name-de Stufen
 name-hu lépések
 name-pt escada

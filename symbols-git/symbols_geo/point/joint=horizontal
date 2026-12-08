@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name joint_horizontal
+name-bg хоризонтална_пукнатина
 name-de Horizontale_Kluft
 name-es diaclasa_horizontal
 name-fr diaclase_horizontale

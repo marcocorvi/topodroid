@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name foliation_inclined
+name-bg наклонена_фолиация
 name-de Schräge_Blätterung
 name-es foliación_inclinada
 name-fr schistosité_inclinée

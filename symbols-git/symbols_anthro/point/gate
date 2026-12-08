@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name gate
+name-bg порта
 name-de Türe
 name-hu kapu
 name-pt portão

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name debris_small
+name-bg дребни_отломки
 name-cs drobná_suť
 name-de Geröll_klein
 name-hu kis-törmelék

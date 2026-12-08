@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name electric_light
+name-bg електрическо_осветление
 name-de Elektrisches_Licht
 name-hu elektromos_lámpa
 name-pt luz_elétrica

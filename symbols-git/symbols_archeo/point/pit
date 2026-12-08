@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name pit
+name-bg яма
 name-de Loch
 name-es pozo
 name-fr puits
