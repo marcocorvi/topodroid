@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name slope
+name-bg наклон
 name-cs sklon_svahu
 name_de Abhang
 th_name slope

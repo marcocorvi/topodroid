@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name walkway_soil
+name-bg земна_пътека
 name-de Fußweg_aus_Erde
 name-hu földes-járda
 name-pt passarela_de_terra

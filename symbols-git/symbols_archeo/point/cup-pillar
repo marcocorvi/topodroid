@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name cut-pillar
+name-bg изсечен_стълб
 name-de Säulenfuss
 name-es base_columna
 name-fr base_de_colonne

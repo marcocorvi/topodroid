@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name fault
+name-bg разлом
 name-de Verwerfung
 name-es falla
 name-fr faille

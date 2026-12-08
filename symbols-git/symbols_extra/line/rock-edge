@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name rock-edge
+name-bg ръб_на_скала
 name-cn 岩石边界
 name-cs skalní_hrana_(na_bloku)
 name-de Felsabhang

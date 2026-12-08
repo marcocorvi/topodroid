@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name wood
+name-bg дървесина
 name-de Holz
 name-es madera
 name-fr bois

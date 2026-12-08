@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name gradient
+name-bg градиент
 name-hu gradiens
 th_name gradient
 style straight x0

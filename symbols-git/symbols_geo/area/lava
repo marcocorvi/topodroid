@@ -1,6 +1,7 @@
 encoding utf-8
 symbol area
 name lava
+name-bg лава
 name-de Lava
 name-es lava
 name-fr lave

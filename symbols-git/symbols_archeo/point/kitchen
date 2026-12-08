@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name kitchen
+name-bg кухня
 name-de Küche
 name-es cocina
 name-fr cuisine

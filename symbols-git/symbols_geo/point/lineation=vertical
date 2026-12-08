@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name lineation_vertical
+name-bg вертикална_линеация
 name-de Vertikale_Bänderung
 name-es lineación_vertical
 name-fr linéation_verticale

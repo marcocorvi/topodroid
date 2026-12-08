@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name no-wheelchair
+name-bg недостъпно_за_инвалидни_колички
 name-de Nicht_rollstuhltauglich
 name-hu kerekesszék_nélkül
 name-pt cadeira_de_rodas_(não_acessível)

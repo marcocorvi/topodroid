@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name passage-height
+name-bg височина_на_галерията
 name-cs výška_chodby
 name-de Ganghöhe
 name-es altura_de_paso

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name rock-moutonnee
+name-bg овча_гърбица
 name-de Rundhöcker
 name-es roca_moutonnee
 name-fr roche_moutonnée
