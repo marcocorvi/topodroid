@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <plurals name="surveys_import">
+    <item quantity="zero">Nenhuma topo importada</item>
+    <item quantity="one">Uma topo importada</item>
+    <item quantity="other">%1$d topos importadas</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">Apagar uma topo?</item>
+    <item quantity="other">Apagar %1$d topos?</item>
+  </plurals>
   <plurals name="calib_saturated_values">
     <item quantity="one">ATENÇÃO. Um dado saturado</item>
     <item quantity="other">ATENÇÃO. %1$d dados saturados</item>
@@ -19,19 +28,19 @@
     <item quantity="one">Encontrado  %1$d grupo</item>
     <item quantity="other">Encontrados %1$d grupos</item>
   </plurals>
-  <!-- TODO plurals name="scan_result">
-    <item quantity="zero">Found no device</item>
-    <item quantity="one">Found %1$d device</item>
-    <item quantity="other">Found %1$d devices</item>
-  </plurals -->
-  <!-- TODO plurals name="trilateration_success">
-    <item quantity="zero">Found no cluster</item>
-    <item quantity="one">Trilateration success: %1$d cluster</item>
-    <item quantity="other">Trilateration success: %1$d clusters</item>
-  </plurals -->
-  <!-- TODO plurals name="export_data_batch">
-    <item quantity="zero">Exported 0 of zero surveys</item>
-    <item quantity="one">Exported %1$s of %2$d survey</item>
-    <item quantity="other">Exported %1$s of %2$d surveys</item>
-  </plurals -->
+  <plurals name="scan_result">
+    <item quantity="zero">Nenhum dispositivo encontrado</item>
+    <item quantity="one">%1$d dispositivo encontrado</item>
+    <item quantity="other">%1$d dispositivos encontrados</item>
+  </plurals>
+  <plurals name="trilateration_success">
+    <item quantity="zero">Nenhum agrupamento encontrado</item>
+    <item quantity="one">Trilateração bem-sucedida: %1$d agrupamento</item>
+    <item quantity="other">Trilateração bem-sucedida: %1$d agrupamentos</item>
+  </plurals>
+  <plurals name="export_data_batch">
+    <item quantity="zero">Exportação %1$s: nenhuma topo</item>
+    <item quantity="one">Exportação %1$s: %2$d topo</item>
+    <item quantity="other">Exportação %1$s: %2$d topos</item>
+  </plurals>
 </resources>

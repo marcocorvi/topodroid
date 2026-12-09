@@ -14,7 +14,7 @@
   <string name="no_manual">Não é possível obter o manual do usuário na internet</string>
   <string name="user_man_ok">Manual traduzido instalado</string>
   <string name="user_man_fail">Instalação do manual traduzido falhou [%1$d]</string>
-    <!-- TODO string name="db_not_ready">Survey database not ready</string -->
+    <string name="db_not_ready">Banco de dados da topo não está pronto</string>
 
   <!-- UNUSED string name="string_false">false</string -->
   <!-- UNUSED string name="string_true">true</string -->
@@ -38,12 +38,12 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="tdm_title">Gerenciador de Projetos</string>
   <string name="tdm_config_project">projeto.tdconfig</string>
   <string name="double_back">Clicar novamente em VOLTAR para sair</string>
-    <!-- TODO string name="tdm_disconnected_survey">Disconnected survey</string -->
+    <string name="tdm_disconnected_survey">Topo desconectada</string>
 
   <string name="new_survey_label">Nova topo</string>
   <!-- UNUSED string name="version_ask">Atualizando para uma nova versão do TopoDroidX.\nQuer re-instalar os símbolos?</string -->
   <string name="symbols_ask">Instalar símbolos versão %1$s?\n(Versão atual %2$s)</string>
-    <!-- TODO string name="symbols_recover">Recover drawing tools ?</string -->
+    <string name="symbols_recover">Recuperar símbolos?</string>
   <!-- UNUSED string name="version_check">Last version</string -->
   <!-- UNUSED string name="version_check_failed">Failed version check</string -->
   <!-- UNUSED string name="version_check_latest">Version already at latest</string -->
@@ -92,7 +92,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="thp_user">usuário</string>
   <string name="thp_label">rótulo</string>
   <string name="thp_section">corte</string>
-    <!-- TODO string name="thp_section_point">section-point</string -->
+    <string name="thp_section_point">ponto-corte</string>
   <string name="thp_picture">foto</string>
   <string name="thp_station">base</string>
   <!-- UNUSED string name="thp_danger">perigo</string -->
@@ -112,7 +112,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="bad_sibling">Visada irmã inválida</string>
   <!-- UNUSED string name="bad_station">Base ruim: %1$s</string -->
   <string name="bad_station_name">Nome de base não suportado</string>
-    <!-- TODO string name="equal_station_names">Equal station names</string -->
+    <string name="equal_station_names">Nomes de bases iguais</string>
   <string name="invalid_name">Nome inválido</string>
   <!-- UNUSED string name="missing_area">ÁREA</string -->
   <!-- UNUSED string name="missing_hint">Habilite ou instale os símbolos que estão faltando</string -->
@@ -127,7 +127,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="failed_snap_to_splays">Nenhuma medida auxiliar próxima a qual juntar a linha</string>
   <string name="failed_append_to_line">Falha ao conectar a outra linha</string>
   <string name="failed_zoomfit">Falha ao ajustar à tela</string>
-    <!-- TODO string name="fail_forget_device">Android failed to forget BT device</string -->
+    <string name="fail_forget_device">O Android não conseguiu esquecer o dispositivo BT</string>
   <string name="bric_device">Dispositivo %1$s</string>
   <string name="bric_ble">BLE %1$s</string>
   <string name="bric_fw">Firmware %1$s</string>
@@ -162,14 +162,14 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="calib_read_coeffs">Lendo coeficientes de calibração &#8230;</string -->
   <string name="calib_write_coeffs">Escrevendo coeficientes de calibração …</string>
   <string name="calib_validation">Validação de %1$s vs %2$s</string>
-    <!-- TODO string name="calib_reset_ok">Resetted calibration</string -->
+    <string name="calib_reset_ok">Calibração redefinida</string>
 
   <!-- UNUSED string name="connect_failed">Falha de conexão</string -->
   <!-- UNUSED string name="data">Dados</string -->
   <string name="using_a">Usando %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
-    <!-- TODO string name="cali_err">error: average %1$.2f&#xb0;, stddev %2$.2f&#xb0;. max. %3$.2f&#xb0;</string -->
-    <!-- TODO string name="cali_time">Calibration: %1$s</string -->
+    <string name="using_b">Alternativo %1$s</string>
+    <string name="cali_err">erro: média %1$.2f&#xb0;, desvio padrão %2$.2f&#xb0;, máx. %3$.2f&#xb0;</string>
+    <string name="cali_time">Calibração: %1$s</string>
   <string name="calib_error">Erro médio: %1$.2f ° (Delta BH %2$.3f)</string>
   <string name="calib_validate_error">Erro médio: %1$.2f °</string>
   <string name="calib_stddev">Desvio padrão do erro: %1$.2f °</string>
@@ -182,9 +182,9 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="calib_reset">Reiniciar a calibração da DistoX?</string>
   <string name="calib_min_error">Erro mínimo</string>
   <string name="calib_delta_dir">Dif. dir.: %1$.2f ± %2$.2f (max %3$.2f)</string>
-    <!-- TODO string name="calib_acc_thr">Accel. [&#x25;]</string -->
-    <!-- TODO string name="calib_mag_thr">Magn. [&#x25;]</string -->
-    <!-- TODO string name="calib_dip_thr">Dip [&#xb0;]</string -->
+    <string name="calib_acc_thr">Acel. [&#x25;]</string>
+    <string name="calib_mag_thr">Magn. [&#x25;]</string>
+    <string name="calib_dip_thr">Inclin. [&#xb0;]</string>
   <string name="magn_dip">Inclinação mag. …</string>
   <string name="auto_calib" copyable="pt">Auto Calib</string>
   <string name="autocalib_not_supported">Cálculo obrigatório de calibração</string>
@@ -200,11 +200,11 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="algo_minimum">minimum</string -->
   <!-- UNUSED string name="device_algo_failed">Determinação automática do algoritmo mal sucedida\nUtilizando algoritmo linear</string -->
   <string name="device_address">Endereço %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Falha na conexão com o dispositivo</string>
+    <string name="device_command_failed">Falha no comando ao dispositivo</string>
+    <string name="device_switching">Trocando para o dispositivo %1$s</string>
+    <string name="device_operation_busy">Dispositivo ocupado com outra operação</string>
+    <string name="device_pair_duplicate">Pareamento de dispositivo duplicado</string>
   <string name="address">Endereço</string>
   <string name="model_invalid">número inválido</string>
   <string name="model_missing">número não informado</string>
@@ -271,7 +271,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="export_tdconfig_title">Exportar projeto</string>
   <!-- UNUSED string name="import_wait">Importando arquivo &#8230; Por favor aguarde &#8230;</string -->
   <string name="import_already">Topo já importada</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_partial">Importação parcial do arquivo</string>
   <string name="import_bad">Arquivo de importação inválido</string>
   <string name="import_none">Nenhum arquivo a ser importado</string>
   <string name="import_failed">Importação de arquivo falhou</string>
@@ -347,19 +347,19 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="fmt_h_ellipsoid">Erro (elipsóide): %1$.0f m</string -->
   <string name="location_start_fine">Posição de início adequada</string>
   <string name="location_enabled">Garanta que o serviço LOCALIZAÇÃO está habilitado</string>
-    <!-- TODO string name="location_no_permission">No LOCATION permision</string -->
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_no_permission">Permissão de LOCALIZAÇÃO necessária</string>
+    <string name="location_permission_setting">Configurar permissão de LOCALIZAÇÃO?</string>
+    <string name="no_gps_hardware">Sem hardware de GPS</string>
     <!-- UNUSED string name="depth_error">Warning. Data depth error</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
-    <!-- TODO string name="discovery_error">BT discovery error: %1$s</string -->
-    <!-- TODO string name="depth_format">Depth %1$.1f</string -->
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="bt_scan_in_progress">Busca BT em andamento. Aguarde &#8230;</string>
+    <string name="bt_scan_no_permission">A busca BT precisa de uma permissão</string>
+    <string name="bt_scan_permission_setting">Configurar permissão de busca BT?</string>
+    <string name="discovery_error">Erro na descoberta BT: %1$s</string>
+    <string name="depth_format">Profundidade %1$.1f</string>
+    <string name="camera_no_permission">Permissão de CÂMERA necessária para tirar foto</string>
+    <string name="camera_permission_setting">Configurar permissão de CÂMERA?</string>
+    <string name="audio_no_permission">Permissão de ÁUDIO necessária para gravar áudio</string>
+    <string name="audio_permission_setting">Configurar permissão de ÁUDIO?</string>
 
   <string name="error_azimuth_required">Azimute exigido</string>
   <string name="error_length_required">Comprimento exigido</string>
@@ -423,7 +423,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="including_splays">including splays</string -->
   <string name="with_splays">com medidas auxiliares</string>
   <string name="cell_size">Tamanho célula [m]</string>
-    <!-- TODO string name="reset_ids">Reset IDs</string -->
+    <string name="reset_ids">Redefinir IDs</string>
   <string name="legs">Visadas</string>
   <string name="stations">Bases</string>
   <string name="splays">Medidas auxiliares</string>
@@ -480,7 +480,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="no_undelete_paste">Nenhum item a restaurar/colar</string -->
   <string name="format_measure_plan">D %1$.2f %2$.2f X %3$.2f Y %4$.2f Az %5$.1f</string>
   <string name="format_measure_profile">D %1$.2f %2$.2f X %3$.2f Y %4$.2f Clino %5$.1f</string>
-    <!-- TODO string name="format_setting">Setting %1$s to %2$s ?</string -->
+    <string name="format_setting">Alterar %1$s para %2$s?</string>
   <string name="menu_3d">3D</string>
   <string name="menu_about">SOBRE</string>
   <string name="menu_area">ÁREA</string>
@@ -503,7 +503,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="menu_device_add">INCLUIR DISPOSITIVO</string>
   <!-- KEEP -->
   <string name="menu_export">EXPORTAR</string>
-    <!-- TODO string name="menu_bulkops">BULK OPS.</string -->
+    <string name="menu_bulkops">OPER. EM LOTE</string>
   <string name="menu_exit">SAIR</string>
   <string name="menu_firmware">FIRMWARE</string>
   <string name="menu_geopoint_app">APP GNSS</string>
@@ -576,7 +576,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="popup_join">Unir</string>
   <string name="popup_store">Arquivar</string>
   <string name="popup_restore">Resgatar</string>
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Inverter</string>
   <string name="popup_erase_all">Tudo</string>
   <string name="popup_erase_point">Pontos</string>
   <string name="popup_erase_line">Linhas</string>
@@ -587,11 +587,11 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="popup_select_area">Áreas</string>
   <string name="popup_select_shot">Medidas</string>
   <string name="popup_select_station">Bases</string>
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Cor padrão</string>
+    <string name="popup_color_survey">Cor por topo</string>
+    <string name="popup_color_depth">Cor por profundidade</string>
+    <string name="popup_color_surface">Por prof. da superfície</string>
+    <string name="popup_color_distance">Por dist. da superfície</string>
   <!-- UNUSED string name="popup_cont_none">Nada</string -->
   <!-- UNUSED string name="popup_cont_start">Ponto inicial</string -->
   <!-- UNUSED string name="popup_cont_end">Ponto final</string -->
@@ -621,7 +621,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="scrap_delete">Apagar desenho?</string>
   <string name="item_delete">Apagar item %1$s?</string>
   <string name="splay_delete">Apagar medida auxiliar %1$s ?</string>
-    <!-- TODO string name="scanset_delete">Delete scan-set shot at %1$s ?</string -->
+    <string name="scanset_delete">Apagar medida do conjunto de varredura em %1$s?</string>
   <string name="plot_duplicate_name">Nome de croqui repetido</string>
   <string name="plot_dangling">Croqui solto</string>
   <string name="plot_name">Nome do croqui</string>
@@ -631,7 +631,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="plot_null_start">Croqui sem base inicial</string -->
   <!-- UNUSED string name="plot_recover">Recarregar o croqui do backup?</string -->
   <string name="plot_start">Base inicial</string>
-    <!-- TODO string name="plot_no_backups">No sketch backup</string -->
+    <string name="plot_no_backups">Nenhum backup do croqui</string>
   <!-- UNUSED string name="plot_view">Base visualizada</string -->
   <string name="read_fail_with_code">Erro de leitura: código do erro </string>
   <string name="read_failed">Falha na leitura da DistoX</string>
@@ -651,7 +651,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="section_name">comentário sobre corte</string>
   <!-- UNUSED string name="scrap_outline">Contorno</string -->
   <string name="scrap_string">Trecho do croqui: %1$d / %2$d</string>
-    <!-- TODO string name="scrap_index">Scrap %1$d</string -->
+    <string name="scrap_index">Trecho: %1$d</string>
   <string name="section_point_not_allowed">ponto tipo corte não permitido</string>
   <string name="section_line_not_allowed">linha tipo corte não permitida</string>
   <!-- UNUSED string name="sensor">sensor</string -->
@@ -687,7 +687,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="shot_reverse">inverter</string -->
   <string name="shot_to">Para</string>
   <string name="shot_refreshed">Atualizar lista de medidas</string>
-    <!-- TODO string name="scan_type">Scan type</string -->
+    <string name="scan_type">Tipo de varredura</string>
   <string name="station">Base referência</string>
   <string name="station_ask">Inserir base no arquivo th2 exportado?</string>
   <string name="station_del">Remover base do arquivo th2 exportado?</string>
@@ -713,7 +713,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="saturated_coeffs">ALERTA: coeficientes de calibração saturados</string>
   <string name="out_of_memory">ALERTA: sem memória!</string>
   <string name="disk_io_error">CRÍTICO: erro de E/S no disco!</string>
-    <!-- TODO string name="tdr_load_fail">Failed to read TDR file</string -->
+    <string name="tdr_load_fail">Falha na leitura do arquivo TDR</string>
 
   <string name="toporobot_warning">Política para o TopoRobot é \'Testador\'!</string>
   <string name="anomaly_warning">Compensação de anomalias magnéticas é "Especialista"!</string>
@@ -743,7 +743,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="toggle_failed">Falha ao alternar a DistoX</string>
   <string name="toggle_ok">Estado de calibração da DistoX trocado</string>
   <string name="undelete_text">Toque no item para restaurá-lo</string>
-    <!-- TODO string name="shot_paste_text">Shot paste</string -->
+    <string name="shot_paste_text">Colar medida</string>
   <string name="undelete_shot">Medidas</string>
   <string name="undelete_overshoot">Medidas erradas</string>
   <string name="undelete_check">Verificações</string>
@@ -753,9 +753,9 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="visible_border">borda visível</string>
   <!-- UNUSED string name="vthreshold">limite vertical</string -->
   <!-- UNUSED string name="wait_scan">Procurando: espere &#8230;</string -->
-    <!-- TODO string name="calib_write_failed">Calib. upload: failed write</string -->
-    <!-- TODO string name="calib_read_failed">Calib. upload: failed read back</string -->
-    <!-- TODO string name="calib_check_failed">Calib. upload: failed check</string -->
+    <string name="calib_write_failed">Envio da calib.: falha na gravação</string>
+    <string name="calib_read_failed">Envio da calib.: falha na releitura</string>
+    <string name="calib_check_failed">Envio da calib.: falha na verificação</string>
   <string name="calib_write_ok">Calibração gravada na DistoX</string>
   <string name="zip_saved">Gravado</string>
   <string name="zip_failed">Falha na compressão da topo</string>
@@ -814,7 +814,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="hide_leg">Visadas repetidas</string>
   <string name="hide_ids">IDs medidas</string>
   <string name="hide_splay">Medidas auxiliares</string>
-    <!-- TODO string name="hide_scan">Scan sets</string -->
+    <string name="hide_scan">Conjuntos de varredura</string>
   <string name="slope_lside">Lado l desnível</string>
   <!-- THESE MUST AGREE WITH THE FMT STRINGS -->
   <!-- UNUSED string name="plan">PLANTA</string -->
@@ -833,7 +833,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="display_refresh">Exibição atualizada</string>
   <string name="plan_view">planta baixa</string>
   <string name="profile_view">perfil</string>
-    <!-- TODO string name="xsection_view">x-section</string -->
+    <string name="xsection_view">corte</string>
 
   <string name="distox_err_ok">OK</string>
   <string name="distox_err_headtail">Falha na leitura da memória da DistoX</string>
@@ -847,14 +847,14 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="ask_backups_clear">Apagar backups dos croquis?</string -->
   <string name="ask_manual_update">Atualizar tradução do manual do usuário?\nVersão disponível %1$d Versão instalada %2$d</string>
   <string name="ask_clear_equates">Remover todos os equates?</string>
-    <!-- TODO string name="ask_forget_device">Forget device %1$s?</string -->
-    <!-- TODO string name="ask_scan_delete">Delete scan-set?</string -->
+    <string name="ask_forget_device">Esquecer o dispositivo %1$s?</string>
+    <string name="ask_scan_delete">Apagar conjunto de varredura?</string>
 
   <string name="button_add">Novo</string>
   <string name="button_apply">Aplicar</string>
   <string name="button_back">Voltar</string>
   <string name="button_cancel">Cancelar</string>
-    <!-- TODO string name="button_forget"    >Forget</string -->
+    <string name="button_forget">Esquecer</string>
   <string name="button_geocode">Geocódigo</string>
   <!-- UNUSED string name="button_change">Alterar</string -->
   <string name="button_clipboard">Colar</string>
@@ -868,11 +868,11 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="button_current">Selecionar</string>
   <string name="button_delete">Apagar     </string>
   <string name="button_duplicate">Duplicadas</string>
-    <!-- TODO string name="button_empty"     >Empty</string -->
-    <!-- TODO string name="button_settime"   >Set time</string -->
+    <string name="button_empty">Vazio</string>
+    <string name="button_settime">Ajustar hora</string>
   <string name="button_surface">Superfície</string>
-    <!-- TODO string name="button_splay"    copyable="all">Splay</string -->
-    <!-- TODO string name="button_scan"     copyable="all">Scan</string -->
+    <string name="button_splay">Aux</string>
+    <string name="button_scan">Varredura</string>
   <string name="button_no_extend">Fora perfil</string>
   <string name="button_eval">Brutos</string>
   <string name="button_evalg">G</string>
@@ -890,7 +890,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="button_azimuth">Azimute</string -->
   <string name="button_plot">Croqui</string>
   <string name="button_less">Menos</string>
-    <!-- TODO string name="button_fewer"   >Fewer</string -->
+    <string name="button_fewer">Menos</string>
   <string name="button_more">Mais</string>
   <string name="button_move">Mover</string>
   <string name="button_next">Próximo</string>
@@ -928,9 +928,9 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="button_clear_memory">Limpar memória</string>
   <string name="button_save">Gravar    </string>
   <string name="button_select">Selecionar    </string>
-    <!-- TODO string name="button_toggle"    >Toggle</string -->
-    <!-- TODO string name="button_import"    >Import</string -->
-    <!-- TODO string name="button_submit"    >Submit</string -->
+    <string name="button_toggle">Alternar</string>
+    <string name="button_import">Importar</string>
+    <string name="button_submit">Enviar</string>
   <string name="button_leg_station">Visadas</string>
   <string name="button_all_station">Todas</string>
   <string name="button_leg_search">Visadas 2 bases</string>
@@ -957,7 +957,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="button_wait">Espere</string>
   <string name="button_write">Enviar</string>
   <string name="button_xsection">Corte</string>
-    <!-- TODO string name="button_xpoint">Section-Point</string -->
+    <string name="button_xpoint">Ponto-corte</string>
   <string name="xsection">Corte</string>
   <string name="buffer">Armazenamento temporário</string>
   <string name="buffer_size">Buffer: %1$d dados</string>
@@ -970,12 +970,12 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
   <string name="mode_grid">Grade</string>
   <string name="mode_fixed">Deslocar croqui X linha de trena (CUIDADO!)</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Referência</string>
+    <string name="mode_axes">Só eixos</string>
+    <string name="mode_names">Nomes</string>
+    <string name="mode_endpoints">Extremidades</string>
+    <string name="mode_surface">Superfície</string>
+    <string name="mode_photo">Fotos</string>
   <string name="mode_scrap">Somente trecho atual</string>
   <string name="mode_outline">Contorno</string>
   <string name="mode_scale_ref">Escala</string>
@@ -1111,7 +1111,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_color">Voltar medidas auxiliares para cor padrão</string>
   <string name="help_cwd">Diretório base atual</string>
   <string name="help_join">Unir linhas</string>
-    <!-- TODO string name="help_text">Insert text</string -->
+    <string name="help_text">Inserir texto</string>
   <!-- UNUSED string name="help_continue">Continuar desenho de uma linha</string -->
   <!-- UNUSED string name="help_contour">Editar perfil</string -->
   <string name="help_current_station">Bases gravadas</string>
@@ -1202,7 +1202,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_save_calib">Gravar alterações nas informações de calibração</string>
   <string name="help_export_survey">Exportar Topo</string>
   <!-- UNUSED string name="help_export_surveys">Exportar todas as topos</string -->
-    <!-- TODO string name="help_bulkops_surveys">Surveys bulk operations</string -->
+    <string name="help_bulkops_surveys">Operações em lote nas topos</string>
   <string name="help_loc">Coordenada GPS</string>
   <string name="help_delete_survey">Apagar topo</string>
   <string name="help_delete_calib">Apagar calibração</string>
@@ -1233,7 +1233,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_add_equate">Adicionar equates das topos</string>
   <string name="help_all_equates">Todos os equates possíveis</string>
   <string name="help_equates">Listar equates das topos</string>
-    <!-- TODO string name="help_equate_surveys">List equating surveys</string -->
+    <string name="help_equate_surveys">Listar topos com equates</string>
   <string name="help_stations_minus">Mostrar menos bases</string>
   <string name="help_stations_plus">Mostrar mais bases</string>
   <!-- UNUSED string name="export_bgcolor">Cor de fundo</string -->
@@ -1299,7 +1299,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_audio">Áudiocomentário</string>
   <string name="title_audio_list">Áudios</string>
   <string name="title_recalibrate">Calibrações</string>
-    <!-- TODO string name="title_calibration">Calibration</string -->
+    <string name="title_calibration">Calibração</string>
   <string name="title_calib">Calibrações</string>
   <string name="title_calib_check">Medidas de verificação de calibração</string>
   <!-- UNUSED string name="title_check">Calibration-check</string -->
@@ -1310,8 +1310,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="title_contour">Contorno</string -->
   <!-- UNUSED string name="title_coord">Inserir as coordenadas do ponto:</string -->
   <string name="title_current_station">Bases gravadas</string>
-    <!-- TODO string name="title_scan_shot">Scan shots</string -->
-    <!-- TODO string name="title_scanset">Scan set</string -->
+    <string name="title_scan_shot">Medidas de varredura</string>
+    <string name="title_scanset">Conjunto de varredura</string>
 
   <string name="title_search">Pesquisa bases e medidas</string>
   <string name="title_stations">Bases</string>
@@ -1352,8 +1352,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_photo_comment">Dados da foto</string>
   <string name="title_photo_list">Fotos</string>
   <string name="title_photo_view">Foto</string>
-    <!-- TODO string name="title_plan">Plan view</string -->
-    <!-- TODO string name="title_profile">Profile view</string -->
+    <string name="title_plan">Planta baixa</string>
+    <string name="title_profile">Perfil</string>
   <string name="title_plot_save">Exportar croqui</string>
   <!-- UNUSED string name="title_plot_merge">Mesclar croqui</string -->
   <!-- UNUSED string name="title_plot_reload">Recarregar croqui</string -->
@@ -1415,8 +1415,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_settings_log">Config log</string>
   <string name="title_shift">Deslocar</string>
   <string name="title_shot_delete">Apagar medida?</string>
-    <!-- TODO string name="title_shot_edit">Shot edit</string -->
-    <!-- TODO string name="title_multishot">Shots operations</string -->
+    <string name="title_shot_edit">Edição de medida</string>
+    <string name="title_multishot">Operações em medidas</string>
   <string name="title_sensor_edit">Edição de medida de sensor</string>
   <string name="title_sensor_list">Dados sensores</string>
   <string name="title_split">Dividir croqui</string>
@@ -1436,7 +1436,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_import_shot">Importar topo</string>
   <string name="title_import_gps">Importar ponto GPS</string>
   <string name="title_import_th2">Arquivo th2 Therion</string>
-    <!-- TODO string name="title_import_surveys">Surveys folder</string -->
+    <string name="title_import_surveys">Pasta de topos</string>
   <string name="title_infos">Geopontos da topo</string>
   <string name="title_graph_paper">Papel milimetrado escala 1:100</string>
   <string name="graph_paper_scale">Ajuste a linha para que tenha 5 cm de comprimento</string>
@@ -1448,8 +1448,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="pref_tcsx">Exportar cSurvey-1.20 transfer-csx</string -->
   <string name="pref_bulk_export_title">Exportação de dados brutos</string>
   <string name="pref_bulk_export_summary">Exportação de dados brutos de todas as topos</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_zip_save_title">Auto-gravar ZIP</string>
+  <string name="pref_zip_save_summary">Gravar ZIP sempre que a topo for fechada</string>
   <string name="pref_export_plot_title">Form export croqui</string>
   <string name="pref_export_plot_summary">Formato padrão de exportação de croqui</string>
   <string name="pref_export_shots_title">Form export dados</string>
@@ -1480,8 +1480,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_single_back_summary">fechar janelas com um único clique no botão \u0022Voltar\u0022 do dispositivo Android</string>
   <string name="pref_hide_navbar_title">Barra navegação</string>
   <string name="pref_hide_navbar_summary">Ocultar. Mostre deslizando para cima.</string>
-  <!-- TODO string name="pref_analytics_title">Share analytics</string -->
-  <!-- TODO string name="pref_analytics_summary">Enable functions analytics sharing</string -->
+  <string name="pref_analytics_title">Compartilhar estatísticas</string>
+  <string name="pref_analytics_summary">Habilitar compartilhamento de estatísticas de uso das funções</string>
   <string name="pref_raw_data_title">Dado bruto</string>
   <string name="pref_raw_data_summary">Exibir dados brutos</string>
   <string name="pref_calib_shot_download_title">Download dado remoto</string>
@@ -1674,12 +1674,12 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_bric_index_is_id_summary">Usar índice BRIC como ID de medidas</string>
   <string name="pref_sap5_bit16_bug_title">Bug bit 16 SAP5</string>
   <string name="pref_sap5_bit16_bug_summary">Gambiarra para lidar com bug bit 16 no SAP5</string>
-  <!-- TODO string name="pref_cvwy_abs_title" copyable="all">Cavway ABS threshold</string -->
-  <!-- TODO string name="pref_cvwy_abs_summary" copyable="bg">Cavway shot accuracy ABS threshold</string -->
-  <!-- TODO string name="pref_cvwy_dip_title" copyable="all">Cavway Dip threshold</string -->
-  <!-- TODO string name="pref_cvwy_dip_summary" copyable="bg">Cavway shot accuracy Dip threshold</string -->
-  <!-- TODO string name="pref_cvwy_angle_title" copyable="all">Cavway Angle threshold</string -->
-  <!-- TODO string name="pref_cvwy_angle_summary" copyable="bg">Cavway shot accuracy Angle threshold</string -->
+  <string name="pref_cvwy_abs_title">Limite ABS Cavway</string>
+  <string name="pref_cvwy_abs_summary">Limite ABS de precisão das medidas da Cavway</string>
+  <string name="pref_cvwy_dip_title">Limite Dip Cavway</string>
+  <string name="pref_cvwy_dip_summary">Limite de inclinação magnética (Dip) de precisão das medidas da Cavway</string>
+  <string name="pref_cvwy_angle_title">Limite ângulo Cavway</string>
+  <string name="pref_cvwy_angle_summary">Limite de ângulo de precisão das medidas da Cavway</string>
   <string name="pref_plot_screen_title">DESENHO</string>
   <string name="pref_tool_line_title">LINHAS</string>
   <string name="pref_tool_point_title">PONTOS</string>
@@ -1695,8 +1695,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_text_size_summary">Tamanho do texto dos itens de lista</string>
   <string name="pref_symbol_size_title">Tam símbolo</string>
   <string name="pref_symbol_size_summary">Tamanho dos símbolos na barra inferior</string>
-  <!-- TODO string name="pref_toolbar_update_title">Toolbar update</string -->
-  <!-- TODO string name="pref_toolbar_update_summary">How to insert symbols in bottom bar</string -->
+  <string name="pref_toolbar_update_title">Atualização barra</string>
+  <string name="pref_toolbar_update_summary">Como inserir símbolos na barra inferior</string>
   <!-- UNUSED string name="pref_closeness_title">Raio seleção</string -->
   <!-- UNUSED string name="pref_closeness_message">Raio da ferramenta de seleção do croqui</string -->
   <!-- UNUSED string name="pref_eraseness_title">Tam borracha</string -->
@@ -1799,8 +1799,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_shot_timer_summary">Tempo de espera antes de capturar uma medida através de comandos enviados pelo TopoDroidX para a trena</string>
   <string name="pref_beep_volume_title">Volume bip temporizador</string>
   <string name="pref_beep_volume_summary">Nível  de volume do bip do temporizador de captura de medida</string>
-  <!-- TODO string name="pref_beep_length_title">Timer-beep length</string -->
-  <!-- TODO string name="pref_beep_length_summary">Duration of beep [msec]</string -->
+  <string name="pref_beep_length_title">Duração bipe</string>
+  <string name="pref_beep_length_summary">Duração do bipe do temporizador [ms]</string>
   <string name="pref_extend_frac_title">Proj vis escala</string>
   <string name="pref_extend_frac_summary">Define se as visadas poderão ser escalonadas ao serem projetadas nos perfis retificados</string>
   <string name="pref_recent_shot_title">Aux recentes</string>
@@ -1809,8 +1809,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_drawing_unit_summary">Escala dos símbolos dos pontos</string>
   <string name="pref_unscaled_points_title">Ícone ponto sem zoom</string>
   <string name="pref_unscaled_points_summary">Ícones de pontos não são afetados pelo zoom</string>
-  <!-- TODO string name="pref_unscaled_lines_title">Non-zoomed line effects</string -->
-  <!-- TODO string name="pref_unscaled_lines_summary">Line effects are not zoomed</string -->
+  <string name="pref_unscaled_lines_title">Efeitos linha sem zoom</string>
+  <string name="pref_unscaled_lines_summary">Os efeitos das linhas não são ampliados pelo zoom</string>
   <string name="pref_segment_title">Dist mín ponto linha</string>
   <string name="pref_segment_message">Distância mínima entre pontos de uma linha de tipo normal</string>
   <string name="pref_linestyle_title">Estilo linha</string>
@@ -1949,8 +1949,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_plot_shift_summary">Habilitar o escalonamento e o deslocamento de croquis</string>
   <string name="pref_splay_alpha_title">Transp aux</string>
   <string name="pref_splay_alpha_summary">Transparência aplicada às medidas auxiliares [0: transparente, 100: opaca]</string>
-  <!-- TODO string name="pref_reset_ids_title">ID\'s reset</string -->
-  <!-- TODO string name="pref_reset_ids_summary">Enable reset survey ID\'s</string -->
+  <string name="pref_reset_ids_title">Redefinir IDs</string>
+  <string name="pref_reset_ids_summary">Habilitar redefinição dos IDs da topo</string>
 
   <!-- UNUSED string name="pref_picker_type_title">Tela símbolos</string -->
   <!-- UNUSED string name="pref_picker_type_summary">Forma de apresentação da seleção de símbolos</string -->
@@ -2055,11 +2055,15 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="perm_microphone">\nMicrofone</string>
   <string name="welcome_db_version">Banco de dados ver. %1$d, %2$d</string>
   <string name="welcome_text">
-\nTopoDroidX é um aplicativo Android open source para mapeamento de cavernas com DistoX DistoX2, DistoBLE, BRIC4, BRIC5, SAP5 e SAP6.
+\nObrigado por escolher o TopoDroid.
+\n\nTopoDroid é um aplicativo Android open source para mapeamento de cavernas com instrumentos eletrônicos integrados de topografia.
+\nDispositivos suportados: DistoX, Cavway, BRIC, SAP, DiscoX e JedEye.
 \n\nNenhuma garantia: utilizando o aplicativo, você concorda com o fato de que o autor não é responsável por qualquer perda de dados ou quaisquer outros danos.
-\n\nAjuda: menu "Ajuda"
-\nPágina principal: botão MENU
-\nDocumentos: http://sites.google.com/site/speleoapps
+\n\nNovidades: https://github.com/marcocorvi/topodroid/blob/master/changes/%1$s.md
+\nAjuda: menu "AJUDA"
+\nManual: ícone de livro na caixa de diálogo de Ajuda
+\nDocumentos: https://sites.google.com/site/speleoapps
+\nDownload: https://marcocorvi.altervista.org/caving/speleoapps/speleoapks/TopoDroidApks.html
 \nComentários, relatórios de bug, sugestões de novas funcionalidades: marco.corvi@gmail.com
 \nTradução para o português:
 \n  * A partir de 27/01/2017 por Rodrigo Severo (rsev@pm.me)
@@ -2117,7 +2121,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="equate_no_station">Nenhuma base selecionada</string -->
   <string name="equate_no_stations">Poucas bases</string>
   <string name="equate_no_nearby">Nenhuma base próxima</string>
-    <!-- TODO string name="equate_exists">Stations already equated</string -->
+    <string name="equate_exists">Bases já equiparadas</string>
     <!-- UNUSED string name="equate_same_station">Cannot equate a station with itself</string -->
 
   <!-- UNUSED string name="menu_new">NEW</string -->
@@ -2141,9 +2145,9 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_drop">Excluir topos?</string>
   <string name="title_tdconfig">Insira nome do projeto</string>
   <string name="title_surveys">Topos</string>
-    <!-- TODO string name="title_tdsurveys">Select survey</string -->
-    <!-- TODO string name="title_symbols">Active tools</string -->
-    <!-- TODO string name="title_symbol_choose">Tool selection</string -->
+    <string name="title_tdsurveys">Selecione a topo das bases</string>
+    <string name="title_symbols">Símbolos ativos</string>
+    <string name="title_symbol_choose">Seleção de símbolo</string>
 
   <string name="exported">Arquivo %1$s gravado</string>
   <string name="export_failed">Exportação falhou</string>
@@ -2333,10 +2337,10 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="warning_no_csv_type">Tipo de CSV não definido</string>
   <string name="warning_cavway_info">Falha ao obter informações sobre Cavway</string>
   <string name="no_permissions">O app não pode funcionar sem as permissões necessárias</string>
-    <!-- TODO string name="cavway_sync_failed">Failed to synchronize Cavway time</string -->
-    <!-- TODO string name="cavway_synchronized">Synchronized Cavway time</string -->
-    <!-- TODO string name="cavway_sync_ok">Cavway time synchronized</string -->
-    <!-- TODO string name="cavway_sync_offset">Cavway time offset: %1$d [min]</string -->
+    <string name="cavway_sync_failed">Falha na sincronização do horário da Cavway</string>
+    <string name="cavway_synchronized">Horário da Cavway sincronizado</string>
+    <string name="cavway_sync_ok">Horário da Cavway sincronizado</string>
+    <string name="cavway_sync_offset">Diferença de horário da Cavway: %1$d [min]</string>
   <string name="done_convexhull">Paredes dos planos convexos prontas</string>
   <string name="fail_convexhull">Falha nas paredes dos planos convexos</string>
   <string name="done_powercrust">Paredes do powercrust prontas</string>
@@ -2439,5 +2443,5 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="help_surface_3d">Terreno</string -->
   <string name="help_color_3d">Cores</string>
   <!-- UNUSED string name="help_frame_3d">Estrutura</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Exibição das visadas</string>
 </resources>
