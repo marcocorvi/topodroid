@@ -16,12 +16,14 @@ import com.topodroid.util.TDString;
 import com.topodroid.util.TDLog;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 
 class DrawingStationSplay
 {
   private ArrayList< String > mSplaysOn;  // stations where to show splays
   private ArrayList< String > mSplaysOff; // stations where not to show splays
+  private HashMap< String, Boolean > mRestore; // stations on/off to restore on popInfo
 
   /** cstr - initialize structures
    */
@@ -29,6 +31,7 @@ class DrawingStationSplay
   {
     mSplaysOn  = new ArrayList<>();
     mSplaysOff = new ArrayList<>();
+    mRestore   = new HashMap<>();
   }
 
   // /** clear structures - UNUSED
@@ -38,6 +41,18 @@ class DrawingStationSplay
   //   mSplaysOn.clear();
   //   mSplaysOff.clear();
   // }
+
+  void resetRestore()
+  {
+    for ( String k : mRestore.keySet() ) {
+      if ( mRestore.get( k ) ) {
+        toggleStationSplays( k, true, false );
+      } else {
+        toggleStationSplays( k, false, true );
+      }
+    }
+    mRestore.clear();
+  }
 
   /** @return true if there is at least one splay ON
    */
@@ -122,6 +137,9 @@ class DrawingStationSplay
   void hideStationSplays( String station )
   {
     if ( station == null ) return;
+    if ( ! mRestore.containsKey( station ) ) {
+      mRestore.put( station, ! mSplaysOff.contains( station ) );
+    }
     /* if ( mSplaysOn.contains( station ) ) */ mSplaysOn.remove( station );
     if ( ! mSplaysOff.contains( station ) ) mSplaysOff.add( station );
     // TDLog.v("hideStationSplays " + station + " on " + mSplaysOn.size() + " off " + mSplaysOff.size() );
@@ -133,6 +151,9 @@ class DrawingStationSplay
   void showStationSplays( String station )
   {
     if ( station == null ) return;
+    if ( ! mRestore.containsKey( station ) ) {
+      mRestore.put( station, ! mSplaysOff.contains( station ) );
+    }
     /* if ( mSplaysOff.contains( station ) ) */ mSplaysOff.remove( station );
     if ( ! mSplaysOn.contains( station ) ) mSplaysOn.add( station );
     // TDLog.v("showStationSplays " + station + " on " + mSplaysOn.size() + " off " + mSplaysOff.size() );

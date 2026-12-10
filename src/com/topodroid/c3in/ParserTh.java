@@ -265,7 +265,7 @@ public class ParserTh extends TglParser
       return ERR_NO_DB; 
     }
 
-    // TDLog.v("TH read survey " + surveyname + " color " + color );
+    // TDLog.v("TH read survey " + surveyname + " color " + color + " use decl " + usd + " survey decl " + sd );
     // Toast.makeText( mApp, "Reading " + surveyname, Toast.LENGTH_SHORT ).show();
 
     SurveyInfo info = mC3Data.getSurveyInfo( surveyname );
@@ -296,7 +296,7 @@ public class ParserTh extends TglParser
     } else if ( usd ) {
       declination = sd;
       TDLog.v("survey does not have declination: using " + declination );
-    } else { // COMPUTE DECLINATION from date nd fix
+    } else { // COMPUTE DECLINATION from date and fix
       fix_year  = TDUtil.dateParseYear( info.date ); // yyyy.mm.dd
       fix_month = TDUtil.dateParseMonth1( info.date ); // yyyy.mm.dd
       fix_day   = TDUtil.dateParseDay( info.date ); // yyyy.mm.dd
@@ -463,7 +463,7 @@ public class ParserTh extends TglParser
 
     String surveyname = "--";
     String path = basepath;
-    // TDLog.v( "Th parser: basepath <" + basepath + "> filename <" + filename + "> " );
+    // TDLog.v( "Th parser: basepath <" + basepath + "> filename <" + filename + "> use decl " + usd + " survey decl " + sd );
     Cave3DCS cs = null;
     ThStatus thStatus = new ThStatus( ul, ub, uc );
     int[] survey_pos = new int[50]; // FIXME max 50 levels

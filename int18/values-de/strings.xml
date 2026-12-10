@@ -18,8 +18,8 @@
   <string name="db_not_ready">Vermessungsdatenbank nicht bereit</string>
   <!-- UNUSED string name="string_false">false</string -->
   <!-- UNUSED string name="string_true">true</string -->
-  <!-- UNUSED string name="target_sdk" translatable="false">TopoDroid official app is on http://marcocorvi.altervista.com/TopoDroid.html\nFinish ?</string -->
-  <!-- UNUSED string name="target_sdk_stale" translatable="false">TopoDroid official app is on http://marcocorvi.altervista.com/TopoDroid.html\nThis version cannot access the old folder and must stop.\nSee http://marcocorvi.altervista.org/TopoDroidAndAndroid11.html.</string -->
+  <!-- UNUSED string name="target_sdk" translatable="false">TopoDroid official app is on https://marcocorvi.altervista.com/TopoDroid.html\nFinish ?</string -->
+  <!-- UNUSED string name="target_sdk_stale" translatable="false">TopoDroid official app is on https://marcocorvi.altervista.com/TopoDroid.html\nThis version cannot access the old folder and must stop.\nSee https://marcocorvi.altervista.org/TopoDroidAndAndroid11.html.</string -->
   <!-- UNUSED string name="desc_user_man">User manual</string -->
   <!-- UNUSED string name="desc_points">Points</string -->
   <!-- UNUSED string name="desc_lines">Lines</string -->

@@ -1003,19 +1003,21 @@ class TDPrefKey
   static List<Integer> match( String kay )
   {
     ArrayList< Integer > res = new ArrayList<>();
+    if ( kay == null || kay.isEmpty() ) return res;
     // key = key.replaceAll( "*", "\\*" );
     Pattern p = Pattern.compile( kay.toUpperCase(Locale.US) );
     // int cat = 0;
     for ( TDPrefKey[] keyset : mKeySet ) {
       if ( keyset == null ) continue;
       for ( TDPrefKey k : keyset ) {
-        Matcher m = p.matcher( TDInstance.getResourceString( k.summary ).toUpperCase(Locale.US) );
-        if ( m.find() ) {
-          // TDLog.v("matched category " + cat + " titles " + section.length );
-          res.add( k.cat ); // add matching category
-          break;
-        } else {
-          // TDLog.v("not matched " + str );
+        if ( k.summary > 0 ) {
+          // TDLog.v("try match " + k.key );
+          Matcher m = p.matcher( TDInstance.getResourceString( k.summary ).toUpperCase(Locale.US) );
+          if ( m.find() ) {
+            // TDLog.v("matched category " + cat + " titles " + section.length );
+            res.add( k.cat ); // add matching category
+            break;
+          }
         }
       }
       // ++ cat;

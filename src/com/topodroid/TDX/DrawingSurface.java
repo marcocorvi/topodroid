@@ -1581,15 +1581,19 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   boolean isStationSplaysOff( String st_name ) { return mStationSplay.isStationSplaysOff( st_name ); }
 
-  /** show splays at a station
+  /** show splays at a station - only for xsections
    * @param station    station
    */
   void showStationSplays( String station ) { mStationSplay.showStationSplays( station ); }
 
-  /** hide splays at a station
+  /** hide splays at a station - only for xsections
    * @param station    station
    */
   void hideStationSplays( String station ) { mStationSplay.hideStationSplays( station ); }
+
+  /** restore stations on/off after a xsection
+   */
+  void resetStationSplays() { mStationSplay.resetRestore(); }
   
   /** set the station xsection to the section points
    * @param xsection_plan  plan-view xsectiond or overview xsections

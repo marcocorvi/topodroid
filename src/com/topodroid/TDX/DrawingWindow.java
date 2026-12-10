@@ -1352,12 +1352,20 @@ public class DrawingWindow extends ItemDrawer
    * @param angle  angle between splay and the plane [degrees]
    * @param at_to   true for splays at TO station
    */
-  private void addFixedSectionSplay( DBlock blk, float x1, float y1, float x2, float y2, float angle,
-                                     boolean at_to )
+  private void addFixedSectionSplay( DBlock blk, float x1, float y1, float x2, float y2, float angle, boolean at_to )
   {
     // TDLog.v("add fixed section splay " + at_to );
     DrawingSplayPath dpath = new DrawingSplayPath( blk, mDrawingSurface.scrapIndex() );
     dpath.setCosine( angle ); 
+    setSplayPathPaint( dpath, blk, angle, at_to );
+    // dpath.setPathPaint( at_to? BrushManager.paintSplayXViewed : BrushManager.paintSplayXB );
+    // DrawingUtil.makeDrawingPath( dpath, x1, y1, x2, y2, xoff, yoff );
+    DrawingUtil.makeDrawingSplayPath( dpath, x1, y1, x2, y2 );
+    mDrawingSurface.addFixedSplayPath( dpath, false ); // false SELECTABLE
+  }
+
+  private void setSplayPathPaint( DrawingSplayPath dpath, DBlock blk, float angle, boolean at_to )
+  {
     Paint paint = blk.getPaint();
     if ( paint != null ) {
       dpath.setPathPaint( paint );
@@ -1389,10 +1397,6 @@ public class DrawingWindow extends ItemDrawer
         dpath.setPathPaint( BrushManager.paintSplayXB );      // LIGHT_BLUE
       }
     }
-    // dpath.setPathPaint( at_to? BrushManager.paintSplayXViewed : BrushManager.paintSplayXB );
-    // DrawingUtil.makeDrawingPath( dpath, x1, y1, x2, y2, xoff, yoff );
-    DrawingUtil.makeDrawingSplayPath( dpath, x1, y1, x2, y2 );
-    mDrawingSurface.addFixedSplayPath( dpath, false ); // false SELECTABLE
   }
 
   // --------------------------------------------------------------------------------------
@@ -3151,6 +3155,7 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.v( "Drawing Window " + mType + " pop info" );
     // TODO save plot offset and zoom
     if ( mPid3 >= 0 ) {
+      mDrawingSurface.resetStationSplays(); // restore station on/off
       // TDLog.v( "update xsection pid " + mPid3 + " X " + mOffset.x + " Y " + mOffset.y + " zoom " + mZoom );
       try {
         mApp_mData.updatePlot( mPid3, mSid, mOffset.x, mOffset.y, mZoom );
@@ -3247,6 +3252,7 @@ public class DrawingWindow extends ItemDrawer
    */
   private void updateSplays( int mode )
   {
+    // TDLog.v("update splay - mode " + mode );
     mApp.mSplayMode = mode;
     switch ( mode ) {
       case 0: 
@@ -3560,7 +3566,7 @@ public class DrawingWindow extends ItemDrawer
     } else if ( PlotType.isStationSection( type ) ) { 
       // N.B. mTo can be null
       list = mApp_mData.selectShotsAt( mSid, from, false ); // select only splays
-      // TDLog.v("Station-Xsection select all shots at " + mFrom + " : " + list.size() );
+      // TDLog.v("get section shots - at station " + from + " : " + list.size() );
     }
     return list;
   }
@@ -3583,7 +3589,7 @@ public class DrawingWindow extends ItemDrawer
           mPlot3.intercept = mIntersectionT;
           mApp_mData.updatePlotIntercept( mPlot3.id, TDInstance.sid, mIntersectionT );
         }
-        makeSinglelegSectionReferences( list, mPlot3.intercept );
+        makeSingleLegSectionReferences( list, mPlot3.intercept );
       }
     }
   }
@@ -3619,7 +3625,7 @@ public class DrawingWindow extends ItemDrawer
 
     boolean is_section = PlotType.isAnySection( mType );
     List< DBlock > list = is_section ?  getXSectionShots( mType, mFrom, mTo ) : mApp_mData.selectAllShots( mSid, TDStatus.NORMAL );
-
+    // TDLog.v("do start : section " + is_section + " shots " + list.size() );
     // TDLog.TimeEnd( "before load" );
 
     if ( do_load ) {
@@ -3672,7 +3678,7 @@ public class DrawingWindow extends ItemDrawer
           mPlot3.intercept = tt;
         }
         // FIXME MOVED_BACK_IN DrawingUtil.addGrid( -10, 10, -10, 10, 0.0f, 0.0f, mDrawingSurface );
-        makeSinglelegSectionReferences( list, mPlot3.intercept );
+        makeSingleLegSectionReferences( list, mPlot3.intercept );
       } 
     }
     // TDLog.TimeEnd("do start done");
@@ -3691,12 +3697,12 @@ public class DrawingWindow extends ItemDrawer
    * @param tt     abscissa of the leg intercept
    * @note called by doRestart, doStart, doRecover
    */
-  private void makeSinglelegSectionReferences( List< DBlock > list, float tt )
+  private void makeSingleLegSectionReferences( List< DBlock > list, float tt )
   {
 
     // assert( mLastLinePath == null); // not needed - guaranteed by callers
     mDrawingSurface.newReferences( DrawingSurface.DRAWING_SECTION, (int)mType );
-    // TDLog.v( "single leg section list " + list.size() + " tt " + tt + " azimuth " + mAzimuth + " clino " + mClino );
+    // TDLog.v( "make single leg section ref: list " + list.size() + " tt " + tt + " azimuth " + mAzimuth + " clino " + mClino );
     // 2023-01-31 use survey declination for PLOT_H_SECTION
     float decl = ( mType == PlotType.PLOT_H_SECTION )? mApp_mData.getSurveyDeclination( mSid ) : 0;
     mDrawingSurface.addScaleRef( DrawingSurface.DRAWING_SECTION, (int)mType, decl );
@@ -3746,8 +3752,12 @@ public class DrawingWindow extends ItemDrawer
           // }
         }
       }
+      // int splay_cnt = 0; // debug
       for ( DBlock b : list ) {
-        if ( b.isSplay() ) continue;
+        if ( b.isSplay() ) {
+		  // ++ splay_cnt;
+		  continue;
+		}
         if ( mFrom.equals( b.mFrom ) && mTo.equals( b.mTo ) ) { // FROM --> TO
           dist = b.mLength;
           blk = b;
@@ -3758,6 +3768,7 @@ public class DrawingWindow extends ItemDrawer
           break;
         }
       }
+      // TDLog.v("make single leg section ref - splays " + splay_cnt );
       if ( blk != null ) { // test blk.isCommenetd() ?
         float dfrom = dist;
         float dto   = 0;
@@ -3807,6 +3818,7 @@ public class DrawingWindow extends ItemDrawer
     float x0 = 0;
     float y0 = 0;
     float z0 = 0;
+    // int splay_cnt = 0; // debug
     for ( DBlock b : list ) { // repeat for splays
       ++cnt;
       if ( ! b.isSplay() ) {
@@ -3857,7 +3869,9 @@ public class DrawingWindow extends ItemDrawer
       } else { // if ( splay_station == 2
         addFixedSectionSplay( b, xto, yto, xto+x, yto+y, a, true ); // true at_TO_station
       }
+      // ++ splay_cnt;
     }
+    // TDLog.v("make single leg section ref: splays added " + splay_cnt );
     // mSectionSkip = cnt;
     // mDrawingSurface.setScaleBar( mCenter.x, mCenter.y ); // (90,160) center of the drawing
 
@@ -7645,7 +7659,7 @@ public class DrawingWindow extends ItemDrawer
         }
       } else if ( TDLevel.overExpert ) {
         mApp.mShowSectionSplays = ! mApp.mShowSectionSplays;
-        // TDLog.v( "toggle section splays " + mShowSectionSplays );
+        // TDLog.v( "toggle section splays " + mApp.mShowSectionSplays );
         mDrawingSurface.setSplayAlpha( mApp.mShowSectionSplays );
         updateSplays( mApp.mSplayMode );
       }
@@ -8089,7 +8103,7 @@ public class DrawingWindow extends ItemDrawer
         } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // DISPLAY MODE 
           // TDLog.v("Button DISPLAY MODE");
           new DrawingModeDialog( mActivity, this, mDrawingSurface ).show();
-        } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // TOGGLE PLAN/EXTENDED
+        } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // TOGGLE PLAN/EXTENDED - SPLAY DISPLAY
           // TDLog.v("Button PLAV/EXTENDED");
           if ( PlotType.isSketch2D( mType ) ) { 
             // TDLog.v( "saving TOGGLE ...");
@@ -9611,7 +9625,7 @@ public class DrawingWindow extends ItemDrawer
               makeMultilegSectionReferences( list, mPlot3.center );
             } else {
               // float tt = mApp_mData.selectPlotIntercept( mSid, mPlot3.id );
-              makeSinglelegSectionReferences( list, mPlot3.intercept );
+              makeSingleLegSectionReferences( list, mPlot3.intercept );
             }
           }
         } else {
