@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name wall-pit
+name-bg стена_на_пропаст
 name-cs stěna_propasti
 name-de Schachtwand
 name-es pozo_pared

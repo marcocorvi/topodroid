@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name wall_pebbles
+name-bg стена_с_камъчета
 name-cs štěrková_stěna
 name-de Kieswand
 name-es pared_cantos_rodados

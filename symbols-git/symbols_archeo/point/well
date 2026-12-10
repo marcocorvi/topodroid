@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name well
+name-bg кладенец
 name-de Brunnen
 name-es pozo_de_agua
 name-fr puits_en_eau

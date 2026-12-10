@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name shaft
+name-bg шахта
 name-de Schacht
 name-es pasaje_vertical
 name-fr passage_vertical

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name fault_right
+name-bg дясноотседен_разлом
 name-de Rechtsverwerfung
 name-es falla_derecha
 name-fr faille_dextre

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name foliation_vertical
+name-bg вертикална_фолиация
 name-de Vertikale_Blätterung
 name-es foliación_vertical
 name-fr schistosité_verticale

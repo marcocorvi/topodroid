@@ -1,6 +1,7 @@
 encoding utf-8
 symbol audio
 name audio
+name-bg звукозапис
 name-cs zvuková-nahrávka
 name-de Audio
 name-es áudio

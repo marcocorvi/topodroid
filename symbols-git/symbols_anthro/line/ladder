@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name ladder
+name-bg стълба
 name-de Leiter
 name-hu létra
 name-pt escada_de_mão

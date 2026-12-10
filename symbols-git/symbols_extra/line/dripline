@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name dripline
+name-bg линия_на_прокапване
 name-cs čára_skapu
 name-de Tropfenlinie
 name-hu esővonal

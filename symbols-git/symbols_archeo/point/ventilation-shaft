@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name ventilation-shaft
+name-bg вентилационна_шахта
 name-de Luftschacht
 name-es chimenea_ventilación
 name-fr puits_de_ventilation

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name block
+name-bg скален_блок
 name-de Block
 name-es bloque
 name-fr bloc

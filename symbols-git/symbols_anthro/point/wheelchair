@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name wheelchair
+name-bg достъпно_за_инвалидни_колички
 name-de Rollstuhl
 name-hu kerekesszék
 name-pt cadeira_de_rodas

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name nameplate
+name-bg табелка
 name-de Namenstafel
 name-hu névtábla
 name-pt placa_identificação

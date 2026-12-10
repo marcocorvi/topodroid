@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name cleavage_horizontal
+name-bg хоризонтален_кливаж
 name-de Horizontale_Schieferung
 name-es clivaje_horizontal
 name-fr fissuration_horizontale

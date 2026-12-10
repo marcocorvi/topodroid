@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name bar-hole
+name-bg отвор_за_греда
 name-de Balkenloch
 name-es agujero
 name-fr trou_de_boulin

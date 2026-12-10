@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name slope_steep
+name-bg стръмен_наклон
 name-cs prudký_svah
 name-de Steile_Steigung
 name-es pendiente_inclinada

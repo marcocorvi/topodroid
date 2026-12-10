@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name drain
+name-bg дренажен_канал
 name-cs odtok
 name-de Wasserablauf
 name-es drenaje

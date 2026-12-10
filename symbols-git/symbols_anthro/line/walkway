@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name walkway
+name-bg пешеходна_пътека
 name-de Fußweg
 name-hu járda
 name-pt passarela

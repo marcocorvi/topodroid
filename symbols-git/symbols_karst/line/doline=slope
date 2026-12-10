@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name doline_slope
+name-bg полегат_склон_на_валог
 name-cs svah_závrtu
 name-de Dolinenabhang
 name-es rampa_de_dolina

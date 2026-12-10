@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name cut-marks
+name-bg следи_от_сечене
 name-de Schnittspuren
 name-es marcas_excavación
 name-fr trace_de_creusement

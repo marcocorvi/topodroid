@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name station-name
+name-bg име_на_репер
 name-cs název_měřického_bodu
 name-de Messpunkt-Name
 name-ru имя_пикета

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name slope_shallow
+name-bg слаб_наклон
 name-cs mírný_svah
 name-de Leichte_Steigung
 name-es pendiente_suave

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name fish_fossil
+name-bg фосилна_риба
 name-cs ryba_fosilie
 name-de Fossiler_Fisch
 name-es pez

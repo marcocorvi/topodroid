@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name handhold
+name-bg опора_за_ръка
 name-de Handgriff
 name-es apoyo_mano
 name-fr appui_de_main

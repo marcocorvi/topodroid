@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name water-work
+name-bg водно_съоръжение
 name-de Wasserwerk
 name-es trabajo_hidráulico
 name-fr travaux_hydrauliques

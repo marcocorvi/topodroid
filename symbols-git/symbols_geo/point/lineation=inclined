@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name lineation_inclined
+name-bg наклонена_линеация
 name-de Schräge_Bänderung
 name-es lineación_inclinada
 name-fr linéation_inclinée

@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name inscription
+name-bg надпис
 name-de Inschrift
 name-es inscripción
 name-fr inscription

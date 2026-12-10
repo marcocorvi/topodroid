@@ -1,6 +1,7 @@
 encoding utf-8
 symbol line
 name railway
+name-bg железопътна_линия
 name-cs kolejnice
 name-de Eisenbahn
 name-es rail_vagoneta

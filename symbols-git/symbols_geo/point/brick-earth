@@ -1,6 +1,7 @@
 encoding utf-8
 symbol point
 name brick-earth
+name-bg глина_за_тухли
 name-de Erdziegel
 name-es barro_cuarteado
 name-fr argile_craquelée
