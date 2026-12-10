@@ -779,6 +779,7 @@ public class TDPref implements AdapterView.OnItemSelectedListener
   static TDPref[] makeSurveyPrefs( Context ctx, TDPrefHelper hlp )       { return makePrefs( TDPrefKey.mSurvey, ctx, hlp ); }
   static TDPref[] makePlotPrefs( Context ctx, TDPrefHelper hlp )         { return makePrefs( TDPrefKey.mPlot, ctx, hlp ); }
   static TDPref[] makeCalibPrefs( Context ctx, TDPrefHelper hlp )        { return makePrefs( TDPrefKey.mCalib, ctx, hlp ); }
+  static TDPref[] makeAutocalPrefs( Context ctx, TDPrefHelper hlp )      { return makePrefs( TDPrefKey.mAutocal, ctx, hlp ); }
   static TDPref[] makeDevicePrefs( Context ctx, TDPrefHelper hlp )       { return makePrefs( TDPrefKey.mDevice, ctx, hlp ); }
   static TDPref[] makeExportPrefs( Context ctx, TDPrefHelper hlp )       { return makePrefs( TDPrefKey.mExport, ctx, hlp ); }
   static TDPref[] makeExportEnablePrefs( Context ctx, TDPrefHelper hlp ) { return makePrefs( TDPrefKey.mExportEnable, ctx, hlp ); }

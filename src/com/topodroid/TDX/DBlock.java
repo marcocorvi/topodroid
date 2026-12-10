@@ -422,7 +422,12 @@ public class DBlock
 
   /** @return the device address of this block
    */
-  String getAddress() { return mAddress; } // used by the data exported
+  public String getAddress() { return mAddress; } // used by the data exported
+
+  /** @return true if this data has the given MAC address
+   * @param mac   MAC address
+   */
+  public boolean hasAddress( String mac ) { return mac != null && mac.equals( mAddress ); }
 
   // ---------------------------------------------------------------
   // EXTEND and STRETCH

@@ -29,7 +29,7 @@ public class TDVersion
 
   // symbol version of installed symbols is stored in the database
   // symbol version of the current  symbols is in the app
-  public static final String SYMBOL_VERSION = "49";
+  public static final String SYMBOL_VERSION = "50";
 
   // version of TopoDroid where TDR format was changed last  
   public static final int VERSION_TDR = 604098;
@@ -38,8 +38,8 @@ public class TDVersion
   public static final String FIRMWARE_VERSION = "28";
   
   // database version
-  public static final String DB_VERSION = "60";
-  public static final int DATABASE_VERSION = 60;
+  public static final String DB_VERSION = "61";
+  public static final int DATABASE_VERSION = 61;
   public static final int DATABASE_VERSION_MIN = 21; // was 14
 
   public static final int DEVICE_DATABASE_VERSION = 32; // FIXME ROLL_DIFFERENCE BT_ALIAS

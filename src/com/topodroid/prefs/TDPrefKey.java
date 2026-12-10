@@ -255,7 +255,16 @@ class TDPrefKey
     // FIXME DROP_PAIRING
     new TDPrefKey( E,       UI,  "DISTOX_CONNECT_FEEDBACK", R.string.pref_connect_feedback_title, R.string.pref_connect_feedback_summary,TDString.ZERO, R.array.feedbackMode, R.array.feedbackModeValue ),
     new TDPrefKey( A, BOOL, BT,  "DISTOX_AUTO_PAIR",        R.string.pref_auto_pair_title,        R.string.pref_auto_pair_summary,       FALSE ), // FIXME DROP_PAIRING
-    new TDPrefKey( B,       NON, "DISTOX_CALIB_PREF",       R.string.pref_cat_calib )
+    new TDPrefKey( B,       NON, "DISTOX_CALIB_PREF",       R.string.pref_cat_calib ),
+    new TDPrefKey( B,       NON, "DISTOX_AUTOCAL_PREF",     R.string.pref_cat_autocal )
+  };
+
+  static TDPrefKey[] mAutocal = {
+    new TDPrefKey( B, BOOL, BT,  "DISTOX_AUTO_CALIB",       R.string.pref_auto_calib_title,      R.string.pref_auto_calib_summary,     FALSE ),
+    new TDPrefKey( B, FLT,  BT,  "DISTOX_AUTO_BADFACTOR",   R.string.pref_auto_badfactor_title,  R.string.pref_auto_badfactor_summary, "3.0" ),
+    new TDPrefKey( B, LONG, BT,  "DISTOX_AUTO_MINDATA",     R.string.pref_auto_mindata_title,    R.string.pref_auto_mindata_summary,   "64" ),
+    new TDPrefKey( B, LONG, BT,  "DISTOX_AUTO_MINTIME",     R.string.pref_auto_mintime_title,    R.string.pref_auto_mintime_summary,   "300" ),
+    new TDPrefKey( B, LONG, BT,  "DISTOX_AUTO_MAXBAD",      R.string.pref_auto_maxbad_title,     R.string.pref_auto_maxbad_summary,    "32"  )
   };
 
   /** enabled data export formats
@@ -926,45 +935,46 @@ class TDPrefKey
     mMain,   // 0
     mSurvey,
     mPlot,
-    mCalib,
+    mCalib,  // 3
+    mAutocal,
     mDevice, 
-    mSketch, // 5
+    mSketch, // 6
     mData,
     mUnits,
     mAccuracy,
     mLocation, 
-    mScreen,  // 10
+    mScreen,  // 11
     mLine,
-    mPoint,   // 12
+    mPoint,   // 13
     mDraw,
     mErase,    // EMPTY
-    mEdit,     // 15
+    mEdit,     // 16
     mCave3D,
     mDem3D,
     mWalls3D,
-    mGeek,     // 19
-    mGeekShot, // 20
+    mGeek,     // 20
+    mGeekShot, // 21
     mGeekSplay,
     mGeekPlot,
     mGeekLine,
     mGeekDevice,
-    mGeekImport,  // 25
+    mGeekImport,  // 26
     mGeekSketch,
     mExport,
     mExportImport,
     mExportEnable,
-    mExportSvx, // 30
-    mExportTh,  // 31
+    mExportSvx, // 31
+    mExportTh,  // 32
     mExportDat,
     mExportCsx,
     mExportTro,
     mExportSvg,
-    mExportShp, // 36
+    mExportShp, // 37
     mExportDxf,
     mExportGpx,
     mExportKml,
     mExportCsv,
-    mExportSrv, // 41
+    mExportSrv, // 42
     mExportPly,
     null
   };
@@ -1115,11 +1125,11 @@ class TDPrefKey
     return false
         // || ( j == 19 && k == 7 ) // DISTOX_GEMINI is not exported
         || ( j ==  3 && k > 5 )  // mCalib : not repeated but not to export
-        || ( j == 11 && k < 7 )  // mLine
-        || ( j == 12 && k < 3 )  // mPoint
-        || ( j == 14 )           // mErase
-        || ( j == 15 )           // mEdit
-        || ( j == 29 && k < 2 )  // mExportSvx
-        || ( j == 32 && k < 1 ); // mExportCsx
+        || ( j == 12 && k < 7 )  // mLine
+        || ( j == 13 && k < 3 )  // mPoint
+        || ( j == 15 )           // mErase
+        || ( j == 16 )           // mEdit
+        || ( j == 31 && k < 2 )  // mExportSvx
+        || ( j == 34 && k < 1 ); // mExportCsx
   }
 }

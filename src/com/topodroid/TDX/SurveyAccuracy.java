@@ -114,6 +114,34 @@ class SurveyAccuracy
     } 
   }
 
+  private static long mCheckCalibTime = 0L;
+
+  /** check a list of shots of a device
+   * @param mac   device MAC
+   * @param blks  list of shots
+   * @return true if the list passes the device-calibration test
+   */
+  public boolean checkDeviceCalibration( String mac, List< DBlock > blks )
+  {
+    if ( ! TDSetting.mAutoCalib ) return true;
+    if ( blks == null || blks.size() < TDSetting.mAutoMinData ) return true;
+    if ( mac == null ) return true;
+    Accuracy accu = mAccuracies.get( mac );
+    if ( accu == null || accu.getMagCount() < TDSetting.mAutoMinData ) return true;
+    long time = TDUtil.getSeconds();
+    if ( time > mCheckCalibTime ) {
+      mCheckCalibTime = time + TDSetting.mAutoMinTime;
+      int bad = 0;
+      for ( DBlock blk : blks ) {
+        String device = blk.getAddress();
+        if ( device == null || ! device.equals( mac ) ) continue;
+        if ( accu.isBlockAMDBad( blk, TDSetting.mAutoBadFactor ) ) ++bad;
+      }
+      accu.setOkCalibration( bad < TDSetting.mAutoMaxBad );
+    }
+    return accu.okCalibration();
+  }
+
   // /** set the means with the shot data in a survey statistics
   //  * @param stat   survey statistics
   //  * @param n      number of data in stat vectors

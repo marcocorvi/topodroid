@@ -314,6 +314,8 @@ public class ShotWindow extends MyActivity
 
   private BitmapDrawable mBMbluetooth;
   private BitmapDrawable mBMbluetooth_no;
+  private BitmapDrawable mBMbluetoothCal;
+  private BitmapDrawable mBMbluetoothCal_no;
   private BitmapDrawable mBMdownload;
   private BitmapDrawable mBMdownload_on;
   private BitmapDrawable mBMdownload_wait;
@@ -1550,6 +1552,8 @@ public class ShotWindow extends MyActivity
       mBMdownload_wait = MyButton.getButtonBackground( this, res, R.drawable.iz_download_wait );
       mBMdownload_no   = MyButton.getButtonBackground( this, res, R.drawable.iz_download_no );
       mBMbluetooth_no  = MyButton.getButtonBackground( this, res, R.drawable.iz_bt_no );
+      mBMbluetoothCal = MyButton.getButtonBackground( this, res, R.drawable.iz_btcal );
+      mBMbluetoothCal_no  = MyButton.getButtonBackground( this, res, R.drawable.iz_btcal_no );
     }
     mBTstatus = ConnectionState.CONN_DISCONNECTED;
 
@@ -3239,7 +3243,11 @@ public class ShotWindow extends MyActivity
     TDLog.v("enable Bluetooth Button");
     // if ( TDInstance.hasBleDevice() ) enable = true; // MM replaced with
     enable = enable && ! mApp.isDeviceOperationBusy( );
-    TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetooth : mBMbluetooth_no) );
+    if ( mSurveyAccuracy.checkDeviceCalibration( TDInstance.getDeviceAddress(), mMyBlocks ) ) {
+      TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetooth : mBMbluetooth_no) );
+    } else {
+      TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetoothCal : mBMbluetoothCal_no) );
+    }
     mButton1[BTN_BLUETOOTH].setEnabled( enable );
   }
 

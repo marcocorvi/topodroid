@@ -141,6 +141,10 @@ public class TDInstance
     return deviceA;
   }
 
+  /** @return the MAC address of the primary device
+   */
+  public static String getDeviceAddress() { return (deviceA == null)? null : deviceA.getAddress(); }
+
   /** @return secondary bluetooth device
    */
   public static Device getDeviceB() 

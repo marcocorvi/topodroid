@@ -303,7 +303,7 @@ public class TDSetting
   // public static boolean mExportModelShare     = false;  // whether to share exported model file
 
   // ------------ THERION
-  public static final float THERION_SCALE = 196.8503937f; // 200 * 39.3700787402 / 40;
+  public static final float THERION_SCALE = 196.8504f; // 50 * 39.37008; empirical
   public static int     mTherionScale = 100;
   public static boolean mTherionMaps   = false;
   public static boolean mTherionUncommentedMaps = false;
@@ -454,6 +454,12 @@ public class TDSetting
   public static float mAutoCalEta   = 0.04f;
   public static float mAutoCalGamma = 0.04f;
   public static float mAutoCalDelta = 0.04f;
+
+  public static boolean mAutoCalib = false;
+  public static float mAutoBadFactor = 3.0f;
+  public static int mAutoMinData   = 64;
+  public static int mAutoMinTime   = 300;
+  public static int mAutoMaxBad    = 32;
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
   // DEVICE
@@ -1242,6 +1248,14 @@ public class TDSetting
     ++k; mAutoCalDelta  = tryFloat( prefs,      key[k].key,     key[k].dflt ); // DISTOX_AUTO_CAL_DELTA
     // TDLog.v("SETTING load calib done");
 
+    key = TDPrefKey.mAutocal;
+    k = 0;
+         mAutoCalib     = prefs.getBoolean( key[k].key,bool(key[k].dflt) ); // DISTOX_AUTO_CALIB
+    ++k; mAutoBadFactor = tryFloat( prefs,      key[k].key,     key[k].dflt ); // DISTOX_AUTO_BADFACTOR
+    ++k; mAutoMinData   = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MINDATA
+    ++k; mAutoMinTime   = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MINTIME
+    ++k; mAutoMaxBad    = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MAXBAD
+
     key = TDPrefKey.mDevice;
     k = 0; 
          // skip 0
@@ -1682,6 +1696,7 @@ public class TDSetting
       case TDPrefCat.PREF_CATEGORY_SURVEY: return updatePrefSurvey( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_PLOT:   return updatePrefPlot( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_CALIB:  return updatePrefCalib( hlp, k, v );
+      case TDPrefCat.PREF_CATEGORY_AUTOCAL:return updatePrefAutocal( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_DEVICE: return updatePrefDevice( hlp, k, v );
       // case TDPrefCat.PREF_CATEGORY_SKETCH: return updatePrefSketch( hlp, k, v ); // SKETCH_3D --> moved to GEEK SKETCH
       case TDPrefCat.PREF_CATEGORY_EXPORT: return updatePrefExport( hlp, k, v );
@@ -1906,6 +1921,38 @@ public class TDSetting
     return ret;
   }
 
+  private static String updatePrefAutocal( TDPrefHelper hlp, String k, String v )
+  { 
+    int j = -1;
+    float f; 
+    int i;
+    String ret = null;
+    TDPrefKey[] key = TDPrefKey.mAutocal;
+    if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_CALIB
+      mAutoCalib = tryBooleanValue( hlp, k, v, bool(key[j].dflt) );
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_BADFACTOR
+      f = tryFloatValue( hlp, k, v, key[j].dflt );
+      if ( f > 1 ) { mAutoBadFactor = f; }
+      else { ret = String.format( Locale.US, "%.1f", mAutoBadFactor ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MINDATA
+      i = tryIntValue( hlp, k, v, key[j].dflt ); 
+      if ( i > 32 ) { mAutoMinData = i; }
+      else { ret = Integer.toString( mAutoMinData ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MINTIME
+      i = tryIntValue( hlp, k, v, key[j].dflt );
+      if ( i > 60 ) { mAutoMinTime = i; }
+      else { ret = Integer.toString( mAutoMinTime ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MAXBAD
+      i = tryIntValue( hlp, k, v, key[j].dflt );
+      if ( i > 16 ) { mAutoMaxBad = i; }
+      else { ret = Integer.toString( mAutoMaxBad ); }
+    } else {
+      TDLog.e("missing AUTOCAL key: " + k );
+    }
+    if ( ret != null ) TDPrefHelper.update( k, ret );
+    return ret;
+  }
+        
   private static String updatePrefCalib( TDPrefHelper hlp, String k, String v )
   { 
     int j = -1;

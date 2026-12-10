@@ -1610,6 +1610,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_cat_exportcsv" translatable="false">CSV</string>
 
   <string name="pref_cat_calib">CALIBRATIONS</string>
+  <string name="pref_cat_autocal">AUTOCALIB.</string>
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">DEVICES</string>
   <string name="pref_cat_cave3d" copyable="all">3D VIEWER</string>
@@ -1793,6 +1794,18 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_auto_reconnect_summary">Reconnect when connection is lost</string -->
   <string name="pref_second_distox_title">Two-device survey</string>
   <string name="pref_second_distox_summary">Surveying with two devices</string>
+
+  <string name="pref_auto_calib_title" translatable="false">Auto-calibration</string>
+  <string name="pref_auto_calib_summary" translatable="false">Enable autocalibration</string>
+  <string name="pref_auto_badfactor_title" translatable="false">Autocalibration check factor</string>
+  <string name="pref_auto_badfactor_summary" translatable="false">Threshold factor of autocalib. check</string>
+  <string name="pref_auto_mindata_title" translatable="false">Autocalibration minimum data</string>
+  <string name="pref_auto_mindata_summary" translatable="false">Minimum data for autocalib.</string>
+  <string name="pref_auto_mintime_title" translatable="false">Autocalibration check interval</string>
+  <string name="pref_auto_mintime_summary" translatable="false">Interval between autocalib. check</string>
+  <string name="pref_auto_maxbad_title" translatable="false">Autocalibration check limit</string>
+  <string name="pref_auto_maxbad_summary" translatable="false">Limit to pass autocalib. check</string>
+
   <string name="pref_auto_pair_title">Auto pairing</string>
   <string name="pref_auto_pair_summary">Pair with device after scan</string>
   <string name="pref_head_tail_title">Number of new data</string>
@@ -1962,7 +1975,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_beep_length_title">Timer-beep length</string>
   <string name="pref_beep_length_summary">Duration of beep [msec]</string>
   <string name="pref_extend_frac_title">Fractional extend</string>
-  <string name="pref_extend_frac_summary">"extend" can have a decimal part</string>
+  <string name="pref_extend_frac_summary">Shot \"extend\" with decimal part</string>
   <string name="pref_recent_shot_title">Recent shots</string>
   <string name="pref_recent_shot_summary">Highlight recent shots</string>
   <string name="pref_drawing_unit_title">Point tools scale</string>

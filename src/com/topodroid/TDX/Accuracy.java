@@ -37,12 +37,22 @@ class Accuracy
   private float mCountDip         = 0;
 
   private String mDevice; // address of the device 
+  private boolean mOkCalib; // whether the device needs calibration
 
   Accuracy( String device ) 
   { 
     mDevice = device;
     reset();
   }
+
+  /** set the flag of whether the device calibration is OK 
+   * @param ok_calib  whether the device calibration is OK
+   */
+  void setOkCalibration( boolean ok_calib ) { mOkCalib = ok_calib; }
+
+  /** @return true if the device calibration is ok
+   */
+  boolean okCalibration() { return mOkCalib; }
 
   // /** @return the number of AMD data accumulated
   //  */
@@ -57,27 +67,18 @@ class Accuracy
   /** @return true if a shot is above A/M/D threshold
    * @param blk    shot data (guaranteed not null)
    */
-  boolean isBlockAMDBad( DBlock blk )
+  boolean isBlockAMDBad( DBlock blk ) { return isBlockAMDBad( blk, 1 ); }
+
+  /** @return true if a shot is above A/M/D thresholds multiplied by a factor
+   * @param blk    shot data (guaranteed not null)
+   * @param factor thresholds multiplicative factor 
+   */
+  boolean isBlockAMDBad( DBlock blk, float factor )
   {
-    if ( blk.mAcceleration < THRS || blk.mMagnetic < THRS ) {
-      // TDLog.e("Accu block below threshold " + blk.mAcceleration + " " + blk.mMagnetic );
-      return false; // block without G,M,Dip
-    }
-    // return deltaMag( blk.mMagnetic )     > TDSetting.mMagneticThr
-    //     || deltaAcc( blk.mAcceleration ) > TDSetting.mAccelerationThr
-    //     || deltaDip( blk.mDip )          > TDSetting.mDipThr;
-    if ( deltaMag( blk.mMagnetic )     > TDSetting.mMagneticThr ) {
-      // TDLog.v( "Accu block " + blk.mId + " BAD mag");
-      return true;
-    }
-    if ( deltaAcc( blk.mAcceleration ) > TDSetting.mAccelerationThr ) {
-      // TDLog.v( "Accu block " + blk.mId + " BAD acc");
-      return true;
-    }
-    if ( deltaDip( blk.mDip )          > TDSetting.mDipThr ) {
-      // TDLog.v( "Accu block " + blk.mId + " BAD dip");
-      return true;
-    }
+    if ( blk.mAcceleration < THRS || blk.mMagnetic < THRS ) return false; // block without G,M,Dip
+    if ( deltaMag( blk.mMagnetic )     > factor*TDSetting.mMagneticThr ) return true;
+    if ( deltaAcc( blk.mAcceleration ) > factor*TDSetting.mAccelerationThr ) return true;
+    if ( deltaDip( blk.mDip )          > factor*TDSetting.mDipThr ) return true;
     return false;
   }
   
@@ -283,6 +284,7 @@ class Accuracy
     mCountAcc = 0;
     mCountMag = 0;
     mCountDip = 0;
+    mOkCalib = true;
   }
 
 
@@ -334,5 +336,9 @@ class Accuracy
 
   // DEBUG
   public String toString() { return "Accu: " + mCountAcc + " " + mCountMag + " " + mCountDip; }
+
+  /** @return the number of shots added in M accuracy
+   */
+  public int getMagCount() { return (int)Math.ceil( mCountMag ); }
 
 }
