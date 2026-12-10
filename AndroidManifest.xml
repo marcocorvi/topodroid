@@ -42,11 +42,7 @@
          API-36 = Android 16    Baklava
 	     API-37 = Android 17    Cinnamon Bun
     -->
-    <uses-sdk
-       android:minSdkVersion="21"
-       android:targetSdkVersion="37"
-       tools:ignore="GradleOverrides,OldTargetApi"
-    />
+    <!-- removed deprecated uses-sdk for AGP 9.0+ -->
     <!-- android:maxSdkVersion="29" min 21 -->
 
     <queries>
