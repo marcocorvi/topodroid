@@ -99,12 +99,18 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 
 import android.view.View;
 import android.view.KeyEvent;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
+
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.PointF;
@@ -146,6 +152,10 @@ public class MainWindow extends Activity
   // private ArrayAdapter<String> mArrayAdapter;
   private ListItemAdapter mArrayAdapter;
 
+  private LinearLayout mSearchLayout; // survey search bar
+  private EditText mSearchText;
+  private final SurveyFilter mSurveyFilter = new SurveyFilter();
+
   private Button[] mButton1;
   /** device buttons */
   private BitmapDrawable  mButtonDistoX0;
@@ -177,6 +187,7 @@ public class MainWindow extends Activity
   private static final int[] menus = {
                           R.string.menu_exit,
                           R.string.menu_cwd,
+                          R.string.menu_search,
                           R.string.menu_palette,
                           // R.string.menu_logs, // NO_LOGS
 			  // R.string.menu_backups, // CLEAR_BACKUPS
@@ -200,6 +211,7 @@ public class MainWindow extends Activity
   private static final int[] help_menus = {
                           R.string.help_close_app,
                           R.string.help_cwd,
+                          R.string.help_search_surveys,
                           R.string.help_symbol,
                           // R.string.help_log, // NO_LOGS
 			  // R.string.help_backups, // CLEAR_BACKUPS
@@ -249,6 +261,7 @@ public class MainWindow extends Activity
   private void updateList( List< String > list )
   {
     mArrayAdapter.clear();
+    if ( ! mSurveyFilter.isEmpty() ) list = mSurveyFilter.apply( list );
     if ( list.size() > 0 ) {
       for ( String item : list ) {
         mArrayAdapter.add( item );
@@ -656,16 +669,17 @@ public class MainWindow extends Activity
 
     menu_adapter.add( res.getString( menus[0] ) ); // CLOSE
     menu_adapter.add( res.getString( menus[1] ) ); // CWD
-    if ( mWithPalette ) menu_adapter.add( res.getString( menus[2] ) ); // PALETTE
+    menu_adapter.add( res.getString( menus[2] ) ); // SEARCH
+    if ( mWithPalette ) menu_adapter.add( res.getString( menus[3] ) ); // PALETTE
     // if ( mWithLogs )    menu_adapter.add( res.getString( menus[2] ) ); // NO_LOGS
     // if ( mWithBackupsClear ) menu_adapter.add( res.getString( menus[3] ) ); // CLEAR_BACKUPS
     // if ( TDLevel.overExpert && mApp_mCosurvey ) menu_adapter.add( res.getString( menus[2] ) ); // IF_COSURVEY
     // if ( TDLevel.overExpert )   menu_adapter.add( res.getString( menus[3] ) ); // UPDATES
 
-    if ( TDLevel.overExpert && TDSetting.mBulkExport ) menu_adapter.add( res.getString( menus[3] ) ); // EXPORT
-    menu_adapter.add( res.getString( menus[4] ) ); // ABOUT
-    menu_adapter.add( res.getString( menus[5] ) ); // SETTINGS
-    menu_adapter.add( res.getString( menus[6] ) ); // HELP
+    if ( TDLevel.overExpert && TDSetting.mBulkExport ) menu_adapter.add( res.getString( menus[4] ) ); // EXPORT
+    menu_adapter.add( res.getString( menus[5] ) ); // ABOUT
+    menu_adapter.add( res.getString( menus[6] ) ); // SETTINGS
+    menu_adapter.add( res.getString( menus[7] ) ); // HELP
 
     mMenu.setAdapter( menu_adapter );
     mMenu.invalidate();
@@ -677,6 +691,34 @@ public class MainWindow extends Activity
   {
     mMenu.setVisibility( View.GONE );
     onMenu = false;
+  }
+
+  /** show the survey search bar, with the keyboard
+   */
+  private void openSearch()
+  {
+    mSearchLayout.setVisibility( View.VISIBLE );
+    mSearchText.requestFocus();
+    InputMethodManager imm = (InputMethodManager) getSystemService( Context.INPUT_METHOD_SERVICE );
+    if ( imm != null ) imm.showSoftInput( mSearchText, InputMethodManager.SHOW_IMPLICIT );
+  }
+
+  /** clear the survey search and hide the search bar
+   */
+  private void closeSearch()
+  {
+    hideKeyboard();
+    mSearchText.setText( "" ); // this updates the survey list
+    mSearchLayout.setVisibility( View.GONE );
+  }
+
+  /** hide the keyboard of the survey search
+   */
+  private void hideKeyboard()
+  {
+    InputMethodManager imm = (InputMethodManager) getSystemService( Context.INPUT_METHOD_SERVICE );
+    if ( imm != null ) imm.hideSoftInputFromWindow( mSearchText.getWindowToken(), 0 );
+    mSearchText.clearFocus();
   }
 
   /** handle a tap on a menu item
@@ -697,6 +739,8 @@ public class MainWindow extends Activity
       } else if ( p++ == pos ) { // DISTOX_CWD
         intent = new Intent( TDInstance.context, com.topodroid.TDX.CWDActivity.class ); // this
         startActivityForResult( intent, TDRequest.REQUEST_CWD );
+      } else if ( p++ == pos ) { // SEARCH
+        openSearch();
       } else if ( mWithPalette && p++ == pos ) { // PALETTE EXTRA SYMBOLS
         // (new SymbolEnableDialog( mActivity )).show();
         (new SymbolReloadDialog( mActivity, mApp, mWithPalettes )).show();
@@ -770,6 +814,33 @@ public class MainWindow extends Activity
     list.setLongClickable( true );
     list.setOnItemLongClickListener( this );
     list.setDividerHeight( 2 );
+
+    mSearchLayout = (LinearLayout) findViewById( R.id.search_layout );
+    mSearchText   = (EditText) findViewById( R.id.search_text );
+    mSearchText.addTextChangedListener( new TextWatcher() {
+      @Override public void beforeTextChanged( CharSequence cs, int start, int count, int after ) { }
+      @Override public void onTextChanged( CharSequence cs, int start, int before, int count ) { }
+      @Override public void afterTextChanged( Editable e ) {
+        mSurveyFilter.setText( e.toString() );
+        updateDisplay();
+        if ( ! mSurveyFilter.isEmpty() ) ((ListView) findViewById( R.id.td_list )).setSelection( 0 ); // best matches first
+      }
+    } );
+    mSearchText.setOnEditorActionListener( new TextView.OnEditorActionListener() {
+      @Override public boolean onEditorAction( TextView v, int action, KeyEvent event ) {
+        hideKeyboard();
+        return true;
+      }
+    } );
+    ((Button) findViewById( R.id.search_clear )).setOnClickListener( new View.OnClickListener() {
+      @Override public void onClick( View v ) {
+        if ( mSearchText.getText().length() > 0 ) {
+          mSearchText.setText( "" );
+        } else {
+          closeSearch();
+        }
+      }
+    } );
 
     // TDLog.Profile("Main menu");
     mMenuImage = (Button) findViewById( R.id.handle );
@@ -1325,6 +1396,7 @@ public class MainWindow extends Activity
     super.onPause();
     TDLog.v("Main on Pause");
     mApp.suspendComm();
+    if ( mSearchLayout.getVisibility() == View.VISIBLE ) hideKeyboard(); // keep the search, but not the keyboard
   }
 
   @Override
@@ -1376,6 +1448,10 @@ public class MainWindow extends Activity
     // TDLog.v( "Main on back pressed" );
     if ( onMenu ) {
       closeMenu();
+      return;
+    }
+    if ( mSearchLayout.getVisibility() == View.VISIBLE ) {
+      closeSearch();
       return;
     }
     if ( TDSetting.mSingleBack ) {
