@@ -170,6 +170,9 @@ public class MainWindow extends Activity
   private BitmapDrawable  mButtonDiscoX;
   private BitmapDrawable  mButtonJedeye;
 
+  private BitmapDrawable  mButtonMenu;
+  private BitmapDrawable  mButtonMenuFilter;
+
   private final  int BTN_DEVICE = 0;
 
   private static final int[] izons = {
@@ -701,16 +704,27 @@ public class MainWindow extends Activity
     mSearchText.requestFocus();
     InputMethodManager imm = (InputMethodManager) getSystemService( Context.INPUT_METHOD_SERVICE );
     if ( imm != null ) imm.showSoftInput( mSearchText, InputMethodManager.SHOW_IMPLICIT );
+    TDandroid.setButtonBackground( mMenuImage, mButtonMenuFilter );
   }
 
   /** clear the survey search and hide the search bar
    */
-  private void closeSearch()
+  private void closeSearch( boolean clear_search )
   {
     hideKeyboard();
-    mSearchText.setText( "" ); // this updates the survey list
+    if ( clear_search ) {
+      mSearchText.setText( "" ); // this updates the survey list
+      TDandroid.setButtonBackground( mMenuImage, mButtonMenu );
+    } else {
+      TDandroid.setButtonBackground( mMenuImage, ( mSearchText.length() > 0 )?  mButtonMenuFilter : mButtonMenu );
+    }
     mSearchLayout.setVisibility( View.GONE );
+
   }
+
+  /** @return true if the search line is open
+   */
+  private boolean isSearchOpen() { return mSearchLayout.getVisibility() == View.VISIBLE; }
 
   /** hide the keyboard of the survey search
    */
@@ -740,7 +754,11 @@ public class MainWindow extends Activity
         intent = new Intent( TDInstance.context, com.topodroid.TDX.CWDActivity.class ); // this
         startActivityForResult( intent, TDRequest.REQUEST_CWD );
       } else if ( p++ == pos ) { // SEARCH
-        openSearch();
+        if ( isSearchOpen() ) {
+          closeSearch( false );
+        } else {
+          openSearch();
+        }
       } else if ( mWithPalette && p++ == pos ) { // PALETTE EXTRA SYMBOLS
         // (new SymbolEnableDialog( mActivity )).show();
         (new SymbolReloadDialog( mActivity, mApp, mWithPalettes )).show();
@@ -837,7 +855,7 @@ public class MainWindow extends Activity
         if ( mSearchText.getText().length() > 0 ) {
           mSearchText.setText( "" );
         } else {
-          closeSearch();
+          closeSearch( true );
         }
       }
     } );
@@ -1100,7 +1118,9 @@ public class MainWindow extends Activity
     }
     mButton1 = new Button[ mNrButton1 + 1 ];
 
-    TDandroid.setButtonBackground( mMenuImage, MyButton.getButtonBackground( this, res, R.drawable.iz_menu ) );
+    mButtonMenu = MyButton.getButtonBackground( this, res, R.drawable.iz_menu );
+    mButtonMenuFilter = MyButton.getButtonBackground( this, res, R.drawable.iz_menu_filter );
+    TDandroid.setButtonBackground( mMenuImage, mButtonMenu );
     for (int k=0; k < mNrButton1; ++k ) {
       mButton1[k] = MyButton.getButton( mActivity, this, izons[k] );
       // mButton1[k].setElevation(40);
@@ -1451,7 +1471,7 @@ public class MainWindow extends Activity
       return;
     }
     if ( mSearchLayout.getVisibility() == View.VISIBLE ) {
-      closeSearch();
+      closeSearch( false );
       return;
     }
     if ( TDSetting.mSingleBack ) {
