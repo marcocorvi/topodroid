@@ -49,7 +49,7 @@ class SurveyAccuracy
   {
     // TDLog.v("ACCURACY list cstr " + blks.size() );
     mAccuracies = new HashMap< String, Accuracy >();
-    setBlocks( blks );
+    addBlocks( blks );
   }
 
   /** @return the Accuracy class of the block MAC address
@@ -106,7 +106,7 @@ class SurveyAccuracy
   /** set the means with a list of shot data
    * @param blks   list of shot data
    */
-  private void setBlocks( List< DBlock > blks ) 
+  void addBlocks( List< DBlock > blks ) 
   {
     if ( TDUtil.isEmpty( blks ) ) return;
     for ( DBlock blk : blks ) {
@@ -141,39 +141,6 @@ class SurveyAccuracy
     }
     return accu.okCalibration();
   }
-
-  // /** set the means with the shot data in a survey statistics
-  //  * @param stat   survey statistics
-  //  * @param n      number of data in stat vectors
-  //  * @return the number of items used in the averages
-  //  */
-  // public int setBlocks( SurveyStat stat, int n  ) 
-  // {
-  //   float ma = 0;
-  //   float mm = 0;
-  //   int   nr = 0;
-  //   for ( int k = 0; k < n; ++k ) {
-  //     if ( stat.G[k] > Accuracy.THRS ) { 
-  //       ma += stat.G[k];
-  //       mm += stat.M[k];
-  //       ++ nr;
-  //     }
-  //   }
-  //   if ( nr == 0 ) return 0;
-  //   ma /= nr;
-  //   mm /= nr;
-  //   for ( int k = 0; k < n; ++k ) {
-  //     if ( stat.G[k] > Accuracy.THRS ) { 
-  //       addBlockAcc( stat.G[k], ma );
-  //       addBlockMag( stat.M[k], mm );
-  //       addBlockDip( stat.D[k] );
-  //     }
-  //   }
-  //   if ( mCountDip > 0 ) stat.averageD = mDipSum / mCountDip;
-  //   stat.averageG = mAccelerationSum / mCountAcc;
-  //   stat.averageM = mMagneticSum / mCountMag;
-  //   return nr;
-  // } 
 
   // void debug()
   // {

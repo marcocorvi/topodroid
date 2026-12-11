@@ -13,16 +13,15 @@ package com.topodroid.TDX;
 
 interface INewPlot 
 {
-  // void makeNewPlot( String name, long type, String start, String view );
-
   /** make a new plot
+   * @param which    which plot? 0: only-plan, 1: only-profile, 2 (other): both
    * @param name     plot name
    * @param start    origin station
    * @param extended whether the plot is extended profile
    * @param azimuth  projection azimuth (for projected profile) ?
    * @param oblique  projection oblique angle (for projected profile) ?
    */
-  void makeNewPlot( String name, String start, boolean extended, int azimuth, int oblique );
+  void makeNewPlot( int which, String name, String start, boolean extended, int azimuth, int oblique );
 
   /* FIXME_SKETCH_3D *
   void makeNewSketch3d(  String name, String start, String next );
@@ -38,7 +37,7 @@ interface INewPlot
    */
   boolean hasSurveyStation( String start );
 
-  void doProjectionDialog( String name, String start );
+  void doProjectionDialog( int which, String name, String start ); // FIXME_WHICH
 }
 
 

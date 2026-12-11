@@ -303,7 +303,7 @@ public class TDSetting
   // public static boolean mExportModelShare     = false;  // whether to share exported model file
 
   // ------------ THERION
-  public static final float THERION_SCALE = 196.8504f; // 50 * 39.37008; empirical
+  public static final float THERION_SCALE = 196.8503937f; // 200 * 39.3700787402 / 40;
   public static int     mTherionScale = 100;
   public static boolean mTherionMaps   = false;
   public static boolean mTherionUncommentedMaps = false;

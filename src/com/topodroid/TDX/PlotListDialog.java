@@ -183,12 +183,13 @@ class PlotListDialog extends MyDialog
   {
     Button b = (Button) v;
     if ( b == mBtnPlotNew ) {
+      int which = -1; // select which in the dialog
       // TDLog.v( "plot list dialog onClick() NEW ");
       if ( TDInstance.isSurveyImmutable() ) return; // IMMUTABLE
       hide();
       if ( mParent != null ) {
         int idx = 1 + TopoDroidApp.mData.maxPlotIndex( TDInstance.sid );
-        new PlotNewDialog( mContext, mApp, mParent, idx, null, -1, -1 ).show();
+        new PlotNewDialog( mContext, mApp, mParent, idx, null, -1, -1, which ).show();
       }
     } else if ( b == mBtnClose ) {
       // TDLog.v( "plot list dialog onClick() CLOSE ");

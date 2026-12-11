@@ -804,16 +804,16 @@ public class DrawingWindow extends ItemDrawer
   private String mFullName2;
   private String mFullName3;
 
-  private PlotInfo mPlot1;
-  private PlotInfo mPlot2;
+  private PlotInfo mPlot1 = null;
+  private PlotInfo mPlot2 = null;
   private PlotInfo mPlot3;
   private PlotInfo mOutlinePlot1 = null;
   private PlotInfo mOutlinePlot2 = null;
 
   private long mSid;  // survey id
-  private long mPid1; // plot id
-  private long mPid2;
-  private long mPid3;
+  private long mPid1 = -1L; // plot id
+  private long mPid2 = -1L;
+  private long mPid3 = -1L;
 
   private long mPid;  // current plot id
   private long mType; // current plot type
@@ -979,14 +979,14 @@ public class DrawingWindow extends ItemDrawer
 
   /** @return the plot origin (by the active type)
    */
-  String getPlotStation()
+  private String getPlotStation() // FIXME_WHICH check null return
   {
     if ( PlotType.isProfile( mType ) ) {
-      return mPlot2.start;
-    } else if ( mType == PlotType.PLOT_PLAN ) { 
-      return mPlot1.start;
+      return ( mPlot2 != null )? mPlot2.start : null;
+    } else if ( mType == PlotType.PLOT_PLAN )  {
+      return ( mPlot1 != null )? mPlot1.start : null;
     }
-    return mPlot3.start; // FIXME or should it be null ?
+    return ( mPlot3 != null )? mPlot3.start : null; // FIXME or should it be null ?
   }
 
   /** rename a plot
@@ -1004,24 +1004,26 @@ public class DrawingWindow extends ItemDrawer
       String name2 = name + "s";
       // TDLog.v( "rename plot to: " + name1 + " " + name2 );
       // check if plot name name2 exists
-      if ( mApp_mData.getPlotInfo( TDInstance.sid, name2 ) == null &&
-           mApp_mData.getPlotInfo( TDInstance.sid, name1 ) == null ) {
-        mApp_mData.updatePlotName( TDInstance.sid, mPid1, name1 );
-        mApp_mData.updatePlotName( TDInstance.sid, mPid2, name2 );
-        mName1 = name1;
-        mName2 = name2;
-        mPlot1.name = name1;
-        mPlot2.name = name2;
+      PlotInfo p2 = mApp_mData.getPlotInfo( TDInstance.sid, name2 );
+      PlotInfo p1 = mApp_mData.getPlotInfo( TDInstance.sid, name1 );
+      if ( p1 == null && p2 == null ) {
+        if ( mPid1 >= 0L ) {
+          mApp_mData.updatePlotName( TDInstance.sid, mPid1, name1 );
+          mName1 = name1;
+          if ( mPlot1 != null ) mPlot1.name = name1;
+          String fullName1 = TDInstance.survey + "-" + mName1;
+          if ( mFullName1 != null ) TDPath.renamePlotFiles( mFullName1, fullName1 );
+          mFullName1 = fullName1;
+        }
+        if ( mPid2 >= 0L ) {
+          mApp_mData.updatePlotName( TDInstance.sid, mPid2, name2 );
+          mName2 = name2;
+          if ( mPlot2 != null ) mPlot2.name = name2;
+          String fullName2 = TDInstance.survey + "-" + mName2;
+          if ( mFullName2 != null ) TDPath.renamePlotFiles( mFullName2, fullName2 );
+          mFullName2 = fullName2;
+        }
         mName = ( PlotType.isProfile( mType ) )?  mName2 : mName1;
-        // rename files
-        String fullName1 = TDInstance.survey + "-" + mName1;
-        String fullName2 = TDInstance.survey + "-" + mName2;
-
-        TDPath.renamePlotFiles( mFullName1, fullName1 );
-        TDPath.renamePlotFiles( mFullName2, fullName2 );
-
-        mFullName1 = fullName1;
-        mFullName2 = fullName2;
         // TopoDroidApp.mShotWindow.setRecentPlot( name, mType );
         TDInstance.setRecentPlot( name, mType );
       } else {
@@ -1037,11 +1039,21 @@ public class DrawingWindow extends ItemDrawer
   void setPlotOrigin( String station )
   {
     if ( PlotType.isAnySection( mType ) ) return;
-    mApp_mData.updatePlotOrigin( TDInstance.sid, mPid1, station );
-    mApp_mData.updatePlotOrigin( TDInstance.sid, mPid2, station );
-    String old_station = mPlot1.start;
-    mPlot1.start = station;
-    mPlot2.start = station;
+    String old_station = null;
+    if ( mPid1 >= 0 ) {
+      mApp_mData.updatePlotOrigin( TDInstance.sid, mPid1, station );
+      old_station = mPlot1.start;
+	}
+    if ( mPid2 >= 0 ) {
+      mApp_mData.updatePlotOrigin( TDInstance.sid, mPid2, station );
+      if ( old_station == null ) old_station = mPlot2.start;
+    }
+	if ( old_station == null ) {
+	  TDLog.e("null old station");
+	  return;
+	}
+    if ( mPlot1 != null ) mPlot1.start = station;
+    if ( mPlot2 != null ) mPlot2.start = station;
     mMultiBad = new ArrayList< StringPair >();
     recomputeReferences( );
 
@@ -1892,8 +1904,8 @@ public class DrawingWindow extends ItemDrawer
   private void doMoveTo()
   {
     if ( mMoveTo != null ) {
-      moveTo( mPlot1.type, mMoveTo, true );
-      moveTo( mPlot2.type, mMoveTo, true );
+      if ( mPlot1 != null ) moveTo( mPlot1.type, mMoveTo, true );
+      if ( mPlot2 != null ) moveTo( mPlot2.type, mMoveTo, true );
       mMoveTo = null;
     }
   }
@@ -1911,6 +1923,7 @@ public class DrawingWindow extends ItemDrawer
     NumStation st = mNum.getStation( move_to );
     if ( st != null ) {
       if ( type == PlotType.PLOT_PLAN ) {
+        if ( mPlot1 == null ) return;
         if ( set_zoom) mZoom = mPlot1.zoom;
         mOffset.x = TopoDroidApp.mDisplayWidth/(2 * mZoom)  - DrawingUtil.toSceneX( st.e, st.s );
         mOffset.y = TopoDroidApp.mDisplayHeight/(2 * mZoom) - DrawingUtil.toSceneY( st.e, st.s );
@@ -1920,6 +1933,7 @@ public class DrawingWindow extends ItemDrawer
         // return;
         // TDLog.v( "PLAN offset at " + mOffset.x + " " + mOffset.y );
       } else if ( type == PlotType.PLOT_EXTENDED ) {
+        if ( mPlot2 == null ) return;
         if ( set_zoom ) mZoom = mPlot2.zoom;
         mOffset.x = TopoDroidApp.mDisplayWidth/(2 * mZoom)  - DrawingUtil.toSceneX( st.h, st.v );
         mOffset.y = TopoDroidApp.mDisplayHeight/(2 * mZoom) - DrawingUtil.toSceneY( st.h, st.v );
@@ -1928,6 +1942,7 @@ public class DrawingWindow extends ItemDrawer
         // return;
         // TDLog.v( "EXT offset at " + mOffset.x + " " + mOffset.y );
       } else { // if ( type == PlotType.PLOT_PROJECTED ) 
+        if ( mPlot2 == null ) return;
         // double cosp = TDMath.cosDd( mPlot2.azimuth );
         // double sinp = TDMath.sinDd( mPlot2.azimuth );
         // OBLIQUE
@@ -2142,12 +2157,14 @@ public class DrawingWindow extends ItemDrawer
     float e1=-50, e2=50, s1=-50, s2=50;
     int manager_type = DrawingSurface.DRAWING_PLAN;
     if ( type == PlotType.PLOT_PLAN ) {
+      if ( mPlot1 == null ) return false;
       manager_type = DrawingSurface.DRAWING_PLAN; // already assigned
       e1 = num.surveyEmin();
       e2 = num.surveyEmax();
       s1 = num.surveySmin();
       s2 = num.surveySmax();
     } else {
+      if ( mPlot2 == null ) return false;
       manager_type = DrawingSurface.DRAWING_PROFILE;
       e1 = num.surveyHmin();
       e2 = num.surveyHmax();
@@ -2165,6 +2182,7 @@ public class DrawingWindow extends ItemDrawer
     mDrawingSurface.addScaleRef( manager_type, type, decl );
 
     if ( type == PlotType.PLOT_PROJECTED ) {
+      if ( mPlot2 == null ) return false; // not necessary
       // cosp = TDMath.cosd( mPlot2.azimuth );
       // sinp = TDMath.sind( mPlot2.azimuth );
       // OBLIQUE
@@ -2900,8 +2918,8 @@ public class DrawingWindow extends ItemDrawer
 
         mName1 = extras.getString( TDTag.TOPODROID_PLOT_NAME );
         mName2 = extras.getString( TDTag.TOPODROID_PLOT_NAME2 );
-        mFullName1 = TDInstance.survey + "-" + mName1;
-        mFullName2 = TDInstance.survey + "-" + mName2;
+        mFullName1 = ( mName1 != null )? TDInstance.survey + "-" + mName1 : null;
+        mFullName2 = ( mName2 != null )? TDInstance.survey + "-" + mName2 : null;
         mFullName3 = null;
         mType = extras.getLong( TDTag.TOPODROID_PLOT_TYPE );
         // TDLog.v( "PLOT name1 " + mName1 + " (" + mFullName1 + ") name2 " + mName2 + " (" + mFullName2 + ")" );
@@ -3168,7 +3186,8 @@ public class DrawingWindow extends ItemDrawer
     mOffset.y = mSavedOffset.y;
     mZoom     = mSavedZoom;
     PlotInfo plot = ( mSavedType == PlotType.PLOT_PLAN )? mPlot1 : mPlot2;
-    mType    = plot.type;
+    assert ( plot != null );
+    mType    = plot.type; // mSavedType
     mName    = plot.name;
     mFrom    = plot.start; 
     mTo      = "";
@@ -3315,36 +3334,67 @@ public class DrawingWindow extends ItemDrawer
     // TopoDroidApp.mShotWindow.setRecentPlot( name, tt );
     TDInstance.setRecentPlot( name, tt );
 
-    PlotInfo p1 = mApp_mData.getPlotInfo( TDInstance.sid, name+"p" );
+    String name_p = name + "p";
+    String name_s = name + "s";
+
+    PlotInfo p1 = mApp_mData.getPlotInfo( TDInstance.sid, name_p );
+    PlotInfo p2 = mApp_mData.getPlotInfo( TDInstance.sid, name_s );
+    if ( p1 == null ) name_p = null;
+    if ( p2 == null ) name_s = null;
+    if ( tt == PlotType.PLOT_PLAN && p1 == null ) return;
+    if ( tt != PlotType.PLOT_PLAN && p2 == null ) return;
+
     // TDLog.v( "PLOT switch name " + name + " info " + p1.name + " " + p1.id + " pid " + mPid1 + " " + mPid2 );
-    if ( mPid1 == p1.id ) {
-      if ( tt != mType ) { // switch plot type
-        startSaveTdrTask( mType, PlotSave.TOGGLE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP ); 
-        // mDrawingSurface.clearDrawing();
-        switchPlotType();
+    if ( tt != mType ) {
+      if ( mType == PlotType.PLOT_PLAN ) {
+        if ( p2 == null ) return; // repeat
+        if ( mPid2 == p2.id ) { // toggle
+          startSaveTdrTask( mType, PlotSave.TOGGLE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP ); 
+          switchPlotType();
+          return;
+        } else { // save
+          startSaveTdrTask( mType, PlotSave.SAVE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP );
+        }
+      } else { // profile
+        if ( p1 == null ) return; // repeat
+        if ( mPid1 == p1.id ) { // toggle
+          startSaveTdrTask( mType, PlotSave.TOGGLE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP ); 
+          switchPlotType();
+          return;
+        } else { // save
+          startSaveTdrTask( mType, PlotSave.SAVE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP );
+        }
       }
-      return;
+    } else { // tt == mType
+      if ( mType == PlotType.PLOT_PLAN ) {
+        if ( p1 == null || mPid1 == p1.id ) return; // no switch - p1 == null is repeat
+      } else { // profile
+        if ( p2 == null || mPid2 == p2.id ) return; // no switch - p2 == null is repeat
+      }
+      startSaveTdrTask( mType, PlotSave.SAVE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP );
     }
-    startSaveTdrTask( mType, PlotSave.SAVE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP );
+
     // if necessary save default export
     //
     mZoom     = TopoDroidApp.mScaleFactor;    // canvas zoom
     mOffset.x = 0;
     mOffset.y = 0;
-    if ( p1 != null ) { // always true
-      // PlotInfo plot2 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"s" );
-      mName1 = name+"p";
-      mName2 = name+"s";
-      mFullName1 = TDInstance.survey + "-" + mName1;
-      mFullName2 = TDInstance.survey + "-" + mName2;
+    if ( p1 != null || p2 != null ) { // always true
+      mName1 = name_p;
+      mName2 = name_s;
+      mFullName1 = ( mName1 != null )? TDInstance.survey + "-" + mName1 : null;
+      mFullName2 = ( mName2 != null )? TDInstance.survey + "-" + mName2 : null;
       mFullName3 = null;
       mType      = tt;
-      mLandscape = p1.isLandscape();
-      // // mDrawingUtil = mLandscape ? (new DrawingUtilLandscape()) : ( new DrawingUtilPortrait());
-      // mDrawingUtil = new DrawingUtilPortrait();
-      mName      = (mType == PlotType.PLOT_PLAN)? mName1 : mName2;
-
-      mFrom    = p1.start;
+      if ( mType == PlotType.PLOT_PLAN ) {
+        mLandscape = p1.isLandscape();
+        mName      = mName1;
+        mFrom      = p1.start;
+      } else {
+        mLandscape = p2.isLandscape();
+        mName      = mName2;
+        mFrom      = p2.start;
+      }
       mTo      = "";
       mAzimuth = 0;
       mClino   = 0;
@@ -4000,8 +4050,8 @@ public class DrawingWindow extends ItemDrawer
     //   num.setBarrierAndHidden( mPlot2.view, mPlot2.hide, false );
     //   num.setBarrierAndHidden( mPlot1.view, mPlot1.hide, true );
     // } else {
-      num.setBarrierAndHidden( mPlot1.view, mPlot1.hide, true );
-      num.setBarrierAndHidden( mPlot2.view, mPlot2.hide, false );
+      if ( mPlot1 != null ) num.setBarrierAndHidden( mPlot1.view, mPlot1.hide, true );
+      if ( mPlot2 != null ) num.setBarrierAndHidden( mPlot2.view, mPlot2.hide, false );
     // }
   }
 
@@ -4025,24 +4075,22 @@ public class DrawingWindow extends ItemDrawer
       // TDLog.v( "load files sketch-2D " + mName1 + " " + mName2 );
       mPlot1 = mApp_mData.getPlotInfo( mSid, mName1 );
       mPlot2 = mApp_mData.getPlotInfo( mSid, mName2 );
-      if ( mPlot1 == null ) return false;
-      if ( mPlot2 == null ) return false;
-      mPid1  = mPlot1.id;
-      mPid2  = mPlot2.id;
+      // if ( mPlot1 == null ) return false;
+      // if ( mPlot2 == null ) return false;
+      if ( mPlot1 == null && mPlot2 == null ) return false;
+      if ( mPlot1 != null ) mPid1 = mPlot1.id;
+      if ( mPlot2 != null ) mPid2 = mPlot2.id;
       // TDLog.v( "Plot2 type " + mPlot2.type + " azimuth " + mPlot2.azimuth );
-      mPid = mPid1;
-      // filename1  = TDPath.getTh2FileWithExt( mFullName1 );
-      filename1b = TDPath.getTdrFileWithExt( mFullName1 );
-      // filename2  = TDPath.getTh2FileWithExt( mFullName2 );
-      filename2b = TDPath.getTdrFileWithExt( mFullName2 );
+      mPid = ( mPid1 >= 0L )? mPid1 : mPid2;
+      if ( mFullName1 != null ) filename1b = TDPath.getTdrFileWithExt( mFullName1 );
+      if ( mFullName2 != null ) filename2b = TDPath.getTdrFileWithExt( mFullName2 );
       // TDLog.v( "Drawing Window: load files " + filename1b + " " + filename2b );
     } else {
       mPlot3 = mApp_mData.getPlotInfo( mSid, mName3 );
       if ( mPlot3 == null ) return false;
       mPid3  = mPlot3.id;
       // TDLog.v( "load files type " + type + " " + mName3 + " pid " + mPid3 );
-      // filename3  = TDPath.getTh2FileWithExt( mFullName3 );
-      filename3b = TDPath.getTdrFileWithExt( mFullName3 );
+      if ( mFullName3 != null ) filename3b = TDPath.getTdrFileWithExt( mFullName3 );
       // TDLog.Log( TDLog.LOG_PLOT, "load file " + filename3b );
     }
 
@@ -4074,23 +4122,30 @@ public class DrawingWindow extends ItemDrawer
       }
 
       int load_failure = 0;
-      if ( ! mDrawingSurface.resetManager( DrawingSurface.DRAWING_PLAN, mFullName1, false ) ) {
-        // TDLog.v( "modeload data stream 1 " + mName1 + " " + mFullName1);
-        // mAllSymbols =
-        if ( ! mDrawingSurface.modeloadDataStream( filename1b, mFullName1, false /*, FIXME-MISSING missingSymbols */ ) ) {
-          ++ load_failure;
+      int to_load = 0;
+      if ( mFullName1 != null ) {
+        ++to_load;
+        if ( ! mDrawingSurface.resetManager( DrawingSurface.DRAWING_PLAN, mFullName1, false ) ) {
+          // TDLog.v( "modeload data stream 1 " + mName1 + " " + mFullName1);
+          // mAllSymbols =
+          if ( ! mDrawingSurface.modeloadDataStream( filename1b, mFullName1, false /*, FIXME-MISSING missingSymbols */ ) ) {
+            ++ load_failure;
+          }
+          // DrawingSurface.addManagerToCache( mFullName1 );
         }
-        // DrawingSurface.addManagerToCache( mFullName1 );
       }
-      if ( ! mDrawingSurface.resetManager( DrawingSurface.DRAWING_PROFILE, mFullName2, PlotType.isExtended(mPlot2.type) ) ) {
-        // TDLog.v( "modeload data stream 2 " + mName2 + " " + mFullName2 );
-        // mAllSymbols = mAllSymbols &&
-        if ( ! mDrawingSurface.modeloadDataStream( filename2b, mFullName2, false /*, FIXME-MISSING missingSymbols */ ) ) {
-          ++ load_failure;
+      if ( mFullName2 != null ) {
+        ++to_load;
+        if ( ! mDrawingSurface.resetManager( DrawingSurface.DRAWING_PROFILE, mFullName2, PlotType.isExtended(mPlot2.type) ) ) {
+          // TDLog.v( "modeload data stream 2 " + mName2 + " " + mFullName2 );
+          // mAllSymbols = mAllSymbols &&
+          if ( ! mDrawingSurface.modeloadDataStream( filename2b, mFullName2, false /*, FIXME-MISSING missingSymbols */ ) ) {
+            ++ load_failure;
+          }
+          // DrawingSurface.addManagerToCache( mFullName2 );
         }
-        // DrawingSurface.addManagerToCache( mFullName2 );
       }
-      if ( load_failure >= 2 ) {
+      if ( load_failure >= to_load ) {
         TDLog.e("Drawing window load files failure");
         // TDToast.makeBad( R.string.tdr_load_fail );
       }
@@ -4115,13 +4170,13 @@ public class DrawingWindow extends ItemDrawer
         // } else { // FIXME_HIDDEN2
         //   TDLog.v("load files profile - set barrier " + mPlot2.view + " hidden " + mPlot2.hide );
         // }
-        computeReferences( mNum, mPlot1.type, mPlot1.name, mZoom, true );
-        computeReferences( mNum, mPlot2.type, mPlot2.name, mZoom, false ); // menu_red false
+        if ( mPlot1 != null ) computeReferences( mNum, mPlot1.type, mPlot1.name, mZoom, true );
+        if ( mPlot2 != null ) computeReferences( mNum, mPlot2.type, mPlot2.name, mZoom, false ); // menu_red false
       }
 
       doMoveTo();
 
-      mDrawingSurface.setStationXSections( xsection_plan, xsection_ext, mPlot2.type );
+      mDrawingSurface.setStationXSections( xsection_plan, xsection_ext, ( mPlot2 != null )? mPlot2.type : -1L ); // FIXME_WHICH
       mDrawingSurface.linkAllSections( mName1, mName2 );
       // if ( TDSetting.mFixmeXSection ) { // add all section point XSection outlines 
         // the XSection outlines are stored in the command manager: they must be loaded separately for command managers 1 and 2
@@ -4174,9 +4229,9 @@ public class DrawingWindow extends ItemDrawer
   {
     // mLastLinePath = null; // should not be necessary
     // TDLog.v( "update Reference()" );
-    if ( mType == PlotType.PLOT_PLAN ) {
+    if ( mType == PlotType.PLOT_PLAN && mPlot1 != null ) { 
       saveReference( mPlot1, mPid1 );
-    } else if ( PlotType.isProfile( mType ) ) {
+    } else if ( PlotType.isProfile( mType ) && mPlot2 != null ) {
       saveReference( mPlot2, mPid2 );
     }
   }
@@ -6048,13 +6103,15 @@ public class DrawingWindow extends ItemDrawer
           extend = -1;
         } 
         if ( clino > 91 ) return;
-        if ( h_section_projected ) { // HBXx
-          if ( azimuth < 180) {
-            azimuth = (int) TDMath.add90(mPlot2.azimuth); //HBXx
-          } else {
-            azimuth = (int) TDMath.sub90(mPlot2.azimuth); //HBXx
+        if ( h_section_projected ) {
+          if (  mPlot2 != null ) { // HBXx
+            if ( azimuth < 180) {
+              azimuth = (int) TDMath.add90( mPlot2.azimuth ); //HBXx
+            } else {
+              azimuth = (int) TDMath.sub90( mPlot2.azimuth ); //HBXx
+            }
           }
-        } else {
+        } else { 
           float dc = TDMath.in360((extend == blk.getIntExtend()) ? clino - blk.mClino : 180 - clino - blk.mClino);
           if ( dc > 90 && dc <= 270 ) { // exchange FROM-TO
             azimuth = TDMath.add180(blk.mBearing);
@@ -6079,61 +6136,30 @@ public class DrawingWindow extends ItemDrawer
       }
       // TDLog.v( "new leg xsection " + from + " - " + to + " intercept " + tt );
     } else if ( nr_legs > 1 ) { // always true
-        if ( h_section ) { // FAILURE: xsection in profile view and many legs
-          if ( ! h_section_projected ) { //original HBXx
-            TDToast.makeWarn(R.string.too_many_leg_intersection);
-            return;
-          } else { // HBX xsection on projected profile
-            // clino:                  azimuth:
-            //      -90    ^ 0   90                  ^
-            //       <-----+---->             <------+----->
-            //      -90    v 0   90        plot-90   v  plot+90
-            if ( azimuth < 180 ) {
-              clino = getXSectionClino( 90 - azimuth );
-            } else {
-              clino = getXSectionClino( azimuth - 270 );
-            } 
-            if ( clino > 91 ) return;
+      if ( h_section ) { // FAILURE: xsection in profile view and many legs
+        if ( ! h_section_projected ) { //original HBXx
+          TDToast.makeWarn(R.string.too_many_leg_intersection);
+          return;
+        } else { // HBX xsection on projected profile
+          // clino:                  azimuth:
+          //      -90    ^ 0   90                  ^
+          //       <-----+---->             <------+----->
+          //      -90    v 0   90        plot-90   v  plot+90
+          if ( azimuth < 180 ) {
+            clino = getXSectionClino( 90 - azimuth );
+          } else {
+            clino = getXSectionClino( azimuth - 270 );
+          } 
+          if ( clino > 91 ) return;
+          if ( mPlot2 != null ) {
             if ( azimuth < 180 ) {
               azimuth = (int) TDMath.add90( mPlot2.azimuth ); // DOWN section-line
             } else {
               azimuth = (int) TDMath.sub90( mPlot2.azimuth ); // UP section-line
             }
-            // TDLog.v( "multi-leg xsection clino " + clino + " azimuth " + azimuth ); 
-
-            StringBuilder sb = new StringBuilder();
-
-            double x = 0; // FIXME the centroid is not used yet
-            double y = 0;
-            double z = 0;
-            int cnt = 0;
-            for (DrawingPathIntersection path : paths) {
-              DBlock b = path.path.mBlock;
-              float t = path.tt;
-              NumStation st_f = mNum.getStation(b.mFrom);
-              NumStation st_t = mNum.getStation(b.mTo);
-              if (st_f != null && st_t != null) {
-                if (cnt > 0) sb.append(" ");
-                sb.append(Long.toString(b.mId));
-                x += st_f.e + t * (st_t.e - st_f.e); // eastward
-                y += st_f.s + t * (st_t.s - st_f.s); // southward
-                z += st_f.v + t * (st_t.v - st_f.v); // downward
-                cnt++;
-              }
-            }
-            if (cnt > 0) {
-              tt = 2; // multileg intercept
-              center = new Vector3D(x / cnt, y / cnt, z / cnt); // 3D (E,S,V) centroid of the intersections
-              from = sb.toString();
-              // TDLog.v( "new multileg xsection " + from + " " + center.x + " " + center.y + " " + center.z );
-            } else {
-              TDToast.makeWarn(R.string.too_many_leg_intersection); // FIXME bad intersections
-              return;
-            }
           }
-        } else { // if plan view
+          // TDLog.v( "multi-leg xsection clino " + clino + " azimuth " + azimuth ); 
           StringBuilder sb = new StringBuilder();
-
           double x = 0; // FIXME the centroid is not used yet
           double y = 0;
           double z = 0;
@@ -6162,8 +6188,39 @@ public class DrawingWindow extends ItemDrawer
             return;
           }
         }
+      } else { // if plan view
+        StringBuilder sb = new StringBuilder();
+
+        double x = 0; // FIXME the centroid is not used yet
+        double y = 0;
+        double z = 0;
+        int cnt = 0;
+        for (DrawingPathIntersection path : paths) {
+          DBlock b = path.path.mBlock;
+          float t = path.tt;
+          NumStation st_f = mNum.getStation(b.mFrom);
+          NumStation st_t = mNum.getStation(b.mTo);
+          if (st_f != null && st_t != null) {
+            if (cnt > 0) sb.append(" ");
+            sb.append(Long.toString(b.mId));
+            x += st_f.e + t * (st_t.e - st_f.e); // eastward
+            y += st_f.s + t * (st_t.s - st_f.s); // southward
+            z += st_f.v + t * (st_t.v - st_f.v); // downward
+            cnt++;
+          }
+        }
+        if (cnt > 0) {
+          tt = 2; // multileg intercept
+          center = new Vector3D(x / cnt, y / cnt, z / cnt); // 3D (E,S,V) centroid of the intersections
+          from = sb.toString();
+          // TDLog.v( "new multileg xsection " + from + " " + center.x + " " + center.y + " " + center.z );
+        } else {
+          TDToast.makeWarn(R.string.too_many_leg_intersection); // FIXME bad intersections
+          return;
+        }
       }
-      // cross-section does not exist yet
+    }
+    // cross-section does not exist yet
     String section_id = mApp_mData.getNextSectionId( TDInstance.sid ); // xxN where N is a number
     currentLine.addOption( "-id " + section_id );
     mDrawingSurface.addDrawingPath( currentLine );
@@ -6560,6 +6617,10 @@ public class DrawingWindow extends ItemDrawer
     boolean plan = ( mType == PlotType.PLOT_PLAN );
     PlotInfo plot = plan? mPlot1 : mPlot2;
     long pid = plan? mPid1 : mPid2;
+    if ( pid < 0L || plot == null ) {
+      TDLog.e("Error toggle station hidden with no plot, pid " + pid );
+      return;
+    }
     String hide = plot.hide.trim();
     // TDLog.v( "toggle station " + st_name + " hidden " + is_hidden + " hide: <" + hide + "> plan " + plan );
     String new_hide = ""; // empty string
@@ -6619,6 +6680,10 @@ public class DrawingWindow extends ItemDrawer
     boolean plan = ( mType == PlotType.PLOT_PLAN );
     PlotInfo plot = plan? mPlot1 : mPlot2;
     long pid = plan? mPid1 : mPid2;
+    if ( pid < 0L || plot == null ) {
+      TDLog.e("Error toggle station hidden with neg pid " + pid );
+      return;
+    }
     String view = plot.view.trim();
     // TDLog.v( "toggle station " + st_name + " barrier " + is_barrier + " view: <" + view + "> plan-view " + plan );
     String new_view = ""; // empty string
@@ -6735,15 +6800,17 @@ public class DrawingWindow extends ItemDrawer
       TDLog.e("null shot window");
       return;
     }
-    boolean extended = mPlot2.type == PlotType.PLOT_EXTENDED;
-    int azimuth = -1; // N.B. negative
+    int which = (mType == PlotType.PLOT_PLAN)? 0 : 1;
+    boolean extended = true; // same as doSplitPlot
+    int azimuth = -1;
     int oblique = -1;
-    if ( ! extended ) {
-      azimuth = (int)mPlot2.azimuth;
+    if ( mPlot2 != null ) {
+      if ( mPlot2.type == PlotType.PLOT_PROJECTED) extended = false;
+      azimuth = (int)mPlot2.azimuth; 
       oblique = (int)mPlot2.clino;
     }
     int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
-    (new PlotNewDialog( this, mApp, this, idx, mPlot1.start, azimuth, oblique )).show();
+    (new PlotNewDialog( this, mApp, this, idx, mPlot1.start, azimuth, oblique, which )).show();
   }
 
   /** @return true if the survey has the given plot
@@ -6759,25 +6826,38 @@ public class DrawingWindow extends ItemDrawer
    * @param name   plot name
    * @param start  origin station
    */
-  public void doProjectionDialog( String name, String start ) { }
+  public void doProjectionDialog( int which, String name, String start ) { } // FIXME_WHICH
 
   /** make a plot, (duplicate of the currect plot)
+   * @param which    TO BE USED
    * @param to_name  name of new plot, without p/s
    * @param start    start station
    * @param extended whether the profile is extended
    * @param azimuth  azimuth for projected profile, or -1
    * @param oblique  oblique for projected profile
    */
-  public void makeNewPlot( String to_name, String start, boolean extended, int azimuth, int oblique )
+  public void makeNewPlot( int which, String to_name, String start, boolean extended, int azimuth, int oblique )
   {
     TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_DUP );
     String my_name = (mType == PlotType.PLOT_PLAN)? mPlot1.name : mPlot2.name;
-    long mPIDp = mApp.insert2dPlot( TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+    String ext = (mType == PlotType.PLOT_PLAN)? "p" : "s"; // extension for new plot
+    long mPIDp = -1L;
+    long mPIDs = -1L;
+    switch ( which ) {
+      case 0:
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+        break;
+      case 1: // FIXME_WHICH
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+        break;
+      default:
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+        mPIDs = mPIDp + 1L;
+        break;
+    }
     if ( mPIDp >= 0 ) { // copy file 
-      String my_filename = TDInstance.survey + "-" + my_name;
-      String my_tdr = TDPath.getTdrFileWithExt( my_filename );
-      String to_filename = TDInstance.survey + "-" + to_name + ( (mType == PlotType.PLOT_PLAN)? "p" : "s" );
-      String to_tdr = TDPath.getTdrFileWithExt( to_filename );
+      String my_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + my_name );
+      String to_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + to_name + ext );
       if ( TDFile.copyFile( my_tdr, to_tdr ) ) {
         // TDLog.v("tdr copied: " + my_tdr + " ->" + to_tdr );
         switchNameAndType( to_name, mType );
@@ -6791,7 +6871,7 @@ public class DrawingWindow extends ItemDrawer
    */
   private void doDelete()
   {
-    mApp_mData.deletePlot( mPid1, mSid );
+    if ( mPid1 >= 0 ) mApp_mData.deletePlot( mPid1, mSid );
     if ( mPid2 >= 0 ) mApp_mData.deletePlot( mPid2, mSid );
     // TopoDroidApp.mShotWindow.setRecentPlot( null, 0 );
     TDInstance.setRecentPlot( null, 0 );
@@ -8688,6 +8768,7 @@ public class DrawingWindow extends ItemDrawer
       savePdf( uri, type, shared );
     } else {
       if ( PlotType.isAnySection( type ) ) { 
+        if ( mFullName3 == null ) return;
         DrawingCommandManager manager = mDrawingSurface.getManager( type );
         String fullname = mFullName3;
         if ( "csx".equals( ext ) /* || "png".equals( ext ) */ ) { // NO_PNG
@@ -8699,19 +8780,21 @@ public class DrawingWindow extends ItemDrawer
         if ( ext.equals("c3d") ) {
           DrawingCommandManager manager = mDrawingSurface.getManager( type );
           if ( PlotType.isProfile( type ) ) {
-            doSaveWithExt( uri, num, manager, type, mFullName2, ext, true, false );  // C3D is not shared
+            if ( mFullName2 != null ) doSaveWithExt( uri, num, manager, type, mFullName2, ext, true, false );  // C3D is not shared
           } else if ( type == PlotType.PLOT_PLAN ) {
-            doSaveWithExt( uri, num, manager, type, mFullName1, ext, true, false ); 
+            if ( mFullName1 != null ) doSaveWithExt( uri, num, manager, type, mFullName1, ext, true, false ); 
           } else {
             // TDLog.v( "save xsection as c3d");
-            doSaveWithExt( uri, num, manager, type, mFullName3, ext, true, false ); 
+            if ( mFullName3 != null ) doSaveWithExt( uri, num, manager, type, mFullName3, ext, true, false ); 
           }
         } else {
           if ( PlotType.isProfile( type ) ) {
+            if ( mPlot2 == null || mFullName2 == null ) return;
             DrawingCommandManager manager2 = mDrawingSurface.getManager( mPlot2.type );
             String fullname2 = mFullName2;
             doSaveWithExt( uri, num, manager2, mPlot2.type, fullname2, ext, true, shared ); 
           } else if ( type == PlotType.PLOT_PLAN ) {
+            if ( mPlot1 == null || mFullName1 == null ) return;
             DrawingCommandManager manager1 = mDrawingSurface.getManager( mPlot1.type );
             String fullname1 = mFullName1;
             doSaveWithExt( uri, num, manager1, mPlot1.type, fullname1, ext, true, shared ); 
@@ -8771,14 +8854,17 @@ public class DrawingWindow extends ItemDrawer
     String name = null;
     PlotInfo info = null;
     if ( type == PlotType.PLOT_PLAN ) {
+      if ( mPlot1 == null || mFullName1 == null ) return;
       name = mFullName1;
       info = mPlot1;
     } else if ( PlotType.isProfile( type ) ) {
+      if ( mPlot2 == null || mFullName2 == null ) return;
       azimuth = (int)mPlot2.azimuth;
       oblique = (int)mPlot2.clino;
       name = mFullName2;
       info = mPlot2;
     } else {
+      if ( mPlot3 == null || mFullName3 == null ) return;
       name = mFullName3;
       info = mPlot3;
     }
@@ -8846,17 +8932,28 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.v( "PLOT compute ref type " + mType + " reset " + reset + " plan " + plan );
     List< DBlock > list = mApp_mData.selectAllShots( mSid, TDStatus.NORMAL );
     mMultiBad = new ArrayList< StringPair >();
-    mNum = new TDNum( list, mPlot1.start, mDecl, mFormatClosure );
+    String start = ( mPlot1 != null )? mPlot1.start : mPlot2.start;
+	if ( start == null ) {
+	  TDLog.e("null start");
+	  return;
+	}
+    mNum = new TDNum( list, start, mDecl, mFormatClosure );
     setBarriersAndHiddens( mNum );
     if ( TDSetting.mLoopClosure == TDSetting.LOOP_SELECTIVE ) setMenuImageRed( mNum.nrInaccurateLoops > 0 );
     if ( plan ) {
-      computeReferences( mNum, mPlot2.type, mPlot2.name, TopoDroidApp.mScaleFactor, true ); // menu_red = true
-      computeReferences( mNum, mPlot1.type, mPlot1.name, TopoDroidApp.mScaleFactor, false );
+      if ( mPlot2 != null ) computeReferences( mNum, mPlot2.type, mPlot2.name, TopoDroidApp.mScaleFactor, true ); // menu_red = true
+      if ( mPlot1 != null ) computeReferences( mNum, mPlot1.type, mPlot1.name, TopoDroidApp.mScaleFactor, false );
     } else {
-      computeReferences( mNum, mPlot1.type, mPlot1.name, TopoDroidApp.mScaleFactor, false );
-      computeReferences( mNum, mPlot2.type, mPlot2.name, TopoDroidApp.mScaleFactor, true ); // menu_red = true
+      if ( mPlot1 != null ) computeReferences( mNum, mPlot1.type, mPlot1.name, TopoDroidApp.mScaleFactor, false );
+      if ( mPlot2 != null ) computeReferences( mNum, mPlot2.type, mPlot2.name, TopoDroidApp.mScaleFactor, true ); // menu_red = true
     }
-    if ( reset ) resetReference( (plan ? mPlot1 : mPlot2), false );
+    if ( reset ) {
+      if ( plan ) {
+        if ( mPlot1 != null ) resetReference( mPlot1, false );
+      } else {
+        if ( mPlot2 != null ) resetReference( mPlot2, false );
+      }
+    }
   }
 
   /** refresh the display
@@ -8925,9 +9022,8 @@ public class DrawingWindow extends ItemDrawer
           mMultiBad.clear(); // nr_multi_bad = 0;
           nr_magnetic_bad = 0;
           mNum.dropLastSplay();
-          mDrawingSurface.dropLastSplayPath( mPlot1.type );
-          mDrawingSurface.dropLastSplayPath( mPlot2.type );
-          // 
+          if ( mPlot1 != null ) mDrawingSurface.dropLastSplayPath( mPlot1.type );
+          if ( mPlot2 != null ) mDrawingSurface.dropLastSplayPath( mPlot2.type );
           NumShot sh = mNum.getLastShot();
           NumStation st1 = sh.from;
           NumStation st2 = sh.to;
@@ -8936,21 +9032,23 @@ public class DrawingWindow extends ItemDrawer
             // DBlock blk1 = sh.getFirstBlock(); // same as leg
             // TDLog.v("DATA " + "LEG blk " + blk.mId + " blk1 " + blk1.mId + " leg " + leg.mId );
             appendFixedLine( PlotType.PLOT_PLAN, leg, st1.e, st1.s, st2.e, st2.s, sh.getReducedExtend(), false, true );
-            mDrawingSurface.appendDrawingStationName( mPlot1.type, st0, DrawingUtil.toSceneX(st0.e, st0.s), DrawingUtil.toSceneY(st0.e, st0.s), true );
-            if ( PlotType.isExtended( mPlot2.type ) ) {
-              if ( st1.hasExtend() && st2.hasExtend() ) {
-                appendFixedLine( mPlot2.type, leg, st1.h, st1.v, st2.h, st2.v, sh.getReducedExtend(), false, true );
-              }
-              mDrawingSurface.appendDrawingStationName( mPlot2.type, st0, DrawingUtil.toSceneX(st0.h, st0.v), DrawingUtil.toSceneY(st0.h, st0.v), true );
-            } else if ( PlotType.isProfile( mPlot2.type ) ) {
-              double cosp = TDMath.cosDd( mPlot2.azimuth );
-              double sinp = TDMath.sinDd( mPlot2.azimuth );
-              double h1 = st1.e * cosp + st1.s * sinp;
-              double h2 = st2.e * cosp + st2.s * sinp;
-              double h0 = StationPolicy.isSurveyBackward() ? h1 : h2;
-              appendFixedLine( mPlot2.type, leg, h1, st1.v, h2, st2.v, sh.getReducedExtend(), false, true );
-              mDrawingSurface.appendDrawingStationName( mPlot2.type, st0, DrawingUtil.toSceneX(h0, st0.v), DrawingUtil.toSceneY(h0, st0.v), true );
-            } 
+            if ( mPlot1 != null ) mDrawingSurface.appendDrawingStationName( mPlot1.type, st0, DrawingUtil.toSceneX(st0.e, st0.s), DrawingUtil.toSceneY(st0.e, st0.s), true );
+            if ( mPlot2 != null ) {
+              if ( PlotType.isExtended( mPlot2.type ) ) {
+                if ( st1.hasExtend() && st2.hasExtend() ) {
+                  appendFixedLine( mPlot2.type, leg, st1.h, st1.v, st2.h, st2.v, sh.getReducedExtend(), false, true );
+                }
+                mDrawingSurface.appendDrawingStationName( mPlot2.type, st0, DrawingUtil.toSceneX(st0.h, st0.v), DrawingUtil.toSceneY(st0.h, st0.v), true );
+              } else if ( PlotType.isProfile( mPlot2.type ) ) {
+                double cosp = TDMath.cosDd( mPlot2.azimuth );
+                double sinp = TDMath.sinDd( mPlot2.azimuth );
+                double h1 = st1.e * cosp + st1.s * sinp;
+                double h2 = st2.e * cosp + st2.s * sinp;
+                double h0 = StationPolicy.isSurveyBackward() ? h1 : h2;
+                appendFixedLine( mPlot2.type, leg, h1, st1.v, h2, st2.v, sh.getReducedExtend(), false, true );
+                mDrawingSurface.appendDrawingStationName( mPlot2.type, st0, DrawingUtil.toSceneX(h0, st0.v), DrawingUtil.toSceneY(h0, st0.v), true );
+              } 
+            }
           }
           if ( mMultiBad.size() > 0 ) { // nr_multi_bad > 0
             setMenuImageRed( true );
@@ -8964,8 +9062,8 @@ public class DrawingWindow extends ItemDrawer
             NumStation st = sp.from;
             if ( st.show( plan ) ) {
               DBlock blk2 = sp.getBlock();
-              if ( ! blk2.isNoPlan() ) appendFixedLine( mPlot1.type, blk2, st.e, st.s, sp.e, sp.s, sp.getCosine(), true, true );
-              if ( ! blk2.isNoProfile() ) {
+              if ( ! blk2.isNoPlan() && mPlot1 != null ) appendFixedLine( mPlot1.type, blk2, st.e, st.s, sp.e, sp.s, sp.getCosine(), true, true );
+              if ( ! blk2.isNoProfile() && mPlot2 != null ) {
                 if ( PlotType.isExtended( mPlot2.type ) ) {
                   if ( st.hasExtend() ) {
                     appendFixedLine( mPlot2.type, blk2, st.h, st.v, sp.h, sp.v, sp.getCosine(), true, true );
@@ -9340,7 +9438,12 @@ public class DrawingWindow extends ItemDrawer
             azimuth = mPlot2.azimuth;
             oblique = mPlot2.clino;
           }
-          new DrawingStatDialog( mActivity, mNum, mPlot1.start, azimuth, oblique, mApp.getSurveyStat( TDInstance.sid ) ).show();
+          String start = ( mPlot1 != null )? mPlot1.start : mPlot2.start;
+		  if ( start == null ) {
+		    TDLog.e("null start [2]");
+			return;
+		  }
+          new DrawingStatDialog( mActivity, mNum, start, azimuth, oblique, mApp.getSurveyStat( TDInstance.sid ) ).show();
         } else {
           TDToast.makeBad( R.string.no_data_reduction );
         }
@@ -9382,7 +9485,11 @@ public class DrawingWindow extends ItemDrawer
       boolean scrap_copy = (mSplitPaths != null);
       boolean has_outline = mDrawingSurface.hasPlotOutline();
       // TDLog.v("RENAME etc. scrap_copy " + scrap_copy + " has_outline " + has_outline );
-      (new PlotRenameDialog( mActivity, this, scrap_copy, has_outline )).show();
+      String name   = getPlotName();
+      String station = getPlotStation();
+      if ( name != null && station != null ) {
+        (new PlotRenameDialog( mActivity, this, scrap_copy, has_outline, station, name )).show();
+      }
     } else if ( TDLevel.overAdvanced && ( PlotType.isSketch2D( mType ) || mTh2Edit ) && p++ == pos ) { // TH2EDIT SCRAPS
       (new PlotScrapsDialog( mActivity, this )).show();
 
@@ -9506,8 +9613,10 @@ public class DrawingWindow extends ItemDrawer
     long type = mType;
     if ( second ) {
       if ( PlotType.isProfile( mType ) ) {
+        if ( mPlot1 == null ) return;
         type = mPlot1.type;
       } else if ( PlotType.isPlan( mType ) ) {
+        if ( mPlot2 == null ) return;
         type = mPlot2.type;
       }
     }
@@ -9515,12 +9624,12 @@ public class DrawingWindow extends ItemDrawer
       case TDConst.SURVEY_FORMAT_TH2: doSaveTh2( uri, type, true, shared ); break;
       case TDConst.SURVEY_FORMAT_CSX: 
         if ( ! PlotType.isAnySection( type ) ) { // FIXME x-sections are saved PNG for CSX
-          if ( mPlot1 != null ) {
-            String origin = mPlot1.start;
-	    PlotSaveData psd1 = makePlotSaveData( 1, PlotSave.EXPORT, 0 );
-	    PlotSaveData psd2 = makePlotSaveData( 2, PlotSave.EXPORT, 0 );
-            doSaveCsx( uri, origin, psd1, psd2, true, shared );
-	  }
+	  PlotSaveData psd1 = null;
+	  PlotSaveData psd2 = null;
+          String origin = (mPlot1 != null )? mPlot1.start : mPlot2.start;
+          if ( mPlot1 != null ) psd1 = makePlotSaveData( 1, PlotSave.EXPORT, 0 );
+          if ( mPlot2 != null ) psd2 = makePlotSaveData( 2, PlotSave.EXPORT, 0 );
+          if ( psd1 != null || psd2 != null ) doSaveCsx( uri, origin, psd1, psd2, true, shared );
           break;
         } // else fall-through and savePng
       // case TDConst.SURVEY_FORMAT_PNG: savePng( uri, type ); break; // NO_PNG
@@ -9586,7 +9695,7 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.Log( TDLog.LOG_IO, "reload file " + filename + " path " + tdr );
     // TDLog.v("PLOT recover " + type + " <" + filename + "> TRD " + tdr );
     if ( type == PlotType.PLOT_PLAN ) {
-      if ( mPlot1 != null ) {
+      if ( mPlot1 != null && mFullName1 != null ) {
         mDrawingSurface.resetManager( DrawingSurface.DRAWING_PLAN, null, false );
         if ( mDrawingSurface.modeloadDataStream( tdr, mFullName1, true /*, null */ ) ) { // no missing symbols, true = linkSections
           // DrawingSurface.addManagerToCache( mFullName1 );
@@ -9599,7 +9708,7 @@ public class DrawingWindow extends ItemDrawer
         TDLog.e("null Plot 1");
       }
     } else if ( PlotType.isProfile( type ) ) {
-      if ( mPlot2 != null ) {
+      if ( mPlot2 != null && mFullName2 != null ) {
         mDrawingSurface.resetManager( DrawingSurface.DRAWING_PROFILE, null, PlotType.isExtended(type) );
         if ( mDrawingSurface.modeloadDataStream( tdr, mFullName2, true /*, null */ ) ) { // true = linkSections
           // DrawingSurface.addManagerToCache( mFullName2 );
@@ -9659,26 +9768,20 @@ public class DrawingWindow extends ItemDrawer
     ArrayList< PlotInfo > sections2 = new ArrayList<>(); // profile xsections
     pw.format("  <plan>\n");
     if ( psd1 != null ) {
-      // if ( TDSetting.mExportTcsx ) { 
-        DrawingSurface.exportAsTCsx( pw, PlotType.PLOT_PLAN, survey, cave, branch, /* session, */ psd1.cm, all_sections, sections1 /* , psd1.util */ );
-      // } else {
-      //   DrawingSurface.exportAsCsx( pw, PlotType.PLOT_PLAN, survey, cave, branch, /* session, */ psd1.cm, all_sections, sections1 /* , psd1.util */ );
-      // }
+      DrawingSurface.exportAsTCsx( pw, PlotType.PLOT_PLAN, survey, cave, branch, /* session, */ psd1.cm, all_sections, sections1 /* , psd1.util */ );
+      pw.format("    <plot />\n");
+    } else {
+      TDExporter.exportEmptyCsxSketch( pw );
     }
-    pw.format("    <plot />\n");
     pw.format("  </plan>\n");
     
     pw.format("  <profile>\n");
     if ( psd2 != null ) {
-      // if ( TDSetting.mExportTcsx ) { 
-        DrawingSurface.exportAsTCsx( pw, PlotType.PLOT_EXTENDED, survey, cave, branch, /* session, */ psd2.cm, all_sections, sections2 /* , psd2.util */ ); 
-      // } else {
-      //   DrawingSurface.exportAsCsx( pw, PlotType.PLOT_EXTENDED, survey, cave, branch, /* session, */ psd2.cm, all_sections, sections2 /* , psd2.util */ ); 
-      // }
+      DrawingSurface.exportAsTCsx( pw, PlotType.PLOT_EXTENDED, survey, cave, branch, /* session, */ psd2.cm, all_sections, sections2 /* , psd2.util */ ); 
+      pw.format("    <plot />\n");
     } else {
-      TDLog.e("CSX psd2 null");
+      TDExporter.exportEmptyCsxSketch( pw );
     }
-    pw.format("    <plot />\n");
     pw.format("  </profile>\n");
     // if ( TDSetting.mExportTcsx ) 
       // exportTCsxXSection( pw, section1, survey, cave, branch /* , session */ /* , psd1.util */ );
@@ -10517,12 +10620,12 @@ public class DrawingWindow extends ItemDrawer
     float xdelta = 0;
     float ydelta = 0;
     NumStation st0;
-    if ( mType == PlotType.PLOT_PLAN ) {
+    if ( mType == PlotType.PLOT_PLAN && mPlot1 != null ) {
       mOutlinePlot1 = plot;
       st0 = mNum.getStation( mPlot1.start );
       xdelta = (float)(st.e - st0.e); // FIXME SCALE FACTORS ???
       ydelta = (float)(st.s - st0.s);
-    } else if ( mType == PlotType.PLOT_EXTENDED ) {
+    } else if ( mType == PlotType.PLOT_EXTENDED && mPlot2 != null ) {
       mOutlinePlot2 = plot;
       st0 = mNum.getStation( mPlot2.start );
       xdelta = (float)(st.h - st0.h);
@@ -10748,10 +10851,16 @@ public class DrawingWindow extends ItemDrawer
       return;
     }
     // mLastLinePath = null;
-    boolean extended = (mPlot2.type == PlotType.PLOT_EXTENDED);
-    int azimuth = (int)mPlot2.azimuth; 
-    int oblique = (int)mPlot2.clino;
-    long pid = mApp.insert2dPlot( TDInstance.sid, mSplitName, mSplitStationName, extended, azimuth, oblique );
+    int which = ( mType == PlotType.PLOT_PLAN )? 0 : 1;
+    boolean extended = true; // same as duplicatePlot
+    int azimuth = -1;
+    int oblique = -1;
+    if ( mPlot2 != null ) {
+      if ( mPlot2.type == PlotType.PLOT_PROJECTED) extended = false;
+      azimuth = (int)mPlot2.azimuth; 
+      oblique = (int)mPlot2.clino;
+    }
+    long pid = mApp.insert2dPlot( which, TDInstance.sid, mSplitName, mSplitStationName, extended, azimuth, oblique );
     String name = mSplitName + ( ( mType == PlotType.PLOT_PLAN )? "p" : "s" );
     String fullname = TDInstance.survey + "-" + name;
     // TDLog.v("Split Plot " + paths.size() + " paths to <" + name + ">" );
@@ -11198,9 +11307,9 @@ public class DrawingWindow extends ItemDrawer
 
   private void recomputeOneReference( boolean plan )
   {
-    if ( plan ) {
+    if ( plan && mPlot1 != null ) {
       computeReferences( mNum, mPlot1.type, mPlot1.name, mZoom, true );
-    } else {
+    } else if ( mPlot2 != null ) {
       computeReferences( mNum, mPlot2.type, mPlot2.name, mZoom, true );
     }
   }
@@ -11212,12 +11321,17 @@ public class DrawingWindow extends ItemDrawer
     // boolean plan = (mType == PlotType.PLOT_PLAN);
     mDrawingSurface.clearShotsAndStations( );
     List< DBlock > list = mApp_mData.selectAllShots( mSid, TDStatus.NORMAL );
-    mNum = new TDNum( list, mPlot1.start, mDecl, mFormatClosure );
+    String start = ( mPlot1 != null )? mPlot1.start : mPlot2.start;
+	if ( start == null ) {
+	  TDLog.e("null start [3]");
+	  return;
+	}
+    mNum = new TDNum( list, start, mDecl, mFormatClosure );
     setBarriersAndHiddens( mNum );
     // mNum.setBarrierAndHidden( mPlot1.view, mPlot1.hide, plan ); // new 20250321
     if ( TDSetting.mLoopClosure == TDSetting.LOOP_SELECTIVE ) setMenuImageRed( mNum.nrInaccurateLoops > 0 );
-    computeReferences( mNum, mPlot1.type, mPlot1.name, mZoom, true );
-    computeReferences( mNum, mPlot2.type, mPlot2.name, mZoom, false );
+    if ( mPlot1 != null ) computeReferences( mNum, mPlot1.type, mPlot1.name, mZoom, true );
+    if ( mPlot2 != null ) computeReferences( mNum, mPlot2.type, mPlot2.name, mZoom, false );
     setPlotType( mType, false );
   }
 

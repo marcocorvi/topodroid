@@ -53,12 +53,12 @@ class PlotRenameDialog extends MyDialog
   private boolean mScrapCopy;
   private boolean mHasOutline;
 
-  PlotRenameDialog( Context context, DrawingWindow parent, boolean scrap_copy, boolean has_outline /*, TopoDroidApp app */ )
+  PlotRenameDialog( Context context, DrawingWindow parent, boolean scrap_copy, boolean has_outline, String station, String name )
   {
     super( context, null, R.string.PlotRenameDialog ); // null app
-    mParent = parent;
-    mStation = mParent.getPlotStation();
-    mName    = mParent.getPlotName();
+    mParent  = parent;
+    mStation = station; 
+    mName    = name; 
     mScrapCopy = scrap_copy;
     mHasOutline = has_outline;
     // TDLog.v("Plot Rename Dialog: " + mName + " scrap_copy " + scrap_copy + " has_outline " + has_outline );

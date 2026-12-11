@@ -440,8 +440,20 @@ public class ShotWindow extends MyActivity
     int ret = 0;
     // highlightBlocks( null );
     if ( mApp_mData != null && TDInstance.sid >= 0 ) {
-      mMyBlocks = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
-      mSurveyAccuracy = new SurveyAccuracy( mMyBlocks ); 
+      // INCREMENTAL_LIST select shots after last ID on mMyBlocks and add to mMyBlocks
+      int n = ( mMyBlocks == null )? 0 : mMyBlocks.size();
+      if ( n == 0 ) {
+        mMyBlocks = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
+        mSurveyAccuracy = new SurveyAccuracy( mMyBlocks ); 
+      } else {
+        DBlock last = mMyBlocks.get( n - 1 );
+        List< DBlock > blks = mApp_mData.selectAllShotsAfter( last.mId, TDInstance.sid, TDStatus.NORMAL ); // blks is non-null
+        if ( /* blks != null && */ blks.size() > 1 ) { // selectAllShotsAfter includes also "last"
+          blks.remove( 0 );
+          mMyBlocks.addAll( blks );
+          mSurveyAccuracy.addBlocks( blks );
+        }
+      }
       // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
       // if ( mMyBlocks.size() > 4 ) SurveyAccuracy.setBlocks( mMyBlocks );
       mMyPhotos = mApp_mData.selectAllPhotosShot( TDInstance.sid, TDStatus.NORMAL );
@@ -1110,7 +1122,8 @@ public class ShotWindow extends MyActivity
     } else if ( TDLevel.overExpert && p++ == pos ) { // AUDIO
       List< AudioInfo > audios = mApp_mData.selectAllAudios( TDInstance.sid );
       if ( audios.size() > 0 ) {  
-        List< DBlock > shots = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
+        // FIXME INCREMENTAL_LIST here it could use mMyBlocks instead of selecting shots
+        List< DBlock > shots = mMyBlocks; // mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
         (new AudioListDialog( this, this, audios, shots )).show();
       } else { 
         TDToast.makeWarn( R.string.no_audio );
@@ -3354,20 +3367,21 @@ public class ShotWindow extends MyActivity
   }
 
   // ------------------------------------------------------------------
-  public void doProjectionDialog( String name, String start )
+  public void doProjectionDialog( int which, String name, String start ) // FIXME_WHICH
   {
-    new ProjectionDialog( mActivity, this, TDInstance.sid, name, start ).show();
+    new ProjectionDialog( mActivity, this, TDInstance.sid, name, start, which ).show();
   }
 
   /**
+   * @param which   which plot
    * @param name    profile name
    * @param start   origin station
    * @param azimuth plane azimuth
    * @param oblique oblique projection relative to azimuth (0 perpendicular)
    */
-  void doProjectedProfile( String name, String start, int azimuth, int oblique )
+  void doProjectedProfile( int which, String name, String start, int azimuth, int oblique )
   {
-    makeNewPlot( name, start, false, azimuth, oblique );
+    makeNewPlot( which, name, start, false, azimuth, oblique );
   }
 
   void deletePlot( long pid1, long pid2 )
@@ -3383,22 +3397,45 @@ public class ShotWindow extends MyActivity
   }
  
   /**
-   * @param name    profile name
-   * @param start   origin station
+   * @param which    0: only-plan, 1: only-profile, 2 (other): both // FIXME_WHICH
+   * @param name     profile name
+   * @param start    origin station
    * @param extended whether profile is extended
-   * @param azimuth plane azimuth
-   * @param oblique oblique projection angle relative to azimuth (0 perpendicular)
+   * @param azimuth  plane azimuth
+   * @param oblique  oblique projection angle relative to azimuth (0 perpendicular)
    */
-  public void makeNewPlot( String name, String start, boolean extended, int azimuth, int oblique )
+  public void makeNewPlot( int which, String name, String start, boolean extended, int azimuth, int oblique )
   {
     TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_NEW );
-    long mPIDp = mApp.insert2dPlot( TDInstance.sid, name, start, extended, azimuth, oblique );
+    long mPIDp = -1L;
+    long mPIDs = -1L;
+    String name_p = null;
+    String name_s = null;
+    long type = PlotType.PLOT_PLAN;
+    switch ( which ) {
+      case 0: 
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        name_p = name + "p";
+        break;
+      case 1: // FIXME_WHICH
+        mPIDs = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        name_s = name + "s";
+        type = ( azimuth >= 0 )? PlotType.PLOT_PROJECTED : PlotType.PLOT_EXTENDED;
+        break;
+      default:
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        mPIDs = mPIDp + 1L; // FIXME !!! this is true but not guaranteed
+        name_p = name + "p";
+        name_s = name + "s";
+        break;
+    }
+    TDLog.v("Plot pids " + mPIDp + " " + mPIDs );
+    // mPIDs = mPIDp + 1L; // FXIME_WHICH
 
     if ( mPIDp >= 0 ) {
-      long mPIDs = mPIDp + 1L; // FIXME !!! this is true but not guaranteed
-      startDrawingWindow( start, name+"p", mPIDp, name+"s", mPIDs, PlotType.PLOT_PLAN, start, false ); // default no-landscape
-    // } else {
-    //   TDToast.makeBad( R.string.plot_duplicate_name );
+      startDrawingWindow( start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
+    } else if ( mPIDs >= 0 ) {
+      startDrawingWindow( start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
     }
     // updateDisplay( );
   }
@@ -3494,10 +3531,13 @@ public class ShotWindow extends MyActivity
    * @param station    station where to center the plot on opening
    * @param landscape  whether to use landscape presentation
    */
-  private void startDrawingWindow( String start, String plot1_name, long plot1_id,
-                                   String plot2_name, long plot2_id, long type, String station, boolean landscape )
+  private void startDrawingWindow( String start, String plot1_name, long plot1_id, String plot2_name, long plot2_id, long type, String station, boolean landscape )
   {
-    if ( TDInstance.sid < 0 || plot1_id < 0 || plot2_id < 0 ) {
+    if ( TDInstance.sid < 0 ) {
+      TDToast.makeWarn( R.string.no_survey );
+      return;
+    }
+    if ( plot1_id < 0 && plot2_id < 0 ) { // FIXME_WHICH
       TDToast.makeWarn( R.string.no_survey );
       return;
     }

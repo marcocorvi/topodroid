@@ -4567,7 +4567,7 @@ public class DataHelper extends DataSetObservable
     return ret;
   }
 
-  /** @return the info of a plot
+  /** @return the info of a plot, or null if the plot name is not found
    * @param sid    survey ID
    * @param name   plot name
    */
@@ -5277,7 +5277,7 @@ public class DataHelper extends DataSetObservable
    * @param id     ID of starting shot
    * @param sid    survey ID
    * @param status required shot status
-   * @return list of shots of the survey with the specified status, starting at the given shot
+   * @return list of shots of the survey with the specified status, starting at the given shot - possibly an empty list
    */
   List< DBlock > selectAllShotsAfter( long id, long sid, long status )
   {

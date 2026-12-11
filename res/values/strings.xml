@@ -921,6 +921,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="display_refresh">Refreshed display</string>
     <string name="plan_view" copyable="fr">plan</string>
     <string name="profile_view">profile</string>
+    <string name="both_view">both</string>
     <string name="xsection_view">x-section</string>
 
     <string name="distox_err_ok" copyable="all">OK</string>
@@ -1795,16 +1796,16 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_second_distox_title">Two-device survey</string>
   <string name="pref_second_distox_summary">Surveying with two devices</string>
 
-  <string name="pref_auto_calib_title" translatable="false">Auto-calibration</string>
-  <string name="pref_auto_calib_summary" translatable="false">Enable autocalibration</string>
-  <string name="pref_auto_badfactor_title" translatable="false">Autocalibration check factor</string>
-  <string name="pref_auto_badfactor_summary" translatable="false">Threshold factor of autocalib. check</string>
-  <string name="pref_auto_mindata_title" translatable="false">Autocalibration minimum data</string>
-  <string name="pref_auto_mindata_summary" translatable="false">Minimum data for autocalib.</string>
-  <string name="pref_auto_mintime_title" translatable="false">Autocalibration check interval</string>
-  <string name="pref_auto_mintime_summary" translatable="false">Interval between autocalib. check</string>
-  <string name="pref_auto_maxbad_title" translatable="false">Autocalibration check limit</string>
-  <string name="pref_auto_maxbad_summary" translatable="false">Limit to pass autocalib. check</string>
+  <string name="pref_auto_calib_title">Auto-calibration</string>
+  <string name="pref_auto_calib_summary">Enable autocalibration</string>
+  <string name="pref_auto_badfactor_title">Autocalibration check factor</string>
+  <string name="pref_auto_badfactor_summary">Threshold factor of autocalib. check</string>
+  <string name="pref_auto_mindata_title">Autocalibration minimum data</string>
+  <string name="pref_auto_mindata_summary">Minimum data for autocalib.</string>
+  <string name="pref_auto_mintime_title">Autocalibration check interval</string>
+  <string name="pref_auto_mintime_summary">Interval between autocalib. check</string>
+  <string name="pref_auto_maxbad_title">Autocalibration check limit</string>
+  <string name="pref_auto_maxbad_summary">Limit to pass autocalib. check</string>
 
   <string name="pref_auto_pair_title">Auto pairing</string>
   <string name="pref_auto_pair_summary">Pair with device after scan</string>

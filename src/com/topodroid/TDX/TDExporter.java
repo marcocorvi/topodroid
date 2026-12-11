@@ -147,7 +147,7 @@ public class TDExporter
   // CSURVEY EXPORT cSurvey
   //   handles flags: duplicate surface commented
 
-  static private void exportEmptyCsxSketch( PrintWriter pw )
+  static void exportEmptyCsxSketch( PrintWriter pw )
   {
      pw.format("    <layers>\n");
      pw.format("      <layer name=\"Base\" type=\"0\">\n");
@@ -323,10 +323,12 @@ public class TDExporter
     String branch = "";
     if ( psd1 != null && psd1.name != null ) { // if ( sketch != null && sketch.getName() != null ) 
       branch  = psd1.name; // sketch.getName();
-      int len = branch.length();
-      if ( len > 1 ) branch = branch.substring(0, len-1);
-      branch = toXml( branch );
+    } else if ( psd2 != null && psd2.name != null ) {
+      branch = psd2.name;
     }
+    int len = branch.length();
+    if ( len > 1 ) branch = branch.substring(0, len-1);
+    branch = toXml( branch );
 
     // STATIONS_PREFIX
     // if ( TDSetting.mExportStationsPrefix ) {
@@ -659,7 +661,7 @@ public class TDExporter
 
       // ============= PLOTS
       // TDLog.v("CSX plots");
-      if ( psd1 != null ) {
+      if ( psd1 != null || psd2 != null ) {
         DrawingWindow.exportAsCsx( sid, pw, survey, cave, branch /*, session */, psd1, psd2 );
       } else {
         pw.format("  <plan>\n");

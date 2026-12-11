@@ -3323,28 +3323,27 @@ public class TopoDroidApp extends Application
   // ----------------------------------------------------------------------
 
   /** insert a new 2D plot
+   * @param whcih    FIXME_WHICH
    * @param sid      survey ID
    * @param name     plot name
    * @param start    plot base station (origin)
    * @param extended whether the plot is extended profile
    * @param azimuth  projection plane (for profile)
    * @param oblique  projection oblique angle (for profile, 0 normal)
-   * @return plot ID
+   * @return plan ID if not neg., profile ID otherwise
    */
-  public long insert2dPlot( long sid , String name, String start, boolean extended, int azimuth, int oblique )
+  public long insert2dPlot( int which, long sid , String name, String start, boolean extended, int azimuth, int oblique )
   {
     // PlotInfo.ORIENTATION_PORTRAIT = 0
     // TDLog.Log( TDLog.LOG_PLOT, "new plot " + name + " start " + start );
-    long pid_p = mData.insertPlot( sid, -1L, name+"p",
-                 PlotType.PLOT_PLAN, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 );
-    if ( extended ) {
-      long pid_s = mData.insertPlot( sid, -1L, name+"s",
-                   PlotType.PLOT_EXTENDED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 );
-    } else {
-      long pid_s = mData.insertPlot( sid, -1L, name+"s",
-                   PlotType.PLOT_PROJECTED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, azimuth, oblique, TDString.EMPTY, TDString.EMPTY, 0 );
+    long pid_p = -1L;
+    long pid_s = -1L;
+    if ( which != 1 ) pid_p = mData.insertPlot( sid, -1L, name+"p", PlotType.PLOT_PLAN, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 );
+    if ( which != 0 ) {
+      pid_s = extended ? mData.insertPlot( sid, -1L, name+"s", PlotType.PLOT_EXTENDED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 )
+                       : mData.insertPlot( sid, -1L, name+"s", PlotType.PLOT_PROJECTED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, azimuth, oblique, TDString.EMPTY, TDString.EMPTY, 0 );
     }
-    return pid_p;
+    return (pid_p >= 0)? pid_p : pid_s;
   }
   
   /** insert a new XSection

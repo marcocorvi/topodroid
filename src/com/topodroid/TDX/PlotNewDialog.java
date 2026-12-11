@@ -27,6 +27,8 @@ import android.content.Context;
 import android.widget.EditText;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.RadioButton;
+import android.widget.LinearLayout;
 import android.view.View;
 
 class PlotNewDialog extends MyDialog
@@ -44,11 +46,15 @@ class PlotNewDialog extends MyDialog
   private Button   mBtnBack;
   private CheckBox mCBprojected;
   private CheckBox mCBdangling;
+  private RadioButton mRBplan; // FIXME_WHICH
+  private RadioButton mRBprofile;
+  private RadioButton mRBboth;
   private int mIndex;
   private String mStart;
   private int mAzimuth;
   private int mOblique;
   private MyKeyboard mKeyboard = null;
+  private int mWhich = -1;
 
   /** cstr
    * @param context    context
@@ -59,7 +65,7 @@ class PlotNewDialog extends MyDialog
    * @param azimuth    azimuth of projected profile or -1
    * @param oblique    oblique of projected profile 
    */
-  PlotNewDialog( Context context, TopoDroidApp app, INewPlot maker, int index, String start, int azimuth, int oblique )
+  PlotNewDialog( Context context, TopoDroidApp app, INewPlot maker, int index, String start, int azimuth, int oblique, int which )
   {
     super( context, app, R.string.PlotNewDialog );
     mMaker  = maker;
@@ -68,6 +74,7 @@ class PlotNewDialog extends MyDialog
     mAzimuth = azimuth;
     mOblique = oblique;
     // notDone = true;
+    mWhich = which;
   }
 
 // -------------------------------------------------------------------
@@ -125,6 +132,13 @@ class PlotNewDialog extends MyDialog
       mCBprojected.setVisibility( View.GONE );
       mCBdangling.setVisibility( View.GONE );
     }
+
+    LinearLayout layout5 = (LinearLayout)findViewById( R.id.layout5 ); // FIXME_WHICH
+    mRBplan    = (RadioButton) findViewById( R.id.which_plan );
+    mRBprofile = (RadioButton) findViewById( R.id.which_profile );
+    mRBboth    = (RadioButton) findViewById( R.id.which_both );
+    mRBboth.setChecked( true );
+    if ( mWhich >= 0 || ! TDLevel.overExpert ) layout5.setVisibility( View.GONE );
 
     mKeyboard = MyKeyboard.getMyKeyboard( mContext, findViewById( R.id.keyboardview ), R.xml.my_keyboard_base_sign, R.xml.my_keyboard_qwerty );
 
@@ -209,6 +223,13 @@ class PlotNewDialog extends MyDialog
     //   mEtStart.setError( resString( R.string.error_start_required ) );
     //   return false;
     // }
+    int which = 2;  // FIXME_WHICH
+    if ( mWhich >= 0 ) { 
+      which = mWhich;
+    } else {
+      if ( mRBplan.isChecked() ) { which = 0; }
+      else if ( mRBprofile.isChecked() ) { which = 1; }
+    }
     
     // plot_start = TDUtil.toStationFromName( plot_start );
     if ( mStart == null ) {
@@ -229,16 +250,16 @@ class PlotNewDialog extends MyDialog
       if ( TDLevel.overAdvanced ) {
         projected = mCBprojected.isChecked();
       }
-      if ( projected ) {
-        mMaker.doProjectionDialog( plot_name, plot_start );
+      if ( which > 0 && projected ) { // FIXME_WHICH
+        mMaker.doProjectionDialog( which, plot_name, plot_start );
       } else {
-        mMaker.makeNewPlot( plot_name, plot_start, true, 0, 0 ); // true = extended
+        mMaker.makeNewPlot( which, plot_name, plot_start, true, 0, 0 ); // true = extended 
       }
     } else {
-      if ( mAzimuth >= 0 ) {
-        mMaker.makeNewPlot( plot_name, mStart, false, mAzimuth, mOblique );
+      if ( which > 0 && mAzimuth >= 0 ) { // FIXME_WHICH
+        mMaker.makeNewPlot( which, plot_name, mStart, false, mAzimuth, mOblique );
       } else {
-        mMaker.makeNewPlot( plot_name, mStart, true, 0, 0 );
+        mMaker.makeNewPlot( which, plot_name, mStart, true, 0, 0 );
       }
     }
 

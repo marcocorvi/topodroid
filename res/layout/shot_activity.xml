@@ -9,6 +9,16 @@
   <TextView android:id="@+id/title"
     style="@style/text_title_base"
   />
+  <!-- Toolbar android:id="@+id/my_toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?android:attr/actionBarSize"
+    android:background="?android:attr/colorPrimary"
+    android:elevation="4dp"
+    >
+    <TextView android:id="@+id/title"
+      style="@style/text_title_base"
+      />
+  </Toolbar -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
   android:layout_width="fill_parent" 
   android:layout_height="match_parent"

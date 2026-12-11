@@ -115,6 +115,37 @@
       />
     </LinearLayout>
 
+    <LinearLayout android:id="@+id/layout5"
+      android:layout_below="@id/layout4"
+      android:layout_width="match_parent" 
+      android:layout_height="wrap_content"
+      android:orientation="horizontal" 
+      android:layout_marginTop="@dimen/marginvbig"
+      android:gravity="end"
+      >
+      <RadioGroup android:id="@+id/which"
+        android:layout_width="match_parent" 
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" 
+        >
+        <RadioButton android:id="@+id/which_plan"
+          android:layout_width="wrap_content" 
+          android:layout_height="wrap_content" 
+          android:text="@string/plan_view"
+        />
+        <RadioButton android:id="@+id/which_profile"
+          android:layout_width="wrap_content" 
+          android:layout_height="wrap_content" 
+          android:text="@string/profile_view"
+        />
+        <RadioButton android:id="@+id/which_both"
+          android:layout_width="wrap_content" 
+          android:layout_height="wrap_content" 
+          android:text="@string/both_view"
+        />
+      </RadioGroup>
+    </LinearLayout>
+
     <LinearLayout android:id="@+id/help"
       style="@style/help_layout"
       android:layout_below="@id/layout4"
