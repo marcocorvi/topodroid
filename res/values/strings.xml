@@ -38,6 +38,7 @@
     <!-- UNUSED string name="desc_lines">Lines</string -->
     <!-- UNUSED string name="desc_areas">Areas</string -->
     <string name="desc_menu" copyable="fr es it pt sk">Menu</string>
+    <string name="desc_search_clear">Clear the search</string>
 
   <string name="r_title">Android-13+ WARNING</string>
   <!-- UNUSED string name="r_dialog_1">
@@ -556,6 +557,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_export" copyable="cs">EXPORT</string>
     <string name="menu_bulkops">BULK OPS.</string>
     <string name="menu_exit">EXIT</string>
+    <string name="menu_search">SEARCH</string>
     <string name="menu_firmware" copyable="all">FIRMWARE</string>
     <string name="menu_geopoint_app" copyable="all">GNSS APP</string>
     <string name="menu_recover">RECOVER</string>
@@ -1316,6 +1318,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_export_survey">Export survey</string>
     <!-- UNUSED string name="help_export_surveys">Export all surveys</string -->
     <string name="help_bulkops_surveys">Surveys bulk operations</string>
+    <string name="help_search_surveys">Search the survey list</string>
     <string name="help_loc">GPS location</string>
     <string name="help_delete_survey">Delete survey</string>
     <string name="help_delete_calib">Delete calibration</string>
