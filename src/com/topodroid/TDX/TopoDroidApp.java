@@ -3338,12 +3338,16 @@ public class TopoDroidApp extends Application
     // TDLog.Log( TDLog.LOG_PLOT, "new plot " + name + " start " + start );
     long pid_p = -1L;
     long pid_s = -1L;
-    if ( which != 1 ) pid_p = mData.insertPlot( sid, -1L, name+"p", PlotType.PLOT_PLAN, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 );
+    if ( which != 1 ) {
+      TDLog.v(" app insert plot plan " + name + " " + start );
+      pid_p = mData.insertPlot( sid, -1L, name+"p", PlotType.PLOT_PLAN, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 );
+    }
     if ( which != 0 ) {
+      TDLog.v(" app insert plot profile " + name + " " + start + " extended " + extended );
       pid_s = extended ? mData.insertPlot( sid, -1L, name+"s", PlotType.PLOT_EXTENDED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, 0, 0, TDString.EMPTY, TDString.EMPTY, 0 )
                        : mData.insertPlot( sid, -1L, name+"s", PlotType.PLOT_PROJECTED, 0L, start, TDString.EMPTY, 0, 0, mScaleFactor, azimuth, oblique, TDString.EMPTY, TDString.EMPTY, 0 );
     }
-    return (pid_p >= 0)? pid_p : pid_s;
+    return ( which == 1 )? pid_s : pid_p;
   }
   
   /** insert a new XSection

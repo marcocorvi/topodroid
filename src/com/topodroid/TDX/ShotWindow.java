@@ -3414,12 +3414,12 @@ public class ShotWindow extends MyActivity
     long type = PlotType.PLOT_PLAN;
     switch ( which ) {
       case 0: 
-        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
         name_p = name + "p";
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
         break;
       case 1: // FIXME_WHICH
-        mPIDs = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
         name_s = name + "s";
+        mPIDs = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
         type = ( azimuth >= 0 )? PlotType.PLOT_PROJECTED : PlotType.PLOT_EXTENDED;
         break;
       default:
@@ -3501,11 +3501,17 @@ public class ShotWindow extends MyActivity
     // TDLog.Log( TDLog.LOG_SHOT, "start Existing Plot \"" + name + "\" type " + type + " sid " + TDInstance.sid );
     if ( type != PlotType.PLOT_SKETCH_3D ) {
       PlotInfo plot1 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"p" );
+      PlotInfo plot2 = mApp_mData.getPlotInfo( TDInstance.sid, name+"s" );
       if ( plot1 != null ) {
         TDInstance.setRecentPlot( name, type );
-        PlotInfo plot2 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"s" );
-        startDrawingWindow( plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
+        if ( plot2 != null ) {
+          startDrawingWindow( plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
+        } else {
+          startDrawingWindow( plot1.start, plot1.name, plot1.id, null, -1L, plot1.type, station, plot1.isLandscape() );
+        }
         return;
+      } else if ( plot2 != null ) {
+        startDrawingWindow( plot2.start, null, -1L, plot2.name, plot2.id, plot2.type, station, plot2.isLandscape() );
       } else {
         TDInstance.setRecentPlot( null, 0L );
       }

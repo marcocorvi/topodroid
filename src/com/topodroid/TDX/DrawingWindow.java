@@ -877,6 +877,7 @@ public class DrawingWindow extends ItemDrawer
   private BitmapDrawable mBMmodeElevation = null;
   private BitmapDrawable mBMplan;
   private BitmapDrawable mBMextend;
+  private BitmapDrawable mBMplanProfileNo;
   // // 2023-03-10 DROPPED - 2023-09-23 REINSTATED
   private BitmapDrawable mBMcont_none;
   // private BitmapDrawable mBMcont_start;
@@ -1043,15 +1044,15 @@ public class DrawingWindow extends ItemDrawer
     if ( mPid1 >= 0 ) {
       mApp_mData.updatePlotOrigin( TDInstance.sid, mPid1, station );
       old_station = mPlot1.start;
-	}
+    }
     if ( mPid2 >= 0 ) {
       mApp_mData.updatePlotOrigin( TDInstance.sid, mPid2, station );
       if ( old_station == null ) old_station = mPlot2.start;
     }
-	if ( old_station == null ) {
-	  TDLog.e("null old station");
-	  return;
-	}
+    if ( old_station == null ) {
+      TDLog.e("null old station");
+      return;
+    }
     if ( mPlot1 != null ) mPlot1.start = station;
     if ( mPlot2 != null ) mPlot2.start = station;
     mMultiBad = new ArrayList< StringPair >();
@@ -1772,13 +1773,18 @@ public class DrawingWindow extends ItemDrawer
   PlotSaveData makePlotSaveData( int tt, int save_mode, int rotate )
   {
     if ( tt == 1 && mPlot1 != null )
-      return new PlotSaveData( mNum, mPlot1, mDrawingSurface.getManager( mPlot1.type ), mName1, mFullName1, 0, save_mode, rotate );
+      return new PlotSaveData( mNum, mPlot1, getManager( mPlot1.type ), mName1, mFullName1, 0, save_mode, rotate );
     if ( tt == 2 && mPlot2 != null )
-      return new PlotSaveData( mNum, mPlot2, mDrawingSurface.getManager( mPlot2.type ), mName2, mFullName2, (int)mPlot2.azimuth, save_mode, rotate );
+      return new PlotSaveData( mNum, mPlot2, getManager( mPlot2.type ), mName2, mFullName2, (int)mPlot2.azimuth, save_mode, rotate );
     if ( tt == 3 && mPlot3 != null )
-      return new PlotSaveData( mNum, mPlot3, mDrawingSurface.getManager( mPlot3.type ), mName3, mFullName3, 0, save_mode, rotate );
+      return new PlotSaveData( mNum, mPlot3, getManager( mPlot3.type ), mName3, mFullName3, 0, save_mode, rotate );
     return null;
   }
+
+  /** @return the drawing command manager
+   * @param type  manager type
+   */
+  private DrawingCommandManager getManager( long type ) { return mDrawingSurface.getManager( type, false ); }
 
   /** prepare struct and forwards to doStartSaveTdrTask
    * @param type      plot type (-1 to save both plan and profile)
@@ -2780,6 +2786,8 @@ public class DrawingWindow extends ItemDrawer
     mButtonView2  = new MyHorizontalButtonView( mButton2 );
     mButtonView3  = new MyHorizontalButtonView( mButton3 );
     mButtonView5  = new MyHorizontalButtonView( mButton5 );
+
+    mBMplanProfileNo = MyButton.getButtonBackground( this, res, R.drawable.iz_plan_profile_no );
   }
 
   static float BUTTON_SCALE_X = 3;

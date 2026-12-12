@@ -23,6 +23,8 @@ import com.topodroid.util.TDString;
 import com.topodroid.util.CWDfolder;
 import com.topodroid.util.TDAnalytics;
 import com.topodroid.util.TDLock;
+import com.topodroid.util.StringPair;
+import com.topodroid.util.TDio;
 // import com.topodroid.util.TDVersion;
 import com.topodroid.types.ExportInfo;
 
@@ -1612,45 +1614,19 @@ public class MainWindow extends Activity
   {
     Uri uri = intent.getData();   // import uri - may NullPointerException
     String mimetype = TDsafUri.getDocumentType( uri );
-    /*
-	String filename = null;       // import filename
-	if ( mimetype == null ) {
-      // String path = TDsafUri.getDocumentPath(this, uri); // 2025-11-26
-      // if (path == null) {
-        // filename = FilenameUtils.getName(uri.toString());
-        filename = uri.getLastPathSegment();
-        int ros = filename.indexOf(":"); // drop the "content" header
-        if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-          TDLog.v("Main import: path NULL, pathname " + filename );
-        // if ( filename != null ) { // always true
-          int pos = filename.lastIndexOf("/");
-          filename = filename.substring( pos+1 );
-        // }
-        // TDLog.v( "Main URI to import: " + uri.toString() + " null mime, null path, filename <" + filename + ">" );
-      // } else { // 2025-11-26
-      //   // filename = (new File(path)).getName(); // FILE to get the survey name
-      //   int pos = path.lastIndexOf('/');
-      //   filename = ( pos >= 0 )? path.substring(pos+1) : path;
-      //   int ros = filename.indexOf(":"); // drop the "content" header
-      //   if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-      //   TDLog.v("Main import: path " + path + " filename " + filename );
-      //   // TDLog.v( "Main URI to import: " + uri.toString() + " null mime, filename <" + filename + ">" );
-      // }
-    } else { // mime not null
-      filename = uri.getLastPathSegment();
-	*/
     String filename = TDsafUri.getDocumentName( uri ); // import filename [muddymohawk begin]
-    if ( filename != null ) {
-      // TDLog.v( "Main import: uri " + uri.toString() + " mime " + mimetype + " filename <" + filename + ">" );
-      int ros = filename.indexOf(":"); // drop the "content" header
-      if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-      int slash = filename.lastIndexOf("/");
-      if ( slash >= 0 ) filename = filename.substring( slash + 1 );
-
-      int pos   = filename.lastIndexOf("."); 
-      String ext  = (pos >= 0 )? filename.substring( pos ).toLowerCase( Locale.getDefault() ) : ""; // extension with leading '.'
-      String name = TDString.spacesToUnderscore( (pos > 0 )? filename.substring( 0, pos ) : filename ); // [muddymohawk end]
-
+    StringPair name_ext = TDio.getNameAndExtension( filename );
+    String name = name_ext.getFirst();
+    String ext  = name_ext.getSecond();
+    if ( name != null ) { // if ( filename != null ) 
+      // // TDLog.v( "Main import: uri " + uri.toString() + " mime " + mimetype + " filename <" + filename + ">" );
+      // int ros = filename.indexOf(":"); // drop the "content" header
+      // if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
+      // int slash = filename.lastIndexOf("/");
+      // if ( slash >= 0 ) filename = filename.substring( slash + 1 );
+      // int pos   = filename.lastIndexOf("."); 
+      // String ext  = (pos >= 0 )? filename.substring( pos ).toLowerCase( Locale.getDefault() ) : ""; // extension with leading '.'
+      // String name = TDString.spacesToUnderscore( (pos > 0 )? filename.substring( 0, pos ) : filename ); // [muddymohawk end]
       TDLog.v( "Main import URI: filename " + filename + " mime " + mimetype + " name <" + name + "> ext <" + ext + ">" );
       if ( "application/zip".equals( mimetype ) ) {
         importOneZip( uri, true );
@@ -1664,10 +1640,10 @@ public class MainWindow extends Activity
         } else {
           type = TDPath.checkImportTypeReader( ext );
           if ( type != null ) {
-            TDLog.v( "Main import reader: type " + type + " filename " + filename );
+            TDLog.v( "Main import reader: type " + type + " file " + filename );
             importReader( uri, name, type, mImportData );
           } else {
-            TDLog.e("Main import reader: unsupported type NULL - filename " + filename + " ext " + ext );
+            TDLog.e("Main import reader: unsupported type NULL - file " + filename + " ext " + ext );
             TDToast.makeBad( String.format( getResources().getString( R.string.unsupported_extension ), ext ) );
             return null;
           }

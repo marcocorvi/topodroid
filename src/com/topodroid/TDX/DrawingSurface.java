@@ -296,12 +296,11 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   {
     mType = type;
     // TDLog.v( " set manager type " + type );
+    // commandManager = null; // FIXME_WHICH
     if ( mode == DRAWING_PROFILE ) {
-      // TDLog.v( " set manager PROFILE");
-      commandManager = mCommandManager2;
+      if ( mCommandManager2 != null ) commandManager = mCommandManager2;
     } else if ( mode == DRAWING_PLAN ) {
-      // TDLog.v( " set manager PLAN");
-      commandManager = mCommandManager1;
+      if ( mCommandManager1 != null ) commandManager = mCommandManager1;
     } else {
       commandManager = mCommandManager3;
     }
@@ -409,8 +408,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   void highlights( TopoDroidApp app ) { 
     // TDLog.v( "surface [3] highlight: nr. " + app.getHighlightedSize() );
     if ( mCommandManager2 != null ) {
-      mCommandManager1.highlights( app );
-      mCommandManager2.highlights( app );
+      if ( mCommandManager1 != null ) mCommandManager1.highlights( app );
+      if ( mCommandManager2 != null ) mCommandManager2.highlights( app );
     }
   }
   */

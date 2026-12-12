@@ -16,7 +16,15 @@ public class StringPair
   String first;
   String second;
 
-  /** cstr
+  /** cstr: empty string-pair (both strings null)
+   */
+  public StringPair()
+  {
+    first = null;
+    second = null;
+  }
+
+  /** cstr: ordered string-pair (first greater than second)
    * @param f  first string
    * @param s  second string
    */
@@ -56,4 +64,13 @@ public class StringPair
   {
     return "<" + first + " " + second + ">";
   }
+
+  public String getFirst() { return first; }
+
+  public String getSecond() { return second; }
+
+  void setFirst( String s ) { first = s; }
+
+  void setSecond( String s ) { second = s; }
+
 }

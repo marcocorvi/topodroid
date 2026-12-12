@@ -12,19 +12,36 @@
     android:layout_height="wrap_content"
     android:layout_below="@id/title"
     >
-    
-    <GridView android:id="@+id/list"
+    <LinearLayout 
+      android:orientation="horizontal"
       android:layout_width="match_parent"
-      android:layout_height="0dp"
-      android:stackFromBottom="false"
-      android:transcriptMode="alwaysScroll"
-      android:layout_weight="1"
-      android:layout_marginTop="@dimen/marginv"
-      android:textSize="@dimen/textsize"
-      android:numColumns="2"
-      android:divider="@color/divider"
-      android:dividerHeight="@dimen/margintiny"
-    />  
+      android:layout_height="wrap_content"
+      >
+      <GridView android:id="@+id/list_plan"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:stackFromBottom="false"
+        android:transcriptMode="alwaysScroll"
+        android:layout_marginTop="@dimen/marginv"
+        android:textSize="@dimen/textsize"
+        android:numColumns="1"
+        android:divider="@color/divider"
+        android:dividerHeight="@dimen/margintiny"
+      />  
+      <GridView android:id="@+id/list_profile"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:stackFromBottom="false"
+        android:transcriptMode="alwaysScroll"
+        android:layout_marginTop="@dimen/marginv"
+        android:textSize="@dimen/textsize"
+        android:numColumns="1"
+        android:divider="@color/divider"
+        android:dividerHeight="@dimen/margintiny"
+      />
+    </LinearLayout>
   
     <!-- FIXME_SKETCH_3D 
     <Button android:id="@+id/sketch3d_new"
