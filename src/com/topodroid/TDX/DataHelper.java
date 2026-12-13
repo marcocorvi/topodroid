@@ -271,6 +271,8 @@ public class DataHelper extends DataSetObservable
             // TDToast.makeBad( "Bad DB - Exiting" );
             // TDUtil.slowDown( 1500 ); // wait 1.5 seconds
             // TopoDroidApp.mMainActivity.finish();
+          } else {
+            ensureShotStationIndex();
           }
           mDBready = true; // issue 168
           return false;
@@ -289,6 +291,7 @@ public class DataHelper extends DataSetObservable
         // TDLog.v( "DB opened: create tables");
         DistoXOpenHelper.createTables( myDB );
         myDB.setVersion( TDVersion.DATABASE_VERSION );
+        ensureShotStationIndex();
         mDBready = true; // issue 168
       } else {
         TDLog.e( "ERROR DB " + db_name + " failed open/create" );
@@ -298,6 +301,17 @@ public class DataHelper extends DataSetObservable
       myDB = null;
     }
     return (myDB != null); // at this point if myDB has been created if it is not null
+  }
+
+  // Keep station names first so survey-only queries do not start using this index.
+  private void ensureShotStationIndex()
+  {
+    try {
+      myDB.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
+    } catch ( SQLiteException e ) {
+      // An optional index must not prevent opening a usable survey database.
+      TDLog.e( "Cannot create shot station index: " + e.getMessage() );
+    }
   }
 
   /** check if the database need upgrading - in case upgrade it
