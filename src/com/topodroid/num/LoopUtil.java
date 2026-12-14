@@ -102,6 +102,7 @@ class LoopUtil
         for ( int j=i+1; j<nc; ++j ) if ( A[ j*ne + k ] == 0 ) ++cnt;
         if ( cnt == nc - i ) break;
       }
+      if ( k >= ne ) return false; // row i has no independent column
       if ( k != i ) {
         swapColumns( i, k, A, nc, ne );
         int a = permutation[i];
@@ -109,6 +110,7 @@ class LoopUtil
         permutation[k] = a;
       }
     }
+    return true;
   }
 
   // compute cycle closure compensations
