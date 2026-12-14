@@ -388,13 +388,13 @@ public class DrawingPointLinePath extends DrawingPath
       while ( pt != mLast && pt != null ) {
         LinePoint next = pt.mNext; // pt.mNext != null because pt < mLast
         prev.mNext = next;
-        prev = next;
         if ( next == null ) { 
           TDLog.e("Line reduce. Something went wrong: null next at size " + size + " Interrupt");
           pt = mLast;
           decimation = 0; // no more decimation
         } else {
           next.mPrev = prev; 
+          prev = next;
           pt = prev.mNext;
           ++ size;
         } 
