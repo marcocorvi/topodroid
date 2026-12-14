@@ -196,6 +196,10 @@ class SurveyNewDialog extends MyDialog
       // if ( mEditName.getText() == null ) return;
       String name = TDString.spacesToUnderscore( mEditName.getText().toString() ); // this trims the string
       if ( ! TDString.checkName( name, mEditName, mContext.getResources() ) ) return; // check against null, empty, special chars
+      if ( TDPath.isReservedSurveyName( name ) ) { // refuse survey with reserved name, the survey folder would be the work folder or one of its folders (a. pologea)
+        mEditName.setError( resString( R.string.invalid_name ) );
+        return;
+      }
       if ( mApp.hasSurveyName( name ) ) {
         mEditName.setError( resString( R.string.survey_exists ) );
         return;

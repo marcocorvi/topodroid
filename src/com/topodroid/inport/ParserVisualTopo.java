@@ -189,6 +189,9 @@ class ParserVisualTopo extends ImportParser
                 mLength  = Float.parseFloat(vals[k]) * ul; ++k; // 2
                 mBearing = angle( Float.parseFloat(vals[k]), ub, dmb); ++k; // 3
                 mClino   = angle( Float.parseFloat(vals[k]), uc, dmc); ++k; // 5
+                if ( dir_b < 0 ) mBearing = TDMath.add180( mBearing ); // inverse compass: reading taken from the TO station (a. pologea)
+                if ( dir_c < 0 ) mClino = -mClino; // inverse clino
+
                 mBearing = checkApplyDeclination( mBearing, mDeclination );
                 if ( splay ) {
                   shots.add( new ParserShot( mFrom, TDString.EMPTY, mLength, mBearing, mClino, 0.0f, EXTEND_SPLAY, LegType.NORMAL, false, false, false, "" ) );

@@ -8,11 +8,14 @@
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * --------------------------------------------------------
+ * FIXME merge with inport/ParserTro and use only that 
  */
 package com.topodroid.c3in;
 
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDString;
+import com.topodroid.util.TDUtil;
+import com.topodroid.util.TDMath;
 import com.topodroid.TDX.TopoGL;
 import com.topodroid.TDX.TglParser;
 import com.topodroid.TDX.Cave3DCS;
@@ -41,15 +44,15 @@ public class ParserTro extends TglParser
   public static final int DATA_NORMAL    = 1;
   public static final int DATA_DIMENSION = 2;
 
-  double declination = 0.0;
+  float declination = 0.0f;
   boolean dmb = false; // whether bearing is DD.MM
   boolean dmc = false;
-  double ul = 1;  // units factor [m]
-  double ub = 1;  // dec.deg
-  double uc = 1;  // dec.deg
-  int dir_w = 1;  // width direction (read but not used)
-  int dir_b = 1;  // bearing direction (read but not used)
-  int dir_c = 1;  // clino direction (read but not used)
+  float ul = 1;  // units factor [m]
+  float ub = 1;  // dec.deg
+  float uc = 1;  // dec.deg
+  int dir_w = 1;  // width direction 
+  int dir_b = 1;  // bearing direction 
+  int dir_c = 1;  // clino direction 
 
   public ParserTro( TopoGL app, InputStreamReader isr, String name ) throws ParserException
   {
@@ -74,7 +77,7 @@ public class ParserTro extends TglParser
   //   return ( flag.indexOf('X') >= 0 );
   // }
 
-  private static double angle( double value, double unit, boolean dm )
+  private static float angle( float value, float unit, boolean dm )
   {
     if ( dm ) {
       int sign = 1;
@@ -199,7 +202,7 @@ public class ParserTro extends TglParser
               // standard colors; ignore
             } else if ( k == 5 ) {
               try {
-                declination = angle( Double.parseDouble( vals[k] ), 1, true );
+                declination = angle( Float.parseFloat( vals[k] ), 1, true );
               } catch ( NumberFormatException e ) {
                 TDLog.e("Non-number declination");
               }
@@ -232,11 +235,13 @@ public class ParserTro extends TglParser
 
               try {
                 idx = TDString.nextIndex( vals, idx );
-                double len = Double.parseDouble(vals[idx]) * ul;
+                float len = Float.parseFloat(vals[idx]) * ul;
                 idx = TDString.nextIndex( vals, idx );
-                double ber = angle( Double.parseDouble(vals[idx]), ub, dmb);
+                float ber = angle( Float.parseFloat(vals[idx]), ub, dmb);
                 idx = TDString.nextIndex( vals, idx );
-                double cln = angle( Double.parseDouble(vals[idx]), uc, dmc); 
+                float cln = angle( Float.parseFloat(vals[idx]), uc, dmc); 
+                if ( dir_b < 0 ) ber = TDMath.add180( ber ); // inverse compass: reading taken from the TO station
+                if ( dir_c < 0 ) cln = -cln; // inverse clino
                 if ( splay ) {
                   if ( mSplayUse > SPLAY_USE_SKIP ) {
                     splays.add( new Cave3DShot( from, from + cnt_splay, len, ber, cln, 0, millis, mColor ) );
@@ -249,19 +254,19 @@ public class ParserTro extends TglParser
 
                   if ( mSplayUse > SPLAY_USE_SKIP ) {
                     idx = TDString.nextIndex( vals, idx );
-	            len = vals[idx].equals("*")? -1 : Double.parseDouble(vals[idx]) * ul; 
-	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-L", len, ber-90, 0, 0, millis, mColor ) );
+	            len = vals[idx].equals("*")? -1 : Float.parseFloat(vals[idx]) * ul; 
+	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-L", len, ber-90*dir_w, 0, 0, millis, mColor ) );
                     
                     idx = TDString.nextIndex( vals, idx );
-	            len = vals[idx].equals("*")? -1 : Double.parseDouble(vals[idx]) * ul; 
-	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-R", len, ber+90, 0, 0, millis, mColor ) );
+	            len = vals[idx].equals("*")? -1 : Float.parseFloat(vals[idx]) * ul; 
+	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-R", len, ber+90*dir_w, 0, 0, millis, mColor ) );
 
                     idx = TDString.nextIndex( vals, idx );
-	            len = vals[idx].equals("*")? -1 : Double.parseDouble(vals[idx]) * ul; 
+	            len = vals[idx].equals("*")? -1 : Float.parseFloat(vals[idx]) * ul; 
 	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-U", len, ber, 90, 0, millis, mColor ) );
                     
                     idx = TDString.nextIndex( vals, idx );
-	            len = vals[idx].equals("*")? -1 : Double.parseDouble(vals[idx]) * ul; 
+	            len = vals[idx].equals("*")? -1 : Float.parseFloat(vals[idx]) * ul; 
 	            if ( len > 0 ) splays.add( new Cave3DShot( station, station+"-D", len, ber, -90, 0, millis, mColor ) );
                   }
                 }

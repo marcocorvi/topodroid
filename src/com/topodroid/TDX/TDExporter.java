@@ -256,7 +256,7 @@ public class TDExporter
     pw.format("      </attachments>\n");
   }
 
-  private static String toXml( String s )
+  public static String toXml( String s )
   { 
     return s.replaceAll("&", "&amp;").replaceAll("\"", "&quot;").replaceAll(">", "&gt;").replaceAll("<", "&lt;").replaceAll("\'", "&apos;"); 
   }
@@ -392,7 +392,8 @@ public class TDExporter
           while ( line != null ) {
             if ( ! "</note>".equals( line.trim() ) ) {
               // pw.format( line.replaceAll("\"", "\\\"") + "\n" );
-              pw.format( line + "\n" );
+              // fix : write comments as they are - use print instead of format (a. pologea)
+              pw.print( line + "\n" );
             }
             line = br.readLine();
           }
@@ -3282,6 +3283,7 @@ public class TDExporter
       } else {
         pw.format( "    -6\t1\t1\t1\t1\r\n" );
       }
+      TrbStruct trb = makeTrbStations( list ); // TopoRobot station names, also for the fixes: moved here from below (a. pologea)
 
       List< FixedInfo > fixeds = data.selectAllFixed( sid, TDStatus.NORMAL );
       if ( fixeds.size() > 0 ) {
@@ -3289,11 +3291,28 @@ public class TDExporter
           // TDLog.v( "TROBOT export - fixed " + fixed.name + " " + fixed.lng + " " + fixed.lat + " " + fixed.h_geo );
           // get TR-station from fixed name
           int pos = fixed.name.indexOf('.');
-          int st = (pos < 0)? Integer.parseInt( fixed.name ) : Integer.parseInt( fixed.name.substring( pos+1 ) );
+          int st = 0;
+          try { // try-catch (a. poloea)
+            st = (pos < 0)? Integer.parseInt( fixed.name ) : Integer.parseInt( fixed.name.substring( pos+1 ) );
+          } catch ( NumberFormatException e ) { 
+            TDLog.e("TROBOT fixed station not numeric " + fixed.name );
+			comtinue; // skip 20261214
+          }
+          int sr = 1; // series=1 point=0 if the fixed station is not on a leg (a. pologea)
+          int pt = 0;
+          String trb_name = trb.get( fixed.name );
+          if ( trb_name != null ) {
+            sr = getTrbSeries( trb_name );
+            pt = getTrbStation( trb_name );
+          } else { // skip if fixed is not a leg 20261214
+		    continue;
+		  }
           if ( TDSetting.TRobotJB ) {
-            pw.format(Locale.US, "    -5\t1\t%.7f\t%.7f\t%.2f\t1\t0\t%d\r", fixed.lng, fixed.lat, fixed.h_geo, st ); // series=1 point=0 (station)
+            // pw.format(Locale.US, "    -5\t1\t%.7f\t%.7f\t%.2f\t1\t0\t%d\r", fixed.lng, fixed.lat, fixed.h_geo, st ); // series=1 point=0 (station)
+            pw.format(Locale.US, "    -5\t1\t%.7f\t%.7f\t%.2f\t%d\t%d\t%d\r", fixed.lng, fixed.lat, fixed.h_geo, sr, pt, st ); // series point (station) (a. pologea)
           } else {
-            pw.format(Locale.US, "    -5\t1\t1\t1\t1\t%.7f\t%.7f\t%.2f\t1\t0\t%d\r\n", fixed.lng, fixed.lat, fixed.h_geo, st ); // series=1 point=0 (station)
+            // pw.format(Locale.US, "    -5\t1\t1\t1\t1\t%.7f\t%.7f\t%.2f\t1\t0\t%d\r\n", fixed.lng, fixed.lat, fixed.h_geo, st ); // series=1 point=0 (station)
+            pw.format(Locale.US, "    -5\t1\t1\t1\t1\t%.7f\t%.7f\t%.2f\t%d\t%d\t%d\r\n", fixed.lng, fixed.lat, fixed.h_geo, sr, pt, st ); // series point (station) (a. pologea)
           }
         }
       } else {
@@ -3356,7 +3375,7 @@ public class TDExporter
         pw.format(Locale.US, "    -1\t1\t1\t1\t1\t360\t360\t0.10\t1\t1\t100\t0\r\n" ); 
       }
       
-      TrbStruct trb = makeTrbStations( list );
+      // TrbStruct trb = makeTrbStations( list ); // made before the fixes (a. pologea)
       // at this point mTrbSeries is populated.
 
       writeTrbSeries1( pw, list, trb, comment );
@@ -4922,7 +4941,7 @@ public class TDExporter
               if ( ! started ) {
                 started = printStartShotToTro( pw, ref_item, list, vt_series );
               }
-	      pw.format( sw.toString() );
+	      pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               lrud = computeLRUD( ref_item, list, TDSetting.mVTopoLrudAtFrom );
@@ -4939,7 +4958,7 @@ public class TDExporter
               if ( ! started ) {
                 started = printStartShotToTro( pw, ref_item, list, vt_series );
               }
-	      pw.format( sw.toString() );
+	      pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               lrud = computeLRUD( ref_item, list, TDSetting.mVTopoLrudAtFrom );
@@ -4954,7 +4973,7 @@ public class TDExporter
               if ( ! started ) {
                 started = printStartShotToTro( pw, ref_item, list, vt_series );
               }
-	      pw.format( sw.toString() );
+	      pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               lrud = computeLRUD( ref_item, list, TDSetting.mVTopoLrudAtFrom );
@@ -4972,11 +4991,11 @@ public class TDExporter
         if ( ! started ) {
           started = printStartShotToTro( pw, ref_item, list, vt_series );
         }
-	pw.format( sw.toString() );
+	pw.print( sw.toString() ); // format -> print (a. pologea)
         lrud = computeLRUD( ref_item, list, TDSetting.mVTopoLrudAtFrom );
         printShotToTro( pw, ref_item, leg, lrud, vt_series );
       } else {
-	pw.format( sw.toString() );
+	pw.print( sw.toString() ); // format -> print (a. pologea)
       }
 
       bw.flush();
@@ -5164,7 +5183,7 @@ public class TDExporter
           } else { // only TO station
             if ( leg.mCnt > 0 && ref_item != null ) {
               if ( ! started ) started = printStartShotToTrox( pw, ref_item, list, vt_series ); // , ref, suiv );
-              pw.format( sw.toString() );
+              pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               if ( diving ) {
@@ -5189,7 +5208,7 @@ public class TDExporter
           if ( TDString.isNullOrEmpty( to ) ) { // splay shot
             if ( leg.mCnt > 0 && ref_item != null ) { // write pervious leg shot
               if ( ! started ) started = printStartShotToTrox( pw, ref_item, list, vt_series ); // , ref, suiv );
-              pw.format( sw.toString() );
+              pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               if ( diving ) {
@@ -5212,7 +5231,7 @@ public class TDExporter
           } else {
             if ( leg.mCnt > 0 && ref_item != null ) {
               if ( ! started ) started = printStartShotToTrox( pw, ref_item, list, vt_series ); // , ref, suiv );
-              pw.format( sw.toString() );
+              pw.print( sw.toString() ); // format -> print (a. pologea)
               sw = new StringWriter();
               psw = new PrintWriter( sw );
               if ( diving ) {
@@ -5232,7 +5251,7 @@ public class TDExporter
       }
       if ( leg.mCnt > 0 && ref_item != null ) {
         if ( ! started ) started = printStartShotToTrox( pw, ref_item, list, vt_series ); // , ref, suiv );
-        pw.format( sw.toString() );
+        pw.print( sw.toString() ); // format -> print (a. pologea)
         if ( diving ) {
           printShotToTroxDiving( pw, ref_item, leg, vt_series ); // , ref, suiv );
         } else {
@@ -5240,7 +5259,7 @@ public class TDExporter
           printShotToTrox( pw, ref_item, leg, lrud, vt_series ); // , ref, suiv );
         }
       } else {
-        pw.format( sw.toString() );
+        pw.print( sw.toString() ); // format -> print (a. pologea)
       }
       pw.format("</Param>\r\n");
       pw.format("</Mesures>\r\n");

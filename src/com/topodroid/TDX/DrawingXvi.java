@@ -463,6 +463,9 @@ class DrawingXvi
       while ( ! done ) {
         int what = dis.read();
         switch ( what ) {
+          case 'N': // scrap index (a. pologea)
+            dis.readInt();
+            break;
           case 'P':
             path = DrawingPointPath.loadDataStream( version, dis, dx, dy /*, null */ );
             if ( path != null) toXvi( pw, (DrawingPointPath)path, xoff, yoff );

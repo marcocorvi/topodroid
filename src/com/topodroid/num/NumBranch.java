@@ -142,7 +142,7 @@ public class NumBranch
       if ( b < 0 ) b += 360;
       c = TDMath.atan2Fd( -v1, h1 ); // * sh.mDirection; // FIXME PRE-DIRECTION
       d = TDMath.sqrtF( h1*h1 + v1*v1 );
-      sh.reset( d, b, c );
+      sh.resetShot( d, b, c );
     }
   }
 

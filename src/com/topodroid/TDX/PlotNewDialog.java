@@ -11,7 +11,7 @@
  */
 package com.topodroid.TDX;
 
-// import com.topodroid.util.TDLog;
+import com.topodroid.util.TDLog;
 import com.topodroid.util.TDUtil;
 import com.topodroid.util.TDString;
 import com.topodroid.ui.MyKeyboard;
@@ -138,7 +138,10 @@ class PlotNewDialog extends MyDialog
     mRBprofile = (RadioButton) findViewById( R.id.which_profile );
     mRBboth    = (RadioButton) findViewById( R.id.which_both );
     mRBboth.setChecked( true );
-    if ( mWhich >= 0 || ! TDLevel.overExpert ) layout5.setVisibility( View.GONE );
+    if ( mWhich >= 0 || ! TDLevel.overTester ) { // fall back to coupled plan-profile
+      layout5.setVisibility( View.GONE );
+      if ( mWhich < 0 ) mWhich = 2;
+    }
 
     mKeyboard = MyKeyboard.getMyKeyboard( mContext, findViewById( R.id.keyboardview ), R.xml.my_keyboard_base_sign, R.xml.my_keyboard_qwerty );
 
@@ -253,6 +256,7 @@ class PlotNewDialog extends MyDialog
       if ( which > 0 && projected ) { // FIXME_WHICH
         mMaker.doProjectionDialog( which, plot_name, plot_start );
       } else {
+        TDLog.v(" new plot " + plot_name + " start " + plot_start + " which " + which );
         mMaker.makeNewPlot( which, plot_name, plot_start, true, 0, 0 ); // true = extended 
       }
     } else {

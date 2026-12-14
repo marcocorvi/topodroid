@@ -197,13 +197,13 @@ public class DrawingPhotoPath extends DrawingPointPath
     if ( TDFile.hasMSfile( subdir, name ) ) {
       byte[] buf = TDExporter.readFileBytes( subdir, name );
       if ( buf != null ) {
-        pw.format("<item type=\"point\" name=\"photo\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", cave, branch, ((mPointText == null)? "" : mPointText) );
+        pw.format("<item type=\"point\" name=\"photo\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", cave, branch, ((mPointText == null)? "" : TDExporter.toXml( mPointText ) ) ); // (a. pologea)
         if ( bind != null ) pw.format(" bind=\"%s\" ", bind );
         String options = getExportOptions(); // TDSKETCH
-        pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options   == null)? "" : options) );
+        pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options == null)? "" : TDExporter.toXml( options ) ) ); // (a. pologea)
         pw.format(" <attachment dataformat=\"0\" data=\"%s\" name=\"\" note=\"%s\" type=\"image/jpeg\" />\n", 
           Base64.encodeToString( buf, Base64.NO_WRAP ),
-          ((mPointText==null)?"":mPointText)
+          ((mPointText==null)? "" : TDExporter.toXml( mPointText ) ) // (a. pologea)
         );
         float x = DrawingUtil.sceneToWorldX( cx, cy ); // convert to world coords.
         float y = DrawingUtil.sceneToWorldY( cx, cy );

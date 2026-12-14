@@ -2255,6 +2255,7 @@ public class TDSetting
   private static String setBeepLength( int length )
   {
     if ( length < 100 ) { mBeepLength = 100; return "100"; }
+    mBeepLength = length; // fix (a. pologea)
     return null;
   }
 
@@ -4091,12 +4092,19 @@ B DISTOX_SAP5_BIT16_BUG true
     if ( flag == 0 ) return true;
     // String[] keyUnits = TDPrefKey.UNITS;
     // String[] defUnits = TDPrefKey.UNITSdef;
+    // File file = TDFile.getSettingsFile(); // PRIVATE FILE - @see data import
+    ParcelFileDescriptor pfd = TDsafUri.docReadFileDescriptor( uri ); // (a. pologea)
+    if ( pfd == null ) {
+      TDLog.e("failed to open settings file");
+      return false;
+    }
+
     Editor editor = prefs.edit();
-    File file = TDFile.getSettingsFile(); // PRIVATE FILE
     int size;
     float fsize;
     try {
-      FileReader fr = new FileReader( file ); // true = append
+      // FileReader fr = new FileReader( file ); // true = append - using pfd (a. pologea)
+      FileReader fr = TDsafUri.docFileReader( pfd ); 
       BufferedReader br = new BufferedReader( fr ); // true = auto-flush
       String line;
       while ( ( line = br.readLine() ) != null ) {
@@ -4107,10 +4115,12 @@ B DISTOX_SAP5_BIT16_BUG true
           // if ( Long.parseLong( value ) < 500053L ) return false;
           continue;
         }
+        if ( vals.length < 2 ) continue; // blank line
         String kay   = vals[1];
-        String value = vals[2];
+        String value = ( vals.length > 2 )? vals[2] : ""; // a string setting can be empty (a. pologea)
         // int group    = TDPrefKey.getKeyGroup( kay ); // FIXME TODO
         if ( TDPrefKey.checkKeyGroup( kay, flag ) ) {
+        try { // a bad value skips its own line, not the rest of the file
           switch ( kay ) {
             case "DISTOX_SIZE_BUTTONS":
               size = Integer.parseInt( value );
@@ -4118,7 +4128,8 @@ B DISTOX_SAP5_BIT16_BUG true
               break;
             case "DISTOX_TEXT_SIZE":
               size = Integer.parseInt( value );
-              if ( size >= 0 ) setTextSize( size ); setPreference( editor, kay, mTextSize );
+              // if ( size >= 0 ) setTextSize( size ); setPreference( editor, kay, mTextSize );
+              if ( size >= 0 ) { setTextSize( size ); setPreference( editor, kay, size ); } // mTextSize is scaled by the display density (a. pologea)
               break;
             case "DISTOX_SYMBOL_SIZE":
               fsize = Float.parseFloat( value );
@@ -4333,6 +4344,7 @@ B DISTOX_SAP5_BIT16_BUG true
               break;
             case "DISTOX_ZIP_SAVE":
               mExportZipSave = Boolean.parseBoolean( value ); setPreference( editor, kay, mExportZipSave );
+              break; // fix (a. pologea)
             case "DISTOX_EXPORT_SHOTS":
               mExportShotsFormat = Integer.parseInt( value ); setPreference( editor, kay, mExportShotsFormat );
               break;
@@ -4346,7 +4358,8 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mDataBackup = Boolean.parseBoolean( value ); setPreference( editor, kay, mDataBackup );
             //   break;
             case  "DISTOX_SURVEX_EOL":
-              mSurvexEol = value; setPreference( editor, kay, ( mSurvexEol.equals("\n")? "LF" : "LFCR" ) );
+              mSurvexEol = value.equals("LF")? "\n" : "\r\n"; // the value is the preference, LF or LFCR (a. pologea)
+              setPreference( editor, kay, ( mSurvexEol.equals("\n")? "LF" : "LFCR" ) );
               break;
             case "DISTOX_SURVEX_SPLAY":
               mSurvexSplay = Boolean.parseBoolean( value ); setPreference( editor, kay, mSurvexSplay );
@@ -4497,9 +4510,13 @@ B DISTOX_SAP5_BIT16_BUG true
               mCsvRaw = Boolean.parseBoolean( value ); setPreference( editor, kay, mCsvRaw );
               break;
             case "DISTOX_CSV_SEP":
-              mCsvSeparator = getQuotedChar( line ); 
-              int sep = ( mCsvSeparator == CSV_COMMA )? 0 : ( mCsvSeparator == CSV_PIPE )? 1 : 2; // CSV_TAB
-              setPreference( editor, kay, sep );
+              // mCsvSeparator = getQuotedChar( line ); 
+              // int sep = ( mCsvSeparator == CSV_COMMA )? 0 : ( mCsvSeparator == CSV_PIPE )? 1 : 2; // CSV_TAB
+              int sep = Integer.parseInt( value ); // the value is the index of the separator (a. pologea)
+              if ( sep >= 0 && sep < CSV_SEPARATOR.length ) {
+                mCsvSeparator = CSV_SEPARATOR[ sep ];
+                setPreference( editor, kay, sep );
+              }
               break;
             case "DISTOX_WAIT_LASER":
                 mWaitLaser   = Integer.parseInt( value );  setPreference( editor, kay, mWaitLaser );
@@ -4566,7 +4583,8 @@ B DISTOX_SAP5_BIT16_BUG true
             //   break;
 
             case "DISTOX_TEAM":
-              mDefaultTeam = value; setPreference( editor, kay, mDefaultTeam );
+              mDefaultTeam = line.substring( line.indexOf( kay ) + kay.length() ).trim(); // the team can have spaces and commas (a. pologea)
+              setPreference( editor, kay, mDefaultTeam );
               break;
             case "DISTOX_TEAM_DIALOG":
               mTeamNames = Integer.parseInt( value ); setPreference( editor, kay,   mTeamNames );
@@ -4578,11 +4596,13 @@ B DISTOX_SAP5_BIT16_BUG true
               mCheckExtend   = Boolean.parseBoolean( value ); setPreference( editor, kay,   mCheckExtend );
               break;
             case "DISTOX_UNIT_LOCATION":
-              mUnitLocation = Integer.parseInt( value );
+              mUnitLocation = value.equals("ddmmss")? TDUtil.DDMMSS : TDUtil.DEGREE; // as the preference (a. pologea)
               setPreference( editor, kay, ( mUnitLocation == TDUtil.DDMMSS ? "ddmmss" : "degrees" ) );
               break;
             case "DISTOX_CRS":
-              mCRS = value; setPreference( editor, kay, mCRS );
+              // mCRS = value; setPreference( editor, kay, mCRS );
+              mCRS = line.substring( line.indexOf( kay ) + kay.length() ).trim(); // the CRS name can have spaces and commas (a. pologea)
+              setPreference( editor, kay, mCRS );
               break;
             case "DISTOX_NEG_ALTITUDE":
               mNegAltitude = Boolean.parseBoolean( value ); setPreference( editor, kay,   mNegAltitude );
@@ -4687,7 +4707,7 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mSplayAsDot    = Boolean.parseBoolean( value );      setPreference( editor, kay, mSplayAsDot );
             //   break;
             case "DISTOX_STATION_NAMES":
-              mStationNames = Integer.parseInt( value ); setPreference( editor, kay, mStationNames );
+              mStationNames = value.equals("number")? 1 : 0; setPreference( editor, kay, ( mStationNames == 1 )? "number" : "alpha" ); // (a. pologea)
               break;
             case "DISTOX_INIT_STATION":
               mInitStation  = value; if ( mInitStation.length() > 0 ) setPreference( editor, kay, mInitStation );
@@ -4853,11 +4873,16 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mWallsConcave     = Float.parseFloat( value ); setPreference( editor, kay,      mWallsConcave );
             //   break;
           } // switch ( kay )
+        } catch ( RuntimeException e ) {
+          TDLog.e("import settings: bad value for " + kay + ": " + e.getMessage() );
+        }
         }
       }
       fr.close();
+      TDsafUri.closeFileDescriptor( pfd );
     } catch ( IOException e ) { 
       TDLog.e("failed to import settings"); 
+      TDsafUri.closeFileDescriptor( pfd );
       return false;
     }
     return commitEditor( editor );

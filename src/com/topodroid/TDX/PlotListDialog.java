@@ -51,7 +51,8 @@ class PlotListDialog extends MyDialog
 {
   private final ShotWindow    mParent;
   private final DrawingWindow mParent2;
-  private ArrayAdapter<String> mArrayAdapter;
+  private ArrayAdapter<String> mArrayAdapterS;
+  private ArrayAdapter<String> mArrayAdapterP;
   // private ListItemAdapter mArrayAdapter;
   private Button mBtnPlotNew;
   private Button mBtnClose;
@@ -62,10 +63,12 @@ class PlotListDialog extends MyDialog
   /* FIXME_SKETCH_3D *
   private Button mBtnSketch3dNew;
    * END_SKETCH_3D */
-  private int mPlots = 0; // not useful, but it's ok
+  private int mPlotS = 0; // not useful, but it's ok
+  private int mPlotP = 0; // not useful, but it's ok
 
   // private ListView mList;
-  // private GridView mList;
+  private GridView mListP;
+  private GridView mListS;
 
   /** cstr
    * @param context   context
@@ -87,14 +90,17 @@ class PlotListDialog extends MyDialog
   {
     super.onCreate(savedInstanceState);
     initLayout( R.layout.plot_list_dialog, R.string.title_scraps );
-    mArrayAdapter = new ArrayAdapter<>( mContext, R.layout.message );
+    mArrayAdapterS = new ArrayAdapter<>( mContext, R.layout.message );
+    mArrayAdapterP = new ArrayAdapter<>( mContext, R.layout.message );
     // mArrayAdapter = new ListItemAdapter( mContext, R.layout.message );
 
-    GridView list = (GridView) findViewById(R.id.list);
-    list.setAdapter( mArrayAdapter );
-    list.setOnItemClickListener( this );
-    // list.setDividerHeight( 2 );
-    list.setHorizontalSpacing( 2 );
+    mListP = (GridView) findViewById(R.id.list_plan);
+    mListP.setOnItemClickListener( this );
+    mListP.setHorizontalSpacing( 2 );
+
+    mListS = (GridView) findViewById(R.id.list_profile);
+    mListS.setOnItemClickListener( this );
+    mListS.setHorizontalSpacing( 2 );
 
     mBtnPlotNew = (Button) findViewById(R.id.plot_new);
     mBtnClose   = (Button) findViewById(R.id.btn_close);
@@ -123,6 +129,8 @@ class PlotListDialog extends MyDialog
     // // mBtnSketch3dNew.setEnabled( false );
 
     updateList();
+    mListP.setAdapter( mArrayAdapterP );
+    mListS.setAdapter( mArrayAdapterS );
   }
 
   /** update/populate the list of plots
@@ -149,19 +157,25 @@ class PlotListDialog extends MyDialog
         dismiss();
       }
       // mList.setAdapter( mArrayAdapter );
-      mArrayAdapter.clear();
+      mArrayAdapterS.clear();
+      mArrayAdapterP.clear();
       // mArrayAdapter.add( resString(R.string.back_to_survey) );
-      mPlots = 0;
+      mPlotS = mPlotP = 0;
+      int other = 0;
       for ( PlotInfo item : list ) {
         // if ( item.type == PlotType.PLOT_PLAN /* || item.type == PlotType.PLOT_EXTENDED */ ) 
         if ( PlotType.isProfile( item.type ) )
         {
           String name = item.name.substring( 0, item.name.length() - 1 );
-          mArrayAdapter.add( PlotType.plotTypeString( name, (int)PlotType.PLOT_PLAN, res ) );
-          mArrayAdapter.add( PlotType.plotTypeString( name, item.type, res ) );
-          mPlots += 2;
-        }
+          mArrayAdapterS.add( PlotType.plotTypeString( name, item.type, res ) );
+          ++mPlotS;
+        } else if ( PlotType.isPlan( item.type ) ) {
+          String name = item.name.substring( 0, item.name.length() - 1 );
+          mArrayAdapterP.add( PlotType.plotTypeString( name, (int)PlotType.PLOT_PLAN, res ) );
+          ++mPlotP;
+        } else ++other;
       }
+      TDLog.v("Added " + mPlotP + " plan, " + mPlotS + " profile, " + other + " others" );
       /* FIXME_SKETCH_3D *
         if ( slist != null ) {
           for ( Sketch3dInfo sketch : slist ) {
@@ -252,14 +266,14 @@ class PlotListDialog extends MyDialog
     // int from = value.indexOf('<');
     // if ( from < 0 ) return;
     int to = value.lastIndexOf(':');
-    if ( position < mPlots ) {
+    int plots = ( parent == mListP )? mPlotP : mPlotS;
+    if ( position < plots ) {
       // String plot_name = value.substring( from+1, to );
       String plot_name = value.substring( 0, to );
       String type = value.substring( to+2 );
-
       long plot_type = PlotType.stringToPlotType( type );
+      TDLog.v("open plot " + plot_name + " type " + type + " " + plot_type );
 
-      // long plot_type = (( position % 2 ) == 0 )? PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED;
       if ( mParent != null ) {
         mParent.startExistingPlot( plot_name, plot_type, null ); // context of current SID
       } else {

@@ -111,14 +111,19 @@ public class ExportSTL
       for ( Triangle3D t : mTriangles ) {
         int size = t.size;
         Vector3D n = t.normal;
-        pw.format(Locale.US, "  facet normal %.3f %.3f %.3f\n", n.x, n.y, n.z );
-        pw.format(Locale.US, "    outer loop\n");
-        for ( int k=0; k<size; ++k ) {
-          Vector3D v = t.vertex[k];
-          pw.format(Locale.US, "      vertex %.3f %.3f %.3f\n", (x+v.x)*s, (y+v.y)*s, (z+v.z)*s );
+        Vector3D v0 = t.vertex[0]; // (a. pologea)
+        Vector3D v1 = t.vertex[1];
+        for ( int k=2; k<size; ++k ) { // a face with more than three vertices is written as a fan of triangles
+          Vector3D v2 = t.vertex[k];
+          pw.format(Locale.US, "  facet normal %.3f %.3f %.3f\n", n.x, n.y, n.z );
+          pw.format(Locale.US, "    outer loop\n");
+          pw.format(Locale.US, "      vertex %.3f %.3f %.3f\n", (x+v0.x)*s, (y+v0.y)*s, (z+v0.z)*s );
+          pw.format(Locale.US, "      vertex %.3f %.3f %.3f\n", (x+v1.x)*s, (y+v1.y)*s, (z+v1.z)*s );
+          pw.format(Locale.US, "      vertex %.3f %.3f %.3f\n", (x+v2.x)*s, (y+v2.y)*s, (z+v2.z)*s );
+          pw.format(Locale.US, "    endloop\n");
+          pw.format(Locale.US, "  endfacet\n");
+          v1 = v2;
         }
-        pw.format(Locale.US, "    endloop\n");
-        pw.format(Locale.US, "  endfacet\n");
       }
     }
     pw.format(Locale.US, "endsolid %s\n", name );
@@ -174,7 +179,10 @@ public class ExportSTL
       BufferedOutputStream bw = new BufferedOutputStream( dos ); 
       bw.write( header, 0, 80 );
       int sz = mFacets.size();
-      if ( mTriangles != null ) sz += mTriangles.size();
+      // if ( mTriangles != null ) sz += mTriangles.size();
+      if ( mTriangles != null ) { // fix triangles count (a. pologea)
+        for ( Triangle3D t : mTriangles ) if ( t.size > 2 ) sz += t.size - 2; // each face is written as size-2 triangles
+      }
       intToByte( sz, b4 ); bw.write( b4 );
       for ( CWFacet facet : mFacets ) {
         floatToByte(   facet.un.x, b4 ); bw.write( b4, 0, 4 );
@@ -216,6 +224,7 @@ public class ExportSTL
           }
         }
       }
+      bw.flush(); // fix (a. pologea)
     } catch( IOException e ) {
       TDLog.e( "STL IO error " + e.getMessage() );
       ret = false;

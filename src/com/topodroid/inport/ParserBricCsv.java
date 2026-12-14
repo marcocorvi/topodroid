@@ -74,7 +74,7 @@ class ParserBricCsv extends ImportParser
       BufferedReader br = TDio.getBufferedReader( isr, filename );
       line = nextLine( br );
       if ( line == null ) throw new ParserException();
-      line.replace(" ", "");
+      line = line.replace(" ", "");  // fix (a. pologea)
       String[] vals = line.split( "," );
       if ( vals.length < 6 ) throw new ParserException();
       if ( vals[3].startsWith( "Distance" ) ) {
@@ -83,8 +83,8 @@ class ParserBricCsv extends ImportParser
       if ( vals[4].startsWith( "Azimuth" ) ) {
         if ( vals[4].contains( "grad" ) ) ub = TDUtil.GRAD2DEG;
       } 
-      if ( vals[4].startsWith( "Inclination" ) ) {
-        if ( vals[4].contains( "grad" ) ) uc = TDUtil.GRAD2DEG;
+      if ( vals[5].startsWith( "Inclination" ) ) {  // fix (a. pologea)
+        if ( vals[5].contains( "grad" ) ) uc = TDUtil.GRAD2DEG;
       } 
       line = nextLine( br );
       while ( line != null ) {

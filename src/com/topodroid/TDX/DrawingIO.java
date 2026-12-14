@@ -2074,8 +2074,8 @@ public class DrawingIO
         DataInputStream dis = TDFile.getTopoDroidFileInputStream( TDPath.getTdrFileWithExt( xsection.name ) );
         if ( dis != null ) {
           dataStreamToTherion( dis, out, null, null, false, true, xsection.x, xsection.y, xsection.name );
+          dis.close(); // fix: it was out of the block (a. pologea)
         }
-        dis.close();
       } catch ( IOException e ) { 
         e.printStackTrace();
       }
@@ -2527,7 +2527,8 @@ public class DrawingIO
             StringWriter sb = new StringWriter();
             PrintWriter  pb = new PrintWriter( sb );
             // special toCsurvey for cross-section points
-            pb.format("sectiontext=\"%s\" sectionname=\"%s\" ", ( ( section.nick == null || section.nick.length() == 0 )? section.name : section.nick ), section.name );
+            pb.format("sectiontext=\"%s\" sectionname=\"%s\" ", 
+              TDExporter.toXml( ( section.nick == null || section.nick.length() == 0 )? section.name : section.nick ), section.name ); // (a. poloega)
             if ( section.name.startsWith("xs-") || section.name.startsWith("xh-") ) {
               pb.format("station=\"%s\" ", section.name.substring(3) ); // == section.start
             } else {

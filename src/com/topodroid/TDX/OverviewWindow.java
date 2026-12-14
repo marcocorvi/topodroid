@@ -685,8 +685,8 @@ public class OverviewWindow extends ItemDrawer
       } else {
         long xsection_type = ( type == PlotType.PLOT_PLAN )? PlotType.PLOT_X_SECTION : PlotType.PLOT_XH_SECTION;
         List< PlotInfo > xsection = mApp_mData.selectAllPlotSectionsWithType( TDInstance.sid, 0, xsection_type, plot.name );
-        mOverviewSurface.setStationXSections( xsection, null, type );
-        mOverviewSurface.linkAllSections( plot.name, null );
+        mOverviewSurface.setStationXSections( xsection, null, type, true ); // true overview
+        mOverviewSurface.linkAllSections( plot.name, null, true );
         mOverviewSurface.setAllXSectionOutlines( 3 );
       }
     }
@@ -703,6 +703,8 @@ public class OverviewWindow extends ItemDrawer
     // resetReference( mPlot1 );
   }
 
+  private DrawingCommandManager getManager() { return mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW, true ); }
+
   /** export drawing 
    // * @param uri    URI of the export file
    * @param ext    export type (ie, extension)
@@ -714,8 +716,11 @@ public class OverviewWindow extends ItemDrawer
     TDNum num = mNum;
     final String fullname = TDInstance.survey + ( (mType == PlotType.PLOT_PLAN )? "-p" : "-s" );
     // TDLog.v( "OVERVIEW export plot type " + mType + " with extension " + ext + " " + fullname );
-    DrawingCommandManager manager = mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW );
-
+    DrawingCommandManager manager = getManager( );
+    if ( manager == null ) {
+      TDLog.e("null overview manager");
+      return;
+    }
     // APP_OUT_DIR
     // if ( uri == null ) return;
     String filename = fullname + "." + ext;
@@ -845,8 +850,8 @@ public class OverviewWindow extends ItemDrawer
   {
     String fullname = TDInstance.survey + ( (mType == PlotType.PLOT_PLAN )? "-p" : "-s" );
     if ( fullname != null ) { // always true
-      DrawingCommandManager manager = mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW );
-      doSavePdf( uri, manager, fullname, shared );
+      DrawingCommandManager manager = getManager( );
+      if ( manager != null ) doSavePdf( uri, manager, fullname, shared );
     } else {
       TDLog.e("ERROR PDF fullname is null");
     }

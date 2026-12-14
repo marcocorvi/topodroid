@@ -76,6 +76,8 @@ public class AverageLeg
 
   public float length() { return mAverage.length() / mCnt; }
 
+  /** @return the average-leg bearing corrected with the declination
+   */
   public float bearing() { return TDMath.in360( TDMath.atan2d( mAverage.x, mAverage.y ) + mDecl ); }
 
   public float clino() 

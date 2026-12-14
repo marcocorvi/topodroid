@@ -155,6 +155,9 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="failed_append_to_line">Failed to attach to another line</string>
     <string name="failed_zoomfit">Failed to fit to screen</string>
     <string name="fail_forget_device">Android failed to forget BT device</string>
+    <string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string>
+    <string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string>
+    <string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string>
 
     <string name="bric_device">Device %1$s</string>
     <string name="bric_ble" copyable="all">BLE %1$s</string>
@@ -946,6 +949,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="button_apply"     >Apply</string>
     <string name="button_back"      >Back</string>
     <string name="button_cancel"    >Cancel</string>
+    <string name="button_continue"  >Continue</string>
     <string name="button_forget"    >Forget</string>
     <string name="button_geocode" copyable="all">GeoCode</string>
     <!-- UNUSED string name="button_change"    >Change</string -->

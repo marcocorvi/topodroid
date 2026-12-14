@@ -9,6 +9,7 @@
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * ----------------------------------------------------------
+ * FIXME ParserWalls must still be checkjed against the manual
  */
 package com.topodroid.inport;
 
@@ -187,7 +188,12 @@ class ParserWalls extends ImportParser
                     }
                   }
                 } else if ( vals[k].toLowerCase( locale ).startsWith("decl=") ) {
-                  mDeclination = Float.parseFloat( vals[k].substring(5) );
+                  try { // (a. pologea)
+                    mDeclination = Float.parseFloat( vals[k].substring(5) );
+                  } catch ( NumberFormatException e ) {
+                    TDLog.e( "SRV bad declination " + vals[k] );
+                    partial = true;
+                  }
                 } else { // TODO continue
                   partial = true;
                 }
@@ -200,11 +206,16 @@ class ParserWalls extends ImportParser
                 String station = prefix + vals[1];
                 String lng_str = vals[2].replace("W", "-").replace("E", "+");
                 String lat_str = vals[3].replace("S", "-").replace("N", "+");
-                double lng = strToCoordinate( lng_str, ul );
-                double lat = strToCoordinate( lat_str, ul );
-                double h_geo = strToValue( vals[4], ul );
-                if ( mIsWGS == 2 ) {
-                  mFixes.add( new WallsFix( station, lng, lat, h_geo ) );
+                try { // added try-catch (a. pologea)
+                  double lng = strToCoordinate( lng_str, ul );
+                  double lat = strToCoordinate( lat_str, ul );
+                  double h_geo = strToValue( vals[4], ul );
+                  if ( mIsWGS == 2 ) {
+                    mFixes.add( new WallsFix( station, lng, lat, h_geo ) );
+                  }
+                } catch ( NumberFormatException e ) {
+                  TDLog.e( "SRV bad fix " + line );
+                  partial = true;
                 }
               }
             } else if ( cmd.equals("#date") ) { // yyyy-mm-dd
@@ -227,12 +238,17 @@ class ParserWalls extends ImportParser
               if ( ! ( Float.isNaN( len ) || Float.isNaN( ber ) || Float.isNaN( cln ) ) ) {
                 len *= ul;
                 ber = checkApplyDeclination( ber, mDeclination );
-                if ( sz > 5 ) {
+                if ( sz > 5 && vals[5].length() > 2 ) { // fix vals[5].length (A. pologea)
                   // TDLog.v("LRUD str <" + vals[5] + ">" );
                   String[] lrud = vals[5].substring(1, vals[5].length()-1).split(",");
                   if ( lrud.length == 4 ) {
                     String station = lrudAtTo ? to : from;
-                    handleLRUD( station, lrudAtTo, ber, lrud, jLeft, jRight, jUp, jDown, ul );
+                    try { // try-catch (a. pologea)
+                      handleLRUD( station, lrudAtTo, ber, lrud, jLeft, jRight, jUp, jDown, ul );
+                    } catch ( NumberFormatException e ) {
+                      TDLog.e( "SRV bad lrud " + line );
+                      partial = true;
+                    }
                   }
                 }
                 shots.add( new ParserShot( from, to, len, ber, cln, 0.0f, extend, LegType.NORMAL ) );
@@ -240,16 +256,21 @@ class ParserWalls extends ImportParser
                 TDLog.e( "SRV data " + line );
                 partial = true;
               }
-            } else if ( sz >= 2 ) { // station and LRUD 
-              String[] lrud = vals[1].substring(1, vals[1].length()-1).split(",");
+            } else if ( sz >= 2 ) { // station and LRUD - vals[1}.length (a. pologea)
+              String[] lrud = ( vals[1].length() > 2 )? vals[1].substring(1, vals[1].length()-1).split(",") : new String[0];
               if ( lrud.length == 4 ) {
                 String station = prefix + vals[0];
-                if ( from != null && from.equals(station) ) {
-                  handleLRUD( station, false, ber, lrud, jLeft, jRight, jUp, jDown, ul );
-                } else if ( to != null && to.equals(station) ) {
-                  handleLRUD( station, true, ber, lrud, jLeft, jRight, jUp, jDown, ul );
-                } else {
-                  TDLog.v("SRV lrud error");
+                try { // try-catch (a. pologea)
+                  if ( from != null && from.equals(station) ) {
+                    handleLRUD( station, false, ber, lrud, jLeft, jRight, jUp, jDown, ul );
+                  } else if ( to != null && to.equals(station) ) {
+                    handleLRUD( station, true, ber, lrud, jLeft, jRight, jUp, jDown, ul );
+                  } else {
+                    TDLog.v("SRV lrud error");
+                    partial = true;
+                  }
+                } catch ( NumberFormatException e ) {
+                  TDLog.e( "SRV bad lrud " + line );
                   partial = true;
                 }
               } else {
@@ -335,19 +356,21 @@ class ParserWalls extends ImportParser
    *    W97:43:52.5  N31:16.75   N31.2791667  3461050.67m 620775.38
    * note W/E/N/S are replaced by the sign in the caller
    */
-  private double strToCoordinate( String str, float _ul )
+  private double strToCoordinate( String str, float _ul ) throws NumberFormatException
   {
     double d = 0;
-    if ( str.charAt(3) == ':' ) { // degrees:...
-      d = Integer.parseInt( str.substring(0,3) );
-      if ( str.charAt(6) == ':' ) { // degrees:minutes:...
-        d += Integer.parseInt( str.substring(4,6) ) / 60.0 + Double.parseDouble( str.substring(7) ) / 3600.0;
-      } else {
-        d += Double.parseDouble( str.substring(4) ) / 60.0;
-      }
+    boolean neg = str.startsWith( "-" ); // || str.startsWith( "W" ) || str.startsWith( "S" );
+    boolean pos = str.startsWith( "+" ); // || str.startsWith( "E" ) || str.startsWith( "N" );
+    if ( neg || pos ) str = str.substring( 1 );
+    String[] dms = str.split( ":" );
+    if ( dms.length > 1 ) { // degrees:minutes[:seconds], any number of degree digits
+      d = Math.abs( Double.parseDouble( dms[0] ) ) + Double.parseDouble( dms[1] ) / 60.0;
+      if ( dms.length > 2 ) d += Double.parseDouble( dms[2] ) / 3600.0;
+      if ( neg ) d = -d;
       mIsWGS ++;
-    } else if ( str.charAt(3) == '.' ) {
+    } else if ( str.length() > 2 && str.charAt(2) == '.' ) {
       d = Double.parseDouble( str );
+      if ( neg ) d = -d;
       mIsWGS ++;
     } else { // UTM..
       d = strToValue( str, _ul ); 

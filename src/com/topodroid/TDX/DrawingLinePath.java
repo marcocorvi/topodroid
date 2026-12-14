@@ -602,7 +602,7 @@ public class DrawingLinePath extends DrawingPointLinePath
     String name = getThName();
     pw.format("          <item type=\"line\" name=\"%s\" cave=\"%s\" branch=\"%s\" reversed=\"%d\" closed=\"%d\" outline=\"%d\" options=\"%s\" ",
       name, cave, branch, (mReversed ? 1 : 0), (isClosed() ? 1 : 0), mOutline, 
-      ((mOptions   == null)? "" : mOptions)
+      ((mOptions   == null)? "" : TDExporter.toXml( mOptions ) ) // (a. pologea)
     );
     if ( bind != null ) pw.format(" bind=\"%s\"", bind );
     pw.format(" >\n" );

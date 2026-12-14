@@ -641,9 +641,9 @@ public class DrawingPointPath extends DrawingPath
   void toTCsurvey( PrintWriter pw, String survey, String cave, String branch, String bind )
   { 
     String name = getThName( );
-    pw.format("<item type=\"point\" name=\"%s\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", name, cave, branch, ((mPointText == null)? "" : TDString.escapeQuotes( mPointText ) ) );
+    pw.format("<item type=\"point\" name=\"%s\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", name, cave, branch, ((mPointText == null)? "" : TDString.escapeQuotes( TDExporter.toXml( mPointText ) ) ) );
     if ( bind != null ) pw.format(" bind=\"%s\" ", bind );
-    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((mOptions   == null)? "" : mOptions) );
+    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((mOptions   == null)? "" : TDExporter.toXml( mOptions ) ) );
     float x = DrawingUtil.sceneToWorldX( cx, cy ); // convert to world coords.
     float y = DrawingUtil.sceneToWorldY( cx, cy );
     pw.format(Locale.US, " <points data=\"%.2f %.2f \" />\n", x, y );
@@ -663,10 +663,10 @@ public class DrawingPointPath extends DrawingPath
   void toTCsurvey( PrintWriter pw, String survey, String cave, String branch, String bind, String extra, PlotInfo section )
   { 
     String name = getThName( );
-    pw.format("<item type=\"point\" name=\"%s\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", name, cave, branch, ((mPointText == null)? "" : TDString.escapeQuotes( mPointText ) ) );
+    pw.format("<item type=\"point\" name=\"%s\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", name, cave, branch, ((mPointText == null)? "" : TDString.escapeQuotes( TDExporter.toXml( mPointText ) ) ) );
     if ( bind != null ) pw.format("bind=\"%s\" ", bind );
     if ( extra != null ) pw.format("%s ", extra );
-    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((mOptions   == null)? "" : mOptions) );
+    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((mOptions   == null)? "" : TDExporter.toXml( mOptions ) ) );
     float x = DrawingUtil.sceneToWorldX( cx, cy ); // convert to world coords.
     float y = DrawingUtil.sceneToWorldY( cx, cy );
     pw.format(Locale.US, " <points data=\"%.2f %.2f \" />\n", x, y );
@@ -684,7 +684,7 @@ public class DrawingPointPath extends DrawingPath
           pw.format("    <crosssectionfile>\n" );
           pw.format(" <attachment dataformat=\"0\" data=\"%s\" name=\"\" note=\"%s\" type=\"image/jpeg\" />\n", 
             Base64.encodeToString( buf, Base64.NO_WRAP ),
-            ((mPointText==null)?"": TDString.escapeQuotes( mPointText ) )
+            ((mPointText==null)?"": TDString.escapeQuotes( TDExporter.toXml( mPointText ) ) )
           );
           pw.format("    </crosssectionfile>\n" );
         }

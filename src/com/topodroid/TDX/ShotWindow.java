@@ -257,7 +257,7 @@ public class ShotWindow extends MyActivity
     mFlagBlank  = blank;
     saveInstanceToData();
     // TDLog.v( TAG + "update display : set flags");
-    updateDisplay();
+    updateDisplay( true ); // true repopulate
   }
 
 
@@ -409,7 +409,7 @@ public class ShotWindow extends MyActivity
       if ( nr > 0 ) {
         // mLastShotId = mApp_mData.getLastShotId( TDInstance.sid );
         // TDLog.v( TAG + "update display : refresh display");
-        updateDisplay( );
+        updateDisplay( true );
       }
       if ( toast ) {
         if ( TDInstance.isDeviceX310() ) nr /= 2;
@@ -434,32 +434,36 @@ public class ShotWindow extends MyActivity
    * @return 0: shot list not refreshed, 1: list refreshed but display not updated, 2 list refreshed and display updated
    *        
    */
-  int updateDisplay( )
+  int updateDisplay( ) { return updateDisplay( true ); }
+
+  int updateDisplay( boolean repopulate )
   {
-    // TDLog.v("Shot window update display");
+    TDLog.v("S: update display - repopulate " + repopulate );
     int ret = 0;
+    DBlock last = null;
     // highlightBlocks( null );
     if ( mApp_mData != null && TDInstance.sid >= 0 ) {
       // INCREMENTAL_LIST select shots after last ID on mMyBlocks and add to mMyBlocks
-      int n = ( mMyBlocks == null )? 0 : mMyBlocks.size();
-      if ( n == 0 ) {
+      // int n = ( mMyBlocks == null )? 0 : mMyBlocks.size();
+      // if ( n == 0 ) {
         mMyBlocks = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
         mSurveyAccuracy = new SurveyAccuracy( mMyBlocks ); 
-      } else {
-        DBlock last = mMyBlocks.get( n - 1 );
-        List< DBlock > blks = mApp_mData.selectAllShotsAfter( last.mId, TDInstance.sid, TDStatus.NORMAL ); // blks is non-null
-        if ( /* blks != null && */ blks.size() > 1 ) { // selectAllShotsAfter includes also "last"
-          blks.remove( 0 );
-          mMyBlocks.addAll( blks );
-          mSurveyAccuracy.addBlocks( blks );
-        }
-      }
+      // } else {
+      //   last = mMyBlocks.get( n - 1 );
+      //   List< DBlock > blks = mApp_mData.selectAllShotsAfter( last.mId, TDInstance.sid, TDStatus.NORMAL ); // blks is non-null
+      //   if ( /* blks != null && */ blks.size() > 1 ) { // selectAllShotsAfter includes also "last"
+      //     blks.remove( 0 );
+      //     mMyBlocks.addAll( blks );
+      //     mSurveyAccuracy.addBlocks( blks );
+      //   }
+      // }
       // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
       // if ( mMyBlocks.size() > 4 ) SurveyAccuracy.setBlocks( mMyBlocks );
       mMyPhotos = mApp_mData.selectAllPhotosShot( TDInstance.sid, TDStatus.NORMAL );
       if ( ! mDataAdapter.isMultiSelect() ) { // FIXME 2024-11-15 check if causes errors
         // TDLog.v( "shot window: update display updates shot list: " + mMyBlocks.size() );
-        updateShotList( mMyBlocks, mMyPhotos );
+        if ( repopulate ) last = null; 
+        updateShotList( mMyBlocks, mMyPhotos, last );
         // mSurveyAccuracy.debug();
         ret = 2;
       } else {
@@ -509,7 +513,7 @@ public class ShotWindow extends MyActivity
   { 
     mSkipItemClick = true;
     return mApp.setCurrentStationName( st ); 
-    // updateDisplay( );
+    // updateDisplay( false );
   }
 
   /** udate block list AMD with a new block
@@ -616,39 +620,147 @@ public class ShotWindow extends MyActivity
   /** update the list of shot data with the photo infos
    * @param list    list of shot data
    * @param photos  list of photos
+   * @param start   last shot already on the adapter, or null
    * first clear the data adapter, then fill it with the shot data, finally with the photo infos
    * @note called only by updateDisplay
    */
-  private void updateShotList( List< DBlock > list, List< PhotoInfo > photos )
+  private void updateShotList( List< DBlock > list, List< PhotoInfo > photos, DBlock start )
   {
-    if ( list == null ) return;
+    if ( list == null || list.isEmpty() ) return;
     // TDLog.v( TAG + "update shot list: shots " + list.size() + " photos " + photos.size() );
-    mDataAdapter.clear();
+    if ( start == null ) {
+      mDataAdapter.clear();
+    }
+    processShotList( list, start );
+  
     // mList.setAdapter( mDataAdapter );
-    if ( TDUtil.isEmpty(list) ) {
-      // TDToast.makeWarn( R.string.no_shots );
-      return;
-    }
-    processShotList( list );
+    TDLog.v("SW check bad shots");
     if ( checkMultiBadShots( list ) ) {
-      mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
+      TDLog.v("SW notify data set changed [0]");
     }
+    mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
     if ( photos != null && ! photos.isEmpty() ) {
       mDataAdapter.reviseBlockWithPhotos( photos );
     }
   }
 
-  private boolean checkMultiBadShots( List< DBlock > list )
+  /** @return true if two leg-shots are bad siblings
+   * @param b1 first leg
+   * @param b2 second leg
+   */
+  private boolean badSiblings( DBlock b1, DBlock b2 )
   {
-    boolean ret = false;
-    for ( DBlock blk : list ) {
-      if ( blk.isLeg() ) {
-        if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino ) ) {
-          blk.setMultiBad( true );
-          ret = true;
+    if ( b1.mId == b2.mId ) return false;
+    if ( b1.mFrom.equals( b2.mFrom ) && b1.mTo.equals( b2.mTo ) ) {
+      // TDLog.v("test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + " forward"); 
+      if ( DBlock.testBadSibling( b1.mLength, b1.mBearing, b1.mClino, b2.mLength, b2.mBearing, b2.mClino, false ) ) return true;
+    } else if ( b1.mFrom.equals( b2.mTo ) && b1.mTo.equals( b2.mFrom ) ) {
+      // TDLog.v("test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + " backward"); 
+      if ( DBlock.testBadSibling( b1.mLength, b1.mBearing, b1.mClino, b2.mLength, b2.mBearing, b2.mClino, true ) ) return true;
+    } else {
+      // TDLog.v("no test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + "  " + b2.mFrom + " " + b2.mTo );
+    }
+    return false;
+  }
+  
+  /** @return true if the given data have a bad sibling
+   * @param bid    block ID (to skip)
+   * @param from   FROM
+   * @param to     TO
+   * @param d
+   * @param b
+   * @param c
+   */
+  boolean hasBadSiblings( long bid, String from, String to, double d, double b, double c )
+  {
+    if ( from == null || from.length() == 0 ) return false;
+    if ( to   == null || to.length()   == 0 ) return false;
+    for ( DBlock blk : mMyBlocks ) {
+      if ( ! blk.isLeg() ) continue;
+      if ( bid == blk.mId ) continue;
+      if ( blk.mFrom.equals( from ) && blk.mTo.equals( to ) ) {
+        if ( DBlock.testBadSibling( d, b, c, blk.mLength, blk.mBearing, blk.mClino, false ) ) return true;
+      }
+      if ( blk.mFrom.equals( to ) && blk.mTo.equals( from ) ) {
+        if ( DBlock.testBadSibling( d, b, c, blk.mLength, blk.mBearing, blk.mClino, true ) ) return true;
+      }
+    }
+    return false;
+  }
+
+  void checkSiblingsInList( DBlock blk, String from, String to )
+  {
+    ArrayList< DBlock > old = new ArrayList<>(); // get the old siblings of blk
+    for ( DBlock b : mMyBlocks ) {
+      if ( ! b.isLeg() ) continue;
+      if ( b.mId == blk.mId ) continue;
+      if ( ( b.mFrom.equals( from ) && b.mTo.equals( to ) ) ||  ( b.mFrom.equals( to ) && b.mTo.equals( from ) ) ) {
+        old.add( b );
+        b.setMultiBad( false );
+      }
+    }
+    int n = old.size(); // check if old siblings are still bad
+    for ( int k=0; k<n; ++k ) {
+      DBlock b1 = old.get(k);
+      for ( int h=k+1; h<n; ++h ) {
+        DBlock b2 = old.get(h);
+        if ( b1.testBadSibling( b2 ) ) {
+          b1.setMultiBad( true );
+          b2.setMultiBad( true );
         }
       }
     }
+    for ( DBlock b : mMyBlocks ) { // check if blk has bad siblings
+      if ( ! b.isLeg() ) continue;
+      if ( b.mId == blk.mId ) continue;
+      if ( blk.testBadSibling( b ) ) {
+        b.setMultiBad( true );
+        blk.setMultiBad( true );
+      }
+    }
+  }
+
+
+  /** @return true if the adapter list must be notified
+   * @param list list of shots
+   */
+  private boolean checkMultiBadShots( List< DBlock > list )
+  {
+    boolean ret = false;
+    int n = list.size();
+    for ( DBlock blk : list ) {
+      if ( ! blk.isLeg() ) continue;
+      if ( blk.isMultiBad() ) {
+        TDLog.v("SW: clear bad " + blk.mId );
+        blk.setMultiBad( false );
+        mDataAdapter.updateBlockView( blk.mId );
+        ret = true;
+      }
+    }
+    for ( int k=0; k<n; ++k ) {
+      DBlock b1 = list.get( k );
+      if ( ! b1.isLeg() ) continue;
+      for ( int h=k+1; h<n; ++h ) {
+        DBlock b2 = list.get( h );
+        if ( ! b2.isLeg() ) continue;
+        if ( badSiblings( b1, b2 ) ) {
+          TDLog.v("SW: bad siblings " + b1.mId + " " + b2.mId );
+          b1.setMultiBad( true );
+          b2.setMultiBad( true );
+          ret = true;
+        }
+      }
+      if ( b1.isMultiBad() ) mDataAdapter.updateBlockView( b1.mId );
+    }
+    // for ( DBlock blk : list ) {
+    //   if ( blk.isLeg() ) {
+    //     if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino ) ) {
+    //       blk.setMultiBad( true );
+    //       ret = true;
+    //     }
+    //   }
+    // }
+    TDLog.v("SW: check multi bad siblings - size " + n + " return " + ret );
     return ret;
   }
 
@@ -657,116 +769,134 @@ public class ShotWindow extends MyActivity
    * this is a bit of overkill because the shot leg type are updated in the database
    * @note called only by updateShotList
    */
-  private void processShotList( List< DBlock > list )
+  private void processShotList( List< DBlock > list, DBlock start )
   {
-    // TDLog.v("Shot window: process shot list " + list.size() );
+    TDLog.v("SW: process shot list " + list.size() + " skip from " + ( ( start != null )? start.mId : "-" ) );
     int cnt = 0;
     DBlock prev = null;
     long scan_idx = -1L;
     boolean prev_is_leg = false;
     // boolean prev_is_scan = false;
     boolean check_recent = TDSetting.mShotRecent && mFlagLatest;
+    boolean skip = (start == null)? false : true;
+    long start_id = (start == null)? -1L : start.mId;
     for ( DBlock item : list ) {
       DBlock cur = item;
-      // int t = cur.type();
-      // TDLog.Log( TDLog.LOG_SHOT, "item " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-      // TDLog.v(TAG + " update block list. Id: " + cur.mId + " type " + cur.getBlockType() + " is scan: " + cur.isScan() );
-      if ( cur.isScan() ) {
-        if ( /* prev_is_scan && */ scan_idx == cur.mIndex ) { // skip
-          continue;
-        } 
-        scan_idx = cur.mIndex;
-        // prev_is_scan = true;
-        if ( mFlagScan ) {
-          if ( ! showScansContains( cur.mFrom ) ) continue;
-        }
-      } else {
-        scan_idx = -1L;
-        // prev_is_scan = false;
-        if ( cur.isSecLeg() || cur.isRelativeDistance( prev ) ) {
-          // TDLog.v( TAG + "item " + cur.mId + " close - type " + cur.getBlockType() + " close " + cur.isRelativeDistance( prev ) );
-          if ( cur.isBlank() ) {   // FIXME 20140612
-            // TDLog.v( TAG + "item " + cur.mId + " blank -> sec_leg");
-            cur.setTypeSecLeg();
-            mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.EXTRA ); // cur.mType ); // FIXME 20140616
-          } else if ( ! cur.isSecLeg() ) { // FIXME 20201118 : cur isRelativeDistance from prev
-            // if ( prev != null && prev.isBlank() ) prev.setBlockTypeFromLegType( DBlock.BLOCK_BLANK_LEG );
-            if ( prev != null ) {
-              // prev.setTypeBlankToLeg(); // 20260922-begin replaced with
-              // the following if-else that handles consecutive close shot with repeated/different FROM-TO
-              boolean empty_from = TDString.isNullOrEmpty( cur.mFrom );
-              boolean empty_to   = TDString.isNullOrEmpty( cur.mTo );
-              if ( ! ( empty_from || empty_to ) ) {
-                TDLog.v("mark " + cur.mId + " as leg");
-                mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
-                cur.setTypeLeg();
-              } else if ( ! ( empty_from && empty_to ) ) {
-                TDLog.v("mark " + cur.mId + " as splay");
-                mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
-                cur.setTypeSplay();
-              } else {
-                prev.setTypeBlankToLeg();
-              } // 20260922-end
-              // TDLog.v( TAG + "item prev " + prev.mId + " set blank-leg ");
-            }
+      if ( skip ) {
+        if ( cur.mId == start_id ) {
+          skip = false;
+          if ( cur.isLeg() ) {
+            prev = cur; 
+            prev_is_leg = true;
+            scan_idx = -1L;
+          } else if ( cur.isSecLeg() ) {
+            prev_is_leg = true;
+            scan_idx = -1L;
+          } else if ( cur.isScan() ) {
+            prev_is_leg = false;
+            // prev_is_scan = true;
+            scan_idx = cur.mIndex;
+          } else { // splay ( blank not possible )
+            prev_is_leg = false;
+            scan_idx = -1L;
           }
-
-          if ( mFlagLeg ) { // flag: hide leg extra shots
-            if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
-              if ( ! prev_is_leg ) {
-                // TDLog.v("  prev " + prev.mId + " (blank not leg) set prev to current " + cur.mId ); 
-                cur = prev;
-                prev_is_leg = true;
-              } else {
-                // TDLog.v("  prev " + prev.mId + "(blank type) is leg: continue");
-                continue;
-              }
-            } else {
-              if ( cur.isSecLeg() ) { // 20260922 inserted if-test
-                // TDLog.v("  prev null or not-blank: continnue");
-                continue;
-              }
-            }
-          } else { // do not hide extra leg-shots
-            if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
-              if ( ! prev_is_leg ) {
-                ++cnt;
-                mDataAdapter.add( prev );
-                prev_is_leg = true;
-                // TDLog.v("  prev (blank not leg) was skipped: increased counter " + cnt );
-              // } else {
-                /* nothing */
-              }
-            // } else {
-            //   /* nothing */
-            }
+        }
+        if ( cur.isLeg() ) { prev = cur; }
+      } else {
+        if ( cur.isScan() ) {
+          if ( /* prev_is_scan && */ scan_idx == cur.mIndex ) continue; // skip
+          scan_idx = cur.mIndex;
+          // prev_is_scan = true;
+          if ( mFlagScan ) {
+            if ( ! showScansContains( cur.mFrom ) ) continue;
           }
         } else {
-          // TDLog.v( TAG + "item not close " + cur.type() + " " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-          prev_is_leg = false;
-          if ( cur.isTypeBlank() ) { // DBlock.isTypeBlank(t)
-            prev = cur;
-            if ( mFlagBlank ) continue;
-          } else if ( cur.isSplay() ) { // DBlock.isSplay(t) 
-            prev = null;
-            if ( mFlagSplay ) { // do hide splays, except those that are shown.
-              // boolean skip = true;
-              // for ( String st : mShowSplay ) {
-              //   if ( st.equals( cur.mFrom ) ) { skip = false; break; }
-              // }
-              // if ( skip ) continue;
-              if ( ! ( showSplaysContains( cur.mFrom ) || ( check_recent && cur.isRecent() ) ) ) continue;
+          scan_idx = -1L;
+          // prev_is_scan = false;
+          if ( cur.isSecLeg() || cur.isRelativeDistance( prev ) ) {
+            // TDLog.v( TAG + "item " + cur.mId + " close - type " + cur.getBlockType() + " close " + cur.isRelativeDistance( prev ) );
+            if ( cur.isBlank() ) {   // FIXME 20140612
+              // TDLog.v( TAG + "item " + cur.mId + " blank -> sec_leg");
+              cur.setTypeSecLeg();
+              mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.EXTRA ); // cur.mType ); // FIXME 20140616
+            } else if ( ! cur.isSecLeg() ) { // FIXME 20201118 : cur isRelativeDistance from prev
+              // if ( prev != null && prev.isBlank() ) prev.setBlockTypeFromLegType( DBlock.BLOCK_BLANK_LEG );
+              if ( prev != null ) {
+                // prev.setTypeBlankToLeg(); // 20260922-begin replaced with
+                // the following if-else that handles consecutive close shot with repeated/different FROM-TO
+                boolean empty_from = TDString.isNullOrEmpty( cur.mFrom );
+                boolean empty_to   = TDString.isNullOrEmpty( cur.mTo );
+                if ( ! ( empty_from || empty_to ) ) {
+                  TDLog.v("mark " + cur.mId + " as leg");
+                  mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
+                  cur.setTypeLeg();
+                } else if ( ! ( empty_from && empty_to ) ) {
+                  TDLog.v("mark " + cur.mId + " as splay");
+                  mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
+                  cur.setTypeSplay();
+                } else {
+                  prev.setTypeBlankToLeg();
+                } // 20260922-end
+                // TDLog.v( TAG + "item prev " + prev.mId + " set blank-leg ");
+              }
             }
-          } else { // cur.isMainLeg() // t == DBlock.BLOCK_MAIN_LEG
-            prev = cur;
+            if ( mFlagLeg ) { // flag: hide leg extra shots
+              if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
+                if ( ! prev_is_leg ) {
+                  // TDLog.v("  prev " + prev.mId + " (blank not leg) set prev to current " + cur.mId ); 
+                  cur = prev;
+                  prev_is_leg = true;
+                } else {
+                  // TDLog.v("  prev " + prev.mId + "(blank type) is leg: continue");
+                  continue;
+                }
+              } else {
+                if ( cur.isSecLeg() ) { // 20260922 inserted if-test
+                  // TDLog.v("  prev null or not-blank: continnue");
+                  continue;
+                }
+              }
+            } else { // do not hide extra leg-shots
+              if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
+                if ( ! prev_is_leg ) {
+                  ++cnt;
+                  mDataAdapter.add( prev );
+                  prev_is_leg = true;
+                  // TDLog.v("  prev (blank not leg) was skipped: increased counter " + cnt );
+                // } else {
+                  /* nothing */
+                }
+              // } else {
+              //   /* nothing */
+              }
+            }
+          } else {
+            // TDLog.v( TAG + "item not close " + cur.type() + " " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
+            prev_is_leg = false;
+            if ( cur.isTypeBlank() ) { // DBlock.isTypeBlank(t)
+              prev = cur;
+              if ( mFlagBlank ) continue;
+            } else if ( cur.isSplay() ) { // DBlock.isSplay(t) 
+              prev = null;
+              if ( mFlagSplay ) { // do hide splays, except those that are shown.
+                // boolean skip = true;
+                // for ( String st : mShowSplay ) {
+                //   if ( st.equals( cur.mFrom ) ) { skip = false; break; }
+                // }
+                // if ( skip ) continue;
+                if ( ! ( showSplaysContains( cur.mFrom ) || ( check_recent && cur.isRecent() ) ) ) continue;
+              }
+            } else { // cur.isMainLeg() // t == DBlock.BLOCK_MAIN_LEG
+              prev = cur;
+            }
           }
         }
+        mDataAdapter.add( cur );
+        ++cnt;
       }
       // TDLog.v( TAG + "adapter add " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-      ++cnt;
-      mDataAdapter.add( cur );
     }
-    // TDLog.v( TAG + "process shot list added " + cnt );
+    TDLog.v( TAG + "process shot list added " + cnt );
   }
 
   // ---------------------------------------------------------------
@@ -929,7 +1059,7 @@ public class ShotWindow extends MyActivity
   // @param leg1   new leg type
   void updateSplayLeg( int pos, long leg0, long leg1 ) // pos = mDataAdapter pos
   {
-    // TDLog.v( TAG + "update splay leg " + leg0 + " -> " + leg1 );
+    TDLog.v( "SW update splay leg " + leg0 + " -> " + leg1 );
     DBlock blk = mDataAdapter.get(pos);
     if ( blk == null || ! blk.isSplay() ) return;
     do {
@@ -941,7 +1071,7 @@ public class ShotWindow extends MyActivity
       blk = mDataAdapter.get(pos);
     } while ( blk != null && blk.isSplay() && blk.getLegType() == leg0 );
     // TDLog.v(TAG + "update display : update splay leg");
-    updateDisplay();
+    updateDisplay( false );
   }
 
   // assign splay classes traversing backwards: expected
@@ -989,7 +1119,7 @@ public class ShotWindow extends MyActivity
     } while ( blk != null && blk.isSplay() );
 
     // TDLog.v(TAG + "update display : set splay class");
-    updateDisplay();
+    updateDisplay( false ); // INCREMENTAL
   }
 
   // FIXME_X3_SPLAY from ShotEditDialog
@@ -999,27 +1129,30 @@ public class ShotWindow extends MyActivity
    */
   void updateSplayLegType( DBlock blk, long leg1 )
   {
-    // TDLog.v( TAG + "update splay " + blk.mId + " leg type " + leg1 );
+    TDLog.v( "SW update splay " + blk.mId + " leg type " + leg1 );
     mApp_mData.updateShotLeg( blk.mId, TDInstance.sid, leg1 );
     // // long leg_type = DBlock.legOfBlockType[ block_type ];
     // blk.setBlockType( block_type ); // FIXME 20240716
     blk.setBlockTypeFromLegType( (int)leg1 );
     // TDLog.v(TAG + "update display : update splay leg type");
-    updateDisplay();
+    // updateDisplay( false ); // INCREMENTAL
+    mDataAdapter.updateBlockView( blk.mId ); // INCREMENTAL
   }
 
   // from MultiselectDialog
   void updateSplaysLegType( List< DBlock > blks, int leg_type, long flag )
   {
+    TDLog.v( "SW update splays " + blks.size() + " leg type " + leg_type + " flag " + flag );
     for ( DBlock blk : blks ) {
       // long leg_type = DBlock.legOfBlockType[ block_type ];
       long f = blk.resetFlag( flag ); // n.b. keep cavway bits
       blk.setBlockTypeFromLegType( leg_type );
       // blk.setBlockType( block_type ); // FIXME 20240716
       mApp_mData.updateShotLegFlag( blk.mId, TDInstance.sid, leg_type, f );
+      mDataAdapter.updateBlockView( blk.mId ); // INCREMENTAL
     }
     // TDLog.v(TAG + "update display : update splays leg type");
-    updateDisplay();
+    // updateDisplay( false ); // INCREMENTAL
     clearMultiSelect();
   }
 
@@ -1250,6 +1383,7 @@ public class ShotWindow extends MyActivity
    */
   void clearBacksightFlag( DBlock blk )
   {
+    TDLog.v("SW clear backsight flag - block " + blk.mId );
     blk.clearBackSplay();
     mApp_mData.updateShotFlag( blk.mId, TDInstance.sid, blk.getFlagFully() );
     // blk.invalidate();
@@ -1259,6 +1393,7 @@ public class ShotWindow extends MyActivity
       EditText from = (EditText)v.findViewById( R.id.from );
       from.setBackgroundColor( 0xff000000 );
     }
+    // updateDisplay of the shot
   }
 
   // void askExternal( )
@@ -1366,6 +1501,7 @@ public class ShotWindow extends MyActivity
   // @param leg  if true delete the whole leg shots
   void doDeleteShot( long id, DBlock blk, int status, boolean leg )
   {
+    TDLog.v("SW do delete shot " + id );
     mApp_mData.deleteShot( id, TDInstance.sid, status );
     if ( blk != null && blk.isMainLeg() ) { //  DBlock.BLOCK_MAIN_LEG 
       if ( leg ) {
@@ -1387,7 +1523,7 @@ public class ShotWindow extends MyActivity
       }
     }
     // TDLog.v( TAG + "update display : do delete shot");
-    updateDisplay( ); 
+    updateDisplay( true ); 
   }
 
   /** insert the photo that has been just taken
@@ -1401,7 +1537,7 @@ public class ShotWindow extends MyActivity
       mMediaManager.getComment(), mMediaManager.getCamera(), mMediaManager.getCode(), mMediaManager.getRefType(), PhotoInfo.FORMAT_JPEG );
     // FIXME NOTIFY ? no
     // TDLog.v( TAG + "update display : insert photo");
-    updateDisplay( ); 
+    updateDisplay( false ); // INCREMENTAL
     return true;
   }
 
@@ -1727,7 +1863,7 @@ public class ShotWindow extends MyActivity
 
     restoreInstanceFromData();
     // TDLog.v( TAG + "update display : on resume");
-    updateDisplay( );
+    updateDisplay( true );
     TDFeedback.reset();
 
     if ( mDataDownloader != null ) {
@@ -1972,7 +2108,7 @@ public class ShotWindow extends MyActivity
           openSavedStationDialog( station, mDataAdapter.getFirstPos( station ) );
           // ArrayList< DBlock > list = numberSplays(); // SPLAYS splays numbering no longer active
           // if ( list != null && list.size() > 0 ) {
-          //   updateDisplay( );
+          //   updateDisplay( false );
           // }
         }
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // SEARCH
@@ -1982,7 +2118,7 @@ public class ShotWindow extends MyActivity
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // REFRESH
         if ( TDLevel.overExpert ) {
           // TDLog.v( TAG + "update display : refresh");
-          if ( updateDisplay() > 1 ) {
+          if ( updateDisplay( true ) > 1 ) {
             TDToast.make( R.string.shot_refreshed );
           }
 	}
@@ -2185,7 +2321,7 @@ public class ShotWindow extends MyActivity
     // TDLog.v( TAG + "BUFFER after cut: size " + mDBlockBuffer.size() );
     clearMultiSelect( );
     // TDLog.v( TAG + "update display : do multiselect");
-    updateDisplay( ); 
+    updateDisplay( true ); 
   }
 
   /** copy a set of shots to the buffer
@@ -2362,10 +2498,10 @@ public class ShotWindow extends MyActivity
       }
     }
     mApp_mData.updateShotDistanceBearingClino( blk.mId, TDInstance.sid, d, b, c );
-    checkSiblings( blk, blk.mFrom, blk.mTo, d, b, c );
     blk.mLength  = d;
     blk.mBearing = b;
     blk.mClino   = c;
+    checkSiblingsInList( blk, blk.mFrom, blk.mTo ); // FIXME_SIBLING
     mDataAdapter.updateBlockView( blk.mId );
   }
 
@@ -2388,10 +2524,10 @@ public class ShotWindow extends MyActivity
       }
     }
     mApp_mData.updateShotDepthBearingDistance( blk.mId, TDInstance.sid, p, b, d );
-    checkSiblings( blk, blk.mFrom, blk.mTo, d, b, p );
     blk.mLength  = d;
     blk.mBearing = b;
     blk.mDepth   = p;
+    checkSiblingsInList( blk, blk.mFrom, blk.mTo ); // FIXME_SIBLING
     mDataAdapter.updateBlockView( blk.mId );
   }
 
@@ -2490,10 +2626,14 @@ public class ShotWindow extends MyActivity
           public void onClick( DialogInterface dialog, int btn ) {
             doUpdateShotNameAndFlags( from, to, extend, stretch, flag, leg0, comment, blk );
             if ( renumber ) renumberShotsAfter( blk );
-            boolean multi_bad = blk.isMultiBad();
-            boolean check_sibling = mApp_mData.checkSiblings( blk.mId, TDInstance.sid, from, to, blk.mLength, blk.mBearing, blk.mClino );
-            if ( multi_bad != check_sibling ) {
-              TDLog.v("REFRESH THE DATA LIST");
+            // boolean multi_bad = blk.isMultiBad();
+            // boolean check_sibling = mApp_mData.checkDataSiblings( blk.mId, TDInstance.sid, from, to, blk.mLength, blk.mBearing, blk.mClino ); // FIXME_SIBLING
+            // if ( multi_bad != check_sibling ) {
+            //   TDLog.v("REFRESH THE DATA LIST");
+            // }
+            if ( checkMultiBadShots( mMyBlocks ) ) {
+              TDLog.v("SW notify data set changed [1]");
+              mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
             }
           } },
         null
@@ -2594,7 +2734,7 @@ public class ShotWindow extends MyActivity
     clearMultiSelect( );
     // ... and refresh list
     // TDLog.v( TAG + "update display : color blocks");
-    updateDisplay();
+    updateDisplay( false );
   }
 
   /** update the FROM-TO stations of a shot database record
@@ -2669,7 +2809,7 @@ public class ShotWindow extends MyActivity
     }
     if ( TDString.isNullOrEmpty( from ) ) return;
     if ( TDString.isNullOrEmpty( to ) ) return;
-    if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, from, to, d, b, c ) ) { // bad sibling
+    if ( mApp_mData.checkDataSiblings( blk.mId, TDInstance.sid, from, to, d, b, c ) ) { // bad sibling
       TDToast.makeWarn( R.string.bad_sibling );
       blk.setMultiBad( true );
     // } else {
@@ -2811,9 +2951,9 @@ public class ShotWindow extends MyActivity
     if ( blk.isLeg() ) {
       mApp.assignStationsAfter( blk, blks /*, stations */ );
       // TDLog.v( TAG + "update display : renumber assign stations after");
-      updateDisplay();
+      updateDisplay( true );
       // mList.invalidate();
-      checkSiblings( blk, from, to );
+      // checkSiblings( blk, from, to ); // FIXME_SIBLING already in updateDisplay()
     } else if ( blk.isSplay() ) { // FIXME RENUMBER ONLY SPLAYS
       // TDLog.v( TAG + "Block splay " + blk.mId );
       for ( DBlock b : blks ) {
@@ -2867,7 +3007,11 @@ public class ShotWindow extends MyActivity
       // TDLog.v( TAG + "swap block to <" + from + "-" + to + ">" );
       // blk.setBlockName( from, to ); // 2026064 was this instead on the next line
       updateShotBlockName( blk, from, to );
-      checkSiblings( blk, from, to );
+      // checkSiblings( blk, from, to ); // FIXME_SIBLING
+      if ( checkMultiBadShots( mMyBlocks ) ) {
+        TDLog.v("SW notify data set changed [2]");
+        mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
+      }
     }
     mApp_mData.updateShotsName( blks, TDInstance.sid );
     // updateDisplay();
@@ -3177,7 +3321,7 @@ public class ShotWindow extends MyActivity
         mShowSplay.add( st );
       }
       // TDLog.v( TAG + "update display : recompute items");
-      updateDisplay( );
+      updateDisplay( true );
       mList.setSelection( (pos>5)? pos-5 : 0 );
     }
   }
@@ -3188,7 +3332,7 @@ public class ShotWindow extends MyActivity
       if ( ! mShowScans.remove( st ) ) {
         mShowScans.add( st );
       }
-      updateDisplay( );
+      updateDisplay( true );
       mList.setSelection( (pos>5)? pos-5 : 0 );
     }
   }
@@ -3348,7 +3492,7 @@ public class ShotWindow extends MyActivity
     // mApp.assign Stations( shots );
 
     // TDLog.v( TAG + "update display : renumber shots after");
-    updateDisplay();
+    updateDisplay( true );
   }
 
 
@@ -3361,7 +3505,7 @@ public class ShotWindow extends MyActivity
     if ( id >= 0 && id != blk.mId ) {
       // mDataAdapter.updateBlockName( id, "", "" ); // name has already been updated in DB
       // TDLog.v( TAG + "update display : merge to next leg");
-      updateDisplay(); // FIXME change only block with id and blk.mId
+      updateDisplay( true ); // FIXME change only block with id and blk.mId
     }
     return id;
   }
@@ -3594,7 +3738,8 @@ public class ShotWindow extends MyActivity
   {
     blk.setPaintColor( color );
     mApp_mData.updateShotColor( blk.mId, TDInstance.sid, color );
-    updateShotList( mMyBlocks, mMyPhotos );
+    // updateShotList( mMyBlocks, mMyPhotos ); // FIXME_UPDATE_SHOT_LIST
+    mDataAdapter.updateBlockView( blk.mId );
   }
 
   // ------------------------------------------------------------------
@@ -3833,7 +3978,7 @@ public class ShotWindow extends MyActivity
   void doDeleteScanShot( long id, String st, long leg_type )
   {
     if ( mApp_mData.updateScanSetStatus( id, TDInstance.sid, TDStatus.DELETED  ) ) {
-      updateDisplay();
+      updateDisplay( true );
     }
   }
 

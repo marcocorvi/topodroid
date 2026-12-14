@@ -1973,9 +1973,9 @@ public class DataHelper extends DataSetObservable
    * @param blk   block
    * @param sid   survey ID
    */
-  boolean hasBadSiblings( DBlock blk, long sid ) 
+  boolean hasBadSiblings( DBlock blk, long sid ) // FIXME_SIBLING
   {
-    return checkSiblings( blk.mId, sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino );
+    return checkDataSiblings( blk.mId, sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino );
   }
 
   /** check for possible bad siblings (shots with the given stations and conflicting data)
@@ -1988,7 +1988,7 @@ public class DataHelper extends DataSetObservable
    * @param b0     shot bearing to check
    * @param c0     shot clino to check
    */
-  boolean checkSiblings( long id0, long sid, String from, String to, float d0, float b0, float c0 )
+  boolean checkDataSiblings( long id0, long sid, String from, String to, float d0, float b0, float c0 )
   {
     if ( from.length() == 0 || to.length() == 0 ) return false;
     boolean ret = false;
@@ -1999,15 +1999,16 @@ public class DataHelper extends DataSetObservable
       do { 
         if ( cursor.getLong( 0 ) != id0 ) {
           // TDLog.v( "F-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
-          double b1 = Math.abs(cursor.getDouble( 2 ) - b0);
-          if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
-          if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
-            || ( b1 > TDSetting.mSiblingThrA ) 
-            || ( Math.abs( cursor.getDouble( 3 ) - c0 ) > TDSetting.mSiblingThrA ) ) {
-            ret = true;
-            TDLog.v( "Bad for-sibling " + id0 + " " + cursor.getLong(0) );
-            break;
-          }
+          // double b1 = Math.abs(cursor.getDouble( 2 ) - b0);
+          // if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
+          // if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
+          //   || ( b1 > TDSetting.mSiblingThrA ) 
+          //   || ( Math.abs( cursor.getDouble( 3 ) - c0 ) > TDSetting.mSiblingThrA ) ) {
+          //   ret = true;
+          //   TDLog.v( "Bad for-sibling " + id0 + " " + cursor.getLong(0) );
+          //   break;
+          // }
+          if ( DBlock.testBadSibling( d0, b0, c0, cursor.getDouble( 1 ), cursor.getDouble( 2 ), cursor.getDouble( 3 ), false ) ) ret = true;
         }
       } while (cursor.moveToNext());
     }
@@ -2017,16 +2018,17 @@ public class DataHelper extends DataSetObservable
       if ( cursor.moveToFirst() ) {
         do { 
           if ( cursor.getLong( 0 ) != id0 ) {
-            // TDLog.v( "B-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
-            double b1 = Math.abs(cursor.getDouble( 2 ) + 180 - b0);
-            if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
-            if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
-              || ( b1 > TDSetting.mSiblingThrA ) 
-              || ( Math.abs( cursor.getDouble( 3 ) + c0 ) > TDSetting.mSiblingThrA ) ) {
-              ret = true;
-              TDLog.v( "Bad back-sibling " + id0 + " " + cursor.getLong(0) );
-              break;
-            }
+            if ( DBlock.testBadSibling( d0, b0, c0, cursor.getDouble( 1 ), cursor.getDouble( 2 ), cursor.getDouble( 3 ), true ) ) ret = true;
+            // // TDLog.v( "B-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
+            // double b1 = Math.abs(cursor.getDouble( 2 ) + 180 - b0);
+            // if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
+            // if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
+            //   || ( b1 > TDSetting.mSiblingThrA ) 
+            //   || ( Math.abs( cursor.getDouble( 3 ) + c0 ) > TDSetting.mSiblingThrA ) ) {
+            //   ret = true;
+            //   TDLog.v( "Bad back-sibling " + id0 + " " + cursor.getLong(0) );
+            //   break;
+            // }
           }
         } while (cursor.moveToNext());
       }
@@ -2686,9 +2688,14 @@ public class DataHelper extends DataSetObservable
       transferPlot( sid, old_sid, plot.id );
       // TDFile.renameFile( TDPath.getTh2File( old_survey_name + "-" + plot.name + ".th2" ),
       //                    TDPath.getTh2File( new_survey_name + "-" + plot.name + ".th2" ) );
-
-      TDFile.renameFile( TDPath.getTdrFile( old_survey_name + "-" + plot.name + ".tdr" ),
-                         TDPath.getTdrFile( new_survey_name + "-" + plot.name + ".tdr" ) );
+      // fix: the tdr folder of the current survey is already the new survey's: use the survey folders (a. pologea)
+      String old_tdr = TDPath.getSurveyTdrDir( old_survey_name ) + "/" + old_survey_name + "-" + plot.name + ".tdr";
+      String new_tdr = TDPath.getSurveyTdrDir( new_survey_name ) + "/" + new_survey_name + "-" + plot.name + ".tdr";
+      TDFile.renameFile( old_tdr, new_tdr );
+      TDFile.renameFile( old_tdr + TDPath.BCK_SUFFIX, new_tdr + TDPath.BCK_SUFFIX ); // and the backups
+      for ( int i = 0; i < TDPath.NR_BACKUP; ++i ) {
+        TDFile.renameFile( old_tdr + TDPath.BCK_SUFFIX + i, new_tdr + TDPath.BCK_SUFFIX + i );
+      }
     }
   }
 

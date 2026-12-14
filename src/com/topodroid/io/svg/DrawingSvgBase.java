@@ -43,6 +43,7 @@ import com.topodroid.TDX.SymbolArea;
 import com.topodroid.TDX.SymbolLibrary;
 import com.topodroid.TDX.TDInstance;
 import com.topodroid.TDX.ICanvasCommand;
+import com.topodroid.TDX.TDExporter;
 
 import java.util.Collections;
 import java.util.Locale;
@@ -355,6 +356,7 @@ public class DrawingSvgBase
    */
   static private void toSvgName( PrintWriter pw, String name, String color, float x, float y )
   {
+    name = TDExporter.toXml( name ); // (a. pologea)
     pw.format("<g id=\"station-%s\">\n", name);
     // if ( TDSetting.mCanClass ) { // FIXME_CLASS
       pw.format("<text class=\"stations\" fill=\"%s\" stroke=\"%s\" id=\"s-%s\"", color, color, name ); // was without stroke
@@ -1054,7 +1056,7 @@ public class DrawingSvgBase
     //   pw.format(Locale.US, " style=\"fill:black;stroke:black;stroke-width:%.2f\"", TDSetting.mSvgLabelStroke * scale );
     // }
     printMatrix( pw, c, s, (xoff+point.cx), (yoff+point.cy) );
-    pw.format( " >%s</text>\n", text );
+    pw.format( " >%s</text>\n", TDExporter.toXml( text ) );
   }
 
   // /** write a label to a writer

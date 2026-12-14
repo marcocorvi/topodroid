@@ -189,11 +189,13 @@ public class Archiver
    * @param zos       zip output stream
    * @param name      entry name
    * @param filepath  zip-entry pathname
+   * @return false if the file exists but entry could not be added to the archive (a. pologea)
    */
-  private void addOptionalEntry( ZipOutputStream zos, File name, String filepath )
+  private boolean addOptionalEntry( ZipOutputStream zos, File name, String filepath )
   {
-    if ( name == null || ! name.exists() ) return;
+    if ( name == null || ! name.exists() ) return true;
     // TDLog.v( "ZIP optional file " + name.getPath() );
+    boolean ret = false;
     BufferedInputStream bis = null;
     try { 
       // TDLog.Log( TDLog.LOG_IO, "ZIP add file " + name.getPath() );
@@ -205,6 +207,7 @@ public class Archiver
         zos.write( data, 0, cnt );
       }
       zos.closeEntry( );
+      ret = true;
     } catch (FileNotFoundException e ) {
       TDLog.e( "ZIP 3 file not found " + e.getMessage() );
     } catch ( IOException e ) {
@@ -212,24 +215,28 @@ public class Archiver
     } finally {
       if ( bis != null ) try { bis.close(); } catch (IOException e ) { TDLog.v("ZIP IO " + e.getMessage() ); }
     }
+    return ret;
   }
 
   /** add a directory to the ZIP archive
    * @param zos       zip output stream
    * @param dir       directory
    * @param dirname   directory name
+   * @return false if the file exists but entry could not be added to the archive (a. pologea)
    */
-  private void addDirectory( ZipOutputStream zos, File dir, String dirname )
+  private boolean addDirectory( ZipOutputStream zos, File dir, String dirname )
   {
-    if ( ! dir.exists() ) return;
+    if ( ! dir.exists() ) return true;
     // TDLog.v( "ZIP add dir " + dir.getPath() );
+    boolean ret = true;
     File[] files = dir.listFiles();
     if ( files != null ) {
       for ( File file : files ) { // listFiles MAY NullPointerException
         // TDLog.v("ZIP dir file " + file.getPath() );
-        if (file.isFile()) addOptionalEntry(zos, file, file.getPath() ); 
+        if (file.isFile()) ret &= addOptionalEntry(zos, file, file.getPath() ); 
       }
     }
+    return ret;
   }
 
   // /** used to compress shapefiles
@@ -315,15 +322,19 @@ public class Archiver
     // TDLog.v( "ZIP symbols zip " + zipfile.getPath() );
     List< Symbol > symbols = lib.getSymbols();
     ZipOutputStream zos = null;
+    boolean ret = true; // whether all the entries have been processed
     try { 
       zos = new ZipOutputStream( new BufferedOutputStream( new FileOutputStream( zipfile ) ) );
       for ( Symbol symbol : symbols ) {
         if ( symbol.isEnabled() ) {
           String filename = symbol.getThName(); // 2023-01-31 this is already deprifixed_u
           // THERION-U: filename = Symbol.deprefix_u( filename );
-          String filepath = type + "/" + filename;
+          // String filepath = type + "/" + filename; // fix (a. pologea)
+          File symbolfile = TDFile.getPrivateFile( type, filename );
+          String filepath = symbolfile.getPath(); // full pathname: the entry is read from it
           // TDLog.v( "ZIP symbols compress " + type + " " + filepath );
-          addOptionalEntry( zos, TDFile.getPrivateFile( type, filename ), filepath );
+          // ret &= addOptionalEntry( zos, TDFile.getPrivateFile( type, filename ), filepath ); // fix (a. pologea)
+          ret &= addOptionalEntry( zos, symbolfile, filepath );
         }
       }
     } catch ( FileNotFoundException e ) {
@@ -331,7 +342,7 @@ public class Archiver
     } finally {
       if ( zos != null ) try { zos.close(); } catch ( IOException e ) { TDLog.e("ZIP-symbol close error"); }
     }
-    return true;
+    return ret;
   }
 
   /** uncompress symbol files
@@ -401,7 +412,7 @@ public class Archiver
   /** archive the current survey - compress to the default zip file
    * @param app   application
    * @param uri   output URI (if null the default output zipfile is used)
-   * @return true if successful
+   * @return true if everything successfully included in the zip
    */
   boolean archiveSurvey( TopoDroidApp app, Uri uri )
   {
@@ -450,20 +461,20 @@ public class Archiver
 
       pathname = TDPath.getSurveyNoteFile( survey );
       // TDLog.v("ZIP note file " + pathname );
-      addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
+      ret &= addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
 
       if ( TDLevel.overExpert && TDSetting.mZipWithSymbols ) {
         File file = TDFile.getExternalFile( null, "points.zip" );
         if ( compressSymbols( file, BrushManager.getPointLib(), TDPath.getSymbolPointDirname() ) )  {
-          addOptionalEntry( zos, file, "points.zip" );
+          ret &= addOptionalEntry( zos, file, file.getPath() /* "points.zip" */ );
         }
         file = TDFile.getExternalFile( null, "lines.zip" );
         if ( compressSymbols( file, BrushManager.getLineLib(), TDPath.getSymbolLineDirname() ) )  {
-          addOptionalEntry( zos, file, "lines.zip" );
+          ret &= addOptionalEntry( zos, file, file.getPath() /* "lines.zip" */ );
         }
         file = TDFile.getExternalFile( null, "areas.zip" );
         if ( compressSymbols( file, BrushManager.getAreaLib(), TDPath.getSymbolAreaDirname() ) )  {
-          addOptionalEntry( zos, file, "areas.zip" );
+          ret &= addOptionalEntry( zos, file, file.getPath() /* "areas.zip" */ );
         }
       }
 
@@ -482,22 +493,22 @@ public class Archiver
       for ( PlotInfo plt : plots ) {
         pathname = TDPath.getSurveyPlotTdrFile( survey, plt.name ); // N.B. plot file CAN be missing
         // TDLog.v("ZIP plot-file " + pathname );
-        addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
+        ret &= addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
       }
 
       plots  = app_data.selectAllPlots( TDInstance.sid, TDStatus.DELETED );
       for ( PlotInfo plt : plots ) {
         pathname = TDPath.getSurveyPlotTdrFile( survey, plt.name );
-        addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
+        ret &= addOptionalEntry( zos, TDFile.getTopoDroidFile( pathname ), pathname );
       }
 
       pathname = TDPath.getSurveyPhotoDir( survey );
       // TDLog.v("ZIP photo dir " + pathname );
-      addDirectory( zos, TDFile.getTopoDroidFile( pathname ), pathname );
+      ret &= addDirectory( zos, TDFile.getTopoDroidFile( pathname ), pathname );
 
       pathname = TDPath.getSurveyAudioDir( survey );
       // TDLog.v("ZIP audio dir " + pathname );
-      addDirectory( zos, TDFile.getTopoDroidFile( pathname ), pathname );
+      ret &= addDirectory( zos, TDFile.getTopoDroidFile( pathname ), pathname );
 
       // ret = true;
     } catch ( FileNotFoundException e ) {

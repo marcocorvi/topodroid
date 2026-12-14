@@ -287,7 +287,12 @@ public class SapComm extends BleComm
   {
     // TDLog.v( "SAP comm: disconnect device");
     if ( mDisconnecting ) return true;
-    if ( ! mBTConnected ) return true;
+    if ( ! mBTConnected ) { 
+      if ( mCallback != null ) mCallback.disconnectCloseGatt(); // still connecting: drop the pending auto-connect GATT and its connect op (a. pologea)
+      mQps.clear( false );
+      mLister = null;
+      return true;
+    }
     mDisconnecting = true;
     mConnectionMode = -1;
     mBTConnected = false;

@@ -185,8 +185,8 @@ class ParserVisualTopoX extends ImportParser
     String last_to = "";
 
     int dir_w = 1;  // direction of left/right width
-    int dir_b = 1;  // bearing direction (read but unused)
-    int dir_c = 1;  // clino direction (read but unused)
+    int dir_b = 1;  // bearing direction
+    int dir_c = 1;  // clino direction
 
     boolean splayAtFrom = true;
     String comment = "";
@@ -237,12 +237,14 @@ class ParserVisualTopoX extends ImportParser
           mStation = ( (splayAtFrom || isSplay )? mFrom : mTo );
           mLength  = getFloatValue("Long=\"", line, 0) * ul; 
           mBearing = angle( getFloatValue("Az=\"", line, 0), ub, dmb); 
+          if ( dir_b < 0 ) mBearing = TDMath.add180( mBearing ); // inverse compass: reading taken from the TO station (a. pologea)
           if ( withProf ) {
             float prof = getFloatValue("Pte=\"", line, 0) * ul;
             mClino = ( mLength > 0.001 )? TDMath.asind( (prof - prevProf) / mLength ) : 0;
             prevProf = prof;
           } else {
             mClino   = angle( getFloatValue("Pte=\"", line, 0), uc, dmc);
+            if ( dir_c < 0 ) mClino = -mClino; // inverse clino (a. pologea)
           }
           mBearing = checkApplyDeclination( mBearing, mDeclination );
           if ( mLrud && ! isSplay ) {
@@ -309,9 +311,9 @@ class ParserVisualTopoX extends ImportParser
           if ( ( value = getValue( "DeclinAuto=\"", line ) ) != null ) {
             mApplyDeclination = value.equals("M");
           }
-          if ( "Inv".equals( getValue( "SensDir=\"", line ) ) ) dir_b = -1;
-          if ( "Inv".equals( getValue( "SensPte=\"", line ) ) ) dir_c = -1;
-          if ( "Inv".equals( getValue( "SensLar=\"", line ) ) ) dir_w = -1;
+          dir_b = ( "Inv".equals( getValue( "SensDir=\"", line ) ) )? -1 : 1; // replaced with assignment (a. pologea)
+          dir_c = ( "Inv".equals( getValue( "SensPte=\"", line ) ) )? -1 : 1;
+          dir_w = ( "Inv".equals( getValue( "SensLar=\"", line ) ) )? -1 : 1;
           if ( ( value = getValue( "DimPt=\"", line ) ) != null ) {
             if ( value.equals("Inc") ) {
               // FIXME isSplay at next station: Which ???

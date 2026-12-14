@@ -61,8 +61,19 @@ public class DistoXStationName
     
     char[] ch1 = lhs.toCharArray();
     char[] ch2 = rhs.toCharArray();
-    
-    int n1 = 0, n2 = 0; // compare as numbers
+    // same prefix followed by a number (eg, "A9" and "A10", "1.9" and "1.10"): compare the trailing numbers (a. pologea)
+    int j1 = l1;
+    while ( j1 > 0 && ch1[j1-1] >= '0' && ch1[j1-1] <= '9' ) --j1;
+    int j2 = l2;
+    while ( j2 > 0 && ch2[j2-1] >= '0' && ch2[j2-1] <= '9' ) --j2;
+    if ( j1 > 0 && j1 < l1 && j1 == j2 && lhs.regionMatches( 0, rhs, 0, j1 ) ) {
+      long m1 = 0, m2 = 0;
+      for ( int k = j1; k < l1; ++k ) m1 = m1*10 + ( ch1[k] - '0' );
+      for ( int k = j2; k < l2; ++k ) m2 = m2*10 + ( ch2[k] - '0' );
+      if ( m1 != m2 ) return ( m1 < m2 );
+    }
+
+    long n1 = 0, n2 = 0; // compare as numbers
     int k1 = 0, k2 = 0;
     for ( ; k1<l1; ++k1 ) {
       if ( ch1[k1] >= '0' && ch1[k1] <= '9' ) {
@@ -158,8 +169,8 @@ public class DistoXStationName
           // TDLog.v( "NAME not numeric " + k );
           return name.substring( 0, len - 1 ) + ( Character.isLowerCase( ch )? lc[k] : uc[k] );
         } else if ( k >= 0 && k < 10 ) {
-          int n = 0;
-          int s = 1;
+          long n = 0;
+          long s = 1;
           // TDLog.v( "NAME numeric " + k );
           int digits = 0;
           int leading = -1;
@@ -179,14 +190,14 @@ public class DistoXStationName
               String fmt = String.format( Locale.US, "%%0%dd", digits );
               return name.substring( 0, len ) + String.format( fmt, n+1 );
             } else {
-              return name.substring( 0, len ) + Integer.toString( n+1 );
+              return name.substring( 0, len ) + Long.toString( n+1 );
             }
           } else {
             if ( leading == 0 ) {
               String fmt = String.format( Locale.US, "%%0%dd", digits );
               return String.format( fmt, n+1 );
             } else {
-              return Integer.toString( n+1 );
+              return Long.toString( n+1 );
             }
           }
         } else {

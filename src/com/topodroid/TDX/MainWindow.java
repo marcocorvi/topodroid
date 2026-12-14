@@ -2042,14 +2042,17 @@ public class MainWindow extends Activity
         public void run() {
           // TDLog.v("Main Export Thread run");
           // List< String > survey_list = TopoDroidApp.mData.selectAllSurveys();
-          ExportInfo export_info = new ExportInfo( index, null, null, first );
+          // ExportInfo export_info = new ExportInfo( index, null, null, first ); // fix moved down (a. pologea)
           int cnt = 0; 
           for ( String survey : survey_list ) {
             TDLock.waitSurveyLock( survey );
             String file_name = survey + extension;
             // TDLog.v("Main Export Thread Index " + index + " Exporting " + file_name + " prefix " + prefix );
-            if ( prefix != null ) export_info.prefix = survey;
-            export_info.name = file_name;
+
+            // if ( prefix != null ) export_info.prefix = survey;
+            // export_info.name = file_name;
+            ExportInfo export_info = new ExportInfo( index, ( prefix != null )? survey : null, file_name, first ); // each survey has its own export info (a. pologea)
+
             mApp.setSurveyFromName( survey, SurveyInfo.DATAMODE_NORMAL, false, false ); // all_info = false
             if ( doExportOne( survey, index, file_name, export_info, false ) ) ++cnt;   // false shared
             TDLock.releaseSurveyLock( survey );
@@ -2075,6 +2078,21 @@ public class MainWindow extends Activity
    * @param filename  export filename - short name, eg, "survey.dat"
    * @param prefix    station name prefix (Compass, VTopo, Winkarst)
    * @note called from the public doExport()
+   * @note (a. pologea) the export is run in foreground: the survey is the current survey until its file has been written
+   *
+   * (a. pologea) fix: batch export writes each survey while it is the current survey
+   * The batch export of the main window made each survey the current survey
+   * and queued its export, with one ExportInfo shared by all the surveys. The
+   * queued exports ran when the loop had already moved on, so a file got the
+   * station prefix of a later survey (Compass, WinKarst, VisualTopo), its shots
+   * were read with the data mode (normal or diving) of the survey that was
+   * current by then, and the Therion export looked for notes and sketches in
+   * that survey's folders.
+   * 
+   * Each survey has now its own ExportInfo, and the batch runs the data export
+   * in foreground, as it already did for the ZIP export: doExportDataAsync
+   * honours in_foreground for the data formats too, and returns whether the
+   * file was written. The export from the survey window is unchanged.
    */
   private boolean doExportOne( String survey, int index, String filename, ExportInfo export_info, boolean shared )
   {
@@ -2086,7 +2104,7 @@ public class MainWindow extends Activity
         if ( index == TDConst.SURVEY_FORMAT_ZIP ) { // EXPORT ZIP
           return mApp.doExportDataAsync( getApplicationContext(), export_info, false, true, shared ); // uri = null
         } else {
-          return mApp.doExportDataAsync( getApplicationContext(), export_info, false, false, shared ); // uri = null
+          return mApp.doExportDataAsync( getApplicationContext(), export_info, false, true /* false */, shared ); // uri = null - (a. pologea) false -> true
         }
       }
     // } else {

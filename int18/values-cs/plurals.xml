@@ -46,7 +46,10 @@
     <item quantity="few">Trilaterace úspěšná: %1$d shluky</item>
     <item quantity="other">Trilaterace úspěšná: %1$d shluků</item>
   </plurals>
-  <plurals name="export_data_batch">
-  </plurals>
+  <!-- TODO plurals name="export_data_batch">
+    <item quantity="zero">%1$s export: no survey</item>
+    <item quantity="one">%1$s export: %2$d survey</item>
+    <item quantity="other">%1$s export: %2$d surveys</item>
+  </plurals -->
 
 </resources>

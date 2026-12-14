@@ -2689,8 +2689,8 @@ public class TopoDroidApp extends Application
     distance = distance / TDSetting.mUnitLength;
     // TDLog.v( "[2] duplicate-shot Data " + distance + " " + bearing + " " + clino );
     long id = mData.insertManualShot( TDInstance.sid, -1L, time, 0, distance, bearing, clino, 0.0f, extend, 0.0, DBlock.FLAG_DUPLICATE, LegType.NORMAL, ShotType.MANUAL );
-    if ( mData.checkSiblings( id, TDInstance.sid, from, to, distance, bearing, clino ) ) {
-      // TDLog.v("APP insert duplicate leg detect bad sibling");
+    if ( mData.checkDataSiblings( id, TDInstance.sid, from, to, distance, bearing, clino ) ) {
+      TDLog.v("APP insert duplicate leg detect bad sibling");
       TDToast.makeWarn( R.string.bad_sibling );
     }
     mData.updateShotName( id, TDInstance.sid, from, to );
@@ -2910,8 +2910,8 @@ public class TopoDroidApp extends Application
             }
             // String name = from + "-" + to;
             mData.updateShotName( id, TDInstance.sid, from, to );
-            if ( mData.checkSiblings( id, TDInstance.sid, from, to, distance, bearing, clino ) ) {
-              // TDLog.v("APP insert manual shot detect bad sibling");
+            if ( mData.checkDataSiblings( id, TDInstance.sid, from, to, distance, bearing, clino ) ) {
+              TDLog.v("APP insert manual shot detect bad sibling");
               TDToast.makeWarn( R.string.bad_sibling );
             }
             // mData.updateShotExtend( id, TDInstance.sid, extend0, stretch0 );
@@ -3501,8 +3501,8 @@ public class TopoDroidApp extends Application
    * @param context         context
    * @param export_info     export info
    * @param toast           whether to toast a message
-   * @param in_foreground   whether to run in foreground (only ZIP export)
-   * @note called by SurveyWindow on export
+   * @param in_foreground   whether to run in foreground, ie, on the calling thread (batch export)
+   * @note called by SurveyWindow on export, and by MainWindow on batch export
    */
   boolean doExportDataAsync( Context context, ExportInfo export_info, boolean toast, boolean in_foreground, boolean shared )
   {
@@ -3526,6 +3526,12 @@ public class TopoDroidApp extends Application
       Uri uri = Uri.fromFile( new File( TDPath.getOutFile( filename ) ) );
       if ( uri != null ) {
         // TDLog.v("EXPORT " + filename + " info " + export_info.index + " " + export_info.name );
+        if ( in_foreground ) { // the file is written before returning, while the survey is still the current survey (a. pologea)
+          SaveDataFileTask data_export = new SaveDataFileTask( this, uri, format, TDInstance.sid, survey_info, mData, TDInstance.survey, TDInstance.getDeviceA(), export_info, toast, shared );
+          String pathname = data_export.immed_exec();
+          data_export.onPostExecute( pathname );
+          return ! TDString.isNullOrEmpty( pathname );
+        }
         (new SaveDataFileTask( this, uri, format, TDInstance.sid, survey_info, mData, TDInstance.survey, TDInstance.getDeviceA(), export_info, toast, shared )).execute();
         return true;
       }
