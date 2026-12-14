@@ -1870,20 +1870,17 @@ public class DataHelper extends DataSetObservable
     if ( tStation == null ) tStation = TDString.EMPTY;
 
     // TDLog.v("UPDATE shot " + id + " name and data - flag " + flag ); 
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "fStation", fStation );
+    cv.put( "tStation", tStation );
+    cv.put( "extend",   extend );
+    cv.put( "flag",     flag );
+    cv.put( "leg",      leg );
     if ( comment != null ) {
       // TDLog.v("DB update shot. id " + id + " extend " + extend + " leg " + leg + " comment <" + comment + ">" );
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, comment=\"%s\" WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, comment, sid, id );
-    } else {
-      // TDLog.v("DB update shot. id " + id + " extend " + extend + " leg " + leg );
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, sid, id );
+      cv.put( "comment", comment );
     }
-    doExecShotSQL( id, sw );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
 
     // TDLog.v("DB update shot " + fStation + " " + tStation + " success " + success );
     return 0;
@@ -1895,18 +1892,15 @@ public class DataHelper extends DataSetObservable
     // TDLog.v("UPDATE shot " + id + " name and data status - flag " + flag ); 
     // if ( makesCycle( id, sid, fStation, tStation ) ) return -2;
     if ( tStation == null ) tStation = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
-    if ( comment != null ) {
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, comment=\"%s\", status=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, comment, status, sid, id );
-    } else {
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, status=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, status, sid, id );
-    }
-    doExecShotSQL( id, sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "fStation", fStation );
+    cv.put( "tStation", tStation );
+    cv.put( "extend",   extend );
+    cv.put( "flag",     flag );
+    cv.put( "leg",      leg );
+    if ( comment != null ) cv.put( "comment", comment );
+    cv.put( "status",   status );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
     return 0;
   }
 
@@ -2165,10 +2159,9 @@ public class DataHelper extends DataSetObservable
   {
     // if ( myDB == null ) return;
     if ( comment == null ) comment = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
-    pw.format( Locale.US, "UPDATE shots SET comment=\"%s\" WHERE surveyId=%d AND id=%d", comment, sid, id );
-    doExecShotSQL( id, sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "comment", comment );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
   }
 
   // void updateShotStatus( long id, long sid, long status )
@@ -3098,10 +3091,9 @@ public class DataHelper extends DataSetObservable
     if ( myDB == null ) return; // false;
     // TDLog.Log( TDLog.LOG_DB, "update PlotNick: " + pid + "/" + sid + " nick " + nick );
     if ( nick == null ) nick = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter  pw = new PrintWriter( sw );
-    pw.format( Locale.US, "UPDATE plots set nick=\"%s\" WHERE surveyId=%d AND id=%d", nick, sid, pid );
-    doExecSQL( sw, "plt nick" );
+    ContentValues cv = new ContentValues();
+    cv.put( "nick", nick );
+    doUpdate( PLOT_TABLE, cv, sid, pid, "plt nick" );
 
     // if ( updatePlotNickStmt == null ) {
     //   updatePlotNickStmt = myDB.compileStatement( "UPDATE plots set nick=? WHERE surveyId=? AND id=?" );
