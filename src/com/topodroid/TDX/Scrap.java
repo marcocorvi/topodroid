@@ -98,23 +98,14 @@ public class Scrap
   // }
 
   /** clear the sketch items in this scrap
-   * @note this is like DrawingWindow::deletePoint - TODO factorize
    * @note called by DrawingCommandManager when the drawing is cleared
+   * @note photo and audio points are only dropped from the scrap: their files and db records belong to the survey
+   *       and are deleted only when the user deletes the point (DrawingWindow::deletePoint)
    */
   void clearSketchItems( )
   {
     synchronized( TDPath.mSelectionLock ) { mSelection.clearSelectionPoints(); }
-    synchronized( TDPath.mCommandsLock ) { 
-      for ( ICanvasCommand cmd : mCurrentStack ) {
-        if ( cmd instanceof DrawingPhotoPath ) {
-          DrawingPhotoPath photo = (DrawingPhotoPath)cmd;
-          photo.destructor();
-        } else if ( cmd instanceof DrawingAudioPath ) {
-          DrawingAudioPath audio = (DrawingAudioPath)cmd;
-          audio.destructor();
-        // else if ( cmd instanceof DrawingSensorPath ) {
-        }
-      }
+    synchronized( TDPath.mCommandsLock ) {
       mCurrentStack.clear();
     }
     synchronized( TDPath.mStationsLock ) { mUserStations.clear(); }
