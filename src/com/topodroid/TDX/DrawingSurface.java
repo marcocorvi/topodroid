@@ -271,7 +271,7 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
       if ( mCommandManager3 == null ) {
         mCommandManager3 = new DrawingCommandManager( mode, fullname );
       } else {
-        mCommandManager3.clearDrawing();
+        mCommandManager3.clearDrawing( false );
       }
       commandManager = mCommandManager3;
     }
@@ -758,9 +758,9 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   // TH2EDIT this method was commented
   /** clear the drawing (only for mSkipSaving)
    */
-  void clearDrawing() { 
+  void clearDrawing( boolean media ) { 
     assert( commandManager == mCommandManager3 );
-    commandManager.clearDrawing(); 
+    commandManager.clearDrawing( media ); 
   }
 
   /** set the paint of a station-name

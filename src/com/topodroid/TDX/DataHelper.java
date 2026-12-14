@@ -271,8 +271,8 @@ public class DataHelper extends DataSetObservable
             // TDToast.makeBad( "Bad DB - Exiting" );
             // TDUtil.slowDown( 1500 ); // wait 1.5 seconds
             // TopoDroidApp.mMainActivity.finish();
-          } else {
-            ensureShotStationIndex();
+          // } else { // moved to upgrade
+          //   ensureShotStationIndex();
           }
           mDBready = true; // issue 168
           return false;
@@ -291,7 +291,7 @@ public class DataHelper extends DataSetObservable
         // TDLog.v( "DB opened: create tables");
         DistoXOpenHelper.createTables( myDB );
         myDB.setVersion( TDVersion.DATABASE_VERSION );
-        ensureShotStationIndex();
+        // ensureShotStationIndex(); // moved to upgrade
         mDBready = true; // issue 168
       } else {
         TDLog.e( "ERROR DB " + db_name + " failed open/create" );
@@ -301,17 +301,6 @@ public class DataHelper extends DataSetObservable
       myDB = null;
     }
     return (myDB != null); // at this point if myDB has been created if it is not null
-  }
-
-  // Keep station names first so survey-only queries do not start using this index.
-  private void ensureShotStationIndex()
-  {
-    try {
-      myDB.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
-    } catch ( SQLiteException e ) {
-      // An optional index must not prevent opening a usable survey database.
-      TDLog.e( "Cannot create shot station index: " + e.getMessage() );
-    }
   }
 
   /** check if the database need upgrading - in case upgrade it
@@ -8269,6 +8258,7 @@ public class DataHelper extends DataSetObservable
             // +   " ON DELETE CASCADE "
             +   ")"
           );
+          db.execSQL( "CREATE INDEX idx_shots_siblings ON shots( fStation, tStation, surveyId, status )" );
 
           db.execSQL(
               create_table + FIXED_TABLE
@@ -8635,12 +8625,25 @@ public class DataHelper extends DataSetObservable
            case 60:
              db.execSQL( "ALTER TABLE surveys ADD COLUMN tdVersion INTEGER default 0" );
            case 61:
+             db.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
+           case 62:
              // TDLog.v( "current version " + oldVersion );
            default:
              break;
          }
       }
    }
+
+  // // Keep station names first so survey-only queries do not start using this index. FIXME move to upgrade (siwei)
+  // private void ensureShotStationIndex()
+  // {
+  //   try {
+  //     myDB.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
+  //   } catch ( SQLiteException e ) {
+  //     // An optional index must not prevent opening a usable survey database.
+  //     TDLog.e( "Cannot create shot station index: " + e.getMessage() );
+  //   }
+  // }
 
   /** reset the survey data ID's wit hincremental values
    * @param sid  survey ID

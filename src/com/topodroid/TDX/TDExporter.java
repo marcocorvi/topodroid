@@ -3296,7 +3296,7 @@ public class TDExporter
             st = (pos < 0)? Integer.parseInt( fixed.name ) : Integer.parseInt( fixed.name.substring( pos+1 ) );
           } catch ( NumberFormatException e ) { 
             TDLog.e("TROBOT fixed station not numeric " + fixed.name );
-			comtinue; // skip 20261214
+            continue; // skip 20261214
           }
           int sr = 1; // series=1 point=0 if the fixed station is not on a leg (a. pologea)
           int pt = 0;
@@ -3305,8 +3305,8 @@ public class TDExporter
             sr = getTrbSeries( trb_name );
             pt = getTrbStation( trb_name );
           } else { // skip if fixed is not a leg 20261214
-		    continue;
-		  }
+            continue;
+          }
           if ( TDSetting.TRobotJB ) {
             // pw.format(Locale.US, "    -5\t1\t%.7f\t%.7f\t%.2f\t1\t0\t%d\r", fixed.lng, fixed.lat, fixed.h_geo, st ); // series=1 point=0 (station)
             pw.format(Locale.US, "    -5\t1\t%.7f\t%.7f\t%.2f\t%d\t%d\t%d\r", fixed.lng, fixed.lat, fixed.h_geo, sr, pt, st ); // series point (station) (a. pologea)

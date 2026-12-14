@@ -77,7 +77,7 @@ public class PhotoCommandManager
   /** clear the drawing: clear the references and the sketch items
    * @note called only for th2 drawing import 
    */
-  void clearDrawing()
+  void clearPhotoDrawing()
   {
     synchronized(this) {
       mCurrentStack.clear();

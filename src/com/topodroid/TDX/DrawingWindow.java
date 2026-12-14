@@ -8231,7 +8231,7 @@ public class DrawingWindow extends ItemDrawer
           if ( PlotType.isSketch2D( mType ) ) { 
             // TDLog.v( "saving TOGGLE ...");
             startSaveTdrTask( mType, PlotSave.TOGGLE, TDSetting.mBackupNumber+2, TDPath.NR_BACKUP ); 
-            // mDrawingSurface.clearDrawing();
+            // mDrawingSurface.clearDrawing( mTh2Edit );
             switchPlotType();
           } else if ( PlotType.isLegSection( mType ) ) {
             updateSplays( (mApp.mSplayMode + 1)%4 );
@@ -10429,7 +10429,7 @@ public class DrawingWindow extends ItemDrawer
           if ( type != null ) {
             // TDLog.v( "DRAW import reader type <" + type + "> filename " + mFullName3 );
             if ( type.equals(".th2") || type.equals(".tdr") ) { // N.B. type is extension with '.'
-              mDrawingSurface.clearDrawing();
+              mDrawingSurface.clearDrawing( mTh2Edit );
               if ( ! importReader( uri, type ) ) {
                 TDLog.e("DRAW import failed " + mFullName3 );
                 // finish();
