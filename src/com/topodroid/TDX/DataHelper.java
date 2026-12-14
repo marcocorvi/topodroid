@@ -6693,9 +6693,9 @@ public class DataHelper extends DataSetObservable
     boolean ret = false;
     Cursor cursor = null;
     try {
-      String query = String.format("SELECT name FROM %s WHERE name='%s' COLLATE NOCASE", table, name );
+      String query = String.format("SELECT name FROM %s WHERE name=? COLLATE NOCASE", table );
       // TDLog.v("DB query string <" + query + ">" );
-      cursor = myDB.rawQuery( query, new String[] { } );
+      cursor = myDB.rawQuery( query, new String[] { name } );
       ret = ( cursor != null && cursor.moveToFirst() ); 
     } catch ( SQLiteDiskIOException e ) { handleDiskIOError( e );
     } catch ( RuntimeException e ) { TDLog.e( "DB has name: " + e.getMessage() );

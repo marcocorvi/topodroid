@@ -1532,6 +1532,7 @@ public class DeviceHelper extends DataSetObservable
    */
   private boolean hasName( String name, String table )
   {
+    if ( name == null ) return false;
     if ( myDB == null ) {
       TDLog.e( ERROR_NULL_DB + "has name");
       return false;
@@ -1539,8 +1540,8 @@ public class DeviceHelper extends DataSetObservable
     boolean ret = false;
     Cursor cursor = null;
     try {
-      String query = String.format("SELECT name FROM %s WHERE name='%s' COLLATE NOCASE", table, name );
-      cursor = myDB.rawQuery( query, new String[] { } );
+      String query = String.format("SELECT name FROM %s WHERE name=? COLLATE NOCASE", table );
+      cursor = myDB.rawQuery( query, new String[] { name } );
       ret = (cursor != null && cursor.moveToFirst() );
     } catch ( SQLiteDiskIOException e ) { handleDiskIOError( e );
     } finally { if (cursor != null && !cursor.isClosed()) cursor.close(); }
