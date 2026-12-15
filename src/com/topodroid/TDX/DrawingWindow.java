@@ -992,6 +992,10 @@ public class DrawingWindow extends ItemDrawer
 
   /** rename a plot
    * @param name   new plot name
+   * FIXME rename plots does not update x-section lines parent link ("hide" -<parent> ..)
+   * and does not clear cache, but should the cache be cleared ?
+   * the manager caches the sketch items, these do not change, only the name of the plot 
+   * and the filenames are changed.
    */
   void renamePlot( String name ) 
   {
@@ -1005,9 +1009,9 @@ public class DrawingWindow extends ItemDrawer
       String name2 = name + "s";
       // TDLog.v( "rename plot to: " + name1 + " " + name2 );
       // check if plot name name2 exists
-      PlotInfo p2 = mApp_mData.getPlotInfo( TDInstance.sid, name2 );
       PlotInfo p1 = mApp_mData.getPlotInfo( TDInstance.sid, name1 );
-      if ( p1 == null && p2 == null ) {
+      PlotInfo p2 = mApp_mData.getPlotInfo( TDInstance.sid, name2 );
+      if ( p1 == null && p2 == null ) { // plot can be rename only if both views of target name do not exist
         if ( mPid1 >= 0L ) {
           mApp_mData.updatePlotName( TDInstance.sid, mPid1, name1 );
           mName1 = name1;
@@ -6910,6 +6914,7 @@ public class DrawingWindow extends ItemDrawer
   }
 
   /** implement the plot delete
+   * @note delete remove both views of a coupled pair
    */
   private void doDelete()
   {
