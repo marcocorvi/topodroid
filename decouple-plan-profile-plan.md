@@ -70,6 +70,8 @@ The maintainer suggested this order (a suggestion, not a requirement):
 - **In code:** the app always works with **single sketches**, in both settings.
 - **In the UI:** the setting chooses how sketches are presented: as pairs (off) or as separate sketches (on).
 - **Slot model in `DrawingWindow`:** there is a **plan slot** (`mPlot1`, `mCommandManager1`) and a **profile slot** (`mPlot2`, `mCommandManager2`). Each slot is loaded, replaced or left empty on its own, by pid, through one method (`loadSlot(type, pid)`). The two slots are **not** required to share a base name. Nothing outside `DataHelper` and the off-mode UI uses the word "partner".
+  - **At most one plan and one profile are open at a time** (confirmed 2026-12-15). Every combination is valid: none, plan only, profile only, or both, not necessarily a pair. A list of slots (two plans at once) is **not** needed, so the static `DrawingSurface` managers keep their current shape.
+  - **Both slots empty** is a valid state (e.g. the open sketch was deleted, or a mission C tab has nothing chosen yet). `DrawingWindow` must not crash or close by itself; today `loadFiles` closes the window when a view is missing, and that check is replaced by per-slot handling.
 - **Per-slot survey calculation:** each slot computes station positions from **its own** start station. Today there is one `mNum` (82 uses in `DrawingWindow`) built from `mPlot1.start` (lines 4047, 4377, 8835, 11201); it becomes one `TDNum` per slot, accessed through a helper (`numFor(slot)`).
 - **On disk:** the data always stays in the format older releases understand, complete `p` + `s` pairs.
 - **One place:** only `DataHelper` knows about pairs.
