@@ -103,17 +103,22 @@ class StationNameDefaultBlunder extends StationName
   private void setFTS( String f, String t, Set< String > sts, String msg )
   {
     TDLog.v("set FTS: " + f + " " + t + " " + msg );
+    // splays stay at the "current station" (if set) until a new leg consumes it
     if ( forward_shots ) {
-      station = shot_after_splay  ? t : f;     // splay-station = this-shot-to if splays before shot
-                                                   //                 this-shot-from if splays after shot
+      if ( current_station == null ) {
+        station = shot_after_splay  ? t : f;   // splay-station = this-shot-to if splays before shot
+                                               //                 this-shot-from if splays after shot
+      }
       from = t;                                   // next-shot-from = this-shot-to
       to   = DistoXStationName.incrementName( t, sts );  // next-shot-to   = increment next-shot-from
       // logJump( blk, from, to, sts ); // NO_LOGS
     } else { // backward_shots
       to   = f;                                     // next-shot-to   = this-shot-from
       from = DistoXStationName.incrementName( f, sts ); // next-shot-from = increment this-shot-from
-      station = shot_after_splay ? from : to;          // splay-station  = next-shot-from if splay before shot
+      if ( current_station == null ) {
+        station = shot_after_splay ? from : to;        // splay-station  = next-shot-from if splay before shot
                                                        //                = this-shot-from if splay after shot
+      }
       // logJump( blk, to, from, sts );
     }
     TDLog.v("----- " + msg + " set FTS " + FTS() );
