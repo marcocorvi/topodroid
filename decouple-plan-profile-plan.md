@@ -51,7 +51,7 @@ In C, plan and profile are chosen **independently**: e.g. open profile `sA` with
 | R4 | Everything ships in **one release**, and data created by it can be opened by **older releases** that don't have this feature. |
 | R5 | A boolean setting in the general SKETCH group (`TDPrefKey.mPlot`), at **TESTER** level, lets the user choose. **The setting affects only the UI.** Off = today's UI (pairs, plan/profile switch), built on the new single-sketch code. |
 | R6 | Names keep the `p`/`s` suffix. It helps debugging and tells the user the sketch type. |
-| R7 | Sketch names are **unique**: no two sketches (plan or profile) share a base name. Existing pairs are the only exception. |
+| R7 | Sketch names are **unique**: no two sketches (plan or profile) share a base name. Pairs (existing ones, and new ones created as "Plan + Profile" or in off mode) are the only exception. |
 | R8 | The work is done as small PRs for the TopoDroid maintainer. Existing bugs found along the way go first, as separate PRs. |
 
 The maintainer suggested this order (a suggestion, not a requirement):
@@ -83,41 +83,46 @@ The maintainer suggested this order (a suggestion, not a requirement):
    - The new release never writes a `.tdr` file for a companion.
 3. **The two rows of a pair always have the same status.** Deleting a sketch never leaves only one row DELETED.
 4. **The two rows of a pair always have the same start station.** The companion copies the start station of its real sketch, because older releases calculate both views from the plan's start.
+   - **Linked pair** (both views real): changing the start station of one view updates both rows (as `setPlotOrigin` does today, `DrawingWindow.java:1037`). In the new UI the user is told this, and offered Split if they want independent starts.
+   - **Existing pairs whose start stations differ** (not expected, but not prevented by older releases): both slots are calculated from the **plan's** start, as today, so existing drawings never shift (R3).
 5. **No database version change and no new column.**
 
 ### 3.3 Names
 - **Unique base names.** A new name is rejected if `<name>p` or `<name>s` already exists, in any status and ignoring case (`DataHelper.hasSurveyPlotName`).
 - **Deleted names stay reserved.** A deleted sketch keeps its name, so undelete always works. This is today's behaviour, because `insertPlot` already rejects names used by deleted rows.
-- **Existing pairs** (both views real, same base name) are the only exception. In the new mode they appear as two sketches marked **linked**.
+- **Pairs** (both views real, same base name: existing ones, and new ones created as "Plan + Profile") are the only exception. In the new UI they appear as two sketches marked **linked**.
 
-### 3.4 Operations in the new mode
+### 3.4 Operations (what happens on disk)
+The new UI offers these per sketch; the off-mode UI uses the pair versions.
 | Operation | What happens on disk |
 |---|---|
 | Create plan "A" | Insert `Ap` (real) + `As` (companion) |
 | Create profile "B" | Insert `Bp` (companion) + `Bs` (real), with the profile type (extended or projected) |
 | Create "Plan + Profile" | Insert two real rows: today's pair |
 | Delete a single sketch | Both rows get status DELETED. The real row stays unmarked, so undelete restores it |
-| Delete one sketch of a linked pair | Its row becomes a **deleted-view companion**: `nick` = `~td:companion:del` (instead of `~td:companion:1`), status stays NORMAL like its partner, and its `.tdr` is kept as a backup. For the user it is a deleted view; on disk it is a normal pair, so older releases still work. Mixed status (one row NORMAL, one DELETED) is not used, because older releases pair rows by status and position (`UndeleteDialog` k/k+1, `undeletePlot` pid+1, `PlotListDialog` built from profile rows) |
-| Undelete | Restore the pair, or turn a deleted-view companion back into a real sketch and restore its `.tdr`. `UndeleteDialog` lists deleted-view companions together with DELETED rows. Plain companions (`~td:companion:1`) are never listed |
+| Delete one sketch of a linked pair | Its row becomes a **deleted-view companion**: `nick` = `~td:companion:del` (instead of `~td:companion:1`), status stays NORMAL like its partner, and its `.tdr` (and its backups) are **renamed** to `<survey>-<name>.del.tdr`, so that older releases don't load the deleted drawing and the promote rule doesn't bring it back. The name ends in `.tdr` so that an older release importing a new archive still restores it (`Archiver` restores every `*.tdr` entry). The new release's `Archiver` must add these files explicitly (it archives only `<survey>-<name>.tdr` of NORMAL and DELETED rows). Every place that moves plot files by plot name must also move the `.del.tdr` file: survey rename (`TopoDroidApp.renameCurrentSurvey`, which also rewrites scrap names with `DrawingIO.changeTdrFile`), survey split (`DataHelper.transferPlots`), survey delete, sketch rename and Split. Station remap (`SurveyWindow.remapStationNames`) should also update it. Private x-sections of the deleted view are deleted with it (status DELETED) and restored with it. For the user it is a deleted view; on disk it is a normal pair, so older releases still work. Mixed status (one row NORMAL, one DELETED) is not used, because older releases pair rows by status and position (`UndeleteDialog` k/k+1, `undeletePlot` pid+1, `PlotListDialog` built from profile rows) |
+| Undelete | Restore the pair, or turn a deleted-view companion back into a real sketch and rename `<survey>-<name>.del.tdr` back to `<survey>-<name>.tdr`. `UndeleteDialog` lists deleted-view companions together with DELETED rows. Plain companions (`~td:companion:1`) are never listed |
 | Rename a single sketch | Rename both rows (the companion too) and the real sketch's `.tdr` and backups. Update the x-section parent links. Clear the cached sketch |
 | Rename one sketch of a linked pair | Each view is renamed on its own: this **is** a Split with the new name (below), done directly from the rename dialog, without a separate step |
-| **Split** (explicit action, for a linked pair) | Give one sketch a new unique name: insert a new pair (real + companion, one after the other), move the `.tdr` and backups, update the x-section parent links (`hide` and the `-<parent>` suffix), move the photo and audio links to the new id, turn the old row into a companion, and clear the cache. All in one transaction. Renaming one sketch of a linked pair opens Split |
-| Companion drawn on by an older release | **Promote** it to a real sketch, but only if its `.tdr` actually has drawing items. An empty `.tdr`, written just by opening the view, doesn't count |
+| **Split** (for a linked pair) | Give one sketch a new unique name: insert a new pair (real + companion, one after the other), move the `.tdr` and backups, update the x-section parent links (`hide` and the `-<parent>` suffix), move the photo and audio links to the new id, turn the old row into a companion, and clear the cache. All in one transaction. It is reached by renaming one sketch of a linked pair |
+| Duplicate a single sketch | Insert a new pair (real + companion) with a new unique name, copy the `.tdr`. Private x-sections are copied as today's duplicate does |
+| Create an x-section in a single sketch | As today: parent link by the sketch's own name (`hide`, `-<parent>` suffix). Works the same for a plan-only or a profile-only sketch |
+| Companion drawn on by an older release | **Promote** it to a real sketch, but only if its `.tdr` actually has drawing items. An empty `.tdr`, written just by opening the view, doesn't count. Deleted-view companions (`~td:companion:del`) are never promoted |
 
 ### 3.5 The setting
 - **Key:** `DISTOX_PLOT_DECOUPLED`, a boolean, default `FALSE`, at level `T`, in the `GEN` group. It goes in `TDPrefKey.mPlot`, right after `DISTOX_PLOT_CACHE`.
 - **Checked in code as:** `TDLevel.overExpert && TDSetting.mPlotDecoupled`. It is checked **only in UI code** (dialogs, lists, menus, buttons). Data and drawing code never reads it.
 - **Always, in both settings:**
-  - `DrawingWindow` loads one sketch only: the other slot is null, its pid is -1, and its names are null.
-  - The survey calculation starts from the start station of the sketch that is shown.
-  - During a data download only the open sketch updates live; other sketches are recalculated when opened.
+  - `DrawingWindow` uses the slot model (§3.1): each slot is loaded on its own; an empty slot is null, its pid is -1, and its names are null.
+  - Each loaded slot is calculated from its own start station (except existing pairs with different starts, §3.2 rule 4).
+  - During a data download the loaded slots update live; other sketches are recalculated when opened.
   - Pair operations are built from single-sketch `DataHelper` calls.
 - **Off (today's UI):**
   - Sketches are listed as pairs; creating a sketch creates a pair; rename, delete and undelete act on the pair.
   - The plan/profile switch is shown. It is the off-mode UI's only notion of a partner: it calls `loadSlot(otherType, pid of the same-base-name sketch)` and shows that slot (decision A, 2026-12-15: load on switch). Switching is no longer instant, but the sketch cache (`mPlotCache`, on by default) keeps it fast.
   - Because slots are independent, keeping the other slot loaded for an instant switch (option B) is a small later change if users or the maintainer ask for it.
-- **Mission C (tabs)** uses the same `loadSlot` to put any plan and any profile in the two slots independently.
   - A companion opens as an ordinary empty sketch. Drawing on it promotes it to a real sketch (the same rule as for companions an older release drew on).
+- **Mission C (tabs)** uses the same `loadSlot` to put any plan and any profile in the two slots independently.
 - **On (new UI):** every real row is a separate sketch, companions are hidden, the plan/profile switch is hidden, and create, rename, delete, undelete and Split act on one sketch.
 
 ---
@@ -182,28 +187,50 @@ The maintainer suggested this order (a suggestion, not a requirement):
 | 3 | Exporters (§4.3). No visible change for existing pairs | 2 |
 | 4 | Remove the consecutive-id assumption from reading (§4.4) | 1 |
 | 5 | Database sketch methods and companion support (§4.5). The existing pair methods are rewritten on top of them | 4 |
-| 6 | `DrawingWindow` slot model: independent plan and profile slots loaded by pid (`loadSlot`), one `TDNum` per slot from its own start station; the off-mode switch loads the same-named sketch into the other slot; companions promote on drawing. **Visible change for all users: the switch reloads** | 2, 5 |
+| 6a | One `TDNum` per slot (`numFor(slot)`), still calculated from the plan's start for both. No visible change | 2 |
+| 6b | Slot model: `loadSlot(type, pid)`, empty slots (including both empty), each slot from its own start station (§3.2 rule 4 exceptions). No visible change for existing pairs | 6a, 5 |
+| 6c | Off-mode switch loads the same-named sketch into the other slot; companions promote on drawing. **Visible change for all users: the switch reloads** | 6b |
 | 7 | Setting, strings and translation markers (§4.6) | – |
-| 8 | New UI (setting on): `PlotNewDialog`/`INewPlot`, lists, rename, delete, undelete, Split, Overview (§4.7) | 6, 7 |
+| 8 | New UI (setting on): `PlotNewDialog`/`INewPlot`, lists, rename, delete, undelete, Split, duplicate, Overview (§4.7) | 6c, 7 |
 | 9 | Compatibility test archives and manual test notes for the maintainer | all |
 
 - Each PR builds with **Gradle** (`./gradlew assembleDebug`) and with **Ant** (`ant -f build-noai.xml debug`).
 - PRs 1–5 change no visible behaviour, which makes them easier to review and safe to merge early.
-- PR 6 is the main refactor and runs for **every** user. It must keep today's UI working with existing pairs.
+- PR 6 (a–c) is the main refactor and runs for **every** user. It must keep today's UI working with existing pairs. It is split so that 6a and 6b change nothing visible.
+- The setting comes after the database work, unlike the maintainer's suggested order (setting before DB methods). Say so in the first PR description.
 - Only the new UI is behind the TESTER-level setting; the new code is not.
 - The release ships only after PR 9 passes. **No database version change in this release** (to be agreed with the maintainer).
 
 ---
 
+### 4.8 Checks done (2026-12-15)
+- **Older releases with a missing `.tdr` (companions): safe.**
+  - `DrawingWindow.loadFiles` / `DrawingSurface.modeloadDataStream` check that the file exists; a missing file only logs `"load files failure"` (and only when both are missing).
+  - Therion export (`TDExporter.doTherionMaps`) writes `input` and `map` only when the `.tdr` exists.
+  - `Archiver` adds plot files with `addOptionalEntry` ("plot file CAN be missing").
+  - Overview logs `"Overview load failure"` and continues.
+  - So older releases already handle a view that was never opened; companions are the same case.
+- **Cave3D (`TopoGL`, `c3in`, `c3out`, `c3db`) and `tdm`: not affected.** They don't read the `plots` table or `.tdr` files (3D sketch code is commented out, `NO_C3D`).
+- **Not in the plan before, now covered:** survey rename, survey split, station remap and `Archiver` move or rewrite plot files by plot name, so they must handle the `.del.tdr` file (§3.4). `SurveyWindow.remapStationNames` also iterates plan and profile names to rewrite x-section links in `.tdr` files; it already tolerates a missing file per name (to be verified in PR 5).
+
 ## 6. Testing
 The repo has no automated tests, so testing is manual, on a device, with prepared survey archives.
 
-### 6.1 Sample archives (created with the new mode)
+### 6.1 Sample archives made by the **current (older) release**
+These test R3, the riskiest requirement now that everyone runs the new code.
+1. Normal pairs, with drawings in both views.
+2. A pair where one view was never opened (no `.tdr`).
+3. Deleted pairs, and an undeleted pair.
+4. Pairs with private and shared x-sections, photos and audio.
+5. A survey after a survey split (`transferPlots`) and after renames.
+6. If one can be made: a pair whose two rows have different start stations.
+
+### 6.1b Sample archives (created with the new mode)
 1. A plan only.
 2. A profile only, both extended and projected.
 3. An existing pair, created with the setting off.
 4. A linked pair after Split.
-5. A deleted single sketch, and a deleted sketch from a linked pair.
+5. A deleted single sketch, and a deleted sketch from a linked pair (its `.del.tdr` must not show in an older release, and must survive an archive round trip in both releases).
 6. A sketch with private x-sections (shared x-sections off), photos and audio.
 7. A renamed sketch.
 
@@ -217,7 +244,10 @@ The repo has no automated tests, so testing is manual, on a device, with prepare
 | cSurvey, DXF, SVG, SHP, XVI, PDF | ✔ | ✔ same output as before for existing pairs | ✔ empty view where missing |
 | Overview | ✔ | ✔ | ✔ |
 | Live DB after installing an older release | ✔ must work | – | – |
-| Promote a companion that an older release drew on | – | – | ✔ |
+| Promote a companion that an older release drew on | – | ✔ | ✔ |
+| A deleted view of a linked pair stays hidden (older release shows an empty view; never promoted) | ✔ | ✔ | ✔ |
+| Change the start station of one view of a linked pair: both rows updated | ✔ (consistent) | ✔ | ✔ |
+| Existing archives from the older release (§6.1): every sketch opens identically, exports unchanged | – | ✔ | ✔ |
 | Switch between sketches and surveys; no stale drawings | – | ✔ | ✔ |
 | Plan/profile switch (reload) keeps zoom, offset and current station; no unsaved changes lost | – | ✔ | – |
 | A plan and a profile with different start stations and different base names loaded together: positions, references, data download | – | – | ✔ |
@@ -238,7 +268,7 @@ The repo has no automated tests, so testing is manual, on a device, with prepare
 | 7 | **Survey split (`transferPlots`) keeps ids and moves rows by start station** | Low / Medium | Rule 4 keeps both rows of a pair together. Check id collisions as part of the bug fixes |
 | 8 | **Older releases show the profile in the plan's orientation** | Certain / Cosmetic | Document it |
 | 9 | **Checking companion `.tdr` contents slows the lists** | Low / Low | Check only companions that have a file, using file size first |
-| 10 | **Upstream review load:** a large change to `DrawingWindow` | Medium / Medium | Small PRs in the maintainer's order. The bug fixes are useful on their own. TESTER-level setting |
+| 10 | **Upstream review load:** a large change to `DrawingWindow` | Medium / Medium | Small PRs, PR 6 split into 6a–6c with no visible change until 6c. The bug fixes are useful on their own. Note: only the new UI is behind the TESTER setting, the new code is not (risk 15) |
 | 11 | **Setting order or translation mistakes** | Low / Low | Place the row right after `DISTOX_PLOT_CACHE`. Run `utils/strings_check.pl` |
 | 12 | **The setting is checked with `overTester`**, so it never turns on | Low / Medium | Use `TDLevel.overExpert`, as `DISTOX_PLOT_SPLIT` does |
 | 13 | **No automated tests** → regressions in existing pairs | Medium / High | Sample archives, comparing exports with the old output, and the test matrix |
@@ -247,6 +277,8 @@ The repo has no automated tests, so testing is manual, on a device, with prepare
 | 16 | **The plan/profile switch reloads** instead of being instant; users or the maintainer may object | Medium / Low | Sketch cache keeps it fast. Slots are independent, so keeping the other slot loaded (option B) is a small later change |
 | 17 | **Per-slot `TDNum`:** code that reads `mNum` for the wrong slot gives wrong station positions when plan and profile have different start stations | Medium / Medium | Replace `mNum` with `numFor(slot)` everywhere; test a plan and a profile with different start stations open together |
 | 18 | **Plan-side references to the profile** (`recomputeProfileReference`, projected-profile azimuth) assume the profile is the plan's partner | Medium / Low | Take them from whichever profile is in the profile slot, or show none when the slot is empty |
+| 19 | **A deleted view's drawing reappears** (older release loads it, or the promote rule restores it), or **is lost** (a file operation forgets the `.del.tdr` file) | Medium / Medium | Rename to `<survey>-<name>.del.tdr`; never promote `~td:companion:del`; one `TDPath` helper for the name, used by every file operation listed in §3.4. An older release archiving or renaming the survey drops or orphans it: accepted, it is deleted data |
+| 20 | **Start stations of a linked pair diverge** → older releases show a shifted profile | Medium / Medium | Changing one view's start updates both rows; existing pairs with different starts use the plan's start |
 
 ---
 
