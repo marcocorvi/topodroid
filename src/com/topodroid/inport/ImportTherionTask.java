@@ -55,7 +55,7 @@ public class ImportTherionTask extends ImportTask
       ParserTherion parser = new ParserTherion( isr, str[0], true, mWithLrud, mExternSurvey, filepath ); // apply_declination = true
       if ( ! parser.isValid() ) return -2L;
       if ( mApp.get() == null ) return -1L;
-      if ( hasSurveyName( parser.mName ) ) {
+      if ( hasSurveyName( str[1] ) ) { // the survey is named after the file, not after the survey id in it
         return -1L;
       }
       mPartial = parser.isPartial();
