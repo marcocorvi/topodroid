@@ -19,6 +19,7 @@ import com.topodroid.TDX.TDPath;
 import com.topodroid.TDX.Archiver;
 import com.topodroid.TDX.TopoDroidApp;
 import com.topodroid.TDX.MainWindow;
+import com.topodroid.TDX.ManifestInfo;
 
 
 // import java.lang.ref.WeakReference;
@@ -63,7 +64,9 @@ public class ImportZipTask extends ImportTask
       long ret = -1L;
       try {
         fis = TDsafUri.docFileInputStream( pfd ); // super.fis
-        ret = (long)Archiver.unArchive( app, fis );
+        ManifestInfo info = new ManifestInfo();
+        Archiver.unArchive( app, fis, info );
+        ret = info.error;
         fis.close(); 
       } catch ( IOException e ) {
         TDLog.e("Error " + e.getMessage() );

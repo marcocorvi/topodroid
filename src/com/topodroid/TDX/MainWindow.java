@@ -1664,16 +1664,18 @@ public class MainWindow extends Activity
     ParcelFileDescriptor pfd = TDsafUri.docReadFileDescriptor( uri );
     FileInputStream fis = TDsafUri.docFileInputStream( pfd );
     // if ( fis.markSupported() ) fis.mark();
-    int manifest_ok = Archiver.getOkManifest( mApp, fis );
+    ManifestInfo info = new ManifestInfo();
+    Archiver.getOkManifest( mApp, fis, info );
     try { fis.close(); } catch ( IOException e ) {
       TDLog.e( "Main 1-zip close " + e.getMessage() );
       return false;
     }
     TDsafUri.closeFileDescriptor( pfd );
+    int manifest_ok = info.error;
     if ( manifest_ok >= 0 ) {
       ParcelFileDescriptor pfd2 = TDsafUri.docReadFileDescriptor( uri );
       FileInputStream fis2 = TDsafUri.docFileInputStream( pfd2 );
-      int err = Archiver.unArchive( mApp, fis2 ); 
+      int err = Archiver.unArchive( mApp, fis2, info ); 
       try { 
         fis2.close();
         ret = true;

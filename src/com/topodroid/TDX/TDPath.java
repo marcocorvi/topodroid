@@ -536,7 +536,7 @@ public class TDPath
   static String getOutFile( String name )  { return APP_OUT_PATH  + "/" + name; }
 
   /** @return the current survey photo file full pathname
-   * @param name photo filename, ie, <index>.jpg
+   * @param name photo filename, ie, <index>.jpg of <index>.png
    * @note used by Archiver, DrawingWindow, and ShpPoint
    */
   static public String getJpgFile( String name ) { return APP_PHOTO_PATH + "/" + name; }
@@ -826,6 +826,12 @@ public class TDPath
    * @note used by SHP export
    */
   public static String getSurveyJpgFilename( String survey, String idx ) { return survey + "/photo/" + idx + ".jpg"; }
+
+  /** @return reduced filename of a survey photo (JPG) file 
+   * @param survey   survey name
+   * @param idx      photo index
+   */
+  public static String getSurveyPngFilename( String survey, String idx ) { return survey + "/photo/" + idx + ".png"; }
 
   /** @return reduced filename of a survey audio (WAV) file 
    * @param survey   survey name

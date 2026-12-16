@@ -277,8 +277,8 @@ class UndeleteDialog extends MyDialog
       case 0:
         if ( mPlots != null ) {
           for ( UndeleteItem item : mPlots ) if ( item.flag ) {
-            if ( item_id  >= 0 ) mData.undeletePlot( item.id, mSid );
-            if ( item_id2 >= 0 ) mData.undeletePlot( item.id2, mSid );
+            if ( item.id  >= 0 ) mData.undeletePlot( item.id, mSid );
+            if ( item.id2 >= 0 ) mData.undeletePlot( item.id2, mSid );
           }
         }
         break;

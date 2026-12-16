@@ -13,6 +13,7 @@ package com.topodroid.TDX;
 
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDRequest;
+import com.topodroid.ui.MyTitleBar;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -27,6 +28,7 @@ import androidx.annotation.RequiresApi;
 abstract public class MyActivity extends Activity
 {
   protected Activity mActivity = null;
+  protected MyTitleBar mTitleBar = null;
 
   // issua 169 - this should be implemente from API 33 onward
   @RequiresApi( 36 )

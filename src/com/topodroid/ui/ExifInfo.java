@@ -18,6 +18,7 @@ import com.topodroid.TDX.TDandroid;
 
 import java.io.IOException;
 import java.util.Locale;
+
 import android.os.Build;
 import android.media.ExifInterface; // REQUIRES android.support - suggested: androidx.media.ExifInterface
 
