@@ -973,6 +973,8 @@ public class Archiver
           } else if ( ze.getName().endsWith( ".jpg" ) ) { // PHOTOS
             // TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getJpgFile( ze.getName() );
+          } else if ( ze.getName().endsWith( ".png" ) ) { // PHOTOS PNG
+            pathname = TDPath.getJpgFile( ze.getName() ); // photo folder + entry name
           } else if ( ze.getName().equals( "points.zip" ) ) { // POINTS
             if ( uncompressSymbols( zin, TDPath.getSymbolPointDirname(), "p_" ) ) {
               BrushManager.reloadPointLibrary( app, app.getResources(), false ); // TDSKETCH
