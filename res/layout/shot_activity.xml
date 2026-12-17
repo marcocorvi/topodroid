@@ -13,12 +13,13 @@
   <com.topodroid.ui.MyTitleBar android:id="@+id/title_bar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/marginsmall" 
   />
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
   android:layout_width="fill_parent" 
   android:layout_height="match_parent"
   android:orientation="vertical"
-  android:layout_below="@id/title"
+  android:layout_below="@id/title_bar"
   >
   <!-- FIXME-28 
     xmlns:app="http://schemas.android.com/apk/res-auto"

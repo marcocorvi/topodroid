@@ -756,8 +756,9 @@ public class SurveyWindow extends MyActivity
     mApp_mData.doDeleteSurvey( TDInstance.sid );
     mApp.setSurveyFromName( null, SurveyInfo.DATAMODE_NORMAL, false, true ); // tell app to clear survey name and id
     TDLock.releaseSurveyLock( survey );
-    setResult( RESULT_OK, new Intent() );
-    onBackPressed(); // FIXME issue 167
+    goToMain();
+    // setResult( RESULT_OK, new Intent() );
+    // onBackPressed(); // FIXME issue 167
     // finish();
   }
 
@@ -1018,6 +1019,7 @@ public class SurveyWindow extends MyActivity
         break;
     }
   }
+
 
   // ----------------------------------------------------------------
   // TITLE BAR

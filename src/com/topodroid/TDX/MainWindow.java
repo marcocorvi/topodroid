@@ -266,12 +266,22 @@ public class MainWindow extends Activity
   private void updateList( List< String > list )
   {
     mArrayAdapter.clear();
-    if ( ! mSurveyFilter.isEmpty() ) list = mSurveyFilter.apply( list );
+    list = applySurveyFilter( list );
     if ( list.size() > 0 ) {
       for ( String item : list ) {
         mArrayAdapter.add( item );
       }
     }
+  }
+
+  /** apply the survey filter to a list of surveys
+   * @param list   input list of surveys
+   * @return the filtered list 
+   */
+  public List< String > applySurveyFilter( List<String> list )
+  {
+    if ( mSurveyFilter == null || mSurveyFilter.isEmpty() ) return list;
+    return mSurveyFilter.apply( list );
   }
 
   // ---------------------------------------------------------------
@@ -674,7 +684,7 @@ public class MainWindow extends Activity
 
     menu_adapter.add( res.getString( menus[0] ) ); // CLOSE
     menu_adapter.add( res.getString( menus[1] ) ); // CWD
-    menu_adapter.add( res.getString( menus[2] ) ); // SEARCH
+    menu_adapter.add( res.getString( menus[2] ) ); // SEARCH FILTER
     if ( mWithPalette ) menu_adapter.add( res.getString( menus[3] ) ); // PALETTE
     // if ( mWithLogs )    menu_adapter.add( res.getString( menus[2] ) ); // NO_LOGS
     // if ( mWithBackupsClear ) menu_adapter.add( res.getString( menus[3] ) ); // CLEAR_BACKUPS
@@ -755,7 +765,7 @@ public class MainWindow extends Activity
       } else if ( p++ == pos ) { // DISTOX_CWD
         intent = new Intent( TDInstance.context, com.topodroid.TDX.CWDActivity.class ); // this
         startActivityForResult( intent, TDRequest.REQUEST_CWD );
-      } else if ( p++ == pos ) { // SEARCH
+      } else if ( p++ == pos ) { // SEARCH FILTER
         if ( isSearchOpen() ) {
           closeSearch( false );
         } else {

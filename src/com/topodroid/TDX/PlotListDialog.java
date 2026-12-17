@@ -275,7 +275,7 @@ class PlotListDialog extends MyDialog
       TDLog.v("open plot " + plot_name + " type " + type + " " + plot_type );
 
       if ( mParent != null ) {
-        mParent.startExistingPlot( plot_name, plot_type, null ); // context of current SID
+        ShotWindow.startExistingPlot( mParent, plot_name, plot_type, null ); // context of current SID
       } else {
         mParent2.switchNameAndType( plot_name, plot_type ); // context of current SID
       }

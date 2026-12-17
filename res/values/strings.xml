@@ -560,7 +560,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_export" copyable="cs">EXPORT</string>
     <string name="menu_bulkops">BULK OPS.</string>
     <string name="menu_exit">EXIT</string>
-    <string name="menu_search">SEARCH</string>
+    <string name="menu_search">FILTER</string>
     <string name="menu_firmware" copyable="all">FIRMWARE</string>
     <string name="menu_geopoint_app" copyable="all">GNSS APP</string>
     <string name="menu_recover">RECOVER</string>

@@ -52,6 +52,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 // import java.util.Stack;
 import java.util.Locale;
+import java.util.TreeSet;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -101,7 +102,6 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import java.util.TreeSet;
 
 // FIXME-28
 // import androidx.recyclerview.widget.RecyclerView;
@@ -1203,6 +1203,15 @@ public class ShotWindow extends MyActivity
     TopoDroidApp.mShotWindow = null;
   }
 
+  static void startSurveyWindow( Activity activity )
+  {
+    Intent intent = new Intent( activity, SurveyWindow.class );
+    intent.putExtra( TDTag.TOPODROID_SURVEY,  0 ); // mustOpen 
+    intent.putExtra( TDTag.TOPODROID_OLDSID, -1 ); // old_sid 
+    intent.putExtra( TDTag.TOPODROID_OLDID,  -1 ); // old_id 
+    activity.startActivity( intent );
+    // startActivityForResult( intent, TDRequest.INFO_ACTIVITY_SHOTWINDOW );
+  }
 
   private void handleMenu( int pos )
   {
@@ -1216,11 +1225,7 @@ public class ShotWindow extends MyActivity
       super.onBackPressed(); // FIXME issue 167
 
     } else if ( p++ == pos ) { // SURVEY ACTIVITY
-      Intent intent = new Intent( this, SurveyWindow.class );
-      intent.putExtra( TDTag.TOPODROID_SURVEY,  0 ); // mustOpen 
-      intent.putExtra( TDTag.TOPODROID_OLDSID, -1 ); // old_sid 
-      intent.putExtra( TDTag.TOPODROID_OLDID,  -1 ); // old_id 
-      startActivityForResult( intent, TDRequest.INFO_ACTIVITY_SHOTWINDOW );
+      startSurveyWindow( this );
     // } else if ( TDLevel.overBasic && p++ == pos ) { // CURRENT STATION
     //   (new CurrentStationDialog( this, this, mApp, mApp.getCurrentOrLastStation() )).show();
 
@@ -1628,18 +1633,16 @@ public class ShotWindow extends MyActivity
     // TDLog.v( TAG + "Multiselect [2] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
   }
 
-  // ---------------------------------------------------------------
-  
+ 
   @Override
   public void onCreate(Bundle savedInstanceState)
   {
     super.onCreate( savedInstanceState );
 
     getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
     TDandroid.setScreenOrientation( this );
-
     setContentView( R.layout.shot_activity );
+
     mApp = (TopoDroidApp) getApplication();
     mApp_mData = TopoDroidApp.mData;
     TopoDroidApp.mShotWindow = this; // FIXME
@@ -1998,7 +2001,7 @@ public class ShotWindow extends MyActivity
           TDToast.make( R.string.pleasewait );
         } else {
           if ( TDInstance.recentPlot != null ) {
-            startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, null );
+            startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, null );
           } else {
             // onClick( view ); // fall back to onClick
             new PlotListDialog( mActivity, this, mApp, null ).show();
@@ -2709,7 +2712,7 @@ public class ShotWindow extends MyActivity
   //   if ( blks == null || blks.size() == 0 ) return; // TDUtil.isEmpty(blks)
   //   // now if there is a plot open it
   //   if ( TDInstance.recentPlot != null ) {
-  //     startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
+  //     startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
   //   }
   //   clearMultiSelect( );
   // }
@@ -2729,7 +2732,7 @@ public class ShotWindow extends MyActivity
     }
     mApp_mData.updateShotsColor( blks, TDInstance.sid, color );
     // if ( TDInstance.recentPlot != null ) {
-    //   startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
+    //   startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
     // }
     clearMultiSelect( );
     // ... and refresh list
@@ -3577,9 +3580,9 @@ public class ShotWindow extends MyActivity
     // mPIDs = mPIDp + 1L; // FXIME_WHICH
 
     if ( mPIDp >= 0 ) {
-      startDrawingWindow( start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
+      startDrawingWindow( this, start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
     } else if ( mPIDs >= 0 ) {
-      startDrawingWindow( start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
+      startDrawingWindow( this, start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
     }
     // updateDisplay( );
   }
@@ -3638,24 +3641,31 @@ public class ShotWindow extends MyActivity
   }
  * END_SKETCH_3D */
 
-  // called either by a long-tap on plot button 
-  //        or a highlights
-  void startExistingPlot( String name, long type, String station ) // name = plot/sketch3d name
+  /** open an existing plor
+   * @param name    plot name (without "p" / "s")
+   * @param type    plot type (PLOT_PLAN, PLOT_EXTENDED or PLOT_PROJECTED)
+   * @param station station where to center the plot on opening (can be null)
+   * if the type is not PLOT_PLAN and there is a profile, its type is used
+   * @note called either by a long-tap on plot button or a highlights
+   */
+  static void startExistingPlot( Activity activity, String name, long type, String station ) // name = plot/sketch3d name
   {
     // TDLog.Log( TDLog.LOG_SHOT, "start Existing Plot \"" + name + "\" type " + type + " sid " + TDInstance.sid );
+    if ( TDInstance.sid < 0 || TDString.isNullOrEmpty( name ) ) return;
     if ( type != PlotType.PLOT_SKETCH_3D ) {
-      PlotInfo plot1 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"p" );
-      PlotInfo plot2 = mApp_mData.getPlotInfo( TDInstance.sid, name+"s" );
+      PlotInfo plot1 = TopoDroidApp.mData.getPlotInfo( TDInstance.sid, name+"p" );
+      PlotInfo plot2 = TopoDroidApp.mData.getPlotInfo( TDInstance.sid, name+"s" );
       if ( plot1 != null ) {
         TDInstance.setRecentPlot( name, type );
         if ( plot2 != null ) {
-          startDrawingWindow( plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
+          if ( type != PlotType.PLOT_PLAN ) type = plot2.type;
+          startDrawingWindow( activity, plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
         } else {
-          startDrawingWindow( plot1.start, plot1.name, plot1.id, null, -1L, plot1.type, station, plot1.isLandscape() );
+          startDrawingWindow( activity, plot1.start, plot1.name, plot1.id, null, -1L, plot1.type, station, plot1.isLandscape() );
         }
         return;
       } else if ( plot2 != null ) {
-        startDrawingWindow( plot2.start, null, -1L, plot2.name, plot2.id, plot2.type, station, plot2.isLandscape() );
+        startDrawingWindow( activity, plot2.start, null, -1L, plot2.name, plot2.id, plot2.type, station, plot2.isLandscape() );
       } else {
         TDInstance.setRecentPlot( null, 0L );
       }
@@ -3672,16 +3682,17 @@ public class ShotWindow extends MyActivity
   }
 
   /** start the plot-sketching window
+   * @param activity   calling activity
    * @param start      origin station
    * @param plot1_name plan view name
    * @param plot1_id   plan view id
    * @param plot2_name profile view name
    * @param plot2_id   profile view id
    * @param type       type of plot to show in the window
-   * @param station    station where to center the plot on opening
+   * @param station    station where to center the plot on opening (can be null)
    * @param landscape  whether to use landscape presentation
    */
-  private void startDrawingWindow( String start, String plot1_name, long plot1_id, String plot2_name, long plot2_id, long type, String station, boolean landscape )
+  static void startDrawingWindow( Activity activity, String start, String plot1_name, long plot1_id, String plot2_name, long plot2_id, long type, String station, boolean landscape )
   {
     if ( TDInstance.sid < 0 ) {
       TDToast.makeWarn( R.string.no_survey );
@@ -3703,7 +3714,7 @@ public class ShotWindow extends MyActivity
     // notice when starting the DrawingWindow the remote device is disconnected 
     // FIXME mApp.disconnectRemoteDevice();
     
-    Intent drawIntent = new Intent( Intent.ACTION_VIEW ).setClass( this, DrawingWindow.class );
+    Intent drawIntent = new Intent( Intent.ACTION_VIEW ).setClass( activity, DrawingWindow.class );
     drawIntent.putExtra( TDTag.TOPODROID_SURVEY_ID, TDInstance.sid );
     drawIntent.putExtra( TDTag.TOPODROID_PLOT_NAME, plot1_name );
     drawIntent.putExtra( TDTag.TOPODROID_PLOT_NAME2, plot2_name );
@@ -3717,7 +3728,7 @@ public class ShotWindow extends MyActivity
     // drawIntent.putExtra( TDTag.TOPODROID_PLOT_ID, plot1_id ); // not necessary
     // drawIntent.putExtra( TDTag.TOPODROID_PLOT_ID2, plot2_id ); // not necessary
 
-    startActivity( drawIntent );
+    activity.startActivity( drawIntent );
   }
 
   /** react to a change in the configuration

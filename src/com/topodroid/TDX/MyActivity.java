@@ -17,6 +17,7 @@ import com.topodroid.ui.MyTitleBar;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.content.Intent;
 
 import android.window.OnBackInvokedDispatcher;
 import android.window.OnBackInvokedCallback;
@@ -238,6 +239,29 @@ abstract public class MyActivity extends Activity
                               R.string.audio_permission_setting, R.string.audio_no_permission );
     }
   }
+
+  /** switch to another activity
+   */
+  protected void switchTo( Class<?> target )
+  {
+    Intent intent = new Intent( this, target );
+    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP );
+    startActivity( intent );
+    overridePendingTransition( 0, 0 ); // looks like a TAB switch
+    finish();
+  }
   
+  /** switch to main activity
+   */
+  protected void goToMain()
+  {
+    Intent intent = new Intent( this, MainWindow.class );
+    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP );
+    startActivity( intent );
+    startActivity( intent );
+    overridePendingTransition( 0, 0 ); // looks like a TAB switch
+    finish();
+  }
+
   
 }
