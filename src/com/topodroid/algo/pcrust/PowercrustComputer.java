@@ -357,11 +357,11 @@ public class PowercrustComputer
       // split in up and down
       PCSegmentList lup = new PCSegmentList();
       PCSegmentList ldw = new PCSegmentList();
-      Vector3D dp = p2.difference( p1 );
+      Vector3D dp = p2.minus( p1 );
       Vector3D pp = new Vector3D( dp.y, -dp.x, 0 );
       Vector3D pz = pp.crossProduct( dp ); 
       for ( PCSegment s1 : tmp ) {
-        Vector3D ds = s1.v1.difference( p1 );
+        Vector3D ds = s1.v1.minus( p1 );
         if ( pz.dotProduct( ds ) > 0 ) {
           lup.insert( s1 );
         } else {
@@ -402,7 +402,7 @@ public class PowercrustComputer
     if ( mTriangles == null || mVertices == null ) return 0;
     Vector3D cm = new Vector3D();
     int nv = mVertices.length;
-    for ( int k = 0; k < nv; ++k ) cm.add( mVertices[k] );
+    for ( int k = 0; k < nv; ++k ) cm.plusEqual( mVertices[k] );
     cm.scaleBy( 1.0f / nv );
     double vol = 0;
     for ( Triangle3D t : mTriangles ) vol += t.volume( cm );

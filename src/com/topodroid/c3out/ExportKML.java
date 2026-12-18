@@ -220,7 +220,7 @@ public class ExportKML extends ExportGeo
           for ( Cave3DShot sp : splays ) {
             Cave3DStation sf = sp.from_station;
             if ( sf == null ) continue;
-            Vector3D v = sf.sum( sp.toVector3D() );
+            Vector3D v = sf.plus( sp.toVector3D() );
             double ef = getENC( sf );
             double nf = getNNC( sf );
             double zf = getZ( sf );

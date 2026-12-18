@@ -162,7 +162,7 @@ public class ExportGPX extends ExportGeo
             for ( Cave3DShot sp : splays ) {
               Cave3DStation sf = sp.from_station;
               if ( sf == null ) continue;
-              Vector3D v = sf.sum( sp.toVector3D() );
+              Vector3D v = sf.plus( sp.toVector3D() );
               pw.format(Locale.US, "    <trkseg>\n");
               printTrackPoint( pw, sf );
               printTrackPoint( pw, v );
@@ -207,7 +207,7 @@ public class ExportGPX extends ExportGeo
             for ( Cave3DShot sp : splays ) {
               Cave3DStation sf = sp.from_station;
               if ( sf == null ) continue;
-              Vector3D v = sf.sum( sp.toVector3D() );
+              Vector3D v = sf.plus( sp.toVector3D() );
               pw.format(Locale.US, "    <trkseg>\n");
               printTrackPoint( pw, sf );
               printTrackPoint( pw, v );

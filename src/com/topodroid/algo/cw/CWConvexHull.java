@@ -107,15 +107,15 @@ public class CWConvexHull
     Vector3D vf0 = null; 
 
     if ( GlModel.mSplitStretch ) {
-      Vector3D vm = vt.difference( vf ); 
+      Vector3D vm = vt.minus( vf ); 
       double lm = vm.length();
       if ( lm < 0.0001f ) {
         TDLog.e( "CW-Hull Error leg too short");
         return;
       }
       vm.scaleBy( GlModel.mSplitStretchDelta / lm );
-      vt0 = vt.sum( vm );
-      vf0 = vf.difference( vm );
+      vt0 = vt.plus( vm );
+      vf0 = vf.minus( vm );
     } else {
       vt0 = new Vector3D( vt );
       vf0 = new Vector3D( vf );
@@ -128,7 +128,7 @@ public class CWConvexHull
       if ( splays1.size() > 0 ) {
         if ( legs1.size() <= 1 ) {
           for ( Cave3DShot s1 : splays1 ) {
-            Vector3D v1 = vf0.sum( s1.toVector3D() );
+            Vector3D v1 = vf0.plus( s1.toVector3D() );
             if ( GlModel.mSplitRandomize ) v1.randomize( GlModel.mSplitRandomizeDelta );
             insertPoint( v1 );
             pts.add( v1 );
@@ -138,7 +138,7 @@ public class CWConvexHull
         } else {
           for ( Cave3DShot s1 : splays1 ) {
             boolean inserted = all_splay;
-            Vector3D v1 = vf0.sum( s1.toVector3D() );
+            Vector3D v1 = vf0.plus( s1.toVector3D() );
             if ( GlModel.mSplitRandomize ) v1.randomize( GlModel.mSplitRandomizeDelta );
             if ( ! inserted ) {
               for ( Cave3DShot l1 : legs1 ) if ( s1.dotProduct( l1 ) >= 0 ) { inserted = true; break; }
@@ -158,7 +158,7 @@ public class CWConvexHull
       if ( splays2.size() > 0 ) {
         if ( legs2.size() <= 1 ) {
           for ( Cave3DShot s2 : splays2 ) {
-            Vector3D v2 = vt0.sum( s2.toVector3D() );
+            Vector3D v2 = vt0.plus( s2.toVector3D() );
             if ( GlModel.mSplitRandomize ) v2.randomize( GlModel.mSplitRandomizeDelta );
             insertPoint( v2 );
             pts.add( v2 );
@@ -168,7 +168,7 @@ public class CWConvexHull
         } else {
           for ( Cave3DShot s2 : splays2 ) {
             boolean inserted = all_splay;
-            Vector3D v2 = vt0.sum( s2.toVector3D() );
+            Vector3D v2 = vt0.plus( s2.toVector3D() );
             if ( GlModel.mSplitRandomize ) v2.randomize( GlModel.mSplitRandomizeDelta );
             if ( ! inserted ) {
               for ( Cave3DShot l2 : legs2 ) if ( s2.dotProduct( l2 ) >= 0 ) { inserted = true; break; }
@@ -196,10 +196,10 @@ public class CWConvexHull
       // vf.dump();
       // vt.dump();
       // for ( Cave3DShot s1 : splays1 ) {
-      //   vf.sum( s1.toVector3D() ).dump();
+      //   vf.plus( s1.toVector3D() ).dump();
       // }
       // for ( Cave3DShot s2 : splays2 ) {
-      //   vt.sum( s2.toVector3D() ).dump();
+      //   vt.plus( s2.toVector3D() ).dump();
       // }
       TDLog.e( "CW-Hull " + e.getMessage() );
       throw e;
@@ -280,9 +280,9 @@ public class CWConvexHull
     //      - p0.y * ( p1.x * p2.z + p3.x * p1.z + p2.x * p3.z - p1.x * p3.z - p3.x * p2.z - p2.x * p1.z ) 
     //      + p0.z * ( p1.x * p2.y + p3.x * p1.y + p2.x * p3.y - p1.x * p3.y - p3.x * p2.y - p2.x * p1.y ) 
     //      - (p1.x * (p2.y*p3.z - p2.z*p3.y) + p1.y * (p2.z*p3.x - p2.x*p3.z) + p1.z * (p2.x*p3.y - p2.y*p3.z));
-    Vector3D u1 = p1.difference(p0);
-    Vector3D u2 = p2.difference(p0);
-    Vector3D u3 = p3.difference(p0);
+    Vector3D u1 = p1.minus(p0);
+    Vector3D u2 = p2.minus(p0);
+    Vector3D u3 = p3.minus(p0);
     return u1.crossProduct(u2).dotProduct(u3);
   }
 
@@ -1055,7 +1055,7 @@ public class CWConvexHull
     Vector3D c1 = getCenter();
     for ( CWPoint p : mVertex ) {
       if ( cv.isOnSurface( p, eps ) ) {
-        Vector3D dp = c1.difference(p);
+        Vector3D dp = c1.minus(p);
         dp.scaleBy( delta / dp.length() );
         p.add( dp );
         ret = true;
@@ -1068,11 +1068,11 @@ public class CWConvexHull
   {
     boolean ret = false;
     for ( CWSide s1 : mSide ) {
-      Vector3D d1 = s1.p2.difference( s1.p1 );
+      Vector3D d1 = s1.p2.minus( s1.p1 );
       double d11 = d1.dotProduct( d1 );
       for ( CWSide s2 : cv.mSide ) {
-        Vector3D q = s1.p1.difference( s2.p1 );
-        Vector3D d2 = s2.p2.difference( s2.p1 );
+        Vector3D q = s1.p1.minus( s2.p1 );
+        Vector3D d2 = s2.p2.minus( s2.p1 );
         double d22 = d2.dotProduct( d2 );
         double d12 = d1.dotProduct( d2 );
         double det = d11 * d22 - d12 * d12;

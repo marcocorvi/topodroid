@@ -74,11 +74,11 @@ public class Triangle3S
 
   public boolean contains( Vector3D v, Vector3D c )
   {
-    if ( vnormal.dotProduct(v.difference(p1.v)) >= 0 ) return false;
-    Vector3D v0 = v.difference(c);
-    Vector3D v1 = p1.v.difference(c);
-    Vector3D v2 = p2.v.difference(c);
-    Vector3D v3 = p3.v.difference(c);
+    if ( vnormal.dotProduct(v.minus(p1.v)) >= 0 ) return false;
+    Vector3D v0 = v.minus(c);
+    Vector3D v1 = p1.v.minus(c);
+    Vector3D v2 = p2.v.minus(c);
+    Vector3D v3 = p3.v.minus(c);
     // if ( v0.dotProduct( v2.crossProduct(v1) ) > 0 ) return false;
     // if ( v0.dotProduct( v3.crossProduct(v2) ) > 0 ) return false;
     // if ( v0.dotProduct( v1.crossProduct(v3) ) > 0 ) return false;
@@ -159,8 +159,8 @@ public class Triangle3S
   //
   public Vector3D intersection( Vector3D vv1, Vector3D vv2 ) 
   {
-    Vector3D vv21 = vv2.difference( vv1 );
-    Vector3D v11  = p1.v.difference( vv1 );
+    Vector3D vv21 = vv2.minus( vv1 );
+    Vector3D v11  = p1.v.minus( vv1 );
     Vector3D vy   = v13.crossProduct( vv21 );
     Vector3D vz   = vv21.crossProduct( v12 );
     double det  = vv21.dotProduct( vnormal );
@@ -249,22 +249,22 @@ public class Triangle3S
     u12 = p1.crossProduct(p2);  // u12.normalized();
     u23 = p2.crossProduct(p3);  // u23.normalized();
     u31 = p3.crossProduct(p1);  // u31.normalized();
-    v12 = p1.v.difference( p2.v );
-    v13 = p1.v.difference( p3.v );
+    v12 = p1.v.minus( p2.v );
+    v13 = p1.v.minus( p3.v );
     vnormal = v12.crossProduct( v13 );
-    normal = ( p2.difference(p1) ).crossProduct( p3.difference(p1) );
+    normal = ( p2.minus(p1) ).crossProduct( p3.minus(p1) );
     // normal.normalized();
   }
 
   public double volume( Point3S pt ) 
   {
-    return normal.dotProduct( pt.difference(p1) );
+    return normal.dotProduct( pt.minus(p1) );
   }
 
   // volume of the tetrahedron given the four vertices
   static public double volume( Vector3D v1, Vector3D v2, Vector3D v3, Vector3D v4 )
   {
-    return volume( v2.difference(v1), v3.difference(v1), v4.difference(v1) );
+    return volume( v2.minus(v1), v3.minus(v1), v4.minus(v1) );
   }
 
   // volume of three vectors centered at the origin

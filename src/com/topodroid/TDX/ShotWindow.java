@@ -29,6 +29,7 @@ import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyTurnBitmap;
 import com.topodroid.ui.MyHorizontalButtonView;
 import com.topodroid.ui.MyHorizontalListView;
+import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
 import com.topodroid.prefs.TDSetting;
@@ -115,6 +116,8 @@ public class ShotWindow extends MyActivity
                         , ILister
                         , INewPlot
                         , IPhotoInserter
+                        , MyTitleBar.OnTitleBarListener
+                        , MyTitleBar.OnTitleBarMenuListener
 {
   private static final boolean LOG = false;
   private final static String TAG = "SHOT ";
@@ -477,27 +480,6 @@ public class ShotWindow extends MyActivity
       // TDToast.makeWarn( R.string.no_survey );
     }
     return ret;
-  }
-
-  public void setTheTitle()
-  {
-    StringBuilder sb = new StringBuilder();
-    if ( TDInstance.getDeviceA() != null && TDSetting.canSwitchDevice() ) {
-      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
-    }
-    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
-    sb.append( TDInstance.survey );
-
-    if ( onMultiselect ) {
-      sb.append( String.format( getResources().getString( R.string.select_size ), mDataAdapter.getMultiSelectSize() ) );
-    }
-
-    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
-      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
-    } else {
-      setTitleColor( StationPolicy.mTitleColor );
-    }
-    mActivity.setTitle( sb.toString() );
   }
 
   /** @return true if the "current station" name is the specified name
@@ -1652,6 +1634,8 @@ public class ShotWindow extends MyActivity
     mSurveyAccuracy = new SurveyAccuracy( ); 
     // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
     mMediaManager   = new MediaManager( mApp_mData );
+
+    setTitleButtonMenus( );
 
     // FIXME-28
     // RecyclerView rv = (RecyclerView) findViewById( R.id.recycler_view );
@@ -4002,9 +3986,27 @@ public class ShotWindow extends MyActivity
     ((TextView)findViewById( R.id.title )).setText( t );
   }
 
-  @Override
-  public void setTitleColor( int color )
+
+  public void setTheTitle()
   {
-    ((TextView)findViewById( R.id.title )).setTextColor( color );
+    StringBuilder sb = new StringBuilder();
+    if ( TDInstance.getDeviceA() != null && TDSetting.canSwitchDevice() ) {
+      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
+    }
+    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
+    sb.append( TDInstance.survey );
+
+    if ( onMultiselect ) {
+      sb.append( String.format( getResources().getString( R.string.select_size ), mDataAdapter.getMultiSelectSize() ) );
+    }
+
+    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
+      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
+    } else {
+      setTitleColor( StationPolicy.mTitleColor );
+    }
+    mActivity.setTitle( sb.toString() );
   }
+ 
+
 }

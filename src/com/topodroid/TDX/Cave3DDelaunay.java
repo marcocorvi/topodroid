@@ -90,8 +90,8 @@ class Cave3DDelaunay
       s2 = j0;
       s3 = k0;
       Vector3D v1 = s1.p1;
-      Vector3D v2 = s2.p1.difference( v1 );
-      Vector3D v3 = s3.p1.difference( v1 );
+      Vector3D v2 = s2.p1.minus( v1 );
+      Vector3D v3 = s3.p1.minus( v1 );
       // Vector3D v0 = v1.sum( s2.p1 ).sum( s3.p1 );
       center = v2.crossProduct( v3 ); // (v2-v1)^(v3-v1) = (v2^v3 + v3^v1 + v1^v2) normalized
       center.normalized();
@@ -437,9 +437,9 @@ class Cave3DDelaunay
     setOpposite( s23, s32 );
 
     Vector3D v0 = pp[0];
-    Vector3D v1 = pp[1].difference( v0 );
-    Vector3D v2 = pp[2].difference( v0 );
-    Vector3D v3 = pp[3].difference( v0 );
+    Vector3D v1 = pp[1].minus( v0 );
+    Vector3D v2 = pp[2].minus( v0 );
+    Vector3D v3 = pp[3].minus( v0 );
     double d = v1.crossProduct(v2).dotProduct( v3 );
     if ( d < 0 ) {
       addTriangle( s01, s12, s20 ); //          0

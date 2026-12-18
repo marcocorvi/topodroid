@@ -66,7 +66,7 @@ public class CWSide
 
   public void computeU12()
   {
-    u12 = p2.difference(p1);
+    u12 = p2.minus(p1);
     u12.normalized();
   }
 
@@ -132,7 +132,7 @@ public class CWSide
   // sine of the angle (p2-p1)^(v-p1) [with sign]
   public double cross( Vector3D v )
   {
-    Vector3D vp1 = v.difference( p1 );
+    Vector3D vp1 = v.minus( p1 );
     vp1.normalized();
     return u12.crossProduct( vp1 ).length();
   }
@@ -144,14 +144,14 @@ public class CWSide
 
   public void writeSide( PrintWriter out )
   {
-    Vector3D dp = p2.difference(p1);
+    Vector3D dp = p2.minus(p1);
     out.format(Locale.US, "S %d %d %d %d %d %.3f %.3f %.3f\n", mCnt, p1.mCnt, p2.mCnt,
                 ((t1 == null)? -1 : t1.mCnt), ((t2 == null)? -1 : t2.mCnt), dp.x, dp.y, dp.z );
   }
 
   public void serialize( DataOutputStream dos ) throws IOException
   {
-    Vector3D dp = p2.difference(p1);
+    Vector3D dp = p2.minus(p1);
     dos.write('S');
     dos.writeInt( mCnt );
     dos.writeInt( p1.mCnt );
@@ -166,7 +166,7 @@ public class CWSide
   /* FIXME
   static public CWSide deserialize( DataInputStream dis, List<CWPoint> pts ) throws IOException
   {
-    Vector3D dp = p2.difference(p1);
+    Vector3D dp = p2.minus(p1);
     dis.read('S');
     int cnt  = dis.readInt( );
     int cnt1 = dis.readInt( );

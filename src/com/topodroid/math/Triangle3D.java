@@ -105,13 +105,13 @@ public class Triangle3D
    */
   public void computeNormal()
   {
-    Vector3D w1 = vertex[1].difference( vertex[0] );
-    Vector3D w2 = vertex[2].difference( vertex[0] );
+    Vector3D w1 = vertex[1].minus( vertex[0] );
+    Vector3D w2 = vertex[2].minus( vertex[0] );
     normal = w1.crossProduct(w2);
     normal.normalized();
     center = new Vector3D( 0, 0, 0 );
     for ( int k=0; k<size; ++k ) {
-      center.add( vertex[k] );
+      center.plusEqual( vertex[k] );
     }
     center.scaleBy( 1.0f/size );
   }
@@ -170,7 +170,7 @@ public class Triangle3D
    */
   public static double volume( Vector3D v0, Vector3D v1, Vector3D v2, Vector3D v3 )
   {
-    return volume( v1.difference(v0), v2.difference(v0), v3.difference(v0) );
+    return volume( v1.minus(v0), v2.minus(v0), v3.minus(v0) );
   }
 
   /** @return volume of the triangle, referred to a given vertex
@@ -179,10 +179,10 @@ public class Triangle3D
   public double volume( Vector3D v )
   {
     double ret = 0;
-    Vector3D v0 = vertex[0].difference(v);
-    Vector3D v1 = vertex[1].difference(v);
+    Vector3D v0 = vertex[0].minus(v);
+    Vector3D v1 = vertex[1].minus(v);
     for ( int k=2; k<size; ++k ) {
-      Vector3D v2 = vertex[k].difference(v);
+      Vector3D v2 = vertex[k].minus(v);
       ret += volume( v0, v1, v2 );
       v1 = v2;
     }

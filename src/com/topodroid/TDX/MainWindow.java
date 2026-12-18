@@ -726,12 +726,14 @@ public class MainWindow extends Activity
     hideKeyboard();
     if ( clear_search ) {
       mSearchText.setText( "" ); // this updates the survey list
-      TDandroid.setButtonBackground( mMenuImage, mButtonMenu );
-    } else {
-      TDandroid.setButtonBackground( mMenuImage, ( mSearchText.length() > 0 )?  mButtonMenuFilter : mButtonMenu );
     }
     mSearchLayout.setVisibility( View.GONE );
+    setButtonMenu();
+  }
 
+  private void setButtonMenu()
+  {
+    TDandroid.setButtonBackground( mMenuImage, ( /* mSearchText != null && */ mSearchText.length() > 0 )?  mButtonMenuFilter : mButtonMenu );
   }
 
   /** @return true if the search line is open
@@ -895,10 +897,6 @@ public class MainWindow extends Activity
     // TDLog.Profile("Main buttons");
     mListView = (MyHorizontalListView) findViewById(R.id.listview);
     mListView.setEmptyPlaceholder( true );
-
-    // resetButtonBar(); // moved to on Start()
-    // setMenuAdapter( );
-    // closeMenu();
 
     // if ( ! TDandroid.canRun( this, this ) ) {
     //   // TDLog.v("Main PERM " + "cannot run");
@@ -1132,7 +1130,7 @@ public class MainWindow extends Activity
 
     mButtonMenu = MyButton.getButtonBackground( this, res, R.drawable.iz_menu );
     mButtonMenuFilter = MyButton.getButtonBackground( this, res, R.drawable.iz_menu_filter );
-    TDandroid.setButtonBackground( mMenuImage, mButtonMenu );
+    // setButtonMenu(); // 20261218 done by itself
     for (int k=0; k < mNrButton1; ++k ) {
       mButton1[k] = MyButton.getButton( mActivity, this, izons[k] );
       // mButton1[k].setElevation(40);
@@ -1291,16 +1289,14 @@ public class MainWindow extends Activity
         mApp.initEnvironmentFirst( );
         // TDLog.v("Main show init dialogs [1]");
         showInitDialogs( );
-        // resetButtonBar();
       } else {
         // if ( TDandroid.PRIVATE_STORAGE && ! TopoDroidApp.hasTopoDroidDatabase() ) TopoDroidApp.setSayDialogR( true );
-        TDLog.v("Main: has db " + TopoDroidApp.hasTopoDroidDatabase() + " request perms time " + mRequestPermissionTime );
+        // TDLog.v("Main: has db " + TopoDroidApp.hasTopoDroidDatabase() + " request perms time " + mRequestPermissionTime );
         if ( TDandroid.createPermissions( mApp, mActivity, mRequestPermissionTime ) == 0 ) {
           // TDLog.v("Main can run - init envs first [2]");
           mApp.initEnvironmentFirst( );
           // TDLog.v("Main show init dialogs [2]");
           showInitDialogs( );
-          // resetButtonBar();
         // } else {  // the followings are delayed after the permissions have been granted
         //   mApp.initEnvironmentFirst( );
         //   if ( perms == 0 ) showInitDialogs( ); // this had arg "say_dialog_r = ! TopoDroidApp.hasTopoDroidDatabase()"
@@ -1309,13 +1305,9 @@ public class MainWindow extends Activity
     }
 
     TDLocale.resetTheLocale();
-    // if ( TDSetting.isFlagButton() ) {
-      resetButtonBar(); // 6.0.33
-    // }
-    // if ( TDSetting.isFlagMenu() ) {
-       setMenuAdapter( );
-       closeMenu();
-    // }
+    resetButtonBar(); // 6.0.33
+    setMenuAdapter( );
+    closeMenu();
 
     Intent intent = getIntent();
     if ( intent != null ) {
@@ -1364,9 +1356,7 @@ public class MainWindow extends Activity
   {
     super.onResume();
     TDLog.v( "Main on Resume " );
-    // resetButtonBar();  // 6.0.33
-    // setMenuAdapter();
-    // closeMenu();
+    setButtonMenu();
 
     // TODO OPEN DATABASE HERE
     boolean ok_folder = TopoDroidApp.initEnvironmentThird();
@@ -1776,6 +1766,7 @@ public class MainWindow extends Activity
           mApp.initEnvironmentFirst( );
           showInitDialogs( );
           resetButtonBar();
+          setButtonMenu();
         }
       }
     }

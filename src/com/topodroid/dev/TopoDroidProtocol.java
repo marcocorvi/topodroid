@@ -16,6 +16,7 @@ import com.topodroid.util.TDUtil;
 import com.topodroid.prefs.TDSetting;
 import com.topodroid.packetX.MemoryOctet;
 import com.topodroid.packetX.PacketLogger;
+import com.topodroid.packetX.PacketData;
 import com.topodroid.dev.distox.IMemoryDialog;
 
 // import java.lang.ref.WeakReference;
@@ -222,10 +223,11 @@ public class TopoDroidProtocol
             break;
         }
 
-        mBearing  = b * 180.0 / 32768.0; // 180/0x8000;
-        mClino    = c * 90.0  / 16384.0; // 90/0x4000;
-        if ( c >= 32768 ) { mClino = (65536 - c) * (-90.0) / 16384.0; }
-        mRoll = r * 180.0 / 128.0;
+        mBearing  = PacketData.bearing( b ); // b * 180.0 / 32768.0; // 180/0x8000;
+        mClino    = PacketData.clino( c );
+		// mClino    = c * 90.0  / 16384.0; // 90/0x4000;
+        // if ( c >= 32768 ) { mClino = (65536 - c) * (-90.0) / 16384.0; }
+        mRoll     = PacketData.roll( r ); // r * 180.0 / 128.0;
 
         // if ( LOG ) TDLog.v( TAG + String.format(Locale.US, "Packet-D %7.2f %6.1f %6.1f (%6.1f)", mDistance, mBearing, mClino, mRoll ) );
         return DataType.PACKET_DATA;
@@ -263,9 +265,10 @@ public class TopoDroidProtocol
           double rh = MemoryOctet.toInt( mRollHigh, buffer[7] );
           mAcceleration = acc;
           mMagnetic = mag;
-          mDip = dip * 90.0  / 16384.0; // 90/0x4000;
-          if ( dip >= 32768 ) { mDip = (65536 - dip) * (-90.0) / 16384.0; }
-          mRoll  = rh * 180.0 / 32768.0; // 180/0x8000;
+          mDip  = PacketData.clino( dip );
+		  // mDip = dip * 90.0  / 16384.0; // 90/0x4000;
+          // if ( dip >= 32768 ) { mDip = (65536 - dip) * (-90.0) / 16384.0; }
+          mRoll = PacketData.rollHigh( rh ); // mRoll  = rh * 180.0 / 32768.0; // 180/0x8000;
           // if ( LOG ) TDLog.v( TAG + "packet V " + String.format(Locale.US, " %.2f %.2f %.2f roll %.1f", mAcceleration, mMagnetic, mDip, mRoll ) );
           return DataType.PACKET_VECTOR;
         }

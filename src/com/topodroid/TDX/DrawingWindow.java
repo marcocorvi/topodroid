@@ -42,6 +42,7 @@ import com.topodroid.ui.MotionEventWrap;
 import com.topodroid.ui.PopupMode;
 import com.topodroid.ui.PopupClickListener;
 import com.topodroid.ui.IPopupClickHandler;
+import com.topodroid.ui.MyTitleBar;
 // import com.topodroid.ui.IJoinClickHandler;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
@@ -157,6 +158,8 @@ public class DrawingWindow extends ItemDrawer
                                     , IPhotoInserter
                                     , IAudioInserter
                                     , MyButtonBar.IButtonBarListener
+                        , MyTitleBar.OnTitleBarListener
+                        , MyTitleBar.OnTitleBarMenuListener
 {
   public static final int ZOOM_TRANSLATION_1 = -50; // was -42
   // public static final int ZOOM_TRANSLATION_3 = -200;
@@ -1523,61 +1526,6 @@ public class DrawingWindow extends ItemDrawer
     // setMenuAdapter( getResources(), mType );
   }
 
-  /** set the title of the window
-   */
-  @Override
-  public void setTheTitle()
-  {
-    StringBuilder sb = new StringBuilder();
-    if ( mName != null ) {
-      sb.append(mName);
-      sb.append(": ");
-    }
-    
-    if ( TDInstance.getDeviceA() != null && TDSetting.isConnectionModeMulti() ) {
-      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
-    }
-    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
-    // sb.append( mLandscape ? titleLandscape : titlePortrait );
-    // sb.append(" ");
- 
-    Resources res = getResources();
-    if ( mMode == MODE_DRAW ) { 
-      if ( mSymbol == SymbolType.POINT ) {
-        sb.append( String.format( res.getString(R.string.title_draw_point), BrushManager.getPointName( mCurrentPoint ) ) );
-      } else if ( mSymbol == SymbolType.LINE ) {
-        sb.append( String.format( res.getString(R.string.title_draw_line), BrushManager.getLineName( mCurrentLine ) ) );
-      } else  {  // if ( mSymbol == SymbolType.AREA ) 
-        sb.append( String.format( res.getString(R.string.title_draw_area), BrushManager.getAreaName( mCurrentArea ) ) );
-      }
-      // 2023-03-10 
-      // boolean visible = ( mSymbol == SymbolType.LINE && mCurrentLine == BrushManager.getLineWallIndex() );
-      // boolean visible = ( mSymbol == SymbolType.LINE || mSymbol == SymbolType.AREA );
-      // if ( TDLevel.overAdvanced && BTN_JOIN2 < mNrButton2 ) {
-      //   mButton2[ BTN_JOIN2 ].setVisibility( visible? View.VISIBLE : View.GONE );
-      // }
-    } else if ( mMode == MODE_MOVE ) {
-      sb.append( res.getString( R.string.title_move ) );
-    } else if ( mMode == MODE_EDIT ) {
-      sb.append( res.getString( R.string.title_edit ) );
-    } else if ( mMode == MODE_SHIFT ) {
-      sb.append( res.getString( R.string.title_shift ) );
-    } else if ( mMode == MODE_ERASE ) {
-      sb.append( res.getString( R.string.title_erase ) );
-    } else if ( mMode == MODE_SPLIT_SKETCH ) {
-      sb.append( res.getString( R.string.title_split ) );
-    }
-    // if ( ! mDrawingSurface.isSelectable() ) {
-    //   sb.append( mActivity.getTitle() + " [!s]" );
-    // }
-    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
-      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
-    } else {
-      mActivity.setTitleColor( TDColor.TITLE_NORMAL );
-    }
-    mActivity.setTitle( sb.toString() );
-  }
-
   // --------------------------------------------------------------
 
   private boolean doubleBack = false;
@@ -2877,6 +2825,7 @@ public class DrawingWindow extends ItemDrawer
     setContentView(R.layout.drawing_activity);
     mDataDownloader   = mApp.mDataDownloader; // new DataDownloader( this, mApp );
     mZoom             = TopoDroidApp.mScaleFactor;    // canvas zoom
+    setTitleButtonMenus( );
 
     mDisplayCenter = new PointF(TopoDroidApp.mDisplayWidth  / 2, TopoDroidApp.mDisplayHeight / 2);
 
@@ -11465,8 +11414,58 @@ public class DrawingWindow extends ItemDrawer
   }
 
   @Override
-  public void setTitleColor( int color )
+  /** set the title of the window
+   */
+  @Override
+  public void setTheTitle()
   {
-    ((TextView)findViewById( R.id.title )).setTextColor( color );
+    StringBuilder sb = new StringBuilder();
+    if ( mName != null ) {
+      sb.append(mName);
+      sb.append(": ");
+    }
+    
+    if ( TDInstance.getDeviceA() != null && TDSetting.isConnectionModeMulti() ) {
+      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
+    }
+    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
+    // sb.append( mLandscape ? titleLandscape : titlePortrait );
+    // sb.append(" ");
+ 
+    Resources res = getResources();
+    if ( mMode == MODE_DRAW ) { 
+      if ( mSymbol == SymbolType.POINT ) {
+        sb.append( String.format( res.getString(R.string.title_draw_point), BrushManager.getPointName( mCurrentPoint ) ) );
+      } else if ( mSymbol == SymbolType.LINE ) {
+        sb.append( String.format( res.getString(R.string.title_draw_line), BrushManager.getLineName( mCurrentLine ) ) );
+      } else  {  // if ( mSymbol == SymbolType.AREA ) 
+        sb.append( String.format( res.getString(R.string.title_draw_area), BrushManager.getAreaName( mCurrentArea ) ) );
+      }
+      // 2023-03-10 
+      // boolean visible = ( mSymbol == SymbolType.LINE && mCurrentLine == BrushManager.getLineWallIndex() );
+      // boolean visible = ( mSymbol == SymbolType.LINE || mSymbol == SymbolType.AREA );
+      // if ( TDLevel.overAdvanced && BTN_JOIN2 < mNrButton2 ) {
+      //   mButton2[ BTN_JOIN2 ].setVisibility( visible? View.VISIBLE : View.GONE );
+      // }
+    } else if ( mMode == MODE_MOVE ) {
+      sb.append( res.getString( R.string.title_move ) );
+    } else if ( mMode == MODE_EDIT ) {
+      sb.append( res.getString( R.string.title_edit ) );
+    } else if ( mMode == MODE_SHIFT ) {
+      sb.append( res.getString( R.string.title_shift ) );
+    } else if ( mMode == MODE_ERASE ) {
+      sb.append( res.getString( R.string.title_erase ) );
+    } else if ( mMode == MODE_SPLIT_SKETCH ) {
+      sb.append( res.getString( R.string.title_split ) );
+    }
+    // if ( ! mDrawingSurface.isSelectable() ) {
+    //   sb.append( mActivity.getTitle() + " [!s]" );
+    // }
+    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
+      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
+    } else {
+      mActivity.setTitleColor( TDColor.TITLE_NORMAL );
+    }
+    mActivity.setTitle( sb.toString() );
   }
 }

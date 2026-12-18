@@ -174,20 +174,20 @@ public class Bubble
     int k22 = 2;
     int k33 = 3;
     Point3S pt0 = pts.get(k00);
-    Vector3D v1 = pts.get(k11).difference( pt0 );
-    Vector3D v2 = pts.get(k22).difference( pt0 );
+    Vector3D v1 = pts.get(k11).minus( pt0 );
+    Vector3D v2 = pts.get(k22).minus( pt0 );
     Vector3D v12 = v1.crossProduct( v2 );
-    Vector3D v3 = pts.get(k33).difference( pt0 );
+    Vector3D v3 = pts.get(k33).minus( pt0 );
     double area = Math.abs( v12.dotProduct( v3 ) );
     for ( int k0 = 0; k0 < kmax; ++k0 ) {
       pt0 = pts.get(k0);
       for ( int k1 = k0+1; k1 < kmax; ++k1 ) {
-        v1 = pts.get(k1).difference( pt0 );
+        v1 = pts.get(k1).minus( pt0 );
         for ( int k2 = k1+1; k2 < kmax; ++ k2 ) {
-          v2 = pts.get(k2).difference( pt0 );
+          v2 = pts.get(k2).minus( pt0 );
           v12 = v1.crossProduct( v2 );
           for ( int k3 = k2+1; k3 < kmax; ++k3 ) { 
-            v3 = pts.get(k3).difference( pt0 );
+            v3 = pts.get(k3).minus( pt0 );
             double a = Math.abs( v12.dotProduct( v3 ) );
             if ( a > area ) {
               area = a;
@@ -201,10 +201,10 @@ public class Bubble
       }
     }
     pt0 = pts.get(k00);
-    v1 = pts.get(k11).difference( pt0 );
-    v2 = pts.get(k22).difference( pt0 );
+    v1 = pts.get(k11).minus( pt0 );
+    v2 = pts.get(k22).minus( pt0 );
     v12 = v1.crossProduct( v2 );
-    v3 = pts.get(k33).difference( pt0 );
+    v3 = pts.get(k33).minus( pt0 );
     if ( v12.dotProduct( v3 ) > 0 ) {
       int k = k11; k11 = k22; k22 = k;
     }

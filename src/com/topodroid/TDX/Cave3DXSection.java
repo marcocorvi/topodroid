@@ -49,12 +49,12 @@ public class Cave3DXSection
   /** @return  the forward k-th splay point (3D world frame)
    * @param k       index - must be between 0 and splays.length
    */
-  private Vector3D directPoint( int k ) { return center.sum( splays[ k ] ); }
+  private Vector3D directPoint( int k ) { return center.plus( splays[ k ] ); }
 
   /** @return  the backward k-th splay point (3D world frame)
    * @param k       index - must be between 0 and splays.length
    */
-  private Vector3D reversePoint( int k ) { return center.sum( splays[ splays.length-1-k ] ); }
+  private Vector3D reversePoint( int k ) { return center.plus( splays[ splays.length-1-k ] ); }
 
   /** @return  the k-th splay angle
    * @param k        splay index
@@ -100,7 +100,7 @@ public class Cave3DXSection
     center  = c;
     ref     = r;
     ArrayList< Vector3D > points = new ArrayList<>();
-    for ( Vector3D shot : shots ) points.add( shot.difference( center ) );
+    for ( Vector3D shot : shots ) points.add( shot.minus( center ) );
     recomputeNormal( points );
     orderPoints( normal, r, points );
   }
@@ -222,7 +222,7 @@ public class Cave3DXSection
    */
   private Vector3D projection( Vector3D v0, Vector3D p )
   {
-    // Vector3D ret = p.difference( normal.scaledBy( normal.dotProduct(p) ) );
+    // Vector3D ret = p.minus( normal.scaledBy( normal.dotProduct(p) ) );
     double pn = v0.dotProduct(p);
     Vector3D ret = new Vector3D( p.x - pn*v0.x, p.y - pn*v0.y, p.z - pn*v0.z );
     ret.normalized();
