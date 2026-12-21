@@ -611,9 +611,9 @@ public class TglParser
    *      station - other
    *      xxx - station
    */
-  public ArrayList<Cave3DShot> getLegsAt(Cave3DStation station, Cave3DStation other)
+  public ArrayList<Cave3DShot> getLegsAt( Cave3DStation station, Cave3DStation other )
   {
-    return getLegsAt(station, other, shots);
+    return getLegsAt( station, other, shots );
   }
 
   /**
@@ -625,7 +625,7 @@ public class TglParser
    * @param candidates  candidate shots in their original order
    * @return legs at the station
    */
-  public ArrayList< Cave3DShot > getLegsAt( Cave3DStation station, Cave3DStation other, List<Cave3DShot> candidates)
+  public ArrayList< Cave3DShot > getLegsAt( Cave3DStation station, Cave3DStation other, List< Cave3DShot > candidates )
   {
     // TDLog.v( "get legs at " + station.name + " other " + other.name );
     ArrayList< Cave3DShot > ret = new ArrayList< Cave3DShot >();

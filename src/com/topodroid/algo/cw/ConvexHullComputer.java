@@ -109,40 +109,47 @@ public class ConvexHullComputer
     for ( Cave3DShot sh : mShots ) {
       Cave3DStation sf = sh.from_station;
       Cave3DStation st = sh.to_station;
-
       if ( sf != null && st != null ) {
-        ArrayList<Cave3DShot> legs1 = mParser.getLegsAt(sf, st, getIndexedShots( legsByStation, sf ) );
-        ArrayList<Cave3DShot> legs2 = mParser.getLegsAt(st, sf, getIndexedShots( legsByStation, st ) );
-        ArrayList<Cave3DShot> splays1 = new ArrayList<>(getIndexedShots( splaysByStation, sf ) );
-        ArrayList<Cave3DShot> splays2 = new ArrayList<>(getIndexedShots( splaysByStation, st ) );
-
-        try {
-          CWConvexHull cw = new CWConvexHull( );
-          cw.create( legs1, legs2, splays1, splays2,
-                  sf, st, GlModel.mAllSplay );
-          // TODO make convex-concave hull
-          mWalls.add( cw );
-        } catch ( RuntimeException e ) {
-          TDLog.e( "CW-Hull compute walls: " + e.getMessage() );
-          return false;
+        ArrayList< Cave3DShot > legs1   = mParser.getLegsAt( sf, st, getIndexedShots( legsByStation, sf ) );
+        ArrayList< Cave3DShot > legs2   = mParser.getLegsAt( st, sf, getIndexedShots( legsByStation, st ) );
+        ArrayList< Cave3DShot > splays1 = new ArrayList<>( getIndexedShots( splaysByStation, sf ) );
+        ArrayList< Cave3DShot > splays2 = new ArrayList<>( getIndexedShots( splaysByStation, st ) );
+        // TDLog.v( "CW-Hull splays at " + sf.name + " " + splays1.size() + " at " + st.name + " " + splays2.size() );
+        // if ( splays1.size() > 0 && splays2.size() > 0 )
+        {
+          try {
+            CWConvexHull cw = new CWConvexHull( );
+            cw.create( legs1, legs2, splays1, splays2, sf, st, GlModel.mAllSplay );
+            // TODO make convex-concave hull
+            mWalls.add( cw );
+          } catch ( RuntimeException e ) {
+            TDLog.e( "CW-Hull compute walls: " + e.getMessage() );
+            return false;
+          }
         }
       }
     }
+    // TDLog.v( "CW-Hull done. split triangles " + GlModel.mSplitTriangles );
 
+    // for ( CWConvexHull cv : mWalls ) cv.randomizePoints( 0.1f );
     if ( GlModel.mSplitTriangles ) {
-      for ( int k1 = 0; k1 < mWalls.size(); ++ k1 ) {
-        CWConvexHull cv1 = mWalls.get( k1 );
-        for ( int k2 = k1+1; k2 < mWalls.size(); ++ k2 ) {
-          CWConvexHull cv2 = mWalls.get( k2 );
-          if ( cv1.mFrom == cv2.mFrom || cv1.mFrom == cv2.mTo ||
-                  cv1.mTo == cv2.mFrom || cv1.mTo == cv2.mTo ) {
-            CWBorder cwb = new CWBorder( cv1, cv2, 0.00001f );
-            if ( cwb.makeBorder( ) ) {
-              mBorders.add( cwb );
-              cwb.splitCWTriangles();
+      // synchronized( paths_borders )
+      {
+        // TDLog.v( "CW-Hull borders. nr walls " + mWalls.size() );
+        for ( int k1 = 0; k1 < mWalls.size(); ++ k1 ) {
+          CWConvexHull cv1 = mWalls.get( k1 );
+          for ( int k2 = k1+1; k2 < mWalls.size(); ++ k2 ) {
+            CWConvexHull cv2 = mWalls.get( k2 );
+            if ( cv1.mFrom == cv2.mFrom || cv1.mFrom == cv2.mTo || cv1.mTo == cv2.mFrom || cv1.mTo == cv2.mTo ) {
+              CWBorder cwb = new CWBorder( cv1, cv2, 0.00001f );
+              if ( cwb.makeBorder( ) ) {
+                mBorders.add( cwb );
+                cwb.splitCWTriangles();
+              }
             }
           }
         }
+        // TDLog.v( "CW-Hull borders done, nr borders " + mBorders.size() );
       }
     }
     return true;
