@@ -17,5 +17,9 @@ public class ManifestInfo
   public int dbVersion = 0;
   public String surveyName = null;
 
+  public ManifestInfo( int err ) { error = err; }
+
+  public ManifestInfo() { error = 0; } 
+
   void setError( int err ) { error = err; }
 }

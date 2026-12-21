@@ -63,13 +63,17 @@ public class ConvexHullComputer
    */
   public int getBordersSize() { return mBorders.size(); }
 
+  /** add a shot to a station index (Danny Liebermann)
+   * @param index   station index
+   * @param station station
+   * @param shot    shot
+   */
   private static void addShotToIndex(
           Map<Cave3DStation, List<Cave3DShot>> index,
           Cave3DStation station,
           Cave3DShot shot
   ) {
     List<Cave3DShot> list = index.get(station);
-
     if (list == null) {
       list = new ArrayList<>();
       index.put(station, list);
@@ -77,6 +81,10 @@ public class ConvexHullComputer
     list.add(shot);
   }
 
+  /** @return a station shot-list (or an empty collection) (Danny Liebermann)
+   * @param index    station index
+   * @param station  station
+   */
   private static List<Cave3DShot> getIndexedShots(
           Map<Cave3DStation, List<Cave3DShot>> index, Cave3DStation station)
   {
@@ -89,11 +97,10 @@ public class ConvexHullComputer
   public boolean computeWalls( )
   {
     TopoDroidApp.updateAnalytic( TDAnalytics.WALL_CW );
-    // Index legs and splays by station to avoid repeated full-list scans.
+    // Index legs and splays by station to avoid repeated full-list scans. (Danny Liebermnn)
     // Use identity-based keys to preserve the original station comparisons (==).
     Map<Cave3DStation, List<Cave3DShot>> legsByStation = new IdentityHashMap<>();
     Map<Cave3DStation, List<Cave3DShot>> splaysByStation = new IdentityHashMap<>();
-
     for ( Cave3DShot shot : mParser.getShots() ) {
       addShotToIndex( legsByStation, shot.from_station, shot );
       // Avoid indexing self-loop legs twice.
@@ -101,7 +108,6 @@ public class ConvexHullComputer
         addShotToIndex( legsByStation, shot.to_station, shot );
       }
     }
-
     for ( Cave3DShot splay : mParser.getSplays() ) {
       addShotToIndex( splaysByStation, splay.from_station, splay );
     }
@@ -110,6 +116,7 @@ public class ConvexHullComputer
       Cave3DStation sf = sh.from_station;
       Cave3DStation st = sh.to_station;
       if ( sf != null && st != null ) {
+	    // use the station index (Danny Liebermann)
         ArrayList< Cave3DShot > legs1   = mParser.getLegsAt( sf, st, getIndexedShots( legsByStation, sf ) );
         ArrayList< Cave3DShot > legs2   = mParser.getLegsAt( st, sf, getIndexedShots( legsByStation, st ) );
         ArrayList< Cave3DShot > splays1 = new ArrayList<>( getIndexedShots( splaysByStation, sf ) );

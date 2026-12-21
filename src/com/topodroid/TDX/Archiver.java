@@ -77,7 +77,9 @@ public class Archiver
   private final static int ERR_FILE       = -11;
   private final static int ERR_MF_IO      = -12;
   private final static int ERR_MF_MISS    = -13;
-  private final static int ERR_UNKNOWN    = -14;
+  private final static int ERR_SIZE       = -14;
+  private final static int ERR_CAST       = -15;
+  private final static int ERR_UNKNOWN    = -16;
 
 
   private final static String[] mManifestError = {
@@ -95,6 +97,8 @@ public class Archiver
      "manifest not found",
      "manifest IO error",
      "missing manifest",
+     "file size error",
+     "class cast error",
      "unexpected error"
   };
 
@@ -745,11 +749,10 @@ public class Archiver
   {
     // TDLog.v("ZIP 7 un-archive file " + filename );
     boolean sql_success = false;
-    int ok_manifest = ERR_UNKNOWN;
     String pathname;
     // mManifestPath = null;
     DataHelper app_data = TopoDroidApp.mData;
-    ManifestInfo info = new ManifestInfo();
+    ManifestInfo info = new ManifestInfo( ERR_UNKNOWN );
     try {
       // byte buffer[] = new byte[36768];
       // byte[] buffer = new byte[4096];
@@ -757,7 +760,10 @@ public class Archiver
       // TDLog.Log( TDLog.LOG_ZIP, "unzip " + filename );
       ZipFile zip = new ZipFile( filename );
       ze = zip.getEntry( "manifest" );
-      if ( ze == null ) return ERR_FILE;
+      if ( ze == null ) {
+        info.setError( ERR_MF_MISS ); 
+        return ERR_FILE;
+      }
       // pathname = TDPath.getManifestFile( );
       // TDPath.checkPath( pathname );
       // FileOutputStream fout = TDFile.getFileOutputStream( pathname );
@@ -768,16 +774,17 @@ public class Archiver
       if ( msize > 0 ) {
         // int c; while ( ( c = is.read( mbuffer ) ) != -1 ) fout.write(mbuffer, 0, c);
         checkManifestFile( app, bout.toString(), info );
-        ok_manifest = info.error;
-        // TDLog.v( "ZIP 7 manifest: " + ze.getName() + " size " + msize + " ok " + ok_manifest + " survey " + info.surveyName );
+        // TDLog.v( "ZIP 7 manifest: " + ze.getName() + " size " + msize + " ok " + info.error + " survey " + info.surveyName );
       }
       // TDFile.deleteFile( pathname );
-      // TDLog.Log( TDLog.LOG_ZIP, "un-archived manifest " + ok_manifest );
-      if ( ok_manifest < 0 ) {
-        TDLog.e("ZIP 7 bad manifest " + ok_manifest );
+      // TDLog.Log( TDLog.LOG_ZIP, "un-archived manifest " + info.error );
+      if ( info.error < 0 ) {
+        TDLog.e("ZIP 7 bad manifest " + info.error );
         if ( ! force ) {
           zip.close();
-          return ok_manifest;
+          return info.error;
+        } else {
+          info.setError( ERR_OK ); // reset with no error
         }
       }
       // byte buffer[] = new byte[36768];
@@ -813,13 +820,11 @@ public class Archiver
             TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getSurveyAudioFile( info.surveyName, ze.getName() );
           } else if ( ze.getName().endsWith( ".jpg" ) ) { // PHOTOS JPG
-            // FIXME need survey dir
-            pathname = TDPath.getSurveyPhotoDir( info.surveyName );
+            pathname = TDPath.getSurveyPhotoDir( info.surveyName ); // FIXME need survey dir
             TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getSurveyJpgFile( info.surveyName, ze.getName() );
           } else if ( ze.getName().endsWith( ".png" ) ) { // PHOTOS PNG
-            // FIXME need survey dir
-            pathname = TDPath.getSurveyPhotoDir( info.surveyName );
+            pathname = TDPath.getSurveyPhotoDir( info.surveyName ); // FIXME need survey dir
             TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getSurveyPngFile( info.surveyName, ze.getName() );
           } else if ( ze.getName().equals( "points.zip" ) ) { // POINTS
@@ -835,6 +840,7 @@ public class Archiver
               BrushManager.reloadAreaLibrary( app.getResources(), false ); // TDSKETCH
             }
           } else {
+            // info.setError( ERR_FILE ); // log and continue
             TDLog.e("ZIP 7 unexpected file type " + ze.getName() );
             // pathname = null; // already null
           }
@@ -853,6 +859,7 @@ public class Archiver
                 TDFile.deleteFile( pathname );
               }
             } else {
+              // info.setError( ERR_SIZE ); // log and continue
               TDFile.deleteFile( pathname );
               TDLog.e("ZIP 7 failed " + pathname + " ret " + size );
             }
@@ -861,21 +868,25 @@ public class Archiver
       }
       zin.close();
     } catch ( FileNotFoundException e ) {
+      // info.setError( ERR_FILE ); // log and contnue
       TDLog.e( "ZIP 7 file not found " + e.getMessage() );
     } catch ( IOException e ) {
+      // info.setError( ERR_IO ); // log and continue
       TDLog.e( "ZIP 7 IO: " + e.getMessage() );
     } catch ( ClassCastException e ) {
+      // info.setError( ERR_CAST ); // log and continue
       TDLog.e( "ZIP 7 cast: " + e.getMessage() );
     }
-    if ( ok_manifest == ERR_OK ) {
+    if ( info.error == ERR_OK ) {
       if ( ! sql_success ) {
+        info.setError( ERR_SQL );
         TDLog.e( "ZIP 7 sql error" );
         // tell user that there was a problem
         return ERR_SQL;
       }
-      if ( DataHelper.hasResetColor() ) ok_manifest = ERR_OK_WITH_COLOR_RESET;
+      if ( DataHelper.hasResetColor() ) info.error = ERR_OK_WITH_COLOR_RESET;
     }
-    return ok_manifest; // return error code (neg) or success (zero or positive)
+    return info.error; // return error code (neg) or success (zero or positive)
   }
 
   /** check if manifest file is OK
@@ -886,7 +897,7 @@ public class Archiver
    */
   static public int getOkManifest( TopoDroidApp app, InputStream fis, ManifestInfo info )
   {
-    int ok_manifest = ERR_UNKNOWN;
+    info.setError( ERR_UNKNOWN );
     ZipEntry ze;
     // mManifestPath = null;
     boolean missing = true; // missing manifest
@@ -905,26 +916,28 @@ public class Archiver
           // TDLog.v( "ZIP manifest: \"" + ze.getName() + "\" size " + size );
           if ( size > 0 ) {
             checkManifestFile( app, bout.toString(), info );
-            ok_manifest = info.error;
-            // TDLog.v( "ZIP manifest [1]: \"" + ze.getName() + "\" size " + size + " ok " + ok_manifest + " survey " + info.surveyName );
+            // TDLog.v( "ZIP manifest [1]: \"" + ze.getName() + "\" size " + size + " ok " + info.error + " survey " + info.surveyName );
           } else {
             TDLog.e( "ZIP manifest: \"" + ze.getName() + "\" size " + size );
+            // info.setError( ERR_FILE ); // log and continue
           }
           // TDFile.deleteFile( pathname );
-          if ( ok_manifest < 0 ) return ok_manifest;
-          // TDLog.Log( TDLog.LOG_ZIP, "un-archive manifest " + ok_manifest );
+          if ( info.error < 0 ) return info.error;
+          // TDLog.Log( TDLog.LOG_ZIP, "un-archive manifest " + info.error );
           break;
         }
         zin.closeEntry();
       }
     } catch ( FileNotFoundException e ) {
+      // info.setError( ERR_FILE ); // log and continue
       TDLog.e( "ZIP 11 file not found " + e.getMessage() );
     } catch ( IOException e ) {
+      // info.setError( ERR_IO ); // log and continue
       TDLog.e( "ZIP 11 IO error " + e.getMessage() );
     }
     // TDLog.v("ZIP 11 missing " + missing );
-    if ( missing ) return ERR_MF_MISS;
-    return ok_manifest;
+    if ( missing ) info.setError( ERR_MF_MISS );
+    return info.error;
   }
 
   /** un-archive from an input stream
@@ -936,7 +949,7 @@ public class Archiver
    */
   static public int unArchive( TopoDroidApp app, InputStream fis, ManifestInfo info )
   {
-    int ok_manifest = 0;
+    info.setError( ERR_OK );
     boolean sql_success = false;
     String pathname;
     ZipEntry ze;
@@ -1014,7 +1027,7 @@ public class Archiver
               if ( sql ) {
                 // TDLog.Log( TDLog.LOG_ZIP, "Zip sqlfile \"" + pathname + "\" DB version " + info.dbVersion );
                 sql_success = ( app_data.loadFromFile( pathname, info.dbVersion ) >= 0 );
-                if ( ! sql_success ) ok_manifest = ERR_SQL; // ERR_NAME;
+                if ( ! sql_success ) info.setError( ERR_SQL ); // ERR_NAME;
                 TDFile.deleteFile( pathname );
               }
             }
@@ -1024,20 +1037,22 @@ public class Archiver
       }
       zin.close();
     } catch ( FileNotFoundException e ) {
+      // info.setError( ERR_FILE );  // log and continue
       TDLog.e( "ZIP 8 file not found " + e.getMessage() );
     } catch ( IOException e ) {
+      // info.setError( ERR_IO ); // log and continue
       TDLog.e( "ZIP 8 IO error " + e.getMessage() );
     } finally {
       TDPath.setSurveyPaths( null );
     }
-    if ( ok_manifest < 0 ) { // delete survey folder
-      TDLog.e("TODO manifest result " + ok_manifest );
+    if ( info.error < 0 ) { // delete survey folder
+      TDLog.e("TODO manifest result " + info.error );
     }
-    // TDLog.v( "unarchive stream returns " + ok_manifest );
-    if ( ok_manifest == ERR_OK ) {
-      if ( sql_success  && DataHelper.hasResetColor() ) ok_manifest = ERR_OK_WITH_COLOR_RESET;
+    // TDLog.v( "unarchive stream returns " + info.error );
+    if ( info.error == ERR_OK ) {
+      if ( sql_success  && DataHelper.hasResetColor() ) info.setError( ERR_OK_WITH_COLOR_RESET );
     } 
-    return ok_manifest; // return neg (failure) non-neg (success)
+    return info.error; // return neg (failure) non-neg (success)
   }
 
 }

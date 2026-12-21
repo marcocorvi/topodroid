@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" >
 
-  <!-- translatable ??? -->
-  <string name="tab_data">DATA</string>
-  <string name="tab_plan">PLAN</string>
-  <string name="tab_side">SIDE</string>
-  <string name="tab_info">INFO</string>
+  <!-- translatable ??? at most five chars -->
+  <string name="tab_data" copyable="all">DATA</string>
+  <string name="tab_plan" copyable="all">PLAN</string>
+  <string name="tab_side" copyable="all">SIDE</string>
+  <string name="tab_info" copyable="all">INFO</string>
 
     <!-- UNUSED string name="topodroid_man">https://sites.google.com/site/speleoapps/home/topodroid/docs</string -->
     <!-- UNUSED string name="ai" translatable="false">AI</string -->

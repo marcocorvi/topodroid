@@ -416,8 +416,10 @@ class DrawingStationDialog extends MyDialog
       TDLog.v("Set Station " + mStationName );
       mParent.setCurrentStationName( mStationName, mStation );
     } else if ( b == mBtnBarrier ) {
+      TDLog.v("Station toggle barrier " + mStationName );
       mParent.toggleStationBarrier( mStationName, mIsBarrier );
     } else if ( b == mBtnHidden ) {
+      TDLog.v("Station toggle hidden " + mStationName );
       mParent.toggleStationHidden( mStationName, mIsHidden );
     } else if ( b == mCbSplaysOn ) {
       mCbSplaysOff.setChecked( false );

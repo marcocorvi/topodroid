@@ -613,17 +613,18 @@ public class TglParser
    */
   public ArrayList<Cave3DShot> getLegsAt( Cave3DStation station, Cave3DStation other )
   {
-    return getLegsAt( station, other, shots );
+    return getLegsAt( station, other, shots ); // (Danny Liebermann)
   }
 
-  /**
-   * Get legs at a station using a restricted list of candidate shots.
-   * Preserves the original filtering and orientation logic.
+  /** Get legs at a station using a restricted list of candidate shots.
+   * Preserves the original filtering and orientation logic. (Danny Liebermann)
    *
    * @param station     reference station
    * @param other       other endpoint of the reference leg
    * @param candidates  candidate shots in their original order
    * @return legs at the station
+   * 
+   * (Danny Liebermann) this method uses the param "candidates" instead of "shots"
    */
   public ArrayList< Cave3DShot > getLegsAt( Cave3DStation station, Cave3DStation other, List< Cave3DShot > candidates )
   {

@@ -13,7 +13,7 @@
   <com.topodroid.ui.MyTitleBar android:id="@+id/title_bar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/marginsmall" 
+    android:layout_marginBottom="@dimen/marginnormal" 
     android:layout_marginTop="@dimen/marginsmall" 
   />
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 

@@ -6623,7 +6623,7 @@ public class DrawingWindow extends ItemDrawer
       return;
     }
     String hide = plot.hide.trim();
-    // TDLog.v( "toggle station " + st_name + " hidden " + is_hidden + " hide: <" + hide + "> plan " + plan );
+    TDLog.v( "toggle station " + st_name + " hidden " + is_hidden + " hide: <" + hide + "> plan " + plan );
     String new_hide = ""; // empty string
     boolean drop = false;
     if ( /* hide != null && */ hide.length() > 0 ) {
@@ -6655,12 +6655,12 @@ public class DrawingWindow extends ItemDrawer
       mApp_mData.updatePlotHide( pid, mSid, hide ); 
       plot.hide = hide;
       h = 1; // hide
-      // TDLog.v( "addStationHidden " + st_name + " hide <" + plot.hide + ">" );
+      TDLog.v("(add hidden) B <" + plot.view + "> H <" + plot.hide + ">" );
     } else if ( drop && is_hidden ) {
       mApp_mData.updatePlotHide( pid, mSid, new_hide );
       plot.hide = new_hide;
       h = -1; // un-hide
-      // TDLog.v( "dropStationHidden " + st_name + " hide <" + plot.hide + ">" );
+      TDLog.v("(drop hidden) B <" + plot.view + "> H <" + plot.hide + ">" );
     }
 
     if ( h != 0 ) {
@@ -6686,7 +6686,7 @@ public class DrawingWindow extends ItemDrawer
       return;
     }
     String view = plot.view.trim();
-    // TDLog.v( "toggle station " + st_name + " barrier " + is_barrier + " view: <" + view + "> plan-view " + plan );
+    TDLog.v( "toggle station " + st_name + " barrier " + is_barrier + " view: <" + view + "> plan-view " + plan );
     String new_view = ""; // empty string
     boolean drop = false;
     if ( view != null && view.length() > 0 ) { // always true
@@ -6718,12 +6718,12 @@ public class DrawingWindow extends ItemDrawer
       mApp_mData.updatePlotView( pid, mSid, view ); // FIXME_HIDDEN2
       plot.view = view;
       h = 1;
-      // TDLog.v("toggle (add) barrier <" + plot.view + "> hidden <" + plot.hide + ">" );
+      TDLog.v("(add barrier) B <" + plot.view + "> H <" + plot.hide + ">" );
     } else if ( drop && is_barrier ) {
       mApp_mData.updatePlotView( pid, mSid, new_view ); // FIXME_HIDDEN2
       plot.view = new_view;
       h = -1;
-      // TDLog.v("toggle (drop) barrier <" + plot.view + "> hidden <" + plot.hide + ">" );
+      TDLog.v("(drop barrier) B <" + plot.view + "> H <" + plot.hide + ">" );
     }
 
     if ( h != 0 ) {
@@ -11416,20 +11416,85 @@ public class DrawingWindow extends ItemDrawer
   // ----------------------------------------------------------------
   // TITLE BAR
 
-  @Override
+  @Override public void onTitleBarButton( int index ) 
+  {
+    // only plain buttons (here 0, 2, 3)
+    TDLog.v("Shot Window on title bar button : " + index );
+    if ( ! PlotType.isSketch2D( mType ) ) return;
+    if ( index == 0 ) {
+      // switchTo( ShotWindow.class );
+      doubleBack = false;
+      onBackPressed();
+    } else if ( index == 3 ) {
+      switchTo( SurveyWindow.class );
+      // doubleBack = false;
+      // onBackPressed();
+      // TopoDroidApp.mShotWindow.startSurveyWindow();
+    }
+  }
+
+  @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  {
+    // button == 1, item = 0..n-1
+    TDLog.v("Shot Window on title bar menu : " + button + " / " + item + ": " + text );
+    if ( button == 1 || button == 2 ) {
+      int pos = text.indexOf(" ");
+      if ( pos > 0 ) text = text.substring( 0, pos );
+      int len = text.length();
+      String name = ( len > 1 )? text.substring(0, len-1 ) : text;
+      switchNameAndType( name, ( (button == 1)?  PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ) );
+    }
+  }
+
   /** set the title bar buttons according to the plot type
    * @param type    plot type
    */
   private void setTitleBarButtons( String msg )
   { 
     TDLog.v("Set Title Bar Buttons " + msg + " type " + mType );
+    if ( PlotType.isSketch2D( mType ) ) {
+      int k0 = ( mType == PlotType.PLOT_PLAN )? 1 : 2;
+      for ( int k=0; k<4; ++k ) {
+        mTitleBar.setButtonEnabled( k, true );
+        mTitleBar.setButtonColor( k, (k == k0)? 0xffffffff : 0xff66ccff );
+      }
+    } else {
+      for ( int k=0; k<4; ++k ) {
+        mTitleBar.setButtonEnabled( k, false );
+        mTitleBar.setButtonSelected( k );
+      }
+    }
   }
-  public void setTitle( CharSequence t )
+      
+
+  private void setTitleButtonMenus( )
   {
-    ((TextView)findViewById( R.id.title )).setText( t );
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    mTitleBar.setOnTitleBarListener( this );
+    mTitleBar.setOnTitleBarMenuListener( this );
+    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
+    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
+    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
+    String[] names1 = new String[ plans.size() ];
+    int kk = 0;
+    // names1[kk++] = "NEW";
+    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 1, names1 );
+    //
+    String[] names2 = new String[ extended.size() + projected.size() ];
+    kk = 0;
+    // names2[kk++] = "NEW";
+    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
+    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override
+  public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  @Override
+  public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
   /** set the title of the window
    */
   @Override
