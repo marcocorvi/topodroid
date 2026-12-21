@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-  <!-- TODO string name="tab_data">DATA</string -->
-  <!-- TODO string name="tab_plan">PLAN</string -->
-  <!-- TODO string name="tab_side">SIDE</string -->
-  <!-- TODO string name="tab_info">INFO</string -->
+  <string name="tab_data">ПИКЕТЫ</string>
+  <string name="tab_plan">ПЛАН</string>
+  <string name="tab_side">РАЗРЕЗ</string>
+  <string name="tab_info">ИНФО</string>
 
     <!-- UNUSED string name="ai_null_chat">Null ИИ чат</string -->
     <!-- UNUSED string name="ai_error">Ошибка ИИ %1$s</string -->
