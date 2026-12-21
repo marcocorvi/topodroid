@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources
-  xmlns:tools="http://schemas.android.com/tools"
-  >
+<resources xmlns:tools="http://schemas.android.com/tools" >
+
+  <!-- translatable ??? -->
+  <string name="tab_data">DATA</string>
+  <string name="tab_plan">PLAN</string>
+  <string name="tab_side">SIDE</string>
+  <string name="tab_info">INFO</string>
+
     <!-- UNUSED string name="topodroid_man">https://sites.google.com/site/speleoapps/home/topodroid/docs</string -->
     <!-- UNUSED string name="ai" translatable="false">AI</string -->
     <!-- UNUSED string name="ai_null_chat">Null AI chat</string -->
@@ -569,7 +574,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_rename_delete">OPERATIONS</string>
     <string name="menu_rename">RENAME</string>
     <string name="menu_plot_scrap" copyable="cn fr it">SCRAPS</string>
-    <string name="menu_switch">CLOSE | SWITCH</string>
+    <!-- UNUSED string name="menu_switch">CLOSE | SWITCH</string -->
     <string name="menu_help">HELP</string>
     <!-- UNUSED string name="menu_join_survey">CO-SURVEY</string -->
     <!-- UNUSED string name="menu_logs">LOGS</string -->
@@ -1279,7 +1284,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_plot_rename">Rename/Delete sketch</string>
     <string name="help_plot_scrap">Sketch scraps</string>
     <string name="help_plot_search">Station search</string>
-    <string name="help_plot_switch">Switch sketch</string>
+    <!-- UNUSED string name="help_plot_switch">Switch sketch</string -->
     <string name="help_search">Data search</string>
     <string name="help_stats">Sketch statistics</string>
     <string name="help_save_plot">Sketch export</string>

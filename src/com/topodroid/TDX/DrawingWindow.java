@@ -323,7 +323,7 @@ public class DrawingWindow extends ItemDrawer
                         R.drawable.iz_tools_area_clip, // 24+33
                       };
   private static final int[] menus = {
-                        R.string.menu_switch,     // 0
+                        R.string.menu_close,      // 0
                         R.string.menu_export,     // 1
                         R.string.menu_stats,      // 2
                         R.string.menu_reload,
@@ -475,7 +475,7 @@ public class DrawingWindow extends ItemDrawer
                       };
 
   private static final int[] help_menus = {
-                        R.string.help_plot_switch,
+                        R.string.help_plot_close,
                         R.string.help_save_plot,
                         R.string.help_stats,
                         R.string.help_recover,
@@ -2909,6 +2909,7 @@ public class DrawingWindow extends ItemDrawer
     // mEraseScale = 0;  done in makeButtons()
     // mSelectScale = 0;
     makeButtons( mTh2Edit );
+    setTitleBarButtons( "1" ); // called on resume
 
     if ( ! TDLevel.overBasic ) {
       mButton1[2].setVisibility( View.GONE );
@@ -3165,6 +3166,7 @@ public class DrawingWindow extends ItemDrawer
     mDrawingSurface.setDisplayMode( mSavedMode );
     // TDLog.v( "pop info " + mType + " " + mName + " from " + mFrom + " A " + mAzimuth + " C " + mClino );
     resetStatus();
+    setTitleBarButtons( "2" ); // called on resetStatus
 
     // DO NOT CALL resetReference( plot ); THIS LINE IS ENOUGH
     // TDLog.v("PLOT INFO pop: " + mOffset.x + " " + mOffset.y + " " + mZoom );
@@ -3213,6 +3215,7 @@ public class DrawingWindow extends ItemDrawer
     // mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION | ( mSavedMode & DisplayMode.DISPLAY_SCALEBAR ) );
     mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION & mSavedMode );
     resetStatus();
+    setTitleBarButtons( "3" ); // called on resetStatus
     doStart( true, tt, center );
     updateSplays( mApp.mSplayMode );
 
@@ -3377,6 +3380,7 @@ public class DrawingWindow extends ItemDrawer
 
       doStart( true, -1, null );
     }
+    setTitleBarButtons( "switch" ); // necessary ?
   }
 
   // ==============================================================
@@ -3415,6 +3419,7 @@ public class DrawingWindow extends ItemDrawer
       setConnectionStatus( mDataDownloader.getStatus() );
     }
     setButtonRefs();
+    setTitleBarButtons( "onResume" );
     // TDLog.TimeEnd( "drawing activity ready" );
     // TDLog.Log( TDLog.LOG_PLOT, "drawing activity on resume done");
   }
@@ -3703,6 +3708,7 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.TimeEnd("do start done");
 
     mDrawingSurface.setSelectMode( mSelectMode );
+    setTitleBarButtons( "doStart" ); // necessary ?
   }
 
   // private void makeXSectionLegPoint( float x, float y )
@@ -7554,6 +7560,7 @@ public class DrawingWindow extends ItemDrawer
     mDrawingSurface.setManager( DrawingSurface.DRAWING_SECTION, (int)mType );
     resetReference( mPlot3, params );
     setTheTitle();
+    setTitleBarButtons( "set 3"); // necessary ?
   } 
 
   /** set the plot as of type 2 (profile)
@@ -7583,6 +7590,7 @@ public class DrawingWindow extends ItemDrawer
     //   TDLog.e("Null app mShotWindow on recent plot type2");
     // }
     setTheTitle();
+    setTitleBarButtons( "set 2" ); // necessary ?
   } 
 
   /** set the plot as of type 1 (plan)
@@ -7613,6 +7621,7 @@ public class DrawingWindow extends ItemDrawer
     //   TDLog.e("Null app mShotWindow on recent plot type1");
     // }
     setTheTitle();
+    setTitleBarButtons( "set 1"); // necessary ?
   }
 
   /** flip a shot "extend"
@@ -9394,11 +9403,11 @@ public class DrawingWindow extends ItemDrawer
     int p = 0;
     if ( p++ == pos ) {
       if ( ! mTh2Edit && PlotType.isSketch2D( mType ) ) { // SWITCH - CLOSE TH2EDIT
-        if ( TDLevel.overNormal && TDAnalytics.ff() ) {
-          new PlotListDialog( mActivity, null, mApp, this ).show();
-        } else {
+        // if ( TDLevel.overNormal && TDAnalytics.ff() ) {
+        //   new PlotListDialog( mActivity, null, mApp, this ).show();
+        // } else {
           doClose();
-        }
+        // }
       } else { // close
         doClose();
       }
@@ -11408,6 +11417,13 @@ public class DrawingWindow extends ItemDrawer
   // TITLE BAR
 
   @Override
+  /** set the title bar buttons according to the plot type
+   * @param type    plot type
+   */
+  private void setTitleBarButtons( String msg )
+  { 
+    TDLog.v("Set Title Bar Buttons " + msg + " type " + mType );
+  }
   public void setTitle( CharSequence t )
   {
     ((TextView)findViewById( R.id.title )).setText( t );

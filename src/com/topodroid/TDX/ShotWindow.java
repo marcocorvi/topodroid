@@ -177,7 +177,7 @@ public class ShotWindow extends MyActivity
 
   private static final int[] menus = { // menu labels
                         R.string.menu_close,
-                        R.string.menu_survey,
+                        // R.string.menu_survey,
                         R.string.menu_recover,
                         R.string.menu_photo,
                         R.string.menu_audio,
@@ -186,7 +186,7 @@ public class ShotWindow extends MyActivity
                         R.string.menu_device,
                         R.string.menu_options,
                         R.string.menu_help,
-                        R.string.menu_recover_paste  // 10: extra labels
+                        R.string.menu_recover_paste  // 9: extra labels
                      };
 
   private static final int[] help_icons = {
@@ -203,7 +203,7 @@ public class ShotWindow extends MyActivity
                         };
    private static final int[] help_menus = {
                           R.string.help_close,
-                          R.string.help_survey_info,
+                          // R.string.help_survey_info,
                           R.string.help_undelete,
                           R.string.help_photo,
                           R.string.help_audio,
@@ -1156,7 +1156,7 @@ public class ShotWindow extends MyActivity
   {
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-    } else if ( p++ == pos ) { // SURVEY ACTIVITY
+    // } else if ( p++ == pos ) { // SURVEY ACTIVITY
     } else if ( TDLevel.overBasic && p++ == pos ) { // RECOVER | PASTE
       if ( LOG ) TDLog.v(TAG + "menu long click: Shot Paste Dialog");
       if ( TDLevel.overAdvanced && mDBlockBuffer.size() > 0 ) {
@@ -1206,8 +1206,9 @@ public class ShotWindow extends MyActivity
       doCloseWindow();
       super.onBackPressed(); // FIXME issue 167
 
-    } else if ( p++ == pos ) { // SURVEY ACTIVITY
-      startSurveyWindow( this );
+    //} else if ( p++ == pos ) { // SURVEY ACTIVITY
+    //  startSurveyWindow( this );
+
     // } else if ( TDLevel.overBasic && p++ == pos ) { // CURRENT STATION
     //   (new CurrentStationDialog( this, this, mApp, mApp.getCurrentOrLastStation() )).show();
 
@@ -1695,7 +1696,7 @@ public class ShotWindow extends MyActivity
 
     if ( TDLevel.overBasic ) {
       if ( ! TDInstance.isDivingMode() ) mButton1[ BTN_DOWNLOAD ].setOnLongClickListener( this );
-      mButton1[ BTN_PLOT - boff ].setOnLongClickListener( this );
+      // mButton1[ BTN_PLOT - boff ].setOnLongClickListener( this );
       mButton1[ BTN_MANUAL - boff ].setOnLongClickListener( this );
       if ( TDLevel.overAdvanced ) {
         mButton1[ BTN_SEARCH - boff ].setOnLongClickListener( this );
@@ -1980,18 +1981,18 @@ public class ShotWindow extends MyActivity
           ret = true;
         }
         // ret = false
-      } else if ( isButton1( b, BTN_PLOT ) ) {
-        if ( mWaitPlot ) {
-          TDToast.make( R.string.pleasewait );
-        } else {
-          if ( TDInstance.recentPlot != null ) {
-            startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, null );
-          } else {
-            // onClick( view ); // fall back to onClick
-            new PlotListDialog( mActivity, this, mApp, null ).show();
-          }
-        }
-        ret = true;
+      // } else if ( isButton1( b, BTN_PLOT ) ) {
+      //   if ( mWaitPlot ) {
+      //     TDToast.make( R.string.pleasewait );
+      //   } else {
+      //     if ( TDInstance.recentPlot != null ) {
+      //       startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, null );
+      //     } else {
+      //       // onClick( view ); // fall back to onClick
+      //       new PlotListDialog( mActivity, this, mApp, null ).show();
+      //     }
+      //   }
+      //   ret = true;
       } else if ( isButton1( b, BTN_MANUAL ) ) {
         if ( TDInstance.isSurveyImmutable() ) return true;  // IMMUTABLE
         new SurveyCalibrationDialog( mActivity /*, mApp */ ).show();
@@ -2065,7 +2066,9 @@ public class ShotWindow extends MyActivity
         if ( mWaitPlot ) {
           TDToast.make( R.string.pleasewait );
         } else {
-          new PlotListDialog( mActivity, this, mApp, null ).show();
+          // new PlotListDialog( mActivity, this, mApp, null ).show();
+          int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+          new PlotNewDialog( this, mApp, this, idx, null, -1, -1, -1 ).show();
         }
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // NOTE
         if ( TDInstance.survey != null ) {
@@ -3264,11 +3267,11 @@ public class ShotWindow extends MyActivity
     int k = 0;
     ArrayAdapter< String > menu_adapter = new ArrayAdapter<>(mActivity, R.layout.menu );
 
-    menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
     menu_adapter.add( res.getString( menus[k++] ) );                // menu_close
+    // menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
     if ( TDLevel.overBasic  ) {                                     // menu_recover
       if ( TDLevel.overAdvanced ) {
-        menu_adapter.add( res.getString( menus[10] ) ); // k + 8
+        menu_adapter.add( res.getString( menus[k+8] ) );
       } else {
         menu_adapter.add( res.getString( menus[k] ) );
       }
@@ -3980,12 +3983,61 @@ public class ShotWindow extends MyActivity
   // ----------------------------------------------------------------
   // TITLE BAR
 
-  @Override
-  public void setTitle( CharSequence t )
+  @Override public void onTitleBarButton( int index ) 
   {
-    ((TextView)findViewById( R.id.title )).setText( t );
+    // only plain buttons (here 0, 2, 3)
+    TDLog.v("Shot Window on title bar button : " + index );
+    if ( index == 1 || index == 2 ) { 
+      if ( mTitleBar.getEntriesCount( index ) == 0 ) {
+        int which = index - 1;
+        int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+        (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, which )).show();
+      }
+    } else if ( index == 3 ) { 
+      startSurveyWindow( this );
+    }
   }
 
+  @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  {
+    // button == 1,2 item = 0..n-1 start DrawingWindow
+    TDLog.v("Shot Window on title bar menu : " + button + " / " + item + ": " + text );
+    if ( button == 1 || button == 2 ) {
+      int pos = text.indexOf(" ");
+      if ( pos >= 0 ) text = text.substring( 0, pos );
+      int len = text.length();
+      String name = ( len > 1 )? text.substring(0, len-1 ) : text;
+      startExistingPlot( this, name, ( (button == 1)? PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ), null );
+    }
+  }
+
+  private void setTitleButtonMenus( )
+  {
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    mTitleBar.setButtonSelected( 0 );
+    mTitleBar.setOnTitleBarListener( this );
+    mTitleBar.setOnTitleBarMenuListener( this );
+    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
+    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
+    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
+    TDLog.v("plots " + plans.size() + " " + extended.size() + " " + projected.size() );
+    String[] names1 = new String[ plans.size() ];
+    int kk = 0;
+    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 1, names1 );
+    //
+    String[] names2 = new String[ extended.size() + projected.size() ];
+    kk = 0;
+    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
+    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 2, names2 );
+  }
+
+  @Override
+  public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  @Override
+  public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
 
   public void setTheTitle()
   {

@@ -1671,6 +1671,7 @@ public class MainWindow extends Activity
       return false;
     }
     TDsafUri.closeFileDescriptor( pfd );
+
     int manifest_ok = info.error;
     if ( manifest_ok >= 0 ) {
       ParcelFileDescriptor pfd2 = TDsafUri.docReadFileDescriptor( uri );
@@ -1683,6 +1684,7 @@ public class MainWindow extends Activity
         TDLog.e( "Main 1-zip close-2 " + e.getMessage() );
       }
       TDsafUri.closeFileDescriptor( pfd2 );
+
       if ( err > 0 && toast ) { // Archiver.ERR_OK_WITH_COLOR_RESET
         TDToast.makeWarn( R.string.archive_reset_color );
       }

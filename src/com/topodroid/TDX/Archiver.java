@@ -980,7 +980,10 @@ public class Archiver
           } else if ( ze.getName().endsWith( ".wav" ) ) { // AUDIOS
             // TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getAudioFile( ze.getName() );
-          } else if ( ze.getName().endsWith( ".jpg" ) ) { // PHOTOS
+          } else if ( ze.getName().endsWith( ".jpg" ) ) { // PHOTOS JPEG
+            // TDFile.makeTopoDroidDir( pathname );
+            pathname = TDPath.getJpgFile( ze.getName() );
+          } else if ( ze.getName().endsWith( ".png" ) ) { // PHOTOS PNG
             // TDFile.makeTopoDroidDir( pathname );
             pathname = TDPath.getJpgFile( ze.getName() );
           } else if ( ze.getName().equals( "points.zip" ) ) { // POINTS

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+  <!-- TODO string name="tab_data">DATA</string -->
+  <!-- TODO string name="tab_plan">PLAN</string -->
+  <!-- TODO string name="tab_side">SIDE</string -->
+  <!-- TODO string name="tab_info">INFO</string -->
+
     <!-- UNUSED string name="ai_null_chat">Chat IA nulla</string -->
     <!-- UNUSED string name="ai_error">Errore IA: %1$s</string -->
     <!-- UNUSED string name="ai_internet">Warning. l\'help IA richiede connessione web.</string -->
@@ -541,7 +546,7 @@
     <string name="menu_rename_delete">OPERAZIONI</string>
     <string name="menu_rename">RINOMINA</string>
     <string name="menu_plot_scrap">SCARTI</string>
-    <string name="menu_switch">CAMBIA/CHIUDI</string>
+    <!-- UNUSED string name="menu_switch">CAMBIA/CHIUDI</string -->
     <string name="menu_help">AIUTO</string>
     <!-- UNUSED string name="menu_join_survey">CO-RILIEVO</string --> <!-- rilievo cooperativo -->
     <!-- UNUSED string name="menu_logs">LOGS</string -->
@@ -1230,7 +1235,7 @@
     <string name="help_plot_rename">Rinomina/Elimina disegno</string>
     <string name="help_plot_scrap">Scarti di disegno</string>
     <string name="help_plot_search">Ricerca capisaldi</string>
-    <string name="help_plot_switch">Scambia disegno</string>
+    <!-- UNUSED string name="help_plot_switch">Scambia disegno</string -->
     <string name="help_search">Cerca caposaldo</string>
     <string name="help_stats">Statistiche rilievo</string>
     <string name="help_save_plot">Esporta disegno</string>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+  <!-- TODO string name="tab_data">DATA</string -->
+  <!-- TODO string name="tab_plan">PLAN</string -->
+  <!-- TODO string name="tab_side">SIDE</string -->
+  <!-- TODO string name="tab_info">INFO</string -->
+
     <!-- UNUSED string name="ai_null_chat">Null AI chat</string -->
     <!-- UNUSED string name="ai_error">AI error %1$s</string -->
     <!-- UNUSED string name="ai_internet">Warning. AI help requires web connection.</string -->
@@ -546,7 +551,7 @@
     <string name="menu_rename_delete">操作</string>
     <string name="menu_rename">重命名</string>
     <string name="menu_plot_scrap">SCRAPS</string>
-    <string name="menu_switch">切换/关闭</string>
+    <!-- UNUSED string name="menu_switch">切换/关闭</string -->
     <string name="menu_help">帮助</string>
     <!-- UNUSED string name="menu_join_survey">CO-SURVEY</string -->
     <!-- UNUSED string name="menu_logs">日志设定</string -->
@@ -1237,7 +1242,7 @@
     <string name="help_plot_rename">重命名/删除 草图</string>
     <string name="help_plot_scrap">草图层</string>
     <string name="help_plot_search">测站搜索</string>
-    <string name="help_plot_switch">切换草图</string>
+    <!-- UNUSED string name="help_plot_switch">切换草图</string -->
     <string name="help_search">查找测点</string>
     <string name="help_stats">测量项目统计</string>
     <string name="help_save_plot">输出草图</string>

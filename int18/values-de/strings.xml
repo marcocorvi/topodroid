@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+  <!-- TODO string name="tab_data">DATA</string -->
+  <!-- TODO string name="tab_plan">PLAN</string -->
+  <!-- TODO string name="tab_side">SIDE</string -->
+  <!-- TODO string name="tab_info">INFO</string -->
+
   <!-- UNUSED string name="ai_null_chat">Kein KI Chat konfiguriert</string -->
   <!-- UNUSED string name="ai_error">KI Fehler: %1$s</string -->
   <!-- UNUSED string name="ai_internet">Warnung: KI benötigt eine Internetverbindung.</string -->
@@ -508,7 +514,7 @@
   <string name="menu_rename_delete">FUNKTIONEN</string>
   <string name="menu_rename">UMBENENNEN</string>
   <string name="menu_plot_scrap">TEILSKIZZEN</string>
-  <string name="menu_switch">WECHSELN/SCHLIEßEN</string>
+  <!-- UNUSED string name="menu_switch">WECHSELN/SCHLIEßEN</string -->
   <string name="menu_help">HILFE</string>
   <!-- UNUSED string name="menu_join_survey">CO-VERMESSUNG</string -->
   <!-- UNUSED string name="menu_logs">LOGS</string -->
@@ -1161,7 +1167,7 @@
   <string name="help_plot_rename">Skizze umbenennen/löschen</string>
   <string name="help_plot_scrap">Teilskizzen</string>
   <string name="help_plot_search">Suche Messpunkt</string>
-  <string name="help_plot_switch">Skizze wechseln</string>
+  <!-- UNUSED string name="help_plot_switch">Skizze wechseln</string -->
   <string name="help_search">Suche Messpunkt</string>
   <string name="help_stats">Vermessungs-Statistiken</string>
   <string name="help_save_plot">Die Skizze speichern</string>

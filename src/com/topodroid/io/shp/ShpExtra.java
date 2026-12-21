@@ -13,6 +13,7 @@ package com.topodroid.io.shp;
 
 // import com.topodroid.util.TDLog;
 import com.topodroid.util.TDString;
+import com.topodroid.util.TDFile;
 import com.topodroid.util.TDUtil;
 // import com.topodroid.num.NumStation;
 // import com.topodroid.num.NumShot;
@@ -119,9 +120,16 @@ public class ShpExtra extends ShpObject
       if ( BrushManager.isPointPhoto( pt.mPointType ) ) {
         DrawingPhotoPath photo = (DrawingPhotoPath)pt;
         long photo_id = photo.getId(); // filepath = id.jpg
-        String filepath = TDPath.getJpgFile( photo_id + ".jpg" );
-        ExifInfo exif = new ExifInfo( filepath );
-        fields[1] = new String( blankPadded( (int)(exif.azimuth()), SIZE_ORIENT ) );
+        String filepath = TDPath.getJpgFile( photo_id + ".jpg" ); // FIXME PHOTO_PNG ?
+        // if ( ! TDFile.hasTopoDroidFile( filepath ) ) { 
+        //   filepath = = TDPath.getJpgFile( photo_id + ".png" );
+        // }
+        if ( TDFile.hasTopoDroidFile( filepath ) ) { 
+          ExifInfo exif = new ExifInfo( filepath );
+          fields[1] = new String( blankPadded( (int)(exif.azimuth()), SIZE_ORIENT ) );
+        } else {
+          fields[1] = new String( blankPadded( (int)pt.mOrientation, SIZE_ORIENT ) ); 
+        }
         // TDLog.v("SHP photo id " + photo_id + " path " + filepath + " orientation " + exif.azimuth() );
       } else {
         fields[1] = new String( blankPadded( (int)pt.mOrientation, SIZE_ORIENT ) ); 

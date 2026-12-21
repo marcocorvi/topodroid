@@ -64,6 +64,7 @@ class PlotNewDialog extends MyDialog
    * @param start      start station
    * @param azimuth    azimuth of projected profile or -1
    * @param oblique    oblique of projected profile 
+   ( @param which      preferred plot type: 0 plan, 1 profile. 2 both-coupled
    */
   PlotNewDialog( Context context, TopoDroidApp app, INewPlot maker, int index, String start, int azimuth, int oblique, int which )
   {
@@ -137,11 +138,15 @@ class PlotNewDialog extends MyDialog
     mRBplan    = (RadioButton) findViewById( R.id.which_plan );
     mRBprofile = (RadioButton) findViewById( R.id.which_profile );
     mRBboth    = (RadioButton) findViewById( R.id.which_both );
-    mRBboth.setChecked( true );
-    if ( mWhich >= 0 || ! TDLevel.overTester ) { // fall back to coupled plan-profile
-      layout5.setVisibility( View.GONE );
-      if ( mWhich < 0 ) mWhich = 2;
-    }
+    // mRBboth.setChecked( true );
+    // if ( mWhich >= 0 || ! TDLevel.overTester ) { // fall back to coupled plan-profile
+    //   layout5.setVisibility( View.GONE );
+    //   if ( mWhich < 0 ) mWhich = 2;
+    // }
+    if ( mWhich == 0 ) { mRBplan.setChecked( true ); }
+    else if ( mWhich == 1 ) { mRBprofile.setChecked( true ); }
+    else { mRBboth.setChecked( true ); }
+   
 
     mKeyboard = MyKeyboard.getMyKeyboard( mContext, findViewById( R.id.keyboardview ), R.xml.my_keyboard_base_sign, R.xml.my_keyboard_qwerty );
 
@@ -227,12 +232,12 @@ class PlotNewDialog extends MyDialog
     //   return false;
     // }
     int which = 2;  // FIXME_WHICH
-    if ( mWhich >= 0 ) { 
-      which = mWhich;
-    } else {
+    // if ( mWhich >= 0 ) { 
+    //   which = mWhich;
+    // } else {
       if ( mRBplan.isChecked() ) { which = 0; }
       else if ( mRBprofile.isChecked() ) { which = 1; }
-    }
+    // }
     
     // plot_start = TDUtil.toStationFromName( plot_start );
     if ( mStart == null ) {
