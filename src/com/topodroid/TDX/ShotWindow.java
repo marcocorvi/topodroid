@@ -38,6 +38,10 @@ import com.topodroid.dev.ConnectionState;
 import com.topodroid.dev.Device;
 import com.topodroid.dev.DeviceUtil;
 import com.topodroid.dev.DataType;
+import com.topodroid.dev.bric.BricConst;
+import com.topodroid.dev.cavway.CavwayTakeShot;
+import com.topodroid.dev.distox2.DeviceX310TakeShot;
+import com.topodroid.dev.distox_ble.DistoXBLETakeShot;
 import com.topodroid.types.PlotType;
 import com.topodroid.types.LegType;
 import com.topodroid.types.ExtendType;
@@ -81,6 +85,7 @@ import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -313,6 +318,7 @@ public class ShotWindow extends MyActivity
   private ListView   mMenu = null;
   private Button     mMenuImage;
   private boolean onMenu = false;
+  private ImageButton mFabMeasure = null; // floating button to take a remote measurement
   private boolean onMultiselect = false;
 
   private BitmapDrawable mBMbluetooth;
@@ -1767,6 +1773,11 @@ public class ShotWindow extends MyActivity
     mMenuImage.setOnClickListener( this );
     TDandroid.setButtonBackground( mMenuImage, MyButton.getButtonBackground( this, res, R.drawable.iz_menu ) );
 
+    mFabMeasure = (ImageButton) findViewById( R.id.fab_measure );
+    // if ( TDSetting.mMeasureFAB ) {
+      mFabMeasure.setOnClickListener( this );
+    // }
+
     mMenu = (ListView) findViewById( R.id.menu );
     mMenu.setOnItemClickListener( this );
     mMenu.setOnItemLongClickListener( this );
@@ -1850,6 +1861,7 @@ public class ShotWindow extends MyActivity
       setConnectionStatus( mDataDownloader.getStatus() );
     }
     setRefAzimuthButton( );
+    updateMeasureButton( ); // the device may have been changed in another window
     // TDLog.v( TAG + "Multiselect [3] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
 
     if ( TDSetting.mBacksightSplay ) mDataAdapter.refreshBacksightFlag(); // FORSE REFRESH OF BACKSIGHT CHECK SPLAYS
@@ -1919,6 +1931,53 @@ public class ShotWindow extends MyActivity
   private void doBluetooth( Button b ) // BLUETOOTH
   {
     mApp.doBluetoothButton( mActivity, this, b, mDataAdapter.getCount() );
+  }
+
+  /** @return true if the measure button must be displayed: the device accepts a remote measure command
+   */
+  private boolean canTakeRemoteMeasure()
+  {
+    if ( ! TDSetting.mMeasureFAB ) return false;
+    if ( TDInstance.isDivingMode() || TDInstance.isSurveyImmutable() ) return false;
+    // JedEye uses the SAP6 commands, but it is not included in hasDeviceRemoteControl()
+    return TDInstance.hasDeviceRemoteControl() || TDInstance.isDeviceJedeye();
+  }
+
+  /** show/hide and enable/disable the floating measure button
+   */
+  private void updateMeasureButton()
+  {
+    if ( mFabMeasure == null ) return;
+    boolean show = canTakeRemoteMeasure();
+    mFabMeasure.setVisibility( show ? View.VISIBLE : View.GONE );
+    boolean enable = show && ! mApp.isDeviceOperationBusy();
+    mFabMeasure.setEnabled( enable );
+    mFabMeasure.setAlpha( enable ? 1.0f : 0.4f );
+    // leave room so that the last row can be scrolled above the button
+    mList.setClipToPadding( ! show );
+    mList.setPadding( mList.getPaddingLeft(), mList.getPaddingTop(), mList.getPaddingRight(),
+      show ? getResources().getDimensionPixelSize( R.dimen.fab_clearance ) : 0 );
+  }
+
+  /** tell the device to take one (splay) measurement
+   */
+  private void takeRemoteMeasure()
+  {
+    if ( ! canTakeRemoteMeasure() || mApp.isDeviceOperationBusyToast() ) return;
+    ListerHandler lister = new ListerHandler( this );
+    if ( TDInstance.isDeviceCavway() ) {
+      new CavwayTakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
+    } else if ( TDInstance.isDeviceXBLE() ) {
+      new DistoXBLETakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
+    } else if ( TDInstance.isDeviceX310() ) {
+      new DeviceX310TakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
+    } else if ( ! mApp.isCommConnected() ) { // BRIC, SAP6, and JedEye commands need an open connection
+      TDToast.makeBad( R.string.device_command_failed );
+    } else if ( TDInstance.isDeviceBric() ) {
+      mApp.sendBricCommand( BricConst.CMD_SHOT );
+    } else { // SAP6, JedEye
+      mApp.sendSap6Command( Device.MEASURE );
+    }
   }
 
   /** react to a long tap
@@ -1998,6 +2057,11 @@ public class ShotWindow extends MyActivity
     // TDLog.v( TAG + "on click " );
     if ( closeMenu() ) return;
     if ( CutNPaste.dismissPopupBT() ) return;
+
+    if ( view == mFabMeasure ) {
+      takeRemoteMeasure();
+      return;
+    }
 
     mDataAdapter.clearSearch();
     // TDLog.v( TAG + "Multiselect [1] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
@@ -3386,6 +3450,7 @@ public class ShotWindow extends MyActivity
       TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetoothCal : mBMbluetoothCal_no) );
     }
     mButton1[BTN_BLUETOOTH].setEnabled( enable );
+    updateMeasureButton();
   }
 
   // void enableSketchButton( boolean enabled )
@@ -4031,6 +4096,7 @@ public class ShotWindow extends MyActivity
 
   public void setTheTitle()
   {
+    updateMeasureButton(); // this is called also when the device is switched
     StringBuilder sb = new StringBuilder();
     if ( TDInstance.getDeviceA() != null && TDSetting.canSwitchDevice() ) {
       sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );

@@ -255,6 +255,7 @@ class TDPrefKey
     // FIXME DROP_PAIRING
     new TDPrefKey( E,       UI,  "DISTOX_CONNECT_FEEDBACK", R.string.pref_connect_feedback_title, R.string.pref_connect_feedback_summary,TDString.ZERO, R.array.feedbackMode, R.array.feedbackModeValue ),
     new TDPrefKey( A, BOOL, BT,  "DISTOX_AUTO_PAIR",        R.string.pref_auto_pair_title,        R.string.pref_auto_pair_summary,       FALSE ), // FIXME DROP_PAIRING
+    new TDPrefKey( A, BOOL, BT,  "DISTOX_FAB_MEASURE",      R.string.pref_fab_measure_title,      R.string.pref_fab_measure_summary,     FALSE ),
     new TDPrefKey( B,       NON, "DISTOX_CALIB_PREF",       R.string.pref_cat_calib ),
     new TDPrefKey( B,       NON, "DISTOX_AUTOCAL_PREF",     R.string.pref_cat_autocal )
   };

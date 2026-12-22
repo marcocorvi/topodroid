@@ -494,6 +494,7 @@ public class TDSetting
   public static boolean mSecondDistoX  = false;
   public static boolean mHeadTail      = false; // whether to use readA3HeadTail to download the data (A3 only)
   public static boolean mAutoPair      = false; // FIXME DROP_PAIRING
+  public static boolean mMeasureFAB    = false;
   public static int mConnectSocketDelay = 0; // wait time if not paired [0.1 sec]
 
   public static boolean mFirmwareSanity = true; // enforce firmware sanity checks
@@ -1188,6 +1189,7 @@ public class TDSetting
     key = TDPrefKey.mDevice;
     // DISTOX_DEVICE - UNUSED HERE
     mCheckBT        = tryInt( prefs, key[0].key, key[0].dflt );        // DISTOX_BLUETOOTH choice: 0, 1, 2
+    // mMeasureFAB     = prefs.getBoolean( key[6].key, bool(key[6].dflt) ); // DISTOX_FAB_MEASURE --> later
   }
 
   public static void loadSecondaryPreferences( /* TopoDroidApp my_app, */ TDPrefHelper pref_hlp )
@@ -1268,6 +1270,7 @@ public class TDSetting
     ++k; mConnectFeedback = tryInt( prefs,      key[k].key,       key[k].dflt );   // DISTOX_CONNECT_FEEDBACK
     ++k; mAutoPair        = prefs.getBoolean(   key[k].key,  bool(key[k].dflt) );  // DISTOX_AUTO_PAIR // FIXME DROP_PAIRING
     // TDLog.v("SETTING load device done");
+    ++k; mMeasureFAB      = prefs.getBoolean(   key[k].key,  bool(key[k].dflt) );  // DISTOX_FAB_MEASURE
 
     key = TDPrefKey.mGeekDevice;
     k = 0;
@@ -2036,6 +2039,8 @@ public class TDSetting
     } else if ( k.equals( key[ 5 ].key ) ) { // DISTOX_AUTO_PAIR (bool) // FIXME DROP_PAIRING
       mAutoPair = tryBooleanValue( hlp, k, v, bool(key[5].dflt) );
       TopoDroidApp.checkAutoPairing();
+    } else if ( k.equals( key[ 6 ].key ) ) { // DISTOX_FAB_MEASURE
+      mMeasureFAB = tryBooleanValue( hlp, k, v, bool(key[6].dflt) );
     } else {
       TDLog.e("missing DEVICE key: " + k );
     }
@@ -4304,6 +4309,9 @@ B DISTOX_SAP5_BIT16_BUG true
               break;
             case "DISTOX_AUTO_PAIR": // FIXME DROP_PAIRING
               mAutoPair = Boolean.parseBoolean( value ); setPreference( editor, kay, mAutoPair );
+              break;
+            case "DISTOX_FAB_MEASURE": 
+              mMeasureFAB = Boolean.parseBoolean( value ); setPreference( editor, kay, mMeasureFAB );
               break;
             case "DISTOX_SOCKET_TYPE":
               mSockType = Integer.parseInt( value ); setPreference( editor, kay, mSockType );
