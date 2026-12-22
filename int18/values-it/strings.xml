@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-  <!-- TODO string name="tab_data">DATA</string -->
-  <!-- TODO string name="tab_plan">PLAN</string -->
-  <!-- TODO string name="tab_side">SIDE</string -->
-  <!-- TODO string name="tab_info">INFO</string -->
+  <string name="tab_data">DATI</string>
+  <string name="tab_plan">MAPPA</string>
+  <string name="tab_side">SEZ.</string>
+  <string name="tab_info">INFO</string>
 
     <!-- UNUSED string name="ai_null_chat">Chat IA nulla</string -->
     <!-- UNUSED string name="ai_error">Errore IA: %1$s</string -->
@@ -185,7 +185,7 @@
     <!-- UNUSED string name="connect_failed">Comunicazione DistoX fallita</string -->
     <!-- UNUSED string name="data"> dati</string -->
     <string name="using_a">Attivo %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
+    <string name="using_b">Alternativo %1$s</string>
     <string name="cali_err">error: medio %1$.2f&#xb0;, stddev %2$.2f&#xb0;. max. %3$.2f&#xb0;</string>
     <string name="cali_time">Calibrazione: %1$s</string>
     <string name="calib_error">Errore %1$.2f &#xb0; (BH delta %2$.2f)</string>
@@ -219,11 +219,11 @@
    
     <!-- UNUSED string name="device_algo_failed">Fallita determinazione automatica algoritmo\nUso algoritmo lineare</string -->
     <string name="device_address">Indirizzo %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Connessione fallita</string>
+    <string name="device_command_failed">Comando fallito</string>
+    <string name="device_switching">Commuo a dispositivo %1$s</string>
+    <string name="device_operation_busy">Dispositivo occupato</string>
+    <string name="device_pair_duplicate">Coppia di dispositivi doppai</string>
     <string name="address">Indirizzo</string>
     <string name="model_invalid">Numero non valido</string>
     <string name="model_missing">numero mancante</string>
@@ -293,7 +293,7 @@
 
     <!-- UNUSED string name="import_wait">Importazione file&#8230; attendi&#8230;</string -->
     <string name="import_already">Rilievo già presente</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_partial">Importazione parziale</string>
     <string name="import_bad">File di Import non valido</string>
     <string name="import_none">Nessun file da importare</string>
     <string name="import_failed">Importazione file fallita</string>
@@ -374,18 +374,18 @@
     <string name="location_start_fine">Inizio affinamento posizione</string>
     <string name="location_enabled">Assicurati che LOCATION sia abilitata</string>
     <string name="location_no_permission">Localizzazione non abilitata</string>
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_permission_setting">Attiva permesso LOCATION ?</string>
+    <string name="no_gps_hardware">Nessun hardware GPS</string>
     <!-- UNUSED string name="depth_error">ATTENZIONE. Errore nella profondita\' dei dati</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
+    <string name="bt_scan_in_progress">BT scan in corso. Attendi &#8230;</string>
+    <string name="bt_scan_no_permission">Mancato permesso BT scan</string>
+    <string name="bt_scan_permission_setting">Attiva permesso BT scan ?</string>
     <string name="discovery_error">Errore individuazione BT: %1$s</string>
     <string name="depth_format">Profondita\' %1$.1f</string>
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="camera_no_permission">Mancato permesso CAMERA</string>
+    <string name="camera_permission_setting">Attiva permesso CAMERA ?</string>
+    <string name="audio_no_permission">Mancato permesso AUDIO</string>
+    <string name="audio_permission_setting">Attiva permesso AUDIO ?</string>
 
     <string name="error_azimuth_required">Azimuth mancante</string>
     <string name="error_length_required">Lunghezza mancante</string>
@@ -612,7 +612,7 @@
     <string name="popup_store">Salva</string>
     <string name="popup_restore">Riprendi</string>
 
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Inverso</string>
     <string name="popup_erase_all">Cancella tutto</string>
     <string name="popup_erase_point">Cancella punti</string>
     <string name="popup_erase_line">Cancella linee</string>
@@ -625,11 +625,11 @@
     <string name="popup_select_shot">Seleziona tiri</string>
     <string name="popup_select_station">Seleziona caposaldi</string>
 
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Colore di default</string>
+    <string name="popup_color_survey">Colore dei rilievi</string>
+    <string name="popup_color_depth">Per dislivello</string>
+    <string name="popup_color_surface">Per profondità</string>
+    <string name="popup_color_distance">Per distanza da superficie</string>
     <!-- UNUSED string name="popup_cont_none">Nessuno</string -->
     <!-- UNUSED string name="popup_cont_start">Punto inizio</string -->
     <!-- UNUSED string name="popup_cont_end">Punto fine</string -->
@@ -1026,12 +1026,12 @@
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
     <string name="mode_grid">Griglia</string>
     <string name="mode_fixed">[ Bloccati ]</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Referimenti</string>
+    <string name="mode_axes">Solo assi</string>
+    <string name="mode_names">Nomi</string>
+    <string name="mode_endpoints">Punti splay</string>
+    <string name="mode_surface">Superficie</string>
+    <string name="mode_photo">Foto</string>
     <string name="mode_scrap">Solo scrap attivo</string>
     <string name="mode_outline">Solo contorno</string>
     <string name="mode_scale_ref">Scala barra di riferimento</string>
@@ -1541,8 +1541,8 @@
 
   <string name="pref_bulk_export_title">Esportazione blocco di dati</string>
   <string name="pref_bulk_export_summary">Esportazione blocco dati di tutti i rilievi</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_zip_save_title">auto-salvataggio ZIP</string>
+  <string name="pref_zip_save_summary">Salva ZIP quando si chiude il rilievo</string>
   <string name="pref_export_plot_title">Formato export schizzi</string>
   <string name="pref_export_plot_summary">Formato export schizzi di default</string>
   <string name="pref_export_shots_title">Formato export dati</string>
@@ -2601,6 +2601,6 @@
     <!-- UNUSED string name="help_surface_3d">Terreno</string -->
     <string name="help_color_3d">Colori</string>
     <!-- UNUSED string name="help_frame_3d">Cornice</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Display battute</string>
 
 </resources>
