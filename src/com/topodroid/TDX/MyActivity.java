@@ -256,8 +256,7 @@ abstract public class MyActivity extends Activity
   protected void goToMain()
   {
     Intent intent = new Intent( this, MainWindow.class );
-    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP );
-    startActivity( intent );
+    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP ); // claude: no FLAG_ACTIVITY_SINGLE_TOP
     startActivity( intent );
     overridePendingTransition( 0, 0 ); // looks like a TAB switch
     finish();

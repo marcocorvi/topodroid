@@ -3765,4 +3765,18 @@ public class TopoDroidApp extends Application
     TDAnalytics.retrieveCT( ctx ); // send request to retrieve the CT
   }
 
+  /** close the activity and set null the reference in the app
+   *  possibly save a zip archive
+   * @param ctx context
+   */
+  static void doCloseShotWindow( Context ctx, TopoDroidApp app )
+  {
+    if ( TDSetting.mExportZipSave ) {
+      TDLog.v("Export ZIP save");
+      ExportZipTask zip_export = new ExportZipTask( ctx, app, null, false, false ); // no toast, no share
+      zip_export.execute();
+    }
+    mShotWindow = null;
+  }
+
 }

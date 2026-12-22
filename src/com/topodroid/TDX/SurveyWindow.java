@@ -842,7 +842,9 @@ public class SurveyWindow extends MyActivity
     closeMenu();
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-      super.onBackPressed(); // issue 167
+      TopoDroidApp.doCloseShotWindow( this, mApp );
+      goToMain();
+      // super.onBackPressed(); // issue 167
     } else if ( p++ == pos ) { // EXPORT
       boolean diving = (mDatamode == SurveyInfo.DATAMODE_DIVING );
       String[] types = TDConst.surveyExportTypes( mApp_mData.hasFixed( TDInstance.sid, TDStatus.NORMAL) );

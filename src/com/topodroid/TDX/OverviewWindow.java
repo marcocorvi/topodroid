@@ -28,6 +28,7 @@ import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyHorizontalListView;
 import com.topodroid.ui.MyHorizontalButtonView;
 import com.topodroid.ui.MotionEventWrap;
+// import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
 import com.topodroid.prefs.TDSetting;
@@ -86,12 +87,14 @@ import java.util.ArrayList;
 /**
  */
 public class OverviewWindow extends ItemDrawer
-                             implements View.OnTouchListener
-                                      , View.OnClickListener
-                                      , OnItemClickListener
-                                      , OnZoomListener
-                                      , IZoomer
-				      , IExporter
+                            implements View.OnTouchListener
+                                     , View.OnClickListener
+                                     , OnItemClickListener
+                                     , OnZoomListener
+                                     , IZoomer
+                                     , IExporter
+                                     // , MyTitleBar.OnTitleBarListener
+                                     // // , MyTitleBar.OnTitleBarMenuListener
 {
   private static final int[] izons = {
                         R.drawable.iz_ruler_off,       // iz_measure
@@ -528,14 +531,9 @@ public class OverviewWindow extends ItemDrawer
       mOverviewSurface.setTransform( this, mOffset.x, mOffset.y, mZoom, mLandscape );
 
       // setTitleColor( TDColor.TITLE_NORMAL );
+      // setTitleButtonMenus();
       setTheTitle();
     }
-
-  @Override
-  public void setTheTitle()
-  {
-    setTitle( getResources().getString( ( mType == PlotType.PLOT_PLAN )? R.string.title_plan : R.string.title_profile ) );
-  }
 
   /** react to the activity "resume"
    */
@@ -1505,6 +1503,36 @@ public class OverviewWindow extends ItemDrawer
   // ----------------------------------------------------------------
   // TITLE BAR
 
+  // @Override public void onTitleBarButton( int index ) 
+  // {
+  //   // only plain buttons (here 0, 2, 3)
+  //   TDLog.v("Shot Window on title bar button : " + index );
+  //   if ( index == 1 || index == 2 ) {
+  //     super.onBackPressed();
+  //   }
+  // }
+
+  // // @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  // // {
+  // //   // button == 1,2 item = 0..n-1 start DrawingWindow
+  // //   TDLog.v("Fixed Window on title bar menu : " + button + " / " + item + ": " + text );
+  // // }
+
+  // private void setTitleButtonMenus( )
+  // {
+  //   mTitleBar = (MyTitleBar) findViewById( R.id.title );
+  //   mTitleBar.setButtonSelected( 0 );
+  //   mTitleBar.setButtonSelected( 3 );
+  //   mTitleBar.setOnTitleBarListener( this );
+  //   // mTitleBar.setOnTitleBarMenuListener( this );
+  // }
+
+  // @Override
+  // public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  // @Override
+  // public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
   @Override
   public void setTitle( CharSequence t )
   {
@@ -1512,9 +1540,15 @@ public class OverviewWindow extends ItemDrawer
     ((TextView)findViewById( R.id.title )).setText( t );
   }
 
-  // @Override
-  // public void setTitleColor( int color )
-  // {
-  //   ((TextView)findViewById( R.id.title )).setTextColor( color );
-  // }
+
+  /** set the UI title
+   */
+  @Override
+  public void setTheTitle()
+  {
+    setTitle( getResources().getString( ( mType == PlotType.PLOT_PLAN )? R.string.title_plan : R.string.title_profile ) );
+  }
+
+
 }
+

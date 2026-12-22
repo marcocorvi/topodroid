@@ -1175,16 +1175,6 @@ public class ShotWindow extends MyActivity
     return false;
   }
 
-  private void doCloseWindow()
-  {
-    if ( TDSetting.mExportZipSave ) {
-      TDLog.v("Export ZIP save");
-      ExportZipTask zip_export = new ExportZipTask( this, mApp, null, false, false ); // no toast, no share
-      zip_export.execute();
-    }
-    TopoDroidApp.mShotWindow = null;
-  }
-
   static void startSurveyWindow( Activity activity )
   {
     Intent intent = new Intent( activity, SurveyWindow.class );
@@ -1203,7 +1193,7 @@ public class ShotWindow extends MyActivity
       // TDLog.v(TAG + "Shot activity close");
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed(); // FIXME issue 167
 
     //} else if ( p++ == pos ) { // SURVEY ACTIVITY
@@ -3213,7 +3203,7 @@ public class ShotWindow extends MyActivity
       DrawingSurface.clearManagersCache();
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217 
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed();  // FIXME issue 167
     } else if ( doubleBack ) {
       // TDLog.v( TAG + "on back pressed - double back execute");
@@ -3222,7 +3212,7 @@ public class ShotWindow extends MyActivity
       DrawingSurface.clearManagersCache();
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217 
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed(); // FIXME issue 167
     } else {
       // TDLog.v( TAG + "on back pressed - double back post runnable");
@@ -3244,7 +3234,7 @@ public class ShotWindow extends MyActivity
   {
     switch ( code ) {
       // case KeyEvent.KEYCODE_BACK: // HARDWARE BACK (4) issue 167
-      //   doCloseWindow();
+      //   TopoDroidApp.doCloseShotWindow( this, mApp );
       //   onBackPressed();
       //   return true;
       case KeyEvent.KEYCODE_BACK: // HARDWARE BACK (4) // alternative-169

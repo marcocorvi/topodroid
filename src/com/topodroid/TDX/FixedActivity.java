@@ -30,6 +30,7 @@ import com.topodroid.mag.WorldMagneticModel;
 import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyHorizontalListView;
 import com.topodroid.ui.MyHorizontalButtonView;
+// import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.UserManualActivity;
 
 // import java.util.regex.Pattern;
@@ -89,6 +90,8 @@ import android.location.LocationManager;
 public class FixedActivity extends MyActivity
                            implements View.OnClickListener
                            , OnItemClickListener
+                           // , MyTitleBar.OnTitleBarListener
+                           // // , MyTitleBar.OnTitleBarMenuListener
 {
   private Context mContext;
   // private TopoDroidApp mApp; // unused
@@ -206,7 +209,6 @@ public class FixedActivity extends MyActivity
     // }
 
     setContentView(R.layout.fixed_activity);
-    setTheTitle( );
 
     // mBtHelp  = (Button) findViewById( R.id.button_help ); // TOOLBAR
     // mBtHelp.setOnClickListener( this );
@@ -229,6 +231,9 @@ public class FixedActivity extends MyActivity
 
     mList = (ListView) findViewById(R.id.fx_list);
     mList.setOnItemClickListener( this );
+
+    // setTitleButtonMenus();
+    setTheTitle();
   }
 
   /** make the UI buttons
@@ -252,35 +257,6 @@ public class FixedActivity extends MyActivity
     mMenuImage = (Button) findViewById( R.id.handle );
     mMenuImage.setOnClickListener( this );
     TDandroid.setButtonBackground( mMenuImage, MyButton.getButtonBackground( mContext, getResources(), R.drawable.iz_menu ) );
-  }
-
-  /** set the UI title
-   */
-  private void setTheTitle()
-  {
-    switch ( TDSetting.mGeoImportApp ) {
-      case FLAG_MOBILE_TOPOGRAPHER:
-        setTitle( R.string.title_fixed_mt );
-        break;
-      // case FLAG_GPX_RECORDER:
-      //   setTitle( R.string.title_fixed_gpx_rec );
-      //   break;
-      // case FLAG_GPS_POSITION:
-      //   setTitle( R.string.title_fixed_gps_pos );
-      //   break;
-      case FLAG_GPS_TEST:
-        setTitle( R.string.title_fixed_gps_test );
-        break;
-      // case FLAG_GPS_LOGGER:
-      //   setTitle( R.string.title_fixed_gps_logger );
-      //   break;
-      // case FLAG_GPS_POINT:
-      //   setTitle( R.string.title_fixed_gps_point );
-      //   break;
-      default:
-        setTitle( R.string.title_fixed );
-    }
-    // setTitleColor( TDColor.TITLE_NORMAL );
   }
 
   /** life-cycle - on resume
@@ -1062,16 +1038,70 @@ public class FixedActivity extends MyActivity
   // ----------------------------------------------------------------
   // TITLE BAR
 
-  @Override
-  public void setTitle( CharSequence t )
-  {
-    ((TextView)findViewById( R.id.title )).setText( t );
-  }
+  // @Override public void onTitleBarButton( int index ) 
+  // {
+  //   // only plain buttons (here 0, 2, 3)
+  //   TDLog.v("Shot Window on title bar button : " + index );
+  //   if ( index == 3 ) {
+  //     super.onBackPressed();
+  //   }
+  // }
+
+  // // @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  // // {
+  // //   // button == 1,2 item = 0..n-1 start DrawingWindow
+  // //   TDLog.v("Fixed Window on title bar menu : " + button + " / " + item + ": " + text );
+  // // }
+
+  // private void setTitleButtonMenus( )
+  // {
+  //   mTitleBar = (MyTitleBar) findViewById( R.id.title );
+  //   mTitleBar.setButtonSelected( 0 );
+  //   mTitleBar.setButtonSelected( 1 );
+  //   mTitleBar.setButtonSelected( 2 );
+  //   mTitleBar.setOnTitleBarListener( this );
+  //   // mTitleBar.setOnTitleBarMenuListener( this );
+  // }
 
   // @Override
-  // public void setTitleColor( int color )
-  // {
-  //   ((TextView)findViewById( R.id.title )).setTextColor( color );
-  // }
+  // public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  // @Override
+  // public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
+  public void setTitle( CharSequence title ) { 
+    ((TextView)findViewById( R.id.title )).setText( title );
+  }
+  
+
+  /** set the UI title
+   */
+  private void setTheTitle()
+  {
+    switch ( TDSetting.mGeoImportApp ) {
+      case FLAG_MOBILE_TOPOGRAPHER:
+        setTitle( R.string.title_fixed_mt );
+        break;
+      // case FLAG_GPX_RECORDER:
+      //   setTitle( R.string.title_fixed_gpx_rec );
+      //   break;
+      // case FLAG_GPS_POSITION:
+      //   setTitle( R.string.title_fixed_gps_pos );
+      //   break;
+      case FLAG_GPS_TEST:
+        setTitle( R.string.title_fixed_gps_test );
+        break;
+      // case FLAG_GPS_LOGGER:
+      //   setTitle( R.string.title_fixed_gps_logger );
+      //   break;
+      // case FLAG_GPS_POINT:
+      //   setTitle( R.string.title_fixed_gps_point );
+      //   break;
+      default:
+        setTitle( R.string.title_fixed );
+    }
+    // setTitleColor( TDColor.TITLE_NORMAL );
+  }
+
 }
 

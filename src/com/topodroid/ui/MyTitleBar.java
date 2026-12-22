@@ -184,15 +184,21 @@ public class MyTitleBar extends LinearLayout implements View.OnClickListener
   {
     for ( int k = 0; k < IDS.length; ++k ) {
       if ( v.getId() == IDS[k] ) {
-        if ( mEntries[k] != null && mEntries[k].length > 0 ) {
-          if ( mPopup[k] == null ) { // show pull-down menus
-            showMenu( k, v );        // button owns a pull-down list
-          } else {
-            mPopup[k].dismiss();
-            mPopup[k] = null;
+        if ( mEntries[k] == null || mEntries[k].length == 0 ) {
+          if ( mListener != null ) mListener.onTitleBarButton( k ); // plain button
+        } else {
+          if ( mEntries[k].length > 1 ) {
+            if ( mPopup[k] == null ) { // show pull-down menus
+              showMenu( k, v );        // button owns a pull-down list
+            } else {
+              mPopup[k].dismiss();
+              mPopup[k] = null;
+            }
+          } else { // mEntries[k].length == 1
+            if ( mMenuListener != null ) {
+              mMenuListener.onTitleBarMenuItem( k, 0, mEntries[k][0] );
+            }
           }
-        } else if ( mListener != null ) {
-          mListener.onTitleBarButton( k ); // plain button
         }
         return;
       }

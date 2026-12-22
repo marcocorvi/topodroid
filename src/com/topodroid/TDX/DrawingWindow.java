@@ -336,13 +336,11 @@ public class DrawingWindow extends ItemDrawer
                         R.string.menu_options,
                         R.string.menu_help,
                         R.string.menu_area,       // 12
-                        R.string.menu_close,      // 13
-                        R.string.menu_save,       // 14 TH2EDIT
-                        R.string.menu_open        // 15 TH2EDIT
+                        R.string.menu_save,       // 13 TH2EDIT
+                        R.string.menu_open        // 14 TH2EDIT
                      };
 
   private static final int MENU_AREA  = 12;
-  private static final int MENU_CLOSE = 13;
   private static final int MENU_SAVE  = 14; // TH2EDIT
   private static final int MENU_OPEN  = 15; // TH2EDIT
 /*
@@ -1551,6 +1549,8 @@ public class DrawingWindow extends ItemDrawer
     doubleBackToast = null;
   }
 
+  /** close the activity
+   */
   void doClose()
   {
     // TDLog.v( "Drawing Window " + mType + " do close ...");
@@ -1569,15 +1569,20 @@ public class DrawingWindow extends ItemDrawer
     handleClosing();
   }
 
+  /** handle the closing action
+   */
   private void handleClosing()
   {
     if ( mTh2Edit ) { // TH2EDIT
-      super.onBackPressed();
+      goToMain();
+      // super.onBackPressed();
     } else {
       if ( PlotType.isAnySection( mType ) ) {
         exitSectionSketch();
       } else {
-        super.onBackPressed();
+        TopoDroidApp.doCloseShotWindow( this, mApp );
+        goToMain();
+        // super.onBackPressed();
       }
     }
   }
@@ -9245,11 +9250,7 @@ public class DrawingWindow extends ItemDrawer
   {
     // TDLog.v("Drawing Activity set menu adapter - type " + type );
     ArrayAdapter< String > menu_adapter = new ArrayAdapter<>(mActivity, R.layout.menu );
-    if ( PlotType.isSketch2D( type ) && TDLevel.overNormal && ! mTh2Edit ) { // TH2EDIT
-      menu_adapter.add( res.getString( menus[0] ) ); // SWITCH/CLOSE
-    } else {
-      menu_adapter.add( res.getString( menus[MENU_CLOSE] ) );  // CLOSE
-    }
+    menu_adapter.add( res.getString( menus[0] ) ); // CLOSE
     if ( mTh2Edit ) { // TH2EDIT
       menu_adapter.add( res.getString( menus[MENU_SAVE] ) );  // TH2EDIT SAVE
     } else {
@@ -9363,8 +9364,6 @@ public class DrawingWindow extends ItemDrawer
     closeMenu();
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-      doClose();
-      return true;
     } else if ( p++ == pos ) { // EXPORT - SAVE
     } else if ( ( ! mTh2Edit ) && p++ == pos ) { // TH2EDIT INFO - AREA
     } else if ( TDLevel.overNormal && p++ == pos ) { // RECOVER RELOAD - OPEN = RECOVER SYMBOLS
@@ -9402,15 +9401,7 @@ public class DrawingWindow extends ItemDrawer
     closeMenu();
     int p = 0;
     if ( p++ == pos ) {
-      if ( ! mTh2Edit && PlotType.isSketch2D( mType ) ) { // SWITCH - CLOSE TH2EDIT
-        // if ( TDLevel.overNormal && TDAnalytics.ff() ) {
-        //   new PlotListDialog( mActivity, null, mApp, this ).show();
-        // } else {
-          doClose();
-        // }
-      } else { // close
-        doClose();
-      }
+      doClose();
     } else if ( p++ == pos ) { // EXPORT - SAVE
       if ( mTh2Edit ) { // TH2EDIT export Therion
         // int th_pos = 0; // Therion index, unused? - 20230118 local var "th_pos"
