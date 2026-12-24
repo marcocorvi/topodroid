@@ -33,7 +33,12 @@
     <!-- UNUSED string name="desc_points">Pontok</string -->
     <!-- UNUSED string name="desc_lines">Vonalak</string -->
     <!-- UNUSED string name="desc_areas">Területek</string -->
-    <string name="desc_menu">Menü</string>
+	<string name="desc_measure">Mérés indítás</string>
+    <string name="fab_aim">Célozz, majd koppints újra a méréshez. A megszakításhoz tartsd hosszan lenyomva.</string>
+	<string name="desc_menu">Menü</string>
+    <string name="desc_search_clear">A keresés megszüntetése</string>
+
+
 
     <!-- NO string name="app_name" translatable="false">TopoDroid</string -->
     <string name="tdm_title">TopoDroid Manager</string>
