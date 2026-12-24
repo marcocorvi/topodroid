@@ -3201,6 +3201,8 @@ public class DrawingWindow extends ItemDrawer
   private void pushInfo( long type, String name, String from, String to, float azimuth, float clino, float tt, Vector3D center )
   {
     // TDLog.v( "push info " + type + " " + name + " from " + from + " " + to + " A " + azimuth + " C " + clino + " TT " + tt );
+    // save the plan/profile before switching to the xsection: while the xsection is open only the xsection is saved
+    startSaveTdrTask( mType, PlotSave.SAVE, TDSetting.mBackupNumber+2, 1 );
     mSavedType = mType;
     mSavedOffset.x = mOffset.x;
     mSavedOffset.y = mOffset.y;
@@ -8497,6 +8499,7 @@ public class DrawingWindow extends ItemDrawer
       						    null, scrap_option, mDrawingSurface.scrapIndex() ); // no text
         mSectionPt.setLink( st );
         mDrawingSurface.addDrawingPath( mSectionPt );
+        modified();
       // }
     } else {
       updatePlotNick( plot, nick );
