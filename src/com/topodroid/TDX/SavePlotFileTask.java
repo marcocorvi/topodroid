@@ -27,6 +27,9 @@ import java.io.File;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.DataOutputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 
 import java.util.List;
 
@@ -304,12 +307,19 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
       // TDLog.v( "saving binary " + mFullName + " file " + file1.getPath() );
       String tempname1 = Integer.toString(mSuffix) + Long.toString(now);
       // File file1 = TDFile.getExternalTempFile( Integer.toString(mSuffix) + Long.toString(now) );
+      File file1 = TDFile.getExternalTempFile( tempname1 );
+      boolean ok = false; // whether the whole sketch has been written to the temp file
       try { 
         // File file1 = TDFile.getExternalTempFile( tempname1 );
         // FileOutputStream fos = new FileOutputStream( file1 );
         // BufferedOutputStream bos = new BufferedOutputStream( fos );
         // DataOutputStream dos = new DataOutputStream( bos );
-        DataOutputStream dos = TDFile.getExternalTempFileOutputStream( tempname1 );
+        // DataOutputStream dos = TDFile.getExternalTempFileOutputStream( tempname1 );
+        // the drawing items catch the IOException of their writes: the file is written through a PrintStream,
+        // which does not throw IOException but remembers that a write failed (eg, storage full)
+        // the stream is closed only here: a flush or a close after the close is also recorded as a failed write
+        PrintStream ps = new PrintStream( new FileOutputStream( file1 ) );
+        DataOutputStream dos = new DataOutputStream( new BufferedOutputStream( ps ) );
         if ( mSuffix == PlotSave.CREATE ) {
           // TDLog.v("Save Plot CREATE temp file, paths " + mPaths.size() );
           DrawingIO.exportDataStreamFile( mPaths, mType, mInfo, dos, mFullName, mProjDir, mOblique, 0 ); // set path scrap to 0
@@ -317,6 +327,7 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
           DrawingIO.exportDataStreamFile( mManager, mType, mInfo, dos, mFullName, mProjDir, mOblique );
         }
         dos.close();
+        ok = ! ps.checkError();
       } catch ( IOException e ) {
         e.printStackTrace();
       }
@@ -324,6 +335,10 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
       if ( isCancelled() ) {
         TDLog.e( "binary save cancelled " + mFullName );
         // if ( ! file1.delete() ) TDLog.e("File delete error"); // no need to delete cache file
+        return false;
+      } else if ( ! ok ) { // the temp file is not complete: leave the sketch file and its backups as they are
+        TDLog.e( "binary save failed " + mFullName );
+        if ( file1.exists() && ! file1.delete() ) TDLog.e("File delete error");
         return false;
       } else {
         // TDLog.v( "save binary completed. file " + mFullName );
@@ -339,6 +354,7 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
           }
           if ( ! TDFile.renameExternalTempFile( tempname1, filename1 ) ) {
             TDLog.e("failed rename tempfile to " + filename1 );
+            return false; // the sketch has not been saved
           }
         }
         return true;

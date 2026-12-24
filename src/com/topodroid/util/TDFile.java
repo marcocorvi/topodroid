@@ -832,11 +832,12 @@ public class TDFile
   /** rename a temporary file to a TopoDroid filE
    * @param oldname  pathname of temporary file
    * @param newname   pathname of the target file
+   * @return true if the target file is now the temporary file (false if there is no temporary file)
    */
   public static boolean renameExternalTempFile( String oldname, String newname )
   { 
     File oldfile = getExternalTempFile( oldname );
-    if ( ! oldfile.exists() ) return true;
+    if ( ! oldfile.exists() ) return false;
     File newfile = getTopoDroidFile( newname );
     if ( newfile == null ) {
       TDLog.e("cnnot create new File for <" + newname + ">" );
