@@ -1154,50 +1154,50 @@ public class DrawingIO
             break;
           case 'P':
             DrawingPointPath point = DrawingPointPath.loadDataStream( version, dis, dx, dy /*, null */ );
-            point.toDataStream( dos, -1 ); // -1: use point scrap
+            if ( point != null ) point.toDataStream( dos, -1 ); // -1: use point scrap
             break;
           case 'T':
             DrawingLabelPath label = DrawingLabelPath.loadDataStream( version, dis, dx, dy );
-            label.toDataStream( dos, -1 ); // -1: use label scrap
+            if ( label != null ) label.toDataStream( dos, -1 ); // -1: use label scrap
             break;
           case 'L':
             DrawingLinePath line = DrawingLinePath.loadDataStream( version, dis, dx, dy /*, null */ );
-            line.toDataStream( dos, -1 ); // -1:  use line scrap
+            if ( line != null ) line.toDataStream( dos, -1 ); // -1:  use line scrap
             break;
           case 'A':
             DrawingAreaPath area = DrawingAreaPath.loadDataStream( version, dis, dx, dy /*, null */ );
-            area.toDataStream( dos, -1 ); // -1: use area scrap
+            if ( area != null ) area.toDataStream( dos, -1 ); // -1: use area scrap
             break;
           case 'J':
             DrawingSpecialPath special = DrawingSpecialPath.loadDataStream( version, dis, dx, dy );
-            special.toDataStream( dos, -1 ); // -1: use special mScrap
+            if ( special != null ) special.toDataStream( dos, -1 ); // -1: use special mScrap
             break;
           case 'U':
             DrawingStationUser user = DrawingStationUser.loadDataStream( version, dis ); // consume DrawingStationName data
-            user.toDataStream( dos, -1 ); // -1L use station-user scrap
+            if ( user != null ) user.toDataStream( dos, -1 ); // -1L use station-user scrap
             break;
           case 'X':
             DrawingStationName name = DrawingStationName.loadDataStream( version, dis ); // consume DrawingStationName data
-            name.toDataStream( dos, -1 ); // -1: use station-name scrap
+            if ( name != null ) name.toDataStream( dos, -1 ); // -1: use station-name scrap
             break;
           case 'Y':
             DrawingPhotoPath photo = DrawingPhotoPath.loadDataStream( version, dis, dx, dy );
-            if ( media_type == MediaInfo.MEDIA_PHOTO ) {
-              if ( media_id == photo.mId ) {
-                todo = false;
-              } else {
-                photo.toDataStream( dos, -1 ); // -1: use photo mScra
-              }
+            if ( photo == null ) {
+              // unreadable item: skipped
+            } else if ( media_type == MediaInfo.MEDIA_PHOTO && media_id == photo.mId ) {
+              todo = false;
+            } else {
+              photo.toDataStream( dos, -1 ); // -1: use photo mScra
             }
             break;
           case 'Z':
             DrawingAudioPath audio = DrawingAudioPath.loadDataStream( version, dis, dx, dy );
-            if ( media_type == MediaInfo.MEDIA_AUDIO ) {
-              if ( media_id == audio.mId ) {
-                todo = false;
-              } else {
-                audio.toDataStream( dos, -1 ); // -1: use audio mScrap
-              }
+            if ( audio == null ) {
+              // unreadable item: skipped
+            } else if ( media_type == MediaInfo.MEDIA_AUDIO && media_id == audio.mId ) {
+              todo = false;
+            } else {
+              audio.toDataStream( dos, -1 ); // -1: use audio mScrap
             }
             break;
           // case 'W':
@@ -1216,6 +1216,9 @@ public class DrawingIO
           //   break;
           case 'F':
           case 'E':
+            dos.write( what ); // the media point was not found: keep the marker, the rest is copied below
+            todo = false;
+            break;
           default:
             todo = false;
             // TDLog.e( "ERROR " + filename + " bad input (3) " + (int)what );
