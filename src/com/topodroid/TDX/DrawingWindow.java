@@ -2830,7 +2830,6 @@ public class DrawingWindow extends ItemDrawer
     setContentView(R.layout.drawing_activity);
     mDataDownloader   = mApp.mDataDownloader; // new DataDownloader( this, mApp );
     mZoom             = TopoDroidApp.mScaleFactor;    // canvas zoom
-    setTitleButtonMenus( );
 
     mDisplayCenter = new PointF(TopoDroidApp.mDisplayWidth  / 2, TopoDroidApp.mDisplayHeight / 2);
 
@@ -3425,6 +3424,7 @@ public class DrawingWindow extends ItemDrawer
     }
     setButtonRefs();
     setTitleBarButtons( "onResume" );
+    setTitleButtonMenus( );
     // TDLog.TimeEnd( "drawing activity ready" );
     // TDLog.Log( TDLog.LOG_PLOT, "drawing activity on resume done");
   }
@@ -6806,17 +6806,22 @@ public class DrawingWindow extends ItemDrawer
       TDLog.e("null shot window");
       return;
     }
-    int which = (mType == PlotType.PLOT_PLAN)? 0 : 1;
-    boolean extended = true; // same as doSplitPlot
+    int which = 4;
     int azimuth = -1;
     int oblique = -1;
-    if ( mPlot2 != null ) {
-      if ( mPlot2.type == PlotType.PLOT_PROJECTED) extended = false;
-      azimuth = (int)mPlot2.azimuth; 
-      oblique = (int)mPlot2.clino;
+    String start = null;
+    if ( mType == PlotType.PLOT_PLAN ) {
+      start = mPlot1.start;
+    } else {
+      start = mPlot2.start;
+      which = 5; 
+      if ( mPlot2 != null ) {
+        azimuth = (int)mPlot2.azimuth; 
+        oblique = (int)mPlot2.clino;
+      }
     }
     int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
-    (new PlotNewDialog( this, mApp, this, idx, mPlot1.start, azimuth, oblique, which )).show();
+    (new PlotNewDialog( this, mApp, this, idx, start, azimuth, oblique, true, which )).show(); // true duplicate
   }
 
   /** @return true if the survey has the given plot
@@ -6834,15 +6839,16 @@ public class DrawingWindow extends ItemDrawer
    */
   public void doProjectionDialog( int which, String name, String start ) { } // FIXME_WHICH
 
-  /** make a plot, (duplicate of the currect plot)
-   * @param which    TO BE USED
-   * @param to_name  name of new plot, without p/s
-   * @param start    start station
-   * @param extended whether the profile is extended
-   * @param azimuth  azimuth for projected profile, or -1
-   * @param oblique  oblique for projected profile
+  /** make a new plot, duplicate of the current plot
+   * @param which     TO BE USED
+   * @param to_name   name of new plot, without p/s
+   * @param start     start station
+   * @param extended  whether the profile is extended
+   * @param duplicate whether the new plot is a duplicate of the current plot (always true when called)
+   * @param azimuth   azimuth for projected profile, or -1
+   * @param oblique   oblique for projected profile
    */
-  public void makeNewPlot( int which, String to_name, String start, boolean extended, int azimuth, int oblique )
+  public void makeNewPlot( int which, String to_name, String start, boolean extended, boolean duplicate, int azimuth, int oblique )
   {
     TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_DUP );
     String my_name = (mType == PlotType.PLOT_PLAN)? mPlot1.name : mPlot2.name;
@@ -6854,21 +6860,37 @@ public class DrawingWindow extends ItemDrawer
         mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
         break;
       case 1: // FIXME_WHICH
-        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot2.start, extended, azimuth, oblique );
         break;
-      default:
-        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
-        mPIDs = mPIDp + 1L;
-        break;
+      // default:
+      //   mPIDp = mApp.insert2dPlot( which, TDInstance.sid, to_name, mPlot1.start, extended, azimuth, oblique );
+      //   mPIDs = mPIDp + 1L;
+      //   break;
     }
-    if ( mPIDp >= 0 ) { // copy file 
-      String my_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + my_name );
-      String to_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + to_name + ext );
-      if ( TDFile.copyFile( my_tdr, to_tdr ) ) {
-        // TDLog.v("tdr copied: " + my_tdr + " ->" + to_tdr );
+    if ( duplicate ) {
+      boolean copied = false;
+      String my_tdr = null;
+      String to_tdr = null;
+      if ( mPIDp >= 0 && mPlot1 != null ) { // copy file 
+        my_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + mPlot1.name );
+        to_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + to_name + ext );
+        copied = TDFile.copyFile( my_tdr, to_tdr );
+        if ( copied ) {
+          // TODO copy xsections
+        }
+      } else if ( mPIDs >= 0 && mPlot2 != null ) {
+        my_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + mPlot2.name );
+        to_tdr = TDPath.getTdrFileWithExt( TDInstance.survey + "-" + to_name + ext );
+        copied = TDFile.copyFile( my_tdr, to_tdr );
+        if ( copied ) {
+          // TODO copy xsections
+        }
+      }
+      if ( copied ) {
+        setTitleButtonMenus(); // update title-bar menu
         switchNameAndType( to_name, mType );
       } else {
-        TDLog.e("tdr copy: " + my_tdr + " ->" + to_tdr + " FAILED" );
+        TDLog.e("tdr " + which + " copy FAILED" );
       }
     }
   }
@@ -10708,28 +10730,17 @@ public class DrawingWindow extends ItemDrawer
   void splitPlot( String name, String station, boolean remove ) 
   {
     // TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_SPLIT ); // done in doSplitPlot
-    // mLastLinePath = null; // necessary ?
-
-    // TDLog.v("split plot " + name + " station " + station );
     // get the DrawingStation of station
     mSplitName = name;
-    // mSplitStation = mDrawingSurface.getStation( station );
     mSplitStationName = station;
     mSplitRemove  = remove;
-    // mSplitCreate  = true;
-    // if ( mSplitStation != null ) { // do not check origin station
-      if ( mSplitBorder == null ) {
-        mSplitBorder = new ArrayList<>();
-      } else {
-        mSplitBorder.clear();
-      }
-      mMode = MODE_SPLIT_SKETCH; // setMode( MODE_SPLIT_SKETCH );
-      mTouchMode = MODE_MOVE;
-      // TDLog.v("set mode SPLIT SKETCH (1)");
-    // } else {
-    //   TDToast.makeBad("Missing station " + station );
-    // }
-    // TDLog.v("mode " + mMode + " touch-mode " + mTouchMode );
+    if ( mSplitBorder == null ) {
+      mSplitBorder = new ArrayList<>();
+    } else {
+      mSplitBorder.clear();
+    }
+    mMode = MODE_SPLIT_SKETCH; // setMode( MODE_SPLIT_SKETCH );
+    mTouchMode = MODE_MOVE;
   }
 
   /** 
@@ -10873,6 +10884,9 @@ public class DrawingWindow extends ItemDrawer
     // TODO
     // [1] create the database record
     // [2] save the Tdr for the new plot and remove the items from the commandManager
+    if ( pid >= 0 ) {
+      setTitleButtonMenus();
+    }
   }
 
   /** split the current scrap: selected items are moved or copied to a new scrap

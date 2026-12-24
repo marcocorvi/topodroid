@@ -39,9 +39,10 @@ import com.topodroid.dev.Device;
 import com.topodroid.dev.DeviceUtil;
 import com.topodroid.dev.DataType;
 import com.topodroid.dev.bric.BricConst;
-import com.topodroid.dev.cavway.CavwayTakeShot;
-import com.topodroid.dev.distox2.DeviceX310TakeShot;
-import com.topodroid.dev.distox_ble.DistoXBLETakeShot;
+// import com.topodroid.dev.cavway.CavwayTakeShot;
+// import com.topodroid.dev.distox2.DeviceX310TakeShot;
+// import com.topodroid.dev.distox_ble.DistoXBLETakeShot;
+import com.topodroid.dev.DeviceOperation;
 import com.topodroid.types.PlotType;
 import com.topodroid.types.LegType;
 import com.topodroid.types.ExtendType;
@@ -319,6 +320,8 @@ public class ShotWindow extends MyActivity
   private Button     mMenuImage;
   private boolean onMenu = false;
   private ImageButton mFabMeasure = null; // floating button to take a remote measurement
+  private String mArmedAddress = null;    // address of the device with the laser on, waiting for the measure command
+  private boolean mWindowStopped = false; // whether the window is not visible
   private boolean onMultiselect = false;
 
   private BitmapDrawable mBMbluetooth;
@@ -1632,7 +1635,6 @@ public class ShotWindow extends MyActivity
     // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
     mMediaManager   = new MediaManager( mApp_mData );
 
-    setTitleButtonMenus( );
 
     // FIXME-28
     // RecyclerView rv = (RecyclerView) findViewById( R.id.recycler_view );
@@ -1776,6 +1778,7 @@ public class ShotWindow extends MyActivity
     mFabMeasure = (ImageButton) findViewById( R.id.fab_measure );
     // if ( TDSetting.mMeasureFAB ) {
       mFabMeasure.setOnClickListener( this );
+      mFabMeasure.setOnLongClickListener( this );
     // }
 
     mMenu = (ListView) findViewById( R.id.menu );
@@ -1809,6 +1812,7 @@ public class ShotWindow extends MyActivity
   public void onStart() 
   {
     super.onStart();
+    mWindowStopped = false;
     // TDLog.v(  TAG + "on Start " );
     // Debug.startMethodTracing( "distox" );
     TDLocale.resetTheLocale();
@@ -1822,6 +1826,8 @@ public class ShotWindow extends MyActivity
   {
     // Debug.stopMethodTracing( );
     super.onStop();
+    mWindowStopped = true;
+    cancelRemoteLaser(); // do not leave the laser on
     if ( LOG ) TDLog.v( TAG + "on Stop" );
     // // if ( TDSetting.mDataBackup && TDSetting.mExportShotsFormat >= 0 ) TopoDroidApp.doExportDataAsync( TDInstance.context, TDSetting.mExportShotsFormat, false, false );
   }
@@ -1843,6 +1849,8 @@ public class ShotWindow extends MyActivity
   {
     super.onResume();
     if ( LOG ) TDLog.v( TAG + "on Resume SID " + TDInstance.sid );
+    setTitleButtonMenus( );
+
     // FIXME NOTIFY register ILister
     // if ( mApp.mComm != null ) { mApp.mComm.resume(); }
     if ( TDSetting.WITH_IMMUTABLE ) {
@@ -1949,6 +1957,10 @@ public class ShotWindow extends MyActivity
   {
     if ( mFabMeasure == null ) return;
     boolean show = canTakeRemoteMeasure();
+    // forget the laser state if the device has been switched
+    if ( mArmedAddress != null && ( ! show || ! mArmedAddress.equals( TDInstance.deviceAddress() ) ) ) {
+      mArmedAddress = null;
+    }
     mFabMeasure.setVisibility( show ? View.VISIBLE : View.GONE );
     boolean enable = show && ! mApp.isDeviceOperationBusy();
     mFabMeasure.setEnabled( enable );
@@ -1959,25 +1971,90 @@ public class ShotWindow extends MyActivity
       show ? getResources().getDimensionPixelSize( R.dimen.fab_clearance ) : 0 );
   }
 
-  /** tell the device to take one (splay) measurement
+  /** react to a tap on the measure button:
+   * the first tap turns the laser on, the second tap takes one (splay) measurement
    */
-  private void takeRemoteMeasure()
+  private void onMeasureButton()
   {
     if ( ! canTakeRemoteMeasure() || mApp.isDeviceOperationBusyToast() ) return;
-    ListerHandler lister = new ListerHandler( this );
-    if ( TDInstance.isDeviceCavway() ) {
-      new CavwayTakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
-    } else if ( TDInstance.isDeviceXBLE() ) {
-      new DistoXBLETakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
-    } else if ( TDInstance.isDeviceX310() ) {
-      new DeviceX310TakeShot( this, lister, mApp, 1, DataType.DATA_SHOT ).execute();
-    } else if ( ! mApp.isCommConnected() ) { // BRIC, SAP6, and JedEye commands need an open connection
-      TDToast.makeBad( R.string.device_command_failed );
-    } else if ( TDInstance.isDeviceBric() ) {
-      mApp.sendBricCommand( BricConst.CMD_SHOT );
-    } else { // SAP6, JedEye
-      mApp.sendSap6Command( Device.MEASURE );
+    boolean measure = ( mArmedAddress != null && mArmedAddress.equals( TDInstance.deviceAddress() ) );
+    sendRemoteCommand( measure ? Device.MEASURE : Device.LASER_ON );
+  }
+
+  /** turn the laser off, if it has been turned on by the measure button
+   * @return true if the laser was on
+   */
+  private boolean cancelRemoteLaser()
+  {
+    if ( mArmedAddress == null ) return false;
+    if ( ! mArmedAddress.equals( TDInstance.deviceAddress() ) ) {
+      mArmedAddress = null;
+      updateMeasureButton();
+    } else if ( ! mApp.isDeviceOperationBusy() ) {
+      sendRemoteCommand( Device.LASER_OFF );
     }
+    return true;
+  }
+
+  /** send a command of the measure button to the device
+   * @param what   command: LASER_ON, MEASURE, or LASER_OFF
+   */
+  private void sendRemoteCommand( int what )
+  {
+    final String address = TDInstance.deviceAddress();
+    if ( TDInstance.isDeviceCavway() || TDInstance.isDeviceXBLE() || TDInstance.isDeviceX310() ) {
+      // these commands are blocking: run them on a thread
+      DeviceOperation operation = mApp.beginDeviceOperation();
+      if ( operation == null ) {
+        TDToast.makeBad( R.string.device_command_failed );
+        return;
+      }
+      final ListerHandler lister = new ListerHandler( this );
+      final int toRead = ( what == Device.MEASURE )? 1 : 0;
+      final boolean close = ( what != Device.LASER_ON ); // keep the connection for the measure command
+      updateMeasureButton(); // disable the button
+      new Thread( () -> {
+        boolean success = false;
+        try {
+          success = operation.laser( what, toRead, lister, DataType.DATA_SHOT, close );
+        } catch ( RuntimeException e ) {
+          TDLog.e( TAG + "remote command: " + e.getMessage() );
+        } finally {
+          operation.close();
+        }
+        final boolean ok = success;
+        runOnUiThread( () -> onRemoteCommandDone( what, address, ok ) );
+      }, "fab-command" ).start();
+    } else if ( ! mApp.isCommConnected() ) { // BRIC, SAP6, and JedEye commands need an open connection
+      onRemoteCommandDone( what, address, false );
+    } else if ( TDInstance.isDeviceBric() ) {
+      // the BRIC laser command is a toggle
+      mApp.sendBricCommand( what == Device.MEASURE ? BricConst.CMD_SHOT : BricConst.CMD_LASER );
+      onRemoteCommandDone( what, address, true );
+    } else { // SAP6, JedEye
+      mApp.sendSap6Command( what );
+      onRemoteCommandDone( what, address, true );
+    }
+  }
+
+  /** update the state of the measure button after a command
+   * @param what     command
+   * @param address  address of the device the command has been sent to
+   * @param success  whether the command succeeded
+   */
+  private void onRemoteCommandDone( int what, String address, boolean success )
+  {
+    mArmedAddress = ( success && what == Device.LASER_ON )? address : null;
+    if ( ! success ) {
+      TDToast.makeBad( R.string.device_command_failed );
+    } else if ( mArmedAddress != null ) {
+      if ( mWindowStopped ) { // the window has been left while turning the laser on
+        cancelRemoteLaser();
+      } else {
+        TDToast.make( R.string.fab_aim );
+      }
+    }
+    updateMeasureButton();
   }
 
   /** react to a long tap
@@ -1994,6 +2071,7 @@ public class ShotWindow extends MyActivity
     // TDLog.v(  TAG + "on long click " );
     if ( closeMenu() ) return true;
     if ( CutNPaste.dismissPopupBT() ) return true;
+    if ( view == mFabMeasure ) return cancelRemoteLaser(); // ImageButton: must be checked before the cast
 
     boolean ret = false;
     Button b = (Button)view;
@@ -2059,7 +2137,7 @@ public class ShotWindow extends MyActivity
     if ( CutNPaste.dismissPopupBT() ) return;
 
     if ( view == mFabMeasure ) {
-      takeRemoteMeasure();
+      onMeasureButton();
       return;
     }
 
@@ -2078,6 +2156,11 @@ public class ShotWindow extends MyActivity
           // if ( onMultiselect ) clearMultiSelect();
         }
         return;
+      }
+
+      if ( mArmedAddress != null && ! TDInstance.isDivingMode() && ( b == mButton1[BTN_DOWNLOAD] || b == mButton1[BTN_BLUETOOTH] ) ) {
+        mArmedAddress = null;
+        updateMeasureButton();
       }
 
       Intent intent;
@@ -2122,7 +2205,7 @@ public class ShotWindow extends MyActivity
         } else {
           // new PlotListDialog( mActivity, this, mApp, null ).show();
           int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
-          new PlotNewDialog( this, mApp, this, idx, null, -1, -1, -1 ).show();
+          new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, -1 ).show(); // false duplicate, -1 which
         }
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // NOTE
         if ( TDInstance.survey != null ) {
@@ -3570,7 +3653,7 @@ public class ShotWindow extends MyActivity
    */
   void doProjectedProfile( int which, String name, String start, int azimuth, int oblique )
   {
-    makeNewPlot( which, name, start, false, azimuth, oblique );
+    makeNewPlot( which, name, start, false, false, azimuth, oblique );
   }
 
   void deletePlot( long pid1, long pid2 )
@@ -3586,15 +3669,17 @@ public class ShotWindow extends MyActivity
   }
  
   /**
-   * @param which    0: only-plan, 1: only-profile, 2 (other): both // FIXME_WHICH
-   * @param name     profile name
-   * @param start    origin station
-   * @param extended whether profile is extended
-   * @param azimuth  plane azimuth
-   * @param oblique  oblique projection angle relative to azimuth (0 perpendicular)
+   * @param which     0: only-plan, 1: only-profile, 2 (other): both // FIXME_WHICH
+   * @param name      profile name
+   * @param start     origin station
+   * @param extended  whether profile is extended
+   * @param duplicate not used
+   * @param azimuth   plane azimuth
+   * @param oblique   oblique projection angle relative to azimuth (0 perpendicular)
    */
-  public void makeNewPlot( int which, String name, String start, boolean extended, int azimuth, int oblique )
+  public void makeNewPlot( int which, String name, String start, boolean extended, boolean duplicate, int azimuth, int oblique )
   {
+    TDLog.v("Shot Windoe make new plot " + name + ", which " + which + ", start " + start + ", duplicate " + duplicate );
     TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_NEW );
     long mPIDp = -1L;
     long mPIDs = -1L;
@@ -4046,7 +4131,7 @@ public class ShotWindow extends MyActivity
       if ( mTitleBar.getEntriesCount( index ) == 0 ) {
         int which = index - 1;
         int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
-        (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, which )).show();
+        (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
       }
     } else if ( index == 3 ) { 
       startSurveyWindow( this );

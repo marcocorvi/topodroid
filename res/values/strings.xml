@@ -43,6 +43,7 @@
     <!-- UNUSED string name="desc_lines">Lines</string -->
     <!-- UNUSED string name="desc_areas">Areas</string -->
     <string name="desc_measure">Take measurement</string>
+    <string name="fab_aim">Aim, then tap again to measure. Long press to cancel.</string>
     <string name="desc_menu" copyable="fr es it pt sk">Menu</string>
     <string name="desc_search_clear">Clear the search</string>
 

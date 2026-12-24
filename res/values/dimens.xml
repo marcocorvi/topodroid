@@ -59,7 +59,7 @@
   <string name="size_factor_yp" translatable="false">1.5</string>
   <string name="size_factor_xl" translatable="false">2.2</string>
   <string name="size_factor_yl" translatable="false">1.7</string>
-    <dimen name="fab_size">56dp</dimen>
+    <dimen name="fab_size">48dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
-    <dimen name="fab_clearance">88dp</dimen>
+    <dimen name="fab_clearance">64dp</dimen>
 </resources>
