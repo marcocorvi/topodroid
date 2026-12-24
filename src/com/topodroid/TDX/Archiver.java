@@ -645,6 +645,7 @@ public class Archiver
         info.setError( ERR_SURVEY );
         return;
       }
+      info.setError( ret ); // manifest OK: 0, or 1 if the archive is newer than this app
       // fr.close();
     } catch ( NumberFormatException e ) {
       TDLog.e( "MANIFEST error: " + e.getMessage() );
