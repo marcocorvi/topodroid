@@ -232,7 +232,7 @@ public class DrawingPhotoPath extends DrawingPointPath
   }
 
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     try {
       dos.write( 'Y' );
@@ -262,6 +262,7 @@ public class DrawingPhotoPath extends DrawingPointPath
       }
     } catch ( IOException e ) {
       TDLog.e( "PHOTO out error " + e.toString() );
+      throw e;
     }
   }
 

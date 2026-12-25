@@ -667,7 +667,7 @@ public class DrawingLinePath extends DrawingPointLinePath
    * @param scrap  index of the scrap to output (neg. to use the line scrap)
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     String name  = getThName( );
     if ( name == null ) { // should not happen
@@ -701,6 +701,7 @@ public class DrawingLinePath extends DrawingPointLinePath
       // TDLog.Log( TDLog.LOG_PLOT, "L " + name + " " + npt );
     } catch ( IOException e ) {
       TDLog.e( "LINE out error " + e.toString() );
+      throw e;
     }
   }
 

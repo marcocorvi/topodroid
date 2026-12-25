@@ -165,6 +165,8 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string>
     <string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string>
     <string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string>
+    <string name="fail_remap_station">Failed to remap stations</string>
+    <string name="fail_drop_photo">Failed to drop photo</string>
 
     <string name="bric_device">Device %1$s</string>
     <string name="bric_ble" copyable="all">BLE %1$s</string>

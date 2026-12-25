@@ -607,8 +607,8 @@ public class Archiver
       // first line is version
       line = br.readLine().trim();
       ret = checkVersionLine( line );
+      info.setError( ret );
       if ( ret < 0 ) {
-        info.setError( ret );
         TDLog.e( "MANIFEST failed version line check" );
         return;
       }
@@ -645,7 +645,6 @@ public class Archiver
         info.setError( ERR_SURVEY );
         return;
       }
-      info.setError( ret ); // manifest OK: 0, or 1 if the archive is newer than this app
       // fr.close();
     } catch ( NumberFormatException e ) {
       TDLog.e( "MANIFEST error: " + e.getMessage() );

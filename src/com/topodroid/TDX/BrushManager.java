@@ -801,11 +801,11 @@ public class BrushManager
   /** serialize the symbol libraries
    * @param dos   output stream
    */
-  static void toDataStream( DataOutputStream dos )
+  static void toDataStream( DataOutputStream dos ) throws IOException
   {
-    if ( mPointLib != null ) { mPointLib.toDataStream(dos); } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); } }
-    if ( mLineLib  != null ) { mLineLib.toDataStream(dos);  } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); } }
-    if ( mAreaLib  != null ) { mAreaLib.toDataStream(dos);  } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); } }
+    if ( mPointLib != null ) { mPointLib.toDataStream(dos); } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); throw e; } }
+    if ( mLineLib  != null ) { mLineLib.toDataStream(dos);  } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); throw e; } }
+    if ( mAreaLib  != null ) { mAreaLib.toDataStream(dos);  } else { try { dos.writeUTF(""); } catch (IOException e) { TDLog.e("IO " + e.getMessage() ); throw e; } }
   }
 
   /** @return the xored color

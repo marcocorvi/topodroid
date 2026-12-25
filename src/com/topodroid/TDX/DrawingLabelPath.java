@@ -360,7 +360,7 @@ public class DrawingLabelPath extends DrawingPointPath
    * @param scrap  scrap index
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     // label has null group
     try {
@@ -380,6 +380,7 @@ public class DrawingLabelPath extends DrawingPointPath
       // TDLog.Log( TDLog.LOG_PLOT, "T " + " " + cx + " " + cy );
     } catch ( IOException e ) {
       TDLog.e( "LABEL out error " + e.toString() );
+      throw e;
     }
   }
 

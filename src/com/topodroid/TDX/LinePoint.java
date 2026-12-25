@@ -288,7 +288,7 @@ public class LinePoint extends Point2D
   /** write this line-point in tdr (binary) format
    * @param dos   output writer
    */
-  void toDataStream( DataOutputStream dos )
+  void toDataStream( DataOutputStream dos ) throws IOException
   {
     try {
       dos.writeFloat( x  );
@@ -306,6 +306,7 @@ public class LinePoint extends Point2D
       }
     } catch ( IOException e ) {
       TDLog.e( "Line point " + e.getMessage() );
+      throw e;
     }
   }
 

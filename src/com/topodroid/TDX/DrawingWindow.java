@@ -1820,6 +1820,7 @@ public class DrawingWindow extends ItemDrawer
           public void handleMessage(Message msg) {
             // TopoDroidApp.mShotWindow.enableSketchButton( true );
             TopoDroidApp.mEnableZip = true;
+            if ( msg.what == 660 ) TDToast.makeBad( R.string.saving_file_failed ); // 660: the sketch file has not been saved
             // flushPendingSectionOverlayRefresh( msg.what == 661 ); // TDSKETCH
           }
         };
@@ -1833,7 +1834,9 @@ public class DrawingWindow extends ItemDrawer
           @Override
           public void handleMessage(Message msg) {
             -- mNrSaveTh2Task;
-            if ( mModified ) {
+            if ( msg.what == 660 ) {
+              TDToast.makeBad( R.string.saving_file_failed ); // 660: the sketch file save failed
+            } else if ( mModified ) {
               doStartSaveTdrTask( psd1, psd2, PlotSave.HANDLER, TDSetting.mBackupNumber, 0 ); 
             } else {
               // TopoDroidApp.mShotWindow.enableSketchButton( true );
@@ -10883,7 +10886,12 @@ public class DrawingWindow extends ItemDrawer
     String fullname = TDInstance.survey + "-" + name;
     // TDLog.v("Split Plot " + paths.size() + " paths to <" + name + ">" );
     PlotInfo info = mApp_mData.getPlotInfo( TDInstance.sid, name );
-    (new SavePlotFileTask( mActivity, null, this, null, mNum, paths, info, fullname, mType, azimuth, oblique ) ).execute(); // no mApp
+    Handler splitHandler = new Handler(){
+      @Override public void handleMessage(Message msg) {
+        if ( msg.what == 660 ) TDToast.makeBad( R.string.saving_file_failed ); // 660: the file of the new sketch has not been saved (a. pologea)
+      }
+    };
+    (new SavePlotFileTask( mActivity, null, this, splitHandler, mNum, paths, info, fullname, mType, azimuth, oblique ) ).execute(); // no mApp
     // TODO
     // [1] create the database record
     // [2] save the Tdr for the new plot and remove the items from the commandManager

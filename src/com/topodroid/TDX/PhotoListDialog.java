@@ -40,6 +40,8 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 // import android.preference.PreferenceManager;
 
+import java.io.IOException;
+
 public class PhotoListDialog extends MyDialog
                              implements OnItemClickListener
                              // , ILister
@@ -200,13 +202,21 @@ public class PhotoListDialog extends MyDialog
           long pid = photo.getItemId(); // plot ID
           String plot_name = mApp_mData.getPlotName( TDInstance.sid, pid );
           String plot_file = TDPath.getSurveyPlotTdrFile( TDInstance.survey, plot_name ); // full path
-          boolean ret = DrawingIO.changeTdrFileDropMedia( plot_file, MediaInfo.MEDIA_PHOTO, photo_id ); 
+          boolean ret = false;
+          try { 
+            ret = DrawingIO.changeTdrFileDropMedia( plot_file, MediaInfo.MEDIA_PHOTO, photo_id ); 
+          } catch ( IOException e ) {
+            // TODO tell the user that change TDR failed
+          }
           ShotWindow.mWaitPlot = false;
           return ret;
         }
         
         @Override protected void onPostExecute( Boolean result )
         { // TODO
+          if ( ! result ) {
+            TDToast.makeBad( R.string.fail_drop_photo );
+          }
         }
       }.execute( photo );
     }

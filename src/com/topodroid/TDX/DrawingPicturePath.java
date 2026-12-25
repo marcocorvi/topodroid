@@ -159,7 +159,7 @@ public class DrawingPicturePath extends DrawingPointPath
   /** picture is saved by the photo path
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) // throws IOException
   {
     TDLog.v( "Drawing Picture Path to data stream");
     // try {

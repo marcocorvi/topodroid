@@ -43,6 +43,7 @@ import java.util.ArrayList;
 import java.io.BufferedWriter;
 import java.io.PrintWriter;
 import java.io.DataOutputStream;
+import java.io.IOException;
 
 // import java.util.Locale;
 
@@ -2261,7 +2262,7 @@ public class DrawingCommandManager
    * @param proj_dir  direction, for projection profile 
    * @param oblique   oblique angle [degrees] for oblique projection profile
    */
-  void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String fullname, int proj_dir, int oblique )
+  void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String fullname, int proj_dir, int oblique ) throws IOException
   {
     RectF bbox = getBoundingBox( ); // global bbox
     DrawingIO.exportDataStream( type, dos, info, fullname, proj_dir, oblique, bbox, mNorthLine, mScraps, mStations /* , mFixeds */ );

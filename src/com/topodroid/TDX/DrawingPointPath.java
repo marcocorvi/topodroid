@@ -786,7 +786,7 @@ public class DrawingPointPath extends DrawingPath
    * @param scrap  scrap index
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     String name  = getThName();
     if ( name == null ) {
@@ -813,6 +813,7 @@ public class DrawingPointPath extends DrawingPath
       // TDLog.Log( TDLog.LOG_PLOT, "P " + name + " " + cx + " " + cy );
     } catch ( IOException e ) {
       TDLog.e( "POINT out error " + e.toString() );
+      throw e;
     }
   }
 

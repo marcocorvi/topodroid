@@ -27,6 +27,9 @@ import java.io.File;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.DataOutputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 
 import java.util.List;
 
@@ -218,7 +221,7 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
       // // TDLog.v( "save plot Therion file SAVE " + mFullName );
       if ( TDLevel.overExpert && TDSetting.mAutoExportPlotFormat >= 0 && mManager != null ) {
         // APP_OUT_DIR
-        switch ( TDSetting.mAutoExportPlotFormat ) { // auto-export format
+        switch ( TDSetting.mAutoExportPlotFormat ) { // AUTO-EXPORT formats
           case TDConst.SURVEY_FORMAT_TH2:
             // TDLog.v("EXPORT AUTO th2 " + mFullName );
             File file2 = TDPath.getOutExportFile( mFullName + ".th2" ); // FIXME move to DrawingIO
@@ -287,29 +290,21 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
             break;
         }
       }
-      // TDLog.v( "save plot SAVE");
+      // TDLog.v( "saving binary " + mFullName );
       assert( mInfo != null );
       String filename = TDPath.getTdrFileWithExt( mFullName ) + TDPath.BCK_SUFFIX;
-
-      // moved below
-      // // TDLog.v( "rotate backups " + filename + " rotate " + mRotate );
-      // if ( mRotate > 0 ) {
-      //   TDPath.rotateBackups( filename, mRotate ); // does not do anything if mRotate <= 0
-      // }
-
       long now  = System.currentTimeMillis();
       TDFile.clearExternalTempDir( 600000 ); // clean the cache ten minutes before now
-
-      // TDLog.Log( TDLog.LOG_PLOT, "saving binary " + mFullName );
-      // TDLog.v( "saving binary " + mFullName + " file " + file1.getPath() );
       String tempname1 = Integer.toString(mSuffix) + Long.toString(now);
-      // File file1 = TDFile.getExternalTempFile( Integer.toString(mSuffix) + Long.toString(now) );
+      // File file1 = TDFile.getExternalTempFile( tempname1 ); // (a. pologea storage-full)
+      // boolean ok = false; // whether the whole sketch has been written to the temp file
       try { 
-        // File file1 = TDFile.getExternalTempFile( tempname1 );
-        // FileOutputStream fos = new FileOutputStream( file1 );
-        // BufferedOutputStream bos = new BufferedOutputStream( fos );
-        // DataOutputStream dos = new DataOutputStream( bos );
         DataOutputStream dos = TDFile.getExternalTempFileOutputStream( tempname1 );
+        // // (a. pologea storage-full) the drawing items catch the IOException of their writes: the file is written through a PrintStream,
+        // // which does not throw IOException but remembers that a write failed (eg, storage full)
+        // // the stream is closed only here: a flush or a close after the close is also recorded as a failed write
+        // PrintStream ps = new PrintStream( new FileOutputStream( file1 ) );
+        // DataOutputStream dos = new DataOutputStream( new BufferedOutputStream( ps ) );
         if ( mSuffix == PlotSave.CREATE ) {
           // TDLog.v("Save Plot CREATE temp file, paths " + mPaths.size() );
           DrawingIO.exportDataStreamFile( mPaths, mType, mInfo, dos, mFullName, mProjDir, mOblique, 0 ); // set path scrap to 0
@@ -317,14 +312,21 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
           DrawingIO.exportDataStreamFile( mManager, mType, mInfo, dos, mFullName, mProjDir, mOblique );
         }
         dos.close();
+        // ok = ! ps.checkError(); // (a. pologea storage-full)
       } catch ( IOException e ) {
+        // IO_EXCEPTION binary export failed 
         e.printStackTrace();
+        return false;
       }
 
       if ( isCancelled() ) {
         TDLog.e( "binary save cancelled " + mFullName );
         // if ( ! file1.delete() ) TDLog.e("File delete error"); // no need to delete cache file
         return false;
+      // } else if ( ! ok ) { // the temp file is not complete: leave the sketch file and its backups as they are (a. pologea storage-full)
+      //   TDLog.e( "binary save failed " + mFullName );
+      //   if ( file1.exists() && ! file1.delete() ) TDLog.e("File delete error");
+      //   return false;
       } else {
         // TDLog.v( "save binary completed. file " + mFullName );
         // TDLog.v( "rotate backups " + filename + " rotate " + mRotate );
@@ -339,6 +341,7 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
           }
           if ( ! TDFile.renameExternalTempFile( tempname1, filename1 ) ) {
             TDLog.e("failed rename tempfile to " + filename1 );
+            return false; // (a. pologea)
           }
         }
         return true;
@@ -355,18 +358,6 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
     if ( mHandler != null ) {
       mHandler.sendEmptyMessage( bool? 661 : 660 );
     }
-    // DROP sharing therion save
-    // if ( mTherionExported && mShared /* TDSetting.mExportPlotShare */ && mApp != null ) {
-    //   if ( ! TDString.isNullOrEmpty( mFullName ) ) { 
-    //     String filename = mFullName + ".th2";
-    //     String mimetype = TDConst.getMimeFromExtension( "th2" );
-    //     // TDLog.v("filename " + filename + " mime " + mimetype );
-    //     if ( mimetype != null ) {
-    //       mApp.shareFile( filename, mimetype, 2 ); // 2 DrawingActivity
-    //     }
-    //   }
-    // }
-    // // TDSetting.mExportPlotShare = false; // reset the share flag
   }
 }
 

@@ -569,7 +569,7 @@ public class DrawingAreaPath extends DrawingPointLinePath
   }
 
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     String name  = getThName( );
     if ( name == null ) {
@@ -604,6 +604,7 @@ public class DrawingAreaPath extends DrawingPointLinePath
       // TDLog.Log( TDLog.LOG_PLOT, "A " + name + " " + npt );
     } catch ( IOException e ) {
       TDLog.e( "AREA out error " + e.toString() );
+      throw e;
     }
     // return 'A';
   }

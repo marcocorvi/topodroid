@@ -1082,8 +1082,9 @@ public class DrawingIO
    * @param media_type media type
    * @param media_id   media ID
    * @return true if successful
+   * if there is an IOException, it is handled by the caller, PhotoListDialog::dropPhoto
    */
-  static boolean changeTdrFileDropMedia( String old_name, int media_type, long media_id )
+  static boolean changeTdrFileDropMedia( String old_name, int media_type, long media_id ) throws IOException
   {
     File old_file = TDFile.getTopoDroidFile( old_name );
     if ( ! old_file.exists() ) return false;
@@ -1241,8 +1242,9 @@ public class DrawingIO
       e.printStackTrace();
       return false;
     } catch ( IOException e ) {
-      e.printStackTrace();
-      return false;
+      // e.printStackTrace();
+      throw e;
+      // return false;
     }
     return true;
   }
@@ -1257,7 +1259,7 @@ public class DrawingIO
    * @param scrap   scrap index
    */
   public static void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String scrap_name, int proj_dir, int oblique,
-                                RectF bbox, List< DrawingPath > paths, int scrap )
+                                RectF bbox, List< DrawingPath > paths, int scrap ) throws IOException
   {
     try { 
       dos.write( 'V' ); // version
@@ -1333,7 +1335,8 @@ public class DrawingIO
 
       dos.write('E'); // end
     } catch ( IOException e ) {
-      e.printStackTrace();
+      // e.printStackTrace();
+      throw e;
     }
   }
 
@@ -1351,7 +1354,7 @@ public class DrawingIO
       // final List< DrawingStationUser > userstations,
       final List< Scrap > scraps,
       final List< DrawingStationName > stations // , final List< DrawingFixedName > fixeds
-  )
+  ) throws IOException
   {
     // TDLog.v( "cstack size " + cstack.size() );
     try { 
@@ -1441,7 +1444,8 @@ public class DrawingIO
       // }
       dos.write('E'); // end
     } catch ( IOException e ) {
-      e.printStackTrace();
+      // e.printStackTrace();
+      throw e;
     }
   }
 
@@ -2854,11 +2858,10 @@ public class DrawingIO
    * @param prefix     xsection name prefix ( survey-xs- or survey-xh- )
    * @return true if success
    */
-  static boolean doRemapStationXSections( String filename, List<StationMap> name_map, String prefix )
+  static boolean doRemapStationXSections( String filename, String filename_tmp, List<StationMap> name_map, String prefix ) throws IOException
   {
     int todo = 1;
     synchronized ( TDPath.mTdrLock ) { // FIXME-THREAD_SAFE
-      String filename_tmp = filename + ".tmp";
       try {
         DataInputStream dis = TDFile.getTopoDroidFileInputStream( filename );
         if ( dis == null ) return false;
@@ -3047,13 +3050,12 @@ public class DrawingIO
         }
         dis.close();
         dos.close();
-        if ( todo == 0 ) { // MOVE FILE
-          TDFile.moveFile( filename_tmp, filename );
-        }
       } catch ( FileNotFoundException e ) {
         // this is OK
+        return false; // storage-full added this return
       } catch ( IOException e ) {
-        e.printStackTrace();
+        // e.printStackTrace();
+        throw e;
       }
       // TDLog.v( "read: " + sb.toString() );
     }

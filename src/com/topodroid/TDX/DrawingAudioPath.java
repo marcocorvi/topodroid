@@ -124,7 +124,7 @@ public class DrawingAudioPath extends DrawingPointPath
   }
 
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     try {
       dos.write( 'Z' );
@@ -144,6 +144,7 @@ public class DrawingAudioPath extends DrawingPointPath
       // TDLog.Log( TDLog.LOG_PLOT, "T " + " " + cx + " " + cy );
     } catch ( IOException e ) {
       TDLog.e( "AUDIO out error " + e.toString() );
+      throw e;
     }
   }
 
