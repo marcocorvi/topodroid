@@ -169,8 +169,8 @@ class Cave3DHull
     for ( int k=0; k<s1; ++k ) {
       HullProjection p1 = projs1.get(k);
       HullProjection p2 = projs1.get((k+1)%s1);
-      Vector3D v1 = vertex.sum( p1.proj );
-      Vector3D v2 = vertex.sum( p2.proj );
+      Vector3D v1 = vertex.plus( p1.proj );
+      Vector3D v2 = vertex.plus( p2.proj );
       triangles.add( new Triangle3D( p1.vector, p2.vector, v2, color ) );
       triangles.add( new Triangle3D( p1.vector, v2, v1, color ) );
     }
@@ -244,10 +244,10 @@ class Cave3DHull
 
     // compute projections 3D center and refer projected vectors to the center
     center = new Vector3D( 0, 0, 0 );
-    for ( HullProjection p : projs ) center.add( p.proj );
+    for ( HullProjection p : projs ) center.plusEqual( p.proj );
     center.scaleBy( 1.0f/projs.size() );
 
-    for ( HullProjection p : projs ) p.proj.subtracted( center );
+    for ( HullProjection p : projs ) p.proj.minusEqual( center );
   }
  
   /** the projections "angle" are computed and the array is sorted by increasing angles
@@ -299,8 +299,8 @@ class Cave3DHull
     HullProjection p2 = projs.get( k2 );
     while ( k2 < projs.size() && projs.size() > 3 ) {
       HullProjection p3 = projs.get( k3 % projs.size() );
-      Vector3D v21 = p1.proj.difference( p2.proj );  // P1 - P2
-      Vector3D v23 = p3.proj.difference( p2.proj );  // P3 - P2
+      Vector3D v21 = p1.proj.minus( p2.proj );  // P1 - P2
+      Vector3D v23 = p3.proj.minus( p2.proj );  // P3 - P2
       double d = normal.dotProduct( v21.crossProduct(v23) );
       if ( d > 0 ) {  // if the dot-product is positive P2 is inside the triangle (0,P1,P3) 
         projs.remove( k2 );

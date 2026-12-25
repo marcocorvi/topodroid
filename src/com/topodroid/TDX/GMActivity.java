@@ -433,6 +433,10 @@ public class GMActivity extends MyActivity
     }
 
     String coeffStr = mApp_mDData.selectCalibCoeff( cid );
+    if ( coeffStr == null ) { // calibration never computed (a. pologea)
+      TDToast.makeBad( R.string.calib_no_coeff );
+      return;
+    }
     int algo = mApp_mDData.selectCalibAlgo( cid );
     if ( algo == 0 ) algo = mApp.getCalibAlgoFromDevice();
     CalibAlgo calib1 = null;
@@ -452,6 +456,10 @@ public class GMActivity extends MyActivity
     // calib1.dump();
 
     coeffStr = mApp_mDData.selectCalibCoeff( TDInstance.cid );
+    if ( coeffStr == null ) { // calibration never computed (a. pologea)
+      TDToast.makeBad( R.string.calib_no_coeff );
+      return;
+    }
     algo = mApp_mDData.selectCalibAlgo( TDInstance.cid );
     if ( algo == 0 ) algo = mApp.getCalibAlgoFromDevice();
     CalibAlgo calib0 = null;
@@ -1251,6 +1259,7 @@ public class GMActivity extends MyActivity
       if ( TDInstance.cid >= 0 ) {
         setTitle( R.string.calib_compute_coeffs );
         setTitleColor( TDColor.COMPUTE );
+        enableWrite( false ); // re-enabled only if the computation converges (a. pologea)
         // 2024-01-15 commented
         // if ( mAlgo == CalibInfo.ALGO_AUTO ) { 
         //   mAlgo = ( TDSetting.mCalibAlgo != CalibInfo.ALGO_AUTO ) ? TDSetting.mCalibAlgo : CalibInfo.ALGO_LINEAR;

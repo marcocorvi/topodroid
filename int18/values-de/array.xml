@@ -180,7 +180,7 @@
   <string-array name="connMode">
      <item name="batch">Auf Anfrage</item>
      <item name="continuous">Ständig</item>
-     <item name="multi">Mehrere DistoX</item>
+     <item name="multi">Mehrere Geräte</item>
   </string-array>
 
   <!-- UNUSED string-array name="altitudeType">
@@ -328,4 +328,42 @@
      <item name="xsection">Profile</item>
   </string-array>
 
+  <string-array name="importDatamode">
+     <item name="normal">normal</item>
+     <item name="diving">Tauchen</item>
+  </string-array>
+  <string-array name="exportShots">
+     <item name="none">keine</item>
+     <item name="therion">Therion</item>
+     <item name="compass">Compass</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="polygon">Polygon</item>
+     <item name="survex">Survex</item>
+     <item name="topo">Topo</item>
+     <item name="toporobot">TopoRobot</item>
+     <item name="visualtopo">VisualTopo</item>
+     <item name="walls">Walls</item>
+     <item name="winkarst">Winkarst</item>
+     <item name="csv">CSV</item>
+     <item name="dxf">DXF</item>
+  </string-array>
+  <string-array name="exportPlot">
+     <item name="none">keine</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+     <item name="pdf">PDF</item>
+  </string-array>
+  <string-array name="exportPlotAuto">
+     <item name="none">keine</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+  </string-array>
 </resources>

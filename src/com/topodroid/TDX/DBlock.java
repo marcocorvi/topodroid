@@ -422,7 +422,12 @@ public class DBlock
 
   /** @return the device address of this block
    */
-  String getAddress() { return mAddress; } // used by the data exported
+  public String getAddress() { return mAddress; } // used by the data exported
+
+  /** @return true if this data has the given MAC address
+   * @param mac   MAC address
+   */
+  public boolean hasAddress( String mac ) { return mac != null && mac.equals( mAddress ); }
 
   // ---------------------------------------------------------------
   // EXTEND and STRETCH
@@ -1192,6 +1197,40 @@ public class DBlock
   //   if ( TDString.isNullOrEmpty( mTo   ) ) return false;
   //   return mFrom.equals( b.mFrom ) && mTo.equals( b.mTo );
   // }
+
+  /** @return true if the data do not agree within tolerance
+   * @param backward  whether to do the test with one data reversed
+   */ 
+  static boolean testBadSibling( double d0, double b0, double c0, double d1, double b1, double c1, boolean backward )
+  {
+    if ( Math.abs( d0 - d1 ) > (d0+d1)/2*TDSetting.mSiblingThrD ) { TDLog.v("bad D " + d0 + " " + d1 ); return true; }
+    if ( backward ) {
+      if ( Math.abs( c0 + c1 ) > TDSetting.mSiblingThrA ) { TDLog.v("bad C' " + c0 + " " + c1 ); return true; }
+      b1 += 180; if (b1 > 360 ) b1 -= 360;
+      double d = Math.abs( b0 - b1 );
+      if ( d > TDSetting.mSiblingThrA && d < 360 - TDSetting.mSiblingThrA ) { TDLog.v("bad B' " + b0 + " " + b1 ); return true; }
+    } else {
+      if ( Math.abs( c0 - c1 ) > TDSetting.mSiblingThrA ) { TDLog.v("bad C' " + c0 + " " + c1 ); return true; }
+      double d = Math.abs( b0 - b1 );
+      if ( d > TDSetting.mSiblingThrA && d < 360 - TDSetting.mSiblingThrA ) { TDLog.v("bad B' " + b0 + " " + b1 ); return true; }
+    }
+    return false;
+  }
+
+  /** @return true if this shot and the given shot are bad siblings
+   * @param blk the other shot
+   */
+  boolean testBadSibling( DBlock blk ) 
+  {
+    if ( blk == null || ! blk.isLeg() ) return false;
+    if ( ! isLeg() ) return false;
+    if ( mFrom.equals( blk.mFrom ) && mTo.equals( blk.mTo ) ) 
+      return testBadSibling( mLength, mBearing, mClino, blk.mLength, blk.mBearing, blk.mClino, false );
+    if ( mFrom.equals( blk.mTo ) && mTo.equals( blk.mFrom ) ) 
+      return testBadSibling( mLength, mBearing, mClino, blk.mLength, blk.mBearing, blk.mClino, true );
+    return false;
+  }
+
 
 }
 

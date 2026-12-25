@@ -13,9 +13,11 @@ package com.topodroid.TDX;
 
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDRequest;
+import com.topodroid.ui.MyTitleBar;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.content.Intent;
 
 import android.window.OnBackInvokedDispatcher;
 import android.window.OnBackInvokedCallback;
@@ -27,6 +29,7 @@ import androidx.annotation.RequiresApi;
 abstract public class MyActivity extends Activity
 {
   protected Activity mActivity = null;
+  protected MyTitleBar mTitleBar = null;
 
   // issua 169 - this should be implemente from API 33 onward
   @RequiresApi( 36 )
@@ -236,6 +239,28 @@ abstract public class MyActivity extends Activity
                               R.string.audio_permission_setting, R.string.audio_no_permission );
     }
   }
+
+  /** switch to another activity
+   */
+  protected void switchTo( Class<?> target )
+  {
+    Intent intent = new Intent( this, target );
+    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP );
+    startActivity( intent );
+    overridePendingTransition( 0, 0 ); // looks like a TAB switch
+    finish();
+  }
   
+  /** switch to main activity
+   */
+  protected void goToMain()
+  {
+    Intent intent = new Intent( this, MainWindow.class );
+    intent.addFlags( Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP ); // claude: no FLAG_ACTIVITY_SINGLE_TOP
+    startActivity( intent );
+    overridePendingTransition( 0, 0 ); // looks like a TAB switch
+    finish();
+  }
+
   
 }

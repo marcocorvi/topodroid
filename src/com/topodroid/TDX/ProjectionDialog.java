@@ -97,6 +97,7 @@ class ProjectionDialog extends MyDialog
 
   private boolean mETazimuthChanged = false;
   private boolean mWithOblique;
+  private int mWhich = 2; // which plot FIXME_WHICH
 
   /** cstr
    * @param context context
@@ -105,7 +106,7 @@ class ProjectionDialog extends MyDialog
    * @param name    plot name
    * @param from    plot origin station
    */
-  ProjectionDialog( Context context, ShotWindow parent, long sid, String name, String from )
+  ProjectionDialog( Context context, ShotWindow parent, long sid, String name, String from, int which )
   {
     super( context, null, R.string.ProjectionDialog ); // FIXME // null app
     mParent = parent;
@@ -117,6 +118,7 @@ class ProjectionDialog extends MyDialog
     mOblique = 0;
     // mApp     = mParent.getApp();
     mWithOblique = TDLevel.overExpert && TDSetting.mObliqueMax > 10;
+    mWhich = which;
   }
 
   /** update the text in the edit field with the current value of the azimuth
@@ -830,7 +832,7 @@ class ProjectionDialog extends MyDialog
     Button b = (Button)view;
     if ( b == mBtnOk ) {
       mProjectionSurface.stopDrawingThread();
-      mParent.doProjectedProfile( mName, mFrom, mAzimuth, mOblique );
+      mParent.doProjectedProfile( mWhich, mName, mFrom, mAzimuth, mOblique );
       dismiss();
     } else if ( b == mBtnPlus ) {
       setAzimuth( mAzimuth + 1, true ); // calls computeReferences which calls setTheTitle

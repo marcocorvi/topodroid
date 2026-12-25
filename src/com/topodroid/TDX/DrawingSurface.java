@@ -271,7 +271,7 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
       if ( mCommandManager3 == null ) {
         mCommandManager3 = new DrawingCommandManager( mode, fullname );
       } else {
-        mCommandManager3.clearDrawing();
+        mCommandManager3.clearDrawing( false );
       }
       commandManager = mCommandManager3;
     }
@@ -296,12 +296,11 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   {
     mType = type;
     // TDLog.v( " set manager type " + type );
+    // commandManager = null; // FIXME_WHICH
     if ( mode == DRAWING_PROFILE ) {
-      // TDLog.v( " set manager PROFILE");
-      commandManager = mCommandManager2;
+      if ( mCommandManager2 != null ) commandManager = mCommandManager2;
     } else if ( mode == DRAWING_PLAN ) {
-      // TDLog.v( " set manager PLAN");
-      commandManager = mCommandManager1;
+      if ( mCommandManager1 != null ) commandManager = mCommandManager1;
     } else {
       commandManager = mCommandManager3;
     }
@@ -409,8 +408,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   void highlights( TopoDroidApp app ) { 
     // TDLog.v( "surface [3] highlight: nr. " + app.getHighlightedSize() );
     if ( mCommandManager2 != null ) {
-      mCommandManager1.highlights( app );
-      mCommandManager2.highlights( app );
+      if ( mCommandManager1 != null ) mCommandManager1.highlights( app );
+      if ( mCommandManager2 != null ) mCommandManager2.highlights( app );
     }
   }
   */
@@ -483,10 +482,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   void deleteSplay( DrawingSplayPath p, SelectionPoint sp )
   {
-    mCommandManager1.deleteSplay( p, sp );
-    if ( mCommandManager2 != null ) {
-      mCommandManager2.deleteSplay( p, sp );
-    }
+    if ( mCommandManager1 != null ) mCommandManager1.deleteSplay( p, sp );
+    if ( mCommandManager2 != null ) mCommandManager2.deleteSplay( p, sp );
   }
 
   /** remove a path, from the current manager
@@ -610,13 +607,13 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   {
     switch ( mode ) {
       case DRAWING_PLAN: 
-        mCommandManager1.addScaleRef( decl ); // true ); // true = with extendAzimuth
+        if ( mCommandManager1 != null ) mCommandManager1.addScaleRef( decl ); // true ); // true = with extendAzimuth
         break;
       case DRAWING_PROFILE:
-        mCommandManager2.addScaleRef( decl );
+        if ( mCommandManager2 != null ) mCommandManager2.addScaleRef( decl );
         break;
       default:
-        mCommandManager3.addScaleRef( decl );
+        if ( mCommandManager3 != null ) mCommandManager3.addScaleRef( decl );
     }
   }
 
@@ -625,7 +622,7 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   void clearShotsAndStations( int type ) 
   {
-    if ( PlotType.isExtended( type ) ) {
+    if ( PlotType.isExtended( type ) && mCommandManager2 != null ) {
       mCommandManager2.clearShotsAndStations();
     }
   }
@@ -634,8 +631,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   void clearShotsAndStations( )
   {
-    mCommandManager1.clearShotsAndStations();
-    mCommandManager2.clearShotsAndStations();
+    if ( mCommandManager1 != null ) mCommandManager1.clearShotsAndStations();
+    if ( mCommandManager2 != null ) mCommandManager2.clearShotsAndStations();
   }
 
   // /** clear the reference - UNUSED
@@ -644,9 +641,9 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   // void clearReferences( int type ) 
   // {
   //   if ( PlotType.isProfile( type ) ) {
-  //     mCommandManager2.clearReferences();
+  //     if ( mCommandManager2 != null ) mCommandManager2.clearReferences();
   //   } else if ( type == PlotType.PLOT_PLAN ) {
-  //     mCommandManager1.clearReferences();
+  //     if ( mCommandManager1 != null ) mCommandManager1.clearReferences();
   //   } else {
   //     mCommandManager3.clearReferences();
   //   }
@@ -657,8 +654,7 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   void flipProfile( boolean scrap )
   {
-    if ( mCommandManager2 == null ) return;
-    mCommandManager2.flipXAxis( scrap );
+    if ( mCommandManager2 != null ) mCommandManager2.flipXAxis( scrap );
   }
 
   // static Handler previewDoneHandler = new Handler()
@@ -762,9 +758,9 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   // TH2EDIT this method was commented
   /** clear the drawing (only for mSkipSaving)
    */
-  void clearDrawing() { 
+  void clearDrawing( boolean media ) { 
     assert( commandManager == mCommandManager3 );
-    commandManager.clearDrawing(); 
+    commandManager.clearDrawing( media ); 
   }
 
   /** set the paint of a station-name
@@ -807,17 +803,22 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   private void clearCurrentStation() 
   {
     // TDLog.v("DRAW SURFACE Clear current station name ");
-    DrawingStationName st = mCommandManager1.getCurrentStationName();
-    if ( st != null ) {
-      // TDLog.v("Clear current station name Manager 1");
-      setStationPaint( st, null, mCommandManager1, true );
-      mCommandManager1.setCurrentStationName( null );
+    DrawingStationName st = null;
+    if ( mCommandManager1 != null ) {
+      st = mCommandManager1.getCurrentStationName();
+      if ( st != null ) {
+        // TDLog.v("Clear current station name Manager 1");
+        setStationPaint( st, null, mCommandManager1, true );
+        mCommandManager1.setCurrentStationName( null );
+      }
     }
-    st = mCommandManager2.getCurrentStationName();
-    if ( st != null ) {
-      // TDLog.v("Clear current station name Manager 1");
-      setStationPaint( st, null, mCommandManager2, false );
-      mCommandManager2.setCurrentStationName( null );
+    if ( mCommandManager2 != null ) {
+      st = mCommandManager2.getCurrentStationName();
+      if ( st != null ) {
+        // TDLog.v("Clear current station name Manager 1");
+        setStationPaint( st, null, mCommandManager2, false );
+        mCommandManager2.setCurrentStationName( null );
+      }
     }
   }
 
@@ -835,12 +836,17 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
     DrawingStationName st0 = commandManager.getCurrentStationName();
     if ( st0 != null /* && st0 != st */ ) {
       // TDLog.v("Clear current station old " + st0.getName() );
-      DrawingStationName st1 = mCommandManager1.getCurrentStationName();
-      mCommandManager1.setCurrentStationName( null );
-      setStationPaint( st1, saved, mCommandManager1, true );
-      st1 = mCommandManager2.getCurrentStationName();
-      mCommandManager2.setCurrentStationName( null );
-      setStationPaint( st1, saved, mCommandManager2, false );
+      DrawingStationName st1 = null;
+      if ( mCommandManager1 != null ) {
+        st1 = mCommandManager1.getCurrentStationName();
+        mCommandManager1.setCurrentStationName( null );
+        setStationPaint( st1, saved, mCommandManager1, true );
+      } 
+      if ( mCommandManager2 != null ) {
+        st1 = mCommandManager2.getCurrentStationName();
+        mCommandManager2.setCurrentStationName( null );
+        setStationPaint( st1, saved, mCommandManager2, false );
+      }
       if ( st == st0 ) {
         // TDLog.v("Set current station - same as old " + st0.getName() );
         return;
@@ -855,19 +861,19 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
       commandManager.setCurrentStationName( st0 ); // this only saves the current-station object
       // setStationPaint( st0, saved, commandManager, mType == PlotType.PLOT_PLAN );
       if ( commandManager == mCommandManager1 ) {
-        st0 = mCommandManager2.getStation( st.getName() );
-        if ( st0 != null ) {
-          st0.setPathPaint( BrushManager.fixedStationActivePaint );
+        if ( mCommandManager2 != null ) {
+          st0 = mCommandManager2.getStation( st.getName() );
+          if ( st0 != null ) st0.setPathPaint( BrushManager.fixedStationActivePaint );
+          mCommandManager2.setCurrentStationName( st0 );
+          // setStationPaint( st0, saved, mCommandManager2, false );
         }
-        mCommandManager2.setCurrentStationName( st0 );
-        // setStationPaint( st0, saved, mCommandManager2, false );
-      } else {
-        st0 = mCommandManager1.getStation( st.getName() );
-        if ( st0 != null ) {
-          st0.setPathPaint( BrushManager.fixedStationActivePaint );
-        } 
-        mCommandManager1.setCurrentStationName( st0 );
-        // setStationPaint( st0, saved, mCommandManager1, true );
+      } else if ( commandManager == mCommandManager2 ) {
+        if ( mCommandManager1 != null ) {
+          st0 = mCommandManager1.getStation( st.getName() );
+          if ( st0 != null ) st0.setPathPaint( BrushManager.fixedStationActivePaint );
+          mCommandManager1.setCurrentStationName( st0 );
+          // setStationPaint( st0, saved, mCommandManager1, true );
+        }
       }
     }
   }
@@ -922,9 +928,10 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
     DrawingCommandManager cmd = plan ? mCommandManager1 : mCommandManager2;
     clearCurrentStation();
     DrawingStationName st = new DrawingStationName( num_st, x, y, scrapIndex() );
-    setStationPaint( st, null, cmd, plan );
-
-    cmd.appendStation( st, selectable ); // NOTE make this always true if you want station selectable on all sections
+    if ( cmd != null ) {
+      setStationPaint( st, null, cmd, plan );
+      cmd.appendStation( st, selectable ); // NOTE make this always true if you want station selectable on all sections
+    }
     return st;
   }
 
@@ -957,8 +964,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   void resetFixedPaint( TopoDroidApp app, Paint paint )
   {
-    mCommandManager1.resetFixedPaint( app, false, paint );
-    mCommandManager2.resetFixedPaint( app, true,  paint ); 
+    if ( mCommandManager1 != null ) mCommandManager1.resetFixedPaint( app, false, paint );
+    if ( mCommandManager2 != null ) mCommandManager2.resetFixedPaint( app, true,  paint ); 
   }
 
   /** set the zoom "fixed"
@@ -996,19 +1003,19 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   void appendFixedSplayPath( int type, DrawingSplayPath path, boolean selectable )
   {
     DrawingCommandManager cmd = ( type == PlotType.PLOT_PLAN )? mCommandManager1 : mCommandManager2;
-    cmd.appendSplayPath( path, selectable );
+    if ( cmd != null ) cmd.appendSplayPath( path, selectable );
   }
 
   void appendFixedLegPath( int type, DrawingPath path, boolean selectable )
   {
     DrawingCommandManager cmd = ( type == PlotType.PLOT_PLAN )? mCommandManager1 : mCommandManager2;
-    cmd.appendLegPath( path, selectable );
+    if ( cmd != null ) cmd.appendLegPath( path, selectable );
   }
 
   void dropLastSplayPath( int type )
   {
     DrawingCommandManager cmd = ( type == PlotType.PLOT_PLAN )? mCommandManager1 : mCommandManager2;
-    cmd.dropLastSplayPath( );
+    if ( cmd != null ) cmd.dropLastSplayPath( );
   }
 
   /** set the north arrow line
@@ -1336,7 +1343,7 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   }
 
   // OverviewWindow uses CommandManager3
-  DrawingCommandManager getManager( long type )
+  DrawingCommandManager getManager( long type, boolean overview )
   {
     if ( PlotType.isProfile( type ) ) return mCommandManager2;
     if ( type == PlotType.PLOT_PLAN ) return mCommandManager1;
@@ -1395,45 +1402,44 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
     return ret;
   }
 
-  /** load a sketch from file
+  /** load a sketch from file 
    * @param tdr1           tdr file pathname
    * @param fullname       sketch fullname (= survey-plot)
    * @param link_sections  whether to link xsections to station names
+   * @return true if the file ws loaded or if the file does not exists
    * @note called only by DrawingWindow
    */
   boolean modeloadDataStream( String tdr1, String fullname, boolean link_sections /*, SymbolsPalette missingSymbols */ )
   {
     // TDLog.v("Surface mode load " + fullname + " TDR " + tdr1 + " link-sections " + link_sections );
-    boolean ret = false;
     SymbolsPalette localPalette = BrushManager.preparePalette();
     // FIXME-MISSING if ( missingSymbols != null ) missingSymbols.resetSymbolLists();
-    if ( tdr1 != null ) {
-      if ( (TDFile.getTopoDroidFile( tdr1 )).exists() ) {
-        // TDLog.v( "file " + tdr1 + " exists: loading ... " + fullname );
-        ret = DrawingIO.doLoadDataStream( this, tdr1, 0, 0, /* missingSymbols, */ localPalette, null, false, null ); // no plot_name
-        if ( ret ) {
-          BrushManager.makeEnabledListFromPalette( localPalette, false ); // ENABLED_LIST false: do not reset symbols "enabled"
-          if ( link_sections ) {
-            if ( fullname.startsWith( TDInstance.survey ) ) {
-              int len = TDInstance.survey.length() + 1;
-              if ( len < fullname.length() ) {
-                linkSections( fullname.substring( len ) );
-              }
-            } else {
-              linkSections( fullname );
-            }
+    if ( tdr1 == null ) return false;
+    if ( ! (TDFile.getTopoDroidFile( tdr1 )).exists() ) {
+      // TDLog.v( "file " + tdr1 + " does not exist:  make enabled list from config");
+      BrushManager.makeEnabledListFromConfig();
+      ItemDrawer.resetRecentSymbols();
+      return true;
+    }
+    // TDLog.v( "file " + tdr1 + " exists: loading ... " + fullname );
+    boolean ret = DrawingIO.doLoadDataStream( this, tdr1, 0, 0, /* missingSymbols, */ localPalette, null, false, null ); // no plot_name
+    if ( ret ) {
+      BrushManager.makeEnabledListFromPalette( localPalette, false ); // ENABLED_LIST false: do not reset symbols "enabled"
+      if ( link_sections ) {
+        if ( fullname.startsWith( TDInstance.survey ) ) {
+          int len = TDInstance.survey.length() + 1;
+          if ( len < fullname.length() ) {
+            linkSections( fullname.substring( len ) );
           }
-          if ( fullname != null ) addManagerToCache( fullname );
         } else {
-          TDLog.e( "file " + tdr1 + " failed to load" );
-          BrushManager.makeEnabledListFromConfig();
-          ItemDrawer.resetRecentSymbols();
+          linkSections( fullname );
         }
-      } else {
-        // TDLog.v( "file " + tdr1 + " does not exist:  make enabled list from config");
-        BrushManager.makeEnabledListFromConfig();
-        ItemDrawer.resetRecentSymbols();
       }
+      if ( fullname != null ) addManagerToCache( fullname );
+    } else {
+      TDLog.e( "file " + tdr1 + " failed to load" );
+      BrushManager.makeEnabledListFromConfig();
+      ItemDrawer.resetRecentSymbols();
     }
     return ret;
   }
@@ -1472,17 +1478,17 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   private void linkSections( String name ) 
   { 
     // TDLog.v("Drawing Surface: link sections " + name );
-    commandManager.linkSections( name );
+    if ( name != null ) commandManager.linkSections( name );
   }
 
-  void linkAllSections( String name1, String name2 ) 
+  void linkAllSections( String name1, String name2, boolean overview ) 
   {
     // TDLog.v("Drawing Surface: link sections " + name1 + " " + name2 );
-    if ( name2 == null ) { // OverviewWindow
-      mCommandManager3.linkSections( name1 );
+    if ( overview ) { // OverviewWindow
+      if ( mCommandManager3 != null && name1 != null ) mCommandManager3.linkSections( name1 );
     } else {
-      mCommandManager1.linkSections( name1 );
-      mCommandManager2.linkSections( name2 );
+      if ( mCommandManager1 != null && name1 != null ) mCommandManager1.linkSections( name1 );
+      if ( mCommandManager2 != null && name2 != null ) mCommandManager2.linkSections( name2 );
     }
   }
 
@@ -1581,29 +1587,33 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
    */
   boolean isStationSplaysOff( String st_name ) { return mStationSplay.isStationSplaysOff( st_name ); }
 
-  /** show splays at a station
+  /** show splays at a station - only for xsections
    * @param station    station
    */
   void showStationSplays( String station ) { mStationSplay.showStationSplays( station ); }
 
-  /** hide splays at a station
+  /** hide splays at a station - only for xsections
    * @param station    station
    */
   void hideStationSplays( String station ) { mStationSplay.hideStationSplays( station ); }
+
+  /** restore stations on/off after a xsection
+   */
+  void resetStationSplays() { mStationSplay.resetRestore(); }
   
   /** set the station xsection to the section points
    * @param xsection_plan  plan-view xsectiond or overview xsections
    * @param xsection_ext   profile-view xsections or null
    * @param type2          type of profile or type of view
    */
-  void setStationXSections( List< PlotInfo > xsection_plan, List< PlotInfo > xsection_ext, long type2 )
+  void setStationXSections( List< PlotInfo > xsection_plan, List< PlotInfo > xsection_ext, long type2, boolean overview )
   {
     // TDLog.v("Drawing Surface: set station X sections " +  xsection_plan.size() + " " + xsection_ext.size() );
-    if ( xsection_ext  == null ) { // OverviewWindow
-      mCommandManager3.setStationXSections( xsection_plan, type2 );
+    if ( overview ) { // OverviewWindow
+      if ( mCommandManager3 != null && xsection_plan != null ) mCommandManager3.setStationXSections( xsection_plan, type2 );
     } else { // DrawingWindow
-      mCommandManager1.setStationXSections( xsection_plan, PlotType.PLOT_PLAN );
-      mCommandManager2.setStationXSections( xsection_ext,  type2 );
+      if ( mCommandManager1 != null && xsection_plan != null ) mCommandManager1.setStationXSections( xsection_plan, PlotType.PLOT_PLAN );
+      if ( mCommandManager2 != null && xsection_ext  != null ) mCommandManager2.setStationXSections( xsection_ext,  type2 );
     }
   }
 
@@ -1689,9 +1699,13 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
     } else {
       commandManager = ( cm == 1 )? mCommandManager1 : mCommandManager2;
     }
+    if ( commandManager == null ) {
+      TDLog.e("null command manager");
+      commandManager = save_cmd;
+      return;
+    }
 
     List< DrawingPointPath > pts = commandManager.getSectionPoints();
-
     for ( DrawingPointPath pt : pts ) {
       if ( ! BrushManager.isPointSection( pt.mPointType ) ) continue; 
       String name = pt.getOption( TDString.OPTION_SCRAP );
@@ -1722,8 +1736,8 @@ public class DrawingSurface extends SurfaceView // TH2EDIT was package
   void shiftXSections( NumStation st )
   {
     // TDLog.v("shift X-Sections: " + st.e + " " + st.s + " " + st.h + " " + st.v );
-    mCommandManager1.shiftXSections( 20*(float)st.e, 20*(float)st.s );
-    mCommandManager2.shiftXSections( 20*(float)st.h, 20*(float)st.v );
+    if ( mCommandManager1 != null ) mCommandManager1.shiftXSections( 20*(float)st.e, 20*(float)st.s );
+    if ( mCommandManager2 != null ) mCommandManager2.shiftXSections( 20*(float)st.h, 20*(float)st.v );
   }
 
   /** recover the symbols types

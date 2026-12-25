@@ -1213,11 +1213,12 @@ public class CavwayComm extends BleComm
         }
         if ( mMemoryDialog != null ) {
           final int k1 = mMemoryIndex + 1;
+          final CavwayMemoryDialog dialog = mMemoryDialog; // the dump may end before this runs (a. pologea)
           (new Handler( Looper.getMainLooper() )).post( new Runnable() {
             public void run() {
               // if ( LOG ) TDLog.v( TAG + "handle memory run " + k1 );
-              mMemoryDialog.setIndex( k1 );
-              mMemoryDialog.appendToList( result );
+              dialog.setIndex( k1 );
+              dialog.appendToList( result );
               // if ( LOG ) TDLog.v( TAG + "handle memory: clear FLAG");
               syncClearReadingMemory();
             }
@@ -1265,14 +1266,21 @@ public class CavwayComm extends BleComm
   }
 
   /** wait while reading-flag is true
+   * @return false if the reply did not come: link down, interrupted, or no reply within 5 secs
    */
-  void syncWaitOnReadingMemory( )
+  boolean syncWaitOnReadingMemory( )
   {
+    long deadline = android.os.SystemClock.elapsedRealtime() + 5000;
     synchronized (mNewDataFlag) {
       while ( mReadingMemory > READ_NONE ) {
-        syncWait( 1000, "waiting to read mmory" );
+        if ( ! isConnected() || android.os.SystemClock.elapsedRealtime() >= deadline || ! syncWait( 1000, "waiting to read mmory" ) ) { // (a. pologea)
+          TDLog.e( TAG + "read memory: no reply for index " + mMemoryIndex );
+          mReadingMemory = READ_NONE;
+          return false;
+        }
       }
     }
+    return true;
   }
 
   // memory reading struct and pointers
@@ -1300,7 +1308,7 @@ public class CavwayComm extends BleComm
       if ( ! readOneMemory( idx, READ_MEMORY ) ) { // write failure
         break;
       }
-      syncWaitOnReadingMemory();
+      if ( ! syncWaitOnReadingMemory() ) break; // reply lost (a. pologea)
       ++ cnt;
     }
     // syncWaitOnReadingMemory();

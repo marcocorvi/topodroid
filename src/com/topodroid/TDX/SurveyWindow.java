@@ -19,13 +19,14 @@ import com.topodroid.util.TDColor;
 // import com.topodroid.util.TDTag;
 import com.topodroid.util.TDRequest;
 import com.topodroid.util.TDLocale;
-import com.topodroid.util.TDUtil;
+import com.topodroid.util.TDFile;
 import com.topodroid.util.TDsafUri;
 // import com.topodroid.util.TDVersion;
 import com.topodroid.types.ExportInfo;
 import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyHorizontalListView;
 import com.topodroid.ui.MyHorizontalButtonView;
+import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
 import com.topodroid.prefs.TDSetting;
@@ -97,6 +98,8 @@ public class SurveyWindow extends MyActivity
                             , ITeamText
                             , OnItemClickListener
                             , View.OnClickListener
+                        , MyTitleBar.OnTitleBarListener
+                        , MyTitleBar.OnTitleBarMenuListener
 {
   private static final int[] izons = {
                         R.drawable.iz_note,
@@ -288,6 +291,7 @@ public class SurveyWindow extends MyActivity
     // }
 
     setContentView(R.layout.survey_activity);
+    setTitleButtonMenus( );
     setTitle( R.string.title_survey );
     setTitleColor( TDColor.TITLE_NORMAL );
     mTextName    = (EditText) findViewById(R.id.survey_name);
@@ -756,8 +760,9 @@ public class SurveyWindow extends MyActivity
     mApp_mData.doDeleteSurvey( TDInstance.sid );
     mApp.setSurveyFromName( null, SurveyInfo.DATAMODE_NORMAL, false, true ); // tell app to clear survey name and id
     TDLock.releaseSurveyLock( survey );
-    setResult( RESULT_OK, new Intent() );
-    onBackPressed(); // FIXME issue 167
+    goToMain();
+    // setResult( RESULT_OK, new Intent() );
+    // onBackPressed(); // FIXME issue 167
     // finish();
   }
 
@@ -837,7 +842,9 @@ public class SurveyWindow extends MyActivity
     closeMenu();
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-      super.onBackPressed(); // issue 167
+      TopoDroidApp.doCloseShotWindow( this, mApp );
+      goToMain();
+      // super.onBackPressed(); // issue 167
     } else if ( p++ == pos ) { // EXPORT
       boolean diving = (mDatamode == SurveyInfo.DATAMODE_DIVING );
       String[] types = TDConst.surveyExportTypes( mApp_mData.hasFixed( TDInstance.sid, TDStatus.NORMAL) );
@@ -916,33 +923,52 @@ public class SurveyWindow extends MyActivity
    */
   void remapStationNames( List< StationMap > name_map )
   {
-
     DrawingSurface.clearManagersCache();
 
-    List< String > xs_names   = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_X_SECTION );
-    // TDLog.v("xs XSection " + xs_names.size() );
-    if ( ! xs_names.isEmpty() ) {
-      String prefix = TDInstance.survey + "-xs-";
-      List< String > plan_names = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_PLAN ); 
-      for ( String plan : plan_names ) {
-        String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, plan );
-        DrawingIO.doRemapStationXSections( filename, name_map, prefix );
+    ArrayList< String > filename1 = new ArrayList<>();
+    try {
+      List< String > xs_names   = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_X_SECTION );
+      // TDLog.v("xs XSection " + xs_names.size() );
+      if ( ! xs_names.isEmpty() ) {
+        String prefix = TDInstance.survey + "-xs-";
+        List< String > plan_names = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_PLAN ); 
+        for ( String plan : plan_names ) {
+          String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, plan );
+          String filename_tmp = filename + ".tmp";
+          if ( DrawingIO.doRemapStationXSections( filename, filename_tmp, name_map, prefix ) ) {
+            filename1.add( filename );
+          }
+        }
       }
+      List< String > xh_names   = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_XH_SECTION );
+      // TDLog.v("xh XSection " + xh_names.size() );
+      if ( ! xh_names.isEmpty() ) {
+        String prefix = TDInstance.survey + "-xh-";
+        List< String > ext_names  = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_EXTENDED ); 
+        for ( String ext : ext_names ) {
+          String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, ext );
+          String filename_tmp = filename + ".tmp";
+          if ( DrawingIO.doRemapStationXSections( filename, filename_tmp, name_map, prefix ) ) {
+            filename1.add( filename );
+          }
+        }
+        List< String > proj_names = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_PROJECTED ); 
+        for ( String proj : proj_names ) {
+          String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, proj );
+          String filename_tmp = filename + ".tmp";
+          if ( DrawingIO.doRemapStationXSections( filename, filename_tmp, name_map, prefix ) ) { 
+            filename1.add( filename );
+          }
+        }
+      }
+    } catch ( IOException e ) {
+      // IO_EXCEPTION remapping station names failed : tell the user
+      TDToast.makeBad( R.string.fail_remap_station );
+      return;
     }
-    List< String > xh_names   = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_XH_SECTION );
-    // TDLog.v("xh XSection " + xh_names.size() );
-    if ( ! xh_names.isEmpty() ) {
-      String prefix = TDInstance.survey + "-xh-";
-      List< String > ext_names  = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_EXTENDED ); 
-      for ( String ext : ext_names ) {
-        String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, ext );
-        DrawingIO.doRemapStationXSections( filename, name_map, prefix );
-      }
-      List< String > proj_names = mApp_mData.getSurveyPlotNames( TDInstance.sid, PlotType.PLOT_PROJECTED ); 
-      for ( String proj : proj_names ) {
-        String filename = TDPath.getSurveyPlotTdrFile( TDInstance.survey, proj );
-        DrawingIO.doRemapStationXSections( filename, name_map, prefix );
-      }
+    for ( String filename : filename1 ) {
+      String filename_tmp = filename + ".tmp";
+      TDFile.moveFile( filename_tmp, filename );
     }
 
     ArrayList< StationMap > tmp_map1 = new ArrayList< StationMap >();
@@ -975,7 +1001,6 @@ public class SurveyWindow extends MyActivity
     // TDLog.v("Remap station names. Second pass");
     mApp_mData.remapStationNames( TDInstance.sid, tmp_map2 );
     for ( StationMap sm : tmp_map2 ) TDPath.renameStationXSectionFiles( TDInstance.survey, sm.mFrom, sm.mTo );
-
   }
 
   StationsDialog mStationsDialog = null;
@@ -1019,18 +1044,68 @@ public class SurveyWindow extends MyActivity
     }
   }
 
+
   // ----------------------------------------------------------------
   // TITLE BAR
 
-  @Override
-  public void setTitle( CharSequence t )
+  @Override public void onTitleBarButton( int index ) 
   {
-    ((TextView)findViewById( R.id.title )).setText( t );
+    // only plain buttons (here 0, 2, 3)
+    TDLog.v("Survey Window on title bar button : " + index + " entries " + mTitleBar.getEntriesCount( index ) );
+    if ( index == 0 ) { // start survey window
+      switchTo( ShotWindow.class );
+    } else if ( index == 1 || index == 2 ) { 
+      if ( mTitleBar.getEntriesCount( index ) == 0 ) {
+      //   int which = index - 1;
+      //   int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+      //   (new PlotNewDialog( this, mApp, TopoDroidApp.mShotActivity, idx, null, -1, -1, which )).show();
+      //   finish();
+        TDToast.makeWarn("Survey Window cannot create sketches");
+      }
+    } 
+  }
+
+  @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  {
+    // button == 1, item = 0..n-1
+    TDLog.v("Survey Window on title bar menu : " + button + " / " + item + ": " + text );
+    if ( button == 1 || button == 2 ) {
+      int pos = text.indexOf(" ");
+      if ( pos > 0 ) text = text.substring( 0, pos );
+      int len = text.length();
+      String name = ( len > 1 )? text.substring(0, len-1 ) : text;
+      ShotWindow.startExistingPlot( this, name, ( (button == 1)?  PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ), null );
+      finish();
+    }
+  }
+
+  private void setTitleButtonMenus( )
+  {
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    mTitleBar.setButtonSelected( 3 );
+    mTitleBar.setOnTitleBarListener( this );
+    mTitleBar.setOnTitleBarMenuListener( this );
+    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
+    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
+    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
+    String[] names1 = new String[ plans.size() ];
+    int kk = 0;
+    // names1[kk++] = "NEW";
+    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 1, names1 );
+    //
+    String[] names2 = new String[ extended.size() + projected.size() ];
+    kk = 0;
+    // names2[kk++] = "NEW";
+    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
+    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override
-  public void setTitleColor( int color )
-  {
-    ((TextView)findViewById( R.id.title )).setTextColor( color );
-  }
+  public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  @Override
+  public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
 }

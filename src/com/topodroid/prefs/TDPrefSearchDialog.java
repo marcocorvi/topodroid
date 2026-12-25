@@ -113,21 +113,23 @@ class TDPrefSearchDialog extends MyDialog
 
     // TDLog.v(  "Pref Search Dialog onClick() " );
     if ( v.getId() == R.id.btn_search ) { // SEARCH 
-      mKey = mName.getText().toString().trim();
-      mResult = TDPrefKey.match( mKey );
-      if ( mResult.isEmpty() ) {
-        TDToast.make( R.string.no_search_result );
-      } else {
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>( mContext, R.layout.message );
-        // TDLog.v("search results " + mResult.size() );
-        for ( Integer res : mResult ) {
-          int cat = res.intValue();
-          // TDLog.v("search results " + cat + " " + mContext.getResources().getString( TDPrefCat.mTitleRes[ cat ] ) );
-          arrayAdapter.add( mContext.getResources().getString( TDPrefCat.mTitleRes[ cat ] ) );
+      if ( mName.getText() != null ) {
+        mKey = mName.getText().toString().trim();
+        mResult = TDPrefKey.match( mKey );
+        if ( mResult.isEmpty() ) {
+          TDToast.make( R.string.no_search_result );
+        } else {
+          ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>( mContext, R.layout.message );
+          // TDLog.v("search results " + mResult.size() );
+          for ( Integer res : mResult ) {
+            int cat = res.intValue();
+            // TDLog.v("search results " + cat + " " + mContext.getResources().getString( TDPrefCat.mTitleRes[ cat ] ) );
+            arrayAdapter.add( mContext.getResources().getString( TDPrefCat.mTitleRes[ cat ] ) );
+          }
+          mList.setAdapter( arrayAdapter );
+          mList.invalidate();
+          // mView.requestLayout();
         }
-        mList.setAdapter( arrayAdapter );
-        mList.invalidate();
-        // mView.requestLayout();
       }
     } else if ( v.getId() == R.id.btn_cancel ) {
       dismiss();

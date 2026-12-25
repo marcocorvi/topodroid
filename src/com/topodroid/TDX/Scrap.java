@@ -98,13 +98,15 @@ public class Scrap
   // }
 
   /** clear the sketch items in this scrap
+   * @param media  whether to delete media files
    * @note this is like DrawingWindow::deletePoint - TODO factorize
    * @note called by DrawingCommandManager when the drawing is cleared
    */
-  void clearSketchItems( )
+  void clearSketchItems( boolean media)
   {
     synchronized( TDPath.mSelectionLock ) { mSelection.clearSelectionPoints(); }
     synchronized( TDPath.mCommandsLock ) { 
+	  if ( media ) {
       for ( ICanvasCommand cmd : mCurrentStack ) {
         if ( cmd instanceof DrawingPhotoPath ) {
           DrawingPhotoPath photo = (DrawingPhotoPath)cmd;
@@ -115,6 +117,7 @@ public class Scrap
         // else if ( cmd instanceof DrawingSensorPath ) {
         }
       }
+	  }
       mCurrentStack.clear();
     }
     synchronized( TDPath.mStationsLock ) { mUserStations.clear(); }

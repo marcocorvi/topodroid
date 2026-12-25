@@ -25,6 +25,7 @@ import com.topodroid.prefs.TDSetting;
 
 import java.io.PrintWriter;
 import java.io.DataOutputStream;
+import java.io.IOException;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -822,7 +823,11 @@ public class DrawingPath extends RectF
    * @param dos   output stream
    * @param scrap scrap index
    */
-  void toDataStream( DataOutputStream dos, int scrap ) { TDLog.e( "ERROR Drawing Path toDataStream with scrap executed"); }
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
+  { 
+    TDLog.e( "ERROR Drawing Path toDataStream with scrap executed");
+    throw new IOException( "Drawing Path toDataStream with scrap executed");
+  }
 
   /** write the path in cSurvey format - it does nothing by default
    * @param pw     output writer

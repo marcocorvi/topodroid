@@ -71,6 +71,7 @@ class ShotEditDialog extends MyDialog
   private DBlock mPrevBlk;
   private DBlock mNextBlk;
   private int mPos; // item position in the parent' adapter list
+  private boolean mNeedUpdateDisplay = false;
 
   // private Pattern mPattern; // name pattern
 
@@ -1014,16 +1015,24 @@ class ShotEditDialog extends MyDialog
         return;
       }
       if ( saveDBlock() ) {
+        TDLog.v("SED update parent display [0]");
+        mParent.updateDisplay( true );
         dismiss();
       } else {
         TDLog.e("OK failed to save block");
+        if ( mNeedUpdateDisplay ) {
+          TDLog.v("SED update parent display [1]");
+          mParent.updateDisplay( true );
+        }
       }
     } else if ( b == mButtonSave ) {
       if ( sameString( mETfrom, mETto ) ) {
         mETto.setError( resString( R.string.equal_station_names ) );
         return;
       }
-      if ( ! saveDBlock() ) {
+      if ( saveDBlock() ) {
+        mNeedUpdateDisplay = true;
+      } else {
         TDToast.makeWarn( R.string.shot_not_saved );
       }
 
@@ -1060,6 +1069,10 @@ class ShotEditDialog extends MyDialog
       return; // dismiss only after the color change
     } else if ( mBtnRecalibrate != null && b == mBtnRecalibrate ) { // RECALIBRATE
       mParent.recalibrate( mBlk.mId );
+      if ( mNeedUpdateDisplay ) {
+        TDLog.v("SED update parent display [2]");
+        mParent.updateDisplay( true );
+      }
       dismiss();
     // } else if ( mHasLRUD && b == mBTlrud ) { // AT-STATION LRUD // INTERMEDIATE_DATA
     //   float d = -1;
@@ -1101,12 +1114,15 @@ class ShotEditDialog extends MyDialog
     //   dismiss();
     } else if ( mButtonPhoto != null && b == mButtonPhoto ) {  // PHOTO
       mParent.askPhotoComment( mBlk.mId, mBlk.Name() );
+      // if ( mNeedUpdateDisplay ) mParent.updateDisplay( true );
       dismiss();
     } else if ( mButtonAudio != null && b == mButtonAudio ) {  // AUDIO
       mParent.startAudio( null, mBlk );
+      // if ( mNeedUpdateDisplay ) mParent.updateDisplay( true );
       dismiss();
     } else if ( mButtonSensor != null && b == mButtonSensor ) { // SENSOR
       mParent.askSensor( mBlk );
+      // if ( mNeedUpdateDisplay ) mParent.updateDisplay( true );
       dismiss();
     // } else if ( b == mButtonExternal ) {
     //   mParent.askExternal( );
@@ -1115,6 +1131,10 @@ class ShotEditDialog extends MyDialog
     //   dismiss();
     } else if ( mButtonBackSplay != null && b == mButtonBackSplay ) { // BACKSPLAY clear backsight flag
       mParent.clearBacksightFlag( mBlk );
+      if ( mNeedUpdateDisplay ) {
+        TDLog.v("SED update parent display [3]");
+        mParent.updateDisplay( true );
+      }
       dismiss();
     } else if ( mButtonSurvey != null && b == mButtonSurvey ) { // SPLIT
       if ( TDLevel.overExpert ) {

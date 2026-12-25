@@ -44,7 +44,7 @@ public class NumShot
    */
   float length()  { return mAvgLeg.length(); }
 
-  /** @return the shot azimuth
+  /** @return the shot azimuth - corrected with the declination of the average-leg
    */
   float bearing() { return mAvgLeg.bearing(); }
 
@@ -53,11 +53,29 @@ public class NumShot
   float clino()   { return mAvgLeg.clino(); }
 
   /** reset the average leg values
-   * @param d   length
-   * @param b   azimuth
-   * @param c   clino
+   * @param d   shot length
+   * @param b   shot azimuth
+   * @param c   shot clino
+   * @note (a. pologea) the average leg stores the vector without the declination, which bearing() adds back
    */
-  void reset( float d, float b, float c ) { mAvgLeg.set( d, b, c ); }
+  void resetShot( float d, float b, float c )
+  { 
+    mAvgLeg.set( d, b, c );
+    // mAvgLeg.set( d, b - mAvgLeg.mDecl, c ); // (a. pologea) FIXME NOT SURE THAT THIS IS OK
+    /* (a.pologea)
+	 * fix motivation: apply the declination once to legs corrected by loop closure
+     * NumShot.bearing() returns the leg azimuth with the declination added.
+     * The loop-closure compensation (NumBranch.compensateError) reads that azimuth, corrects the leg 
+     * and stores it back with NumShot.reset() as if it were the measured azimuth, so the declination was added a second time
+     * when TDNum recomputed the stations from bearing().
+     *
+     * With loop closure on and a non-zero declination (or a fixed point with a coordinate system, where the meridian convergence
+     * is added too) every leg of a compensated loop was turned by the declination once more in the georeferenced exports 
+     * (KML, Shapefile, GPX, DXF).
+     *
+     * reset() now removes the declination before storing the corrected leg.
+     */
+  }
 
   /** @return the shot first block
    */

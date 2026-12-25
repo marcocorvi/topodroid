@@ -14,6 +14,7 @@ package com.topodroid.packetX;
 import com.topodroid.prefs.TDSetting;
 import com.topodroid.util.TDUtil;
 import com.topodroid.util.TDLog;
+// import com.topodroid.packetX.PacketData;
 
 import java.io.StringWriter;
 import java.io.PrintWriter;
@@ -25,9 +26,9 @@ public class CavwayData extends MemoryData
   public static final int G_SCALE =  667;
   public static final int M_SCALE = 4876;
   private static final double ABS_SCALE = 10000.0;
-  private static final double ANGLE_SCALE = 360.0 / 65536.0;
-  // private static final double GLOBAL_FV = 24000.0;
-  private static final double GLOBAL_FM = 16384.0;
+  private static final double ANGLE_SCALE = 360.0 / 65536.0; // PacketData.A_360
+  // private static final double GLOBAL_FV = TDUtil.FV; // 24000.0;
+  private static final double GLOBAL_FM = TDUtil.FM; // 16384.0;
 
   // public static final byte BIT_BACKSIGHT2 = 0x20;
   // public static final byte BIT_BACKSIGHT  = 0x40; // backsight bit of vector packet

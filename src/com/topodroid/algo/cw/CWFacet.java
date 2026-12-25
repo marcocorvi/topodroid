@@ -67,9 +67,9 @@ public class CWFacet
 
   void computeVectors()
   {
-    u2 = v2.difference(v1); // side s3
-    u3 = v3.difference(v1); // side s2
-    u1 = v3.difference(v2); // side s1
+    u2 = v2.minus(v1); // side s3
+    u3 = v3.minus(v1); // side s2
+    u1 = v3.minus(v2); // side s1
     
     u = u2.crossProduct(u3);
     un = new Vector3D( u );
@@ -94,15 +94,15 @@ public class CWFacet
    */
   boolean contains( CWPoint p ) { return p == v1 || p == v2 || p == v3; } 
   
-  boolean hasPointAbove( Vector3D v ) { return isProjectionInside( v.difference(v1) ); }
+  boolean hasPointAbove( Vector3D v ) { return isProjectionInside( v.minus(v1) ); }
   
   double maxAngleOfPoint( Vector3D p )
   {
-	  Vector3D pp = p.difference(v1);
+	  Vector3D pp = p.minus(v1);
 	  double c1 = un.dotProduct( pp ) / pp.length();
-	  pp = p.difference(v2);
+	  pp = p.minus(v2);
 	  double c2 = un.dotProduct( pp ) / pp.length();
-	  pp = p.difference(v3);
+	  pp = p.minus(v3);
 	  double c3 = un.dotProduct( pp ) / pp.length();
 	  if ( c2 > c1 ) c1 = c2;
 	  if ( c3 > c1 ) c1 = c3;
@@ -120,16 +120,16 @@ public class CWFacet
    * @note the volume has sign: since the triangle is directed towards the inside of the CW the volume is
    *       positive if the point is on-the-"inside" the CW 
    */
-  double volume( Vector3D p0 ) { return u.dotProduct( p0.difference(v1) ); }
+  double volume( Vector3D p0 ) { return u.dotProduct( p0.minus(v1) ); }
   
   /** solid angle of the triangle as seen from a point
    * A. van Oosterom, J. Strackee "A solid angle of a plane triangle" IEEE Trans. Biomed. Eng. 30:2 1983 125-126
    */
   double solidAngle( Vector3D p )
   {
-    Vector3D p1 = v1.difference(p);  p1.normalized();
-    Vector3D p2 = v2.difference(p);  p2.normalized();
-    Vector3D p3 = v3.difference(p);  p3.normalized();
+    Vector3D p1 = v1.minus(p);  p1.normalized();
+    Vector3D p2 = v2.minus(p);  p2.normalized();
+    Vector3D p3 = v3.minus(p);  p3.normalized();
     double s = p1.crossProduct(p3).dotProduct(p2);
     double c = 1 + p1.dotProduct(p2) + p2.dotProduct(p3) + p3.dotProduct(p1);
     return 2 * Math.atan2( s, c );
@@ -141,7 +141,7 @@ public class CWFacet
    */
   boolean isPointInside( Vector3D p, double eps )
   {
-    Vector3D v0 = p.difference(v1);
+    Vector3D v0 = p.minus(v1);
     if ( Math.abs( u.dotProduct(v0) ) > eps ) return false;
     return isProjectionInside( v0 );
   }
@@ -204,7 +204,7 @@ public class CWFacet
 	  res = s;
 	  if ( s < 0.0 || s > 1.0 ) return null;
 	  Vector3D j = new Vector3D( p1.x+s*dp.x, p1.y+s*dp.y, p1.z+s*dp.z); // intersection point
-	  Vector3D j0 = j.difference(v1);
+	  Vector3D j0 = j.minus(v1);
 	  if ( isProjectionInside(j0) ) return j;
 	  return null;
   }
@@ -239,19 +239,19 @@ public class CWFacet
 	}
 	// check
 	// TDLog.v( "CW-Hull Facet t " + mCnt + " intersection with " + t.mCnt + " " 
-	//    + un.dotProduct(ret.difference(v1)) + " " + t.un.dotProduct(ret.difference(t.v1)) );
+	//    + un.dotProduct(ret.minus(v1)) + " " + t.un.dotProduct(ret.minus(t.v1)) );
 	return ret;
   }
   
   Vector3D intersectionDirection( CWFacet t ) { return un.crossProduct( t.un ); }
   
-  protected double beta1 ( Vector3D v, Vector3D n ) { return beta( n, u1, v2.difference(v) ); }
-  protected double beta2 ( Vector3D v, Vector3D n ) { return beta( n, u2, v1.difference(v) ); }
-  protected double beta3 ( Vector3D v, Vector3D n ) { return beta( n, u3, v1.difference(v) ); }
+  protected double beta1 ( Vector3D v, Vector3D n ) { return beta( n, u1, v2.minus(v) ); }
+  protected double beta2 ( Vector3D v, Vector3D n ) { return beta( n, u2, v1.minus(v) ); }
+  protected double beta3 ( Vector3D v, Vector3D n ) { return beta( n, u3, v1.minus(v) ); }
   
-  protected double alpha1 ( Vector3D v, Vector3D n ) { return alpha( n, u1, v2.difference(v) ); }
-  protected double alpha2 ( Vector3D v, Vector3D n ) { return alpha( n, u2, v1.difference(v) ); }
-  protected double alpha3 ( Vector3D v, Vector3D n ) { return alpha( n, u3, v1.difference(v) ); }
+  protected double alpha1 ( Vector3D v, Vector3D n ) { return alpha( n, u1, v2.minus(v) ); }
+  protected double alpha2 ( Vector3D v, Vector3D n ) { return alpha( n, u2, v1.minus(v) ); }
+  protected double alpha3 ( Vector3D v, Vector3D n ) { return alpha( n, u3, v1.minus(v) ); }
   
   /** compute line param for the intersection point of
    * V + alpha N and VV + beta U

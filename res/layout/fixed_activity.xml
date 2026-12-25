@@ -8,12 +8,18 @@
   <TextView android:id="@+id/title"
     style="@style/text_title_base"
   />
+  <!-- com.topodroid.ui.MyTitleBar android:id="@+id/title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/marginnormal" 
+    android:layout_marginTop="@dimen/marginsmall" 
+  / -->
   <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
      android:id="@+id/td_layout"
      android:orientation="vertical"
      android:layout_width="match_parent"
      android:layout_height="match_parent"
-     android:layout_below="@id/title"
+     android:layout_below="@id/title" 
      >
 
     <RelativeLayout

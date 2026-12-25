@@ -75,6 +75,7 @@ class TdmSourcesDialog extends MyDialog
     // List< String > surveys = mParent.mAppData.selectAllSurveys(); 
     if ( TopoDroidApp.mData == null ) return; // ANDROID-11 can be null
     List< String > surveys = TopoDroidApp.mData.selectAllSurveys();
+    surveys = TopoDroidApp.mMainActivity.applySurveyFilter( surveys );
     for ( String name : surveys ) {
       if ( ! mParent.hasSource( name ) ) {
         // TDLog.v("source name " + name );

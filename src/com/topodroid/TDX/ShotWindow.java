@@ -29,6 +29,7 @@ import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyTurnBitmap;
 import com.topodroid.ui.MyHorizontalButtonView;
 import com.topodroid.ui.MyHorizontalListView;
+import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
 import com.topodroid.prefs.TDSetting;
@@ -37,6 +38,11 @@ import com.topodroid.dev.ConnectionState;
 import com.topodroid.dev.Device;
 import com.topodroid.dev.DeviceUtil;
 import com.topodroid.dev.DataType;
+import com.topodroid.dev.bric.BricConst;
+// import com.topodroid.dev.cavway.CavwayTakeShot;
+// import com.topodroid.dev.distox2.DeviceX310TakeShot;
+// import com.topodroid.dev.distox_ble.DistoXBLETakeShot;
+import com.topodroid.dev.DeviceOperation;
 import com.topodroid.types.PlotType;
 import com.topodroid.types.LegType;
 import com.topodroid.types.ExtendType;
@@ -52,6 +58,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 // import java.util.Stack;
 import java.util.Locale;
+import java.util.TreeSet;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -79,6 +86,7 @@ import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -101,7 +109,6 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import java.util.TreeSet;
 
 // FIXME-28
 // import androidx.recyclerview.widget.RecyclerView;
@@ -115,6 +122,8 @@ public class ShotWindow extends MyActivity
                         , ILister
                         , INewPlot
                         , IPhotoInserter
+                        , MyTitleBar.OnTitleBarListener
+                        , MyTitleBar.OnTitleBarMenuListener
 {
   private static final boolean LOG = false;
   private final static String TAG = "SHOT ";
@@ -174,7 +183,7 @@ public class ShotWindow extends MyActivity
 
   private static final int[] menus = { // menu labels
                         R.string.menu_close,
-                        R.string.menu_survey,
+                        // R.string.menu_survey,
                         R.string.menu_recover,
                         R.string.menu_photo,
                         R.string.menu_audio,
@@ -183,7 +192,7 @@ public class ShotWindow extends MyActivity
                         R.string.menu_device,
                         R.string.menu_options,
                         R.string.menu_help,
-                        R.string.menu_recover_paste  // 10: extra labels
+                        R.string.menu_recover_paste  // 9: extra labels
                      };
 
   private static final int[] help_icons = {
@@ -200,7 +209,7 @@ public class ShotWindow extends MyActivity
                         };
    private static final int[] help_menus = {
                           R.string.help_close,
-                          R.string.help_survey_info,
+                          // R.string.help_survey_info,
                           R.string.help_undelete,
                           R.string.help_photo,
                           R.string.help_audio,
@@ -257,7 +266,7 @@ public class ShotWindow extends MyActivity
     mFlagBlank  = blank;
     saveInstanceToData();
     // TDLog.v( TAG + "update display : set flags");
-    updateDisplay();
+    updateDisplay( true ); // true repopulate
   }
 
 
@@ -310,10 +319,15 @@ public class ShotWindow extends MyActivity
   private ListView   mMenu = null;
   private Button     mMenuImage;
   private boolean onMenu = false;
+  private ImageButton mFabMeasure = null; // floating button to take a remote measurement
+  private String mArmedAddress = null;    // address of the device with the laser on, waiting for the measure command
+  private boolean mWindowStopped = false; // whether the window is not visible
   private boolean onMultiselect = false;
 
   private BitmapDrawable mBMbluetooth;
   private BitmapDrawable mBMbluetooth_no;
+  private BitmapDrawable mBMbluetoothCal;
+  private BitmapDrawable mBMbluetoothCal_no;
   private BitmapDrawable mBMdownload;
   private BitmapDrawable mBMdownload_on;
   private BitmapDrawable mBMdownload_wait;
@@ -407,7 +421,7 @@ public class ShotWindow extends MyActivity
       if ( nr > 0 ) {
         // mLastShotId = mApp_mData.getLastShotId( TDInstance.sid );
         // TDLog.v( TAG + "update display : refresh display");
-        updateDisplay( );
+        updateDisplay( true );
       }
       if ( toast ) {
         if ( TDInstance.isDeviceX310() ) nr /= 2;
@@ -432,20 +446,36 @@ public class ShotWindow extends MyActivity
    * @return 0: shot list not refreshed, 1: list refreshed but display not updated, 2 list refreshed and display updated
    *        
    */
-  int updateDisplay( )
+  int updateDisplay( ) { return updateDisplay( true ); }
+
+  int updateDisplay( boolean repopulate )
   {
-    // TDLog.v("Shot window update display");
+    TDLog.v("S: update display - repopulate " + repopulate );
     int ret = 0;
+    DBlock last = null;
     // highlightBlocks( null );
     if ( mApp_mData != null && TDInstance.sid >= 0 ) {
-      mMyBlocks = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
-      mSurveyAccuracy = new SurveyAccuracy( mMyBlocks ); 
+      // INCREMENTAL_LIST select shots after last ID on mMyBlocks and add to mMyBlocks
+      // int n = ( mMyBlocks == null )? 0 : mMyBlocks.size();
+      // if ( n == 0 ) {
+        mMyBlocks = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
+        mSurveyAccuracy = new SurveyAccuracy( mMyBlocks ); 
+      // } else {
+      //   last = mMyBlocks.get( n - 1 );
+      //   List< DBlock > blks = mApp_mData.selectAllShotsAfter( last.mId, TDInstance.sid, TDStatus.NORMAL ); // blks is non-null
+      //   if ( /* blks != null && */ blks.size() > 1 ) { // selectAllShotsAfter includes also "last"
+      //     blks.remove( 0 );
+      //     mMyBlocks.addAll( blks );
+      //     mSurveyAccuracy.addBlocks( blks );
+      //   }
+      // }
       // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
       // if ( mMyBlocks.size() > 4 ) SurveyAccuracy.setBlocks( mMyBlocks );
       mMyPhotos = mApp_mData.selectAllPhotosShot( TDInstance.sid, TDStatus.NORMAL );
       if ( ! mDataAdapter.isMultiSelect() ) { // FIXME 2024-11-15 check if causes errors
         // TDLog.v( "shot window: update display updates shot list: " + mMyBlocks.size() );
-        updateShotList( mMyBlocks, mMyPhotos );
+        if ( repopulate ) last = null; 
+        updateShotList( mMyBlocks, mMyPhotos, last );
         // mSurveyAccuracy.debug();
         ret = 2;
       } else {
@@ -461,27 +491,6 @@ public class ShotWindow extends MyActivity
     return ret;
   }
 
-  public void setTheTitle()
-  {
-    StringBuilder sb = new StringBuilder();
-    if ( TDInstance.getDeviceA() != null && TDSetting.canSwitchDevice() ) {
-      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
-    }
-    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
-    sb.append( TDInstance.survey );
-
-    if ( onMultiselect ) {
-      sb.append( String.format( getResources().getString( R.string.select_size ), mDataAdapter.getMultiSelectSize() ) );
-    }
-
-    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
-      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
-    } else {
-      setTitleColor( StationPolicy.mTitleColor );
-    }
-    mActivity.setTitle( sb.toString() );
-  }
-
   /** @return true if the "current station" name is the specified name
    * @param st   specified name
    */
@@ -495,7 +504,7 @@ public class ShotWindow extends MyActivity
   { 
     mSkipItemClick = true;
     return mApp.setCurrentStationName( st ); 
-    // updateDisplay( );
+    // updateDisplay( false );
   }
 
   /** udate block list AMD with a new block
@@ -602,39 +611,147 @@ public class ShotWindow extends MyActivity
   /** update the list of shot data with the photo infos
    * @param list    list of shot data
    * @param photos  list of photos
+   * @param start   last shot already on the adapter, or null
    * first clear the data adapter, then fill it with the shot data, finally with the photo infos
    * @note called only by updateDisplay
    */
-  private void updateShotList( List< DBlock > list, List< PhotoInfo > photos )
+  private void updateShotList( List< DBlock > list, List< PhotoInfo > photos, DBlock start )
   {
-    if ( list == null ) return;
+    if ( list == null || list.isEmpty() ) return;
     // TDLog.v( TAG + "update shot list: shots " + list.size() + " photos " + photos.size() );
-    mDataAdapter.clear();
+    if ( start == null ) {
+      mDataAdapter.clear();
+    }
+    processShotList( list, start );
+  
     // mList.setAdapter( mDataAdapter );
-    if ( TDUtil.isEmpty(list) ) {
-      // TDToast.makeWarn( R.string.no_shots );
-      return;
-    }
-    processShotList( list );
+    TDLog.v("SW check bad shots");
     if ( checkMultiBadShots( list ) ) {
-      mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
+      TDLog.v("SW notify data set changed [0]");
     }
+    mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
     if ( photos != null && ! photos.isEmpty() ) {
       mDataAdapter.reviseBlockWithPhotos( photos );
     }
   }
 
-  private boolean checkMultiBadShots( List< DBlock > list )
+  /** @return true if two leg-shots are bad siblings
+   * @param b1 first leg
+   * @param b2 second leg
+   */
+  private boolean badSiblings( DBlock b1, DBlock b2 )
   {
-    boolean ret = false;
-    for ( DBlock blk : list ) {
-      if ( blk.isLeg() ) {
-        if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino ) ) {
-          blk.setMultiBad( true );
-          ret = true;
+    if ( b1.mId == b2.mId ) return false;
+    if ( b1.mFrom.equals( b2.mFrom ) && b1.mTo.equals( b2.mTo ) ) {
+      // TDLog.v("test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + " forward"); 
+      if ( DBlock.testBadSibling( b1.mLength, b1.mBearing, b1.mClino, b2.mLength, b2.mBearing, b2.mClino, false ) ) return true;
+    } else if ( b1.mFrom.equals( b2.mTo ) && b1.mTo.equals( b2.mFrom ) ) {
+      // TDLog.v("test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + " backward"); 
+      if ( DBlock.testBadSibling( b1.mLength, b1.mBearing, b1.mClino, b2.mLength, b2.mBearing, b2.mClino, true ) ) return true;
+    } else {
+      // TDLog.v("no test " + b1.mId + " " + b2.mId + " " + b1.mFrom + " " + b1.mTo + "  " + b2.mFrom + " " + b2.mTo );
+    }
+    return false;
+  }
+  
+  /** @return true if the given data have a bad sibling
+   * @param bid    block ID (to skip)
+   * @param from   FROM
+   * @param to     TO
+   * @param d
+   * @param b
+   * @param c
+   */
+  boolean hasBadSiblings( long bid, String from, String to, double d, double b, double c )
+  {
+    if ( from == null || from.length() == 0 ) return false;
+    if ( to   == null || to.length()   == 0 ) return false;
+    for ( DBlock blk : mMyBlocks ) {
+      if ( ! blk.isLeg() ) continue;
+      if ( bid == blk.mId ) continue;
+      if ( blk.mFrom.equals( from ) && blk.mTo.equals( to ) ) {
+        if ( DBlock.testBadSibling( d, b, c, blk.mLength, blk.mBearing, blk.mClino, false ) ) return true;
+      }
+      if ( blk.mFrom.equals( to ) && blk.mTo.equals( from ) ) {
+        if ( DBlock.testBadSibling( d, b, c, blk.mLength, blk.mBearing, blk.mClino, true ) ) return true;
+      }
+    }
+    return false;
+  }
+
+  void checkSiblingsInList( DBlock blk, String from, String to )
+  {
+    ArrayList< DBlock > old = new ArrayList<>(); // get the old siblings of blk
+    for ( DBlock b : mMyBlocks ) {
+      if ( ! b.isLeg() ) continue;
+      if ( b.mId == blk.mId ) continue;
+      if ( ( b.mFrom.equals( from ) && b.mTo.equals( to ) ) ||  ( b.mFrom.equals( to ) && b.mTo.equals( from ) ) ) {
+        old.add( b );
+        b.setMultiBad( false );
+      }
+    }
+    int n = old.size(); // check if old siblings are still bad
+    for ( int k=0; k<n; ++k ) {
+      DBlock b1 = old.get(k);
+      for ( int h=k+1; h<n; ++h ) {
+        DBlock b2 = old.get(h);
+        if ( b1.testBadSibling( b2 ) ) {
+          b1.setMultiBad( true );
+          b2.setMultiBad( true );
         }
       }
     }
+    for ( DBlock b : mMyBlocks ) { // check if blk has bad siblings
+      if ( ! b.isLeg() ) continue;
+      if ( b.mId == blk.mId ) continue;
+      if ( blk.testBadSibling( b ) ) {
+        b.setMultiBad( true );
+        blk.setMultiBad( true );
+      }
+    }
+  }
+
+
+  /** @return true if the adapter list must be notified
+   * @param list list of shots
+   */
+  private boolean checkMultiBadShots( List< DBlock > list )
+  {
+    boolean ret = false;
+    int n = list.size();
+    for ( DBlock blk : list ) {
+      if ( ! blk.isLeg() ) continue;
+      if ( blk.isMultiBad() ) {
+        TDLog.v("SW: clear bad " + blk.mId );
+        blk.setMultiBad( false );
+        mDataAdapter.updateBlockView( blk.mId );
+        ret = true;
+      }
+    }
+    for ( int k=0; k<n; ++k ) {
+      DBlock b1 = list.get( k );
+      if ( ! b1.isLeg() ) continue;
+      for ( int h=k+1; h<n; ++h ) {
+        DBlock b2 = list.get( h );
+        if ( ! b2.isLeg() ) continue;
+        if ( badSiblings( b1, b2 ) ) {
+          TDLog.v("SW: bad siblings " + b1.mId + " " + b2.mId );
+          b1.setMultiBad( true );
+          b2.setMultiBad( true );
+          ret = true;
+        }
+      }
+      if ( b1.isMultiBad() ) mDataAdapter.updateBlockView( b1.mId );
+    }
+    // for ( DBlock blk : list ) {
+    //   if ( blk.isLeg() ) {
+    //     if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino ) ) {
+    //       blk.setMultiBad( true );
+    //       ret = true;
+    //     }
+    //   }
+    // }
+    TDLog.v("SW: check multi bad siblings - size " + n + " return " + ret );
     return ret;
   }
 
@@ -643,116 +760,134 @@ public class ShotWindow extends MyActivity
    * this is a bit of overkill because the shot leg type are updated in the database
    * @note called only by updateShotList
    */
-  private void processShotList( List< DBlock > list )
+  private void processShotList( List< DBlock > list, DBlock start )
   {
-    // TDLog.v("Shot window: process shot list " + list.size() );
+    TDLog.v("SW: process shot list " + list.size() + " skip from " + ( ( start != null )? start.mId : "-" ) );
     int cnt = 0;
     DBlock prev = null;
     long scan_idx = -1L;
     boolean prev_is_leg = false;
     // boolean prev_is_scan = false;
     boolean check_recent = TDSetting.mShotRecent && mFlagLatest;
+    boolean skip = (start == null)? false : true;
+    long start_id = (start == null)? -1L : start.mId;
     for ( DBlock item : list ) {
       DBlock cur = item;
-      // int t = cur.type();
-      // TDLog.Log( TDLog.LOG_SHOT, "item " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-      // TDLog.v(TAG + " update block list. Id: " + cur.mId + " type " + cur.getBlockType() + " is scan: " + cur.isScan() );
-      if ( cur.isScan() ) {
-        if ( /* prev_is_scan && */ scan_idx == cur.mIndex ) { // skip
-          continue;
-        } 
-        scan_idx = cur.mIndex;
-        // prev_is_scan = true;
-        if ( mFlagScan ) {
-          if ( ! showScansContains( cur.mFrom ) ) continue;
-        }
-      } else {
-        scan_idx = -1L;
-        // prev_is_scan = false;
-        if ( cur.isSecLeg() || cur.isRelativeDistance( prev ) ) {
-          // TDLog.v( TAG + "item " + cur.mId + " close - type " + cur.getBlockType() + " close " + cur.isRelativeDistance( prev ) );
-          if ( cur.isBlank() ) {   // FIXME 20140612
-            // TDLog.v( TAG + "item " + cur.mId + " blank -> sec_leg");
-            cur.setTypeSecLeg();
-            mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.EXTRA ); // cur.mType ); // FIXME 20140616
-          } else if ( ! cur.isSecLeg() ) { // FIXME 20201118 : cur isRelativeDistance from prev
-            // if ( prev != null && prev.isBlank() ) prev.setBlockTypeFromLegType( DBlock.BLOCK_BLANK_LEG );
-            if ( prev != null ) {
-              // prev.setTypeBlankToLeg(); // 20260922-begin replaced with
-              // the following if-else that handles consecutive close shot with repeated/different FROM-TO
-              boolean empty_from = TDString.isNullOrEmpty( cur.mFrom );
-              boolean empty_to   = TDString.isNullOrEmpty( cur.mTo );
-              if ( ! ( empty_from || empty_to ) ) {
-                TDLog.v("mark " + cur.mId + " as leg");
-                mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
-                cur.setTypeLeg();
-              } else if ( ! ( empty_from && empty_to ) ) {
-                TDLog.v("mark " + cur.mId + " as splay");
-                mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
-                cur.setTypeSplay();
-              } else {
-                prev.setTypeBlankToLeg();
-              } // 20260922-end
-              // TDLog.v( TAG + "item prev " + prev.mId + " set blank-leg ");
-            }
+      if ( skip ) {
+        if ( cur.mId == start_id ) {
+          skip = false;
+          if ( cur.isLeg() ) {
+            prev = cur; 
+            prev_is_leg = true;
+            scan_idx = -1L;
+          } else if ( cur.isSecLeg() ) {
+            prev_is_leg = true;
+            scan_idx = -1L;
+          } else if ( cur.isScan() ) {
+            prev_is_leg = false;
+            // prev_is_scan = true;
+            scan_idx = cur.mIndex;
+          } else { // splay ( blank not possible )
+            prev_is_leg = false;
+            scan_idx = -1L;
           }
-
-          if ( mFlagLeg ) { // flag: hide leg extra shots
-            if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
-              if ( ! prev_is_leg ) {
-                // TDLog.v("  prev " + prev.mId + " (blank not leg) set prev to current " + cur.mId ); 
-                cur = prev;
-                prev_is_leg = true;
-              } else {
-                // TDLog.v("  prev " + prev.mId + "(blank type) is leg: continue");
-                continue;
-              }
-            } else {
-              if ( cur.isSecLeg() ) { // 20260922 inserted if-test
-                // TDLog.v("  prev null or not-blank: continnue");
-                continue;
-              }
-            }
-          } else { // do not hide extra leg-shots
-            if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
-              if ( ! prev_is_leg ) {
-                ++cnt;
-                mDataAdapter.add( prev );
-                prev_is_leg = true;
-                // TDLog.v("  prev (blank not leg) was skipped: increased counter " + cnt );
-              // } else {
-                /* nothing */
-              }
-            // } else {
-            //   /* nothing */
-            }
+        }
+        if ( cur.isLeg() ) { prev = cur; }
+      } else {
+        if ( cur.isScan() ) {
+          if ( /* prev_is_scan && */ scan_idx == cur.mIndex ) continue; // skip
+          scan_idx = cur.mIndex;
+          // prev_is_scan = true;
+          if ( mFlagScan ) {
+            if ( ! showScansContains( cur.mFrom ) ) continue;
           }
         } else {
-          // TDLog.v( TAG + "item not close " + cur.type() + " " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-          prev_is_leg = false;
-          if ( cur.isTypeBlank() ) { // DBlock.isTypeBlank(t)
-            prev = cur;
-            if ( mFlagBlank ) continue;
-          } else if ( cur.isSplay() ) { // DBlock.isSplay(t) 
-            prev = null;
-            if ( mFlagSplay ) { // do hide splays, except those that are shown.
-              // boolean skip = true;
-              // for ( String st : mShowSplay ) {
-              //   if ( st.equals( cur.mFrom ) ) { skip = false; break; }
-              // }
-              // if ( skip ) continue;
-              if ( ! ( showSplaysContains( cur.mFrom ) || ( check_recent && cur.isRecent() ) ) ) continue;
+          scan_idx = -1L;
+          // prev_is_scan = false;
+          if ( cur.isSecLeg() || cur.isRelativeDistance( prev ) ) {
+            // TDLog.v( TAG + "item " + cur.mId + " close - type " + cur.getBlockType() + " close " + cur.isRelativeDistance( prev ) );
+            if ( cur.isBlank() ) {   // FIXME 20140612
+              // TDLog.v( TAG + "item " + cur.mId + " blank -> sec_leg");
+              cur.setTypeSecLeg();
+              mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.EXTRA ); // cur.mType ); // FIXME 20140616
+            } else if ( ! cur.isSecLeg() ) { // FIXME 20201118 : cur isRelativeDistance from prev
+              // if ( prev != null && prev.isBlank() ) prev.setBlockTypeFromLegType( DBlock.BLOCK_BLANK_LEG );
+              if ( prev != null ) {
+                // prev.setTypeBlankToLeg(); // 20260922-begin replaced with
+                // the following if-else that handles consecutive close shot with repeated/different FROM-TO
+                boolean empty_from = TDString.isNullOrEmpty( cur.mFrom );
+                boolean empty_to   = TDString.isNullOrEmpty( cur.mTo );
+                if ( ! ( empty_from || empty_to ) ) {
+                  TDLog.v("mark " + cur.mId + " as leg");
+                  mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
+                  cur.setTypeLeg();
+                } else if ( ! ( empty_from && empty_to ) ) {
+                  TDLog.v("mark " + cur.mId + " as splay");
+                  mApp_mData.updateShotLeg( cur.mId, TDInstance.sid, LegType.NORMAL );
+                  cur.setTypeSplay();
+                } else {
+                  prev.setTypeBlankToLeg();
+                } // 20260922-end
+                // TDLog.v( TAG + "item prev " + prev.mId + " set blank-leg ");
+              }
             }
-          } else { // cur.isMainLeg() // t == DBlock.BLOCK_MAIN_LEG
-            prev = cur;
+            if ( mFlagLeg ) { // flag: hide leg extra shots
+              if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
+                if ( ! prev_is_leg ) {
+                  // TDLog.v("  prev " + prev.mId + " (blank not leg) set prev to current " + cur.mId ); 
+                  cur = prev;
+                  prev_is_leg = true;
+                } else {
+                  // TDLog.v("  prev " + prev.mId + "(blank type) is leg: continue");
+                  continue;
+                }
+              } else {
+                if ( cur.isSecLeg() ) { // 20260922 inserted if-test
+                  // TDLog.v("  prev null or not-blank: continnue");
+                  continue;
+                }
+              }
+            } else { // do not hide extra leg-shots
+              if ( mFlagBlank && prev != null && prev.isTypeBlank() ) {
+                if ( ! prev_is_leg ) {
+                  ++cnt;
+                  mDataAdapter.add( prev );
+                  prev_is_leg = true;
+                  // TDLog.v("  prev (blank not leg) was skipped: increased counter " + cnt );
+                // } else {
+                  /* nothing */
+                }
+              // } else {
+              //   /* nothing */
+              }
+            }
+          } else {
+            // TDLog.v( TAG + "item not close " + cur.type() + " " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
+            prev_is_leg = false;
+            if ( cur.isTypeBlank() ) { // DBlock.isTypeBlank(t)
+              prev = cur;
+              if ( mFlagBlank ) continue;
+            } else if ( cur.isSplay() ) { // DBlock.isSplay(t) 
+              prev = null;
+              if ( mFlagSplay ) { // do hide splays, except those that are shown.
+                // boolean skip = true;
+                // for ( String st : mShowSplay ) {
+                //   if ( st.equals( cur.mFrom ) ) { skip = false; break; }
+                // }
+                // if ( skip ) continue;
+                if ( ! ( showSplaysContains( cur.mFrom ) || ( check_recent && cur.isRecent() ) ) ) continue;
+              }
+            } else { // cur.isMainLeg() // t == DBlock.BLOCK_MAIN_LEG
+              prev = cur;
+            }
           }
         }
+        mDataAdapter.add( cur );
+        ++cnt;
       }
       // TDLog.v( TAG + "adapter add " + cur.mLength + " " + cur.mBearing + " " + cur.mClino );
-      ++cnt;
-      mDataAdapter.add( cur );
     }
-    // TDLog.v( TAG + "process shot list added " + cnt );
+    TDLog.v( TAG + "process shot list added " + cnt );
   }
 
   // ---------------------------------------------------------------
@@ -915,7 +1050,7 @@ public class ShotWindow extends MyActivity
   // @param leg1   new leg type
   void updateSplayLeg( int pos, long leg0, long leg1 ) // pos = mDataAdapter pos
   {
-    // TDLog.v( TAG + "update splay leg " + leg0 + " -> " + leg1 );
+    TDLog.v( "SW update splay leg " + leg0 + " -> " + leg1 );
     DBlock blk = mDataAdapter.get(pos);
     if ( blk == null || ! blk.isSplay() ) return;
     do {
@@ -927,7 +1062,7 @@ public class ShotWindow extends MyActivity
       blk = mDataAdapter.get(pos);
     } while ( blk != null && blk.isSplay() && blk.getLegType() == leg0 );
     // TDLog.v(TAG + "update display : update splay leg");
-    updateDisplay();
+    updateDisplay( false );
   }
 
   // assign splay classes traversing backwards: expected
@@ -975,7 +1110,7 @@ public class ShotWindow extends MyActivity
     } while ( blk != null && blk.isSplay() );
 
     // TDLog.v(TAG + "update display : set splay class");
-    updateDisplay();
+    updateDisplay( false ); // INCREMENTAL
   }
 
   // FIXME_X3_SPLAY from ShotEditDialog
@@ -985,27 +1120,30 @@ public class ShotWindow extends MyActivity
    */
   void updateSplayLegType( DBlock blk, long leg1 )
   {
-    // TDLog.v( TAG + "update splay " + blk.mId + " leg type " + leg1 );
+    TDLog.v( "SW update splay " + blk.mId + " leg type " + leg1 );
     mApp_mData.updateShotLeg( blk.mId, TDInstance.sid, leg1 );
     // // long leg_type = DBlock.legOfBlockType[ block_type ];
     // blk.setBlockType( block_type ); // FIXME 20240716
     blk.setBlockTypeFromLegType( (int)leg1 );
     // TDLog.v(TAG + "update display : update splay leg type");
-    updateDisplay();
+    // updateDisplay( false ); // INCREMENTAL
+    mDataAdapter.updateBlockView( blk.mId ); // INCREMENTAL
   }
 
   // from MultiselectDialog
   void updateSplaysLegType( List< DBlock > blks, int leg_type, long flag )
   {
+    TDLog.v( "SW update splays " + blks.size() + " leg type " + leg_type + " flag " + flag );
     for ( DBlock blk : blks ) {
       // long leg_type = DBlock.legOfBlockType[ block_type ];
       long f = blk.resetFlag( flag ); // n.b. keep cavway bits
       blk.setBlockTypeFromLegType( leg_type );
       // blk.setBlockType( block_type ); // FIXME 20240716
       mApp_mData.updateShotLegFlag( blk.mId, TDInstance.sid, leg_type, f );
+      mDataAdapter.updateBlockView( blk.mId ); // INCREMENTAL
     }
     // TDLog.v(TAG + "update display : update splays leg type");
-    updateDisplay();
+    // updateDisplay( false ); // INCREMENTAL
     clearMultiSelect();
   }
 
@@ -1027,7 +1165,7 @@ public class ShotWindow extends MyActivity
   {
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-    } else if ( p++ == pos ) { // SURVEY ACTIVITY
+    // } else if ( p++ == pos ) { // SURVEY ACTIVITY
     } else if ( TDLevel.overBasic && p++ == pos ) { // RECOVER | PASTE
       if ( LOG ) TDLog.v(TAG + "menu long click: Shot Paste Dialog");
       if ( TDLevel.overAdvanced && mDBlockBuffer.size() > 0 ) {
@@ -1046,16 +1184,15 @@ public class ShotWindow extends MyActivity
     return false;
   }
 
-  private void doCloseWindow()
+  static void startSurveyWindow( Activity activity )
   {
-    if ( TDSetting.mExportZipSave ) {
-      TDLog.v("Export ZIP save");
-      ExportZipTask zip_export = new ExportZipTask( this, mApp, null, false, false ); // no toast, no share
-      zip_export.execute();
-    }
-    TopoDroidApp.mShotWindow = null;
+    Intent intent = new Intent( activity, SurveyWindow.class );
+    intent.putExtra( TDTag.TOPODROID_SURVEY,  0 ); // mustOpen 
+    intent.putExtra( TDTag.TOPODROID_OLDSID, -1 ); // old_sid 
+    intent.putExtra( TDTag.TOPODROID_OLDID,  -1 ); // old_id 
+    activity.startActivity( intent );
+    // startActivityForResult( intent, TDRequest.INFO_ACTIVITY_SHOTWINDOW );
   }
-
 
   private void handleMenu( int pos )
   {
@@ -1065,15 +1202,12 @@ public class ShotWindow extends MyActivity
       // TDLog.v(TAG + "Shot activity close");
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed(); // FIXME issue 167
 
-    } else if ( p++ == pos ) { // SURVEY ACTIVITY
-      Intent intent = new Intent( this, SurveyWindow.class );
-      intent.putExtra( TDTag.TOPODROID_SURVEY,  0 ); // mustOpen 
-      intent.putExtra( TDTag.TOPODROID_OLDSID, -1 ); // old_sid 
-      intent.putExtra( TDTag.TOPODROID_OLDID,  -1 ); // old_id 
-      startActivityForResult( intent, TDRequest.INFO_ACTIVITY_SHOTWINDOW );
+    //} else if ( p++ == pos ) { // SURVEY ACTIVITY
+    //  startSurveyWindow( this );
+
     // } else if ( TDLevel.overBasic && p++ == pos ) { // CURRENT STATION
     //   (new CurrentStationDialog( this, this, mApp, mApp.getCurrentOrLastStation() )).show();
 
@@ -1108,7 +1242,8 @@ public class ShotWindow extends MyActivity
     } else if ( TDLevel.overExpert && p++ == pos ) { // AUDIO
       List< AudioInfo > audios = mApp_mData.selectAllAudios( TDInstance.sid );
       if ( audios.size() > 0 ) {  
-        List< DBlock > shots = mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
+        // FIXME INCREMENTAL_LIST here it could use mMyBlocks instead of selecting shots
+        List< DBlock > shots = mMyBlocks; // mApp_mData.selectAllShots( TDInstance.sid, TDStatus.NORMAL );
         (new AudioListDialog( this, this, audios, shots )).show();
       } else { 
         TDToast.makeWarn( R.string.no_audio );
@@ -1235,6 +1370,7 @@ public class ShotWindow extends MyActivity
    */
   void clearBacksightFlag( DBlock blk )
   {
+    TDLog.v("SW clear backsight flag - block " + blk.mId );
     blk.clearBackSplay();
     mApp_mData.updateShotFlag( blk.mId, TDInstance.sid, blk.getFlagFully() );
     // blk.invalidate();
@@ -1244,6 +1380,7 @@ public class ShotWindow extends MyActivity
       EditText from = (EditText)v.findViewById( R.id.from );
       from.setBackgroundColor( 0xff000000 );
     }
+    // updateDisplay of the shot
   }
 
   // void askExternal( )
@@ -1351,6 +1488,7 @@ public class ShotWindow extends MyActivity
   // @param leg  if true delete the whole leg shots
   void doDeleteShot( long id, DBlock blk, int status, boolean leg )
   {
+    TDLog.v("SW do delete shot " + id );
     mApp_mData.deleteShot( id, TDInstance.sid, status );
     if ( blk != null && blk.isMainLeg() ) { //  DBlock.BLOCK_MAIN_LEG 
       if ( leg ) {
@@ -1372,7 +1510,7 @@ public class ShotWindow extends MyActivity
       }
     }
     // TDLog.v( TAG + "update display : do delete shot");
-    updateDisplay( ); 
+    updateDisplay( true ); 
   }
 
   /** insert the photo that has been just taken
@@ -1386,7 +1524,7 @@ public class ShotWindow extends MyActivity
       mMediaManager.getComment(), mMediaManager.getCamera(), mMediaManager.getCode(), mMediaManager.getRefType(), PhotoInfo.FORMAT_JPEG );
     // FIXME NOTIFY ? no
     // TDLog.v( TAG + "update display : insert photo");
-    updateDisplay( ); 
+    updateDisplay( false ); // INCREMENTAL
     return true;
   }
 
@@ -1477,18 +1615,16 @@ public class ShotWindow extends MyActivity
     // TDLog.v( TAG + "Multiselect [2] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
   }
 
-  // ---------------------------------------------------------------
-  
+ 
   @Override
   public void onCreate(Bundle savedInstanceState)
   {
     super.onCreate( savedInstanceState );
 
     getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
     TDandroid.setScreenOrientation( this );
-
     setContentView( R.layout.shot_activity );
+
     mApp = (TopoDroidApp) getApplication();
     mApp_mData = TopoDroidApp.mData;
     TopoDroidApp.mShotWindow = this; // FIXME
@@ -1498,6 +1634,7 @@ public class ShotWindow extends MyActivity
     mSurveyAccuracy = new SurveyAccuracy( ); 
     // mNrDevices = mApp_mData.getCountDevices( TDInstance.sid );
     mMediaManager   = new MediaManager( mApp_mData );
+
 
     // FIXME-28
     // RecyclerView rv = (RecyclerView) findViewById( R.id.recycler_view );
@@ -1550,12 +1687,14 @@ public class ShotWindow extends MyActivity
       mBMdownload_wait = MyButton.getButtonBackground( this, res, R.drawable.iz_download_wait );
       mBMdownload_no   = MyButton.getButtonBackground( this, res, R.drawable.iz_download_no );
       mBMbluetooth_no  = MyButton.getButtonBackground( this, res, R.drawable.iz_bt_no );
+      mBMbluetoothCal = MyButton.getButtonBackground( this, res, R.drawable.iz_btcal );
+      mBMbluetoothCal_no  = MyButton.getButtonBackground( this, res, R.drawable.iz_btcal_no );
     }
     mBTstatus = ConnectionState.CONN_DISCONNECTED;
 
     if ( TDLevel.overBasic ) {
       if ( ! TDInstance.isDivingMode() ) mButton1[ BTN_DOWNLOAD ].setOnLongClickListener( this );
-      mButton1[ BTN_PLOT - boff ].setOnLongClickListener( this );
+      // mButton1[ BTN_PLOT - boff ].setOnLongClickListener( this );
       mButton1[ BTN_MANUAL - boff ].setOnLongClickListener( this );
       if ( TDLevel.overAdvanced ) {
         mButton1[ BTN_SEARCH - boff ].setOnLongClickListener( this );
@@ -1636,6 +1775,12 @@ public class ShotWindow extends MyActivity
     mMenuImage.setOnClickListener( this );
     TDandroid.setButtonBackground( mMenuImage, MyButton.getButtonBackground( this, res, R.drawable.iz_menu ) );
 
+    mFabMeasure = (ImageButton) findViewById( R.id.fab_measure );
+    // if ( TDSetting.mMeasureFAB ) {
+      mFabMeasure.setOnClickListener( this );
+      mFabMeasure.setOnLongClickListener( this );
+    // }
+
     mMenu = (ListView) findViewById( R.id.menu );
     mMenu.setOnItemClickListener( this );
     mMenu.setOnItemLongClickListener( this );
@@ -1667,6 +1812,7 @@ public class ShotWindow extends MyActivity
   public void onStart() 
   {
     super.onStart();
+    mWindowStopped = false;
     // TDLog.v(  TAG + "on Start " );
     // Debug.startMethodTracing( "distox" );
     TDLocale.resetTheLocale();
@@ -1680,6 +1826,8 @@ public class ShotWindow extends MyActivity
   {
     // Debug.stopMethodTracing( );
     super.onStop();
+    mWindowStopped = true;
+    cancelRemoteLaser(); // do not leave the laser on
     if ( LOG ) TDLog.v( TAG + "on Stop" );
     // // if ( TDSetting.mDataBackup && TDSetting.mExportShotsFormat >= 0 ) TopoDroidApp.doExportDataAsync( TDInstance.context, TDSetting.mExportShotsFormat, false, false );
   }
@@ -1701,6 +1849,8 @@ public class ShotWindow extends MyActivity
   {
     super.onResume();
     if ( LOG ) TDLog.v( TAG + "on Resume SID " + TDInstance.sid );
+    setTitleButtonMenus( );
+
     // FIXME NOTIFY register ILister
     // if ( mApp.mComm != null ) { mApp.mComm.resume(); }
     if ( TDSetting.WITH_IMMUTABLE ) {
@@ -1710,7 +1860,7 @@ public class ShotWindow extends MyActivity
 
     restoreInstanceFromData();
     // TDLog.v( TAG + "update display : on resume");
-    updateDisplay( );
+    updateDisplay( true );
     TDFeedback.reset();
 
     if ( mDataDownloader != null ) {
@@ -1719,6 +1869,7 @@ public class ShotWindow extends MyActivity
       setConnectionStatus( mDataDownloader.getStatus() );
     }
     setRefAzimuthButton( );
+    updateMeasureButton( ); // the device may have been changed in another window
     // TDLog.v( TAG + "Multiselect [3] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
 
     if ( TDSetting.mBacksightSplay ) mDataAdapter.refreshBacksightFlag(); // FORSE REFRESH OF BACKSIGHT CHECK SPLAYS
@@ -1790,6 +1941,122 @@ public class ShotWindow extends MyActivity
     mApp.doBluetoothButton( mActivity, this, b, mDataAdapter.getCount() );
   }
 
+  /** @return true if the measure button must be displayed: the device accepts a remote measure command
+   */
+  private boolean canTakeRemoteMeasure()
+  {
+    if ( ! TDSetting.mMeasureFAB ) return false;
+    if ( TDInstance.isDivingMode() || TDInstance.isSurveyImmutable() ) return false;
+    // JedEye uses the SAP6 commands, but it is not included in hasDeviceRemoteControl()
+    return TDInstance.hasDeviceRemoteControl() || TDInstance.isDeviceJedeye();
+  }
+
+  /** show/hide and enable/disable the floating measure button
+   */
+  private void updateMeasureButton()
+  {
+    if ( mFabMeasure == null ) return;
+    boolean show = canTakeRemoteMeasure();
+    // forget the laser state if the device has been switched
+    if ( mArmedAddress != null && ( ! show || ! mArmedAddress.equals( TDInstance.deviceAddress() ) ) ) {
+      mArmedAddress = null;
+    }
+    mFabMeasure.setVisibility( show ? View.VISIBLE : View.GONE );
+    boolean enable = show && ! mApp.isDeviceOperationBusy();
+    mFabMeasure.setEnabled( enable );
+    mFabMeasure.setAlpha( enable ? 1.0f : 0.4f );
+    // leave room so that the last row can be scrolled above the button
+    mList.setClipToPadding( ! show );
+    mList.setPadding( mList.getPaddingLeft(), mList.getPaddingTop(), mList.getPaddingRight(),
+      show ? getResources().getDimensionPixelSize( R.dimen.fab_clearance ) : 0 );
+  }
+
+  /** react to a tap on the measure button:
+   * the first tap turns the laser on, the second tap takes one (splay) measurement
+   */
+  private void onMeasureButton()
+  {
+    if ( ! canTakeRemoteMeasure() || mApp.isDeviceOperationBusyToast() ) return;
+    boolean measure = ( mArmedAddress != null && mArmedAddress.equals( TDInstance.deviceAddress() ) );
+    sendRemoteCommand( measure ? Device.MEASURE : Device.LASER_ON );
+  }
+
+  /** turn the laser off, if it has been turned on by the measure button
+   * @return true if the laser was on
+   */
+  private boolean cancelRemoteLaser()
+  {
+    if ( mArmedAddress == null ) return false;
+    if ( ! mArmedAddress.equals( TDInstance.deviceAddress() ) ) {
+      mArmedAddress = null;
+      updateMeasureButton();
+    } else if ( ! mApp.isDeviceOperationBusy() ) {
+      sendRemoteCommand( Device.LASER_OFF );
+    }
+    return true;
+  }
+
+  /** send a command of the measure button to the device
+   * @param what   command: LASER_ON, MEASURE, or LASER_OFF
+   */
+  private void sendRemoteCommand( int what )
+  {
+    final String address = TDInstance.deviceAddress();
+    if ( TDInstance.isDeviceCavway() || TDInstance.isDeviceXBLE() || TDInstance.isDeviceX310() ) {
+      // these commands are blocking: run them on a thread
+      DeviceOperation operation = mApp.beginDeviceOperation();
+      if ( operation == null ) {
+        TDToast.makeBad( R.string.device_command_failed );
+        return;
+      }
+      final ListerHandler lister = new ListerHandler( this );
+      final int toRead = ( what == Device.MEASURE )? 1 : 0;
+      final boolean close = ( what != Device.LASER_ON ); // keep the connection for the measure command
+      updateMeasureButton(); // disable the button
+      new Thread( () -> {
+        boolean success = false;
+        try {
+          success = operation.laser( what, toRead, lister, DataType.DATA_SHOT, close );
+        } catch ( RuntimeException e ) {
+          TDLog.e( TAG + "remote command: " + e.getMessage() );
+        } finally {
+          operation.close();
+        }
+        final boolean ok = success;
+        runOnUiThread( () -> onRemoteCommandDone( what, address, ok ) );
+      }, "fab-command" ).start();
+    } else if ( ! mApp.isCommConnected() ) { // BRIC, SAP6, and JedEye commands need an open connection
+      onRemoteCommandDone( what, address, false );
+    } else if ( TDInstance.isDeviceBric() ) {
+      // the BRIC laser command is a toggle
+      mApp.sendBricCommand( what == Device.MEASURE ? BricConst.CMD_SHOT : BricConst.CMD_LASER );
+      onRemoteCommandDone( what, address, true );
+    } else { // SAP6, JedEye
+      mApp.sendSap6Command( what );
+      onRemoteCommandDone( what, address, true );
+    }
+  }
+
+  /** update the state of the measure button after a command
+   * @param what     command
+   * @param address  address of the device the command has been sent to
+   * @param success  whether the command succeeded
+   */
+  private void onRemoteCommandDone( int what, String address, boolean success )
+  {
+    mArmedAddress = ( success && what == Device.LASER_ON )? address : null;
+    if ( ! success ) {
+      TDToast.makeBad( R.string.device_command_failed );
+    } else if ( mArmedAddress != null ) {
+      if ( mWindowStopped ) { // the window has been left while turning the laser on
+        cancelRemoteLaser();
+      } else {
+        TDToast.make( R.string.fab_aim );
+      }
+    }
+    updateMeasureButton();
+  }
+
   /** react to a long tap
    * @param view   tapped view 
    * @return true if the long tap has been handled
@@ -1804,6 +2071,7 @@ public class ShotWindow extends MyActivity
     // TDLog.v(  TAG + "on long click " );
     if ( closeMenu() ) return true;
     if ( CutNPaste.dismissPopupBT() ) return true;
+    if ( view == mFabMeasure ) return cancelRemoteLaser(); // ImageButton: must be checked before the cast
 
     boolean ret = false;
     Button b = (Button)view;
@@ -1840,18 +2108,18 @@ public class ShotWindow extends MyActivity
           ret = true;
         }
         // ret = false
-      } else if ( isButton1( b, BTN_PLOT ) ) {
-        if ( mWaitPlot ) {
-          TDToast.make( R.string.pleasewait );
-        } else {
-          if ( TDInstance.recentPlot != null ) {
-            startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, null );
-          } else {
-            // onClick( view ); // fall back to onClick
-            new PlotListDialog( mActivity, this, mApp, null ).show();
-          }
-        }
-        ret = true;
+      // } else if ( isButton1( b, BTN_PLOT ) ) {
+      //   if ( mWaitPlot ) {
+      //     TDToast.make( R.string.pleasewait );
+      //   } else {
+      //     if ( TDInstance.recentPlot != null ) {
+      //       startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, null );
+      //     } else {
+      //       // onClick( view ); // fall back to onClick
+      //       new PlotListDialog( mActivity, this, mApp, null ).show();
+      //     }
+      //   }
+      //   ret = true;
       } else if ( isButton1( b, BTN_MANUAL ) ) {
         if ( TDInstance.isSurveyImmutable() ) return true;  // IMMUTABLE
         new SurveyCalibrationDialog( mActivity /*, mApp */ ).show();
@@ -1868,6 +2136,11 @@ public class ShotWindow extends MyActivity
     if ( closeMenu() ) return;
     if ( CutNPaste.dismissPopupBT() ) return;
 
+    if ( view == mFabMeasure ) {
+      onMeasureButton();
+      return;
+    }
+
     mDataAdapter.clearSearch();
     // TDLog.v( TAG + "Multiselect [1] " + onMultiselect + " " + mDataAdapter.getMultiSelectSize() );
 
@@ -1883,6 +2156,11 @@ public class ShotWindow extends MyActivity
           // if ( onMultiselect ) clearMultiSelect();
         }
         return;
+      }
+
+      if ( mArmedAddress != null && ! TDInstance.isDivingMode() && ( b == mButton1[BTN_DOWNLOAD] || b == mButton1[BTN_BLUETOOTH] ) ) {
+        mArmedAddress = null;
+        updateMeasureButton();
       }
 
       Intent intent;
@@ -1925,7 +2203,9 @@ public class ShotWindow extends MyActivity
         if ( mWaitPlot ) {
           TDToast.make( R.string.pleasewait );
         } else {
-          new PlotListDialog( mActivity, this, mApp, null ).show();
+          // new PlotListDialog( mActivity, this, mApp, null ).show();
+          int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+          new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, -1 ).show(); // false duplicate, -1 which
         }
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // NOTE
         if ( TDInstance.survey != null ) {
@@ -1955,7 +2235,7 @@ public class ShotWindow extends MyActivity
           openSavedStationDialog( station, mDataAdapter.getFirstPos( station ) );
           // ArrayList< DBlock > list = numberSplays(); // SPLAYS splays numbering no longer active
           // if ( list != null && list.size() > 0 ) {
-          //   updateDisplay( );
+          //   updateDisplay( false );
           // }
         }
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // SEARCH
@@ -1965,7 +2245,7 @@ public class ShotWindow extends MyActivity
       } else if ( k1 < mNrButton1 && b == mButton1[k1++] ) { // REFRESH
         if ( TDLevel.overExpert ) {
           // TDLog.v( TAG + "update display : refresh");
-          if ( updateDisplay() > 1 ) {
+          if ( updateDisplay( true ) > 1 ) {
             TDToast.make( R.string.shot_refreshed );
           }
 	}
@@ -2168,7 +2448,7 @@ public class ShotWindow extends MyActivity
     // TDLog.v( TAG + "BUFFER after cut: size " + mDBlockBuffer.size() );
     clearMultiSelect( );
     // TDLog.v( TAG + "update display : do multiselect");
-    updateDisplay( ); 
+    updateDisplay( true ); 
   }
 
   /** copy a set of shots to the buffer
@@ -2345,10 +2625,10 @@ public class ShotWindow extends MyActivity
       }
     }
     mApp_mData.updateShotDistanceBearingClino( blk.mId, TDInstance.sid, d, b, c );
-    checkSiblings( blk, blk.mFrom, blk.mTo, d, b, c );
     blk.mLength  = d;
     blk.mBearing = b;
     blk.mClino   = c;
+    checkSiblingsInList( blk, blk.mFrom, blk.mTo ); // FIXME_SIBLING
     mDataAdapter.updateBlockView( blk.mId );
   }
 
@@ -2371,10 +2651,10 @@ public class ShotWindow extends MyActivity
       }
     }
     mApp_mData.updateShotDepthBearingDistance( blk.mId, TDInstance.sid, p, b, d );
-    checkSiblings( blk, blk.mFrom, blk.mTo, d, b, p );
     blk.mLength  = d;
     blk.mBearing = b;
     blk.mDepth   = p;
+    checkSiblingsInList( blk, blk.mFrom, blk.mTo ); // FIXME_SIBLING
     mDataAdapter.updateBlockView( blk.mId );
   }
 
@@ -2473,10 +2753,14 @@ public class ShotWindow extends MyActivity
           public void onClick( DialogInterface dialog, int btn ) {
             doUpdateShotNameAndFlags( from, to, extend, stretch, flag, leg0, comment, blk );
             if ( renumber ) renumberShotsAfter( blk );
-            boolean multi_bad = blk.isMultiBad();
-            boolean check_sibling = mApp_mData.checkSiblings( blk.mId, TDInstance.sid, from, to, blk.mLength, blk.mBearing, blk.mClino );
-            if ( multi_bad != check_sibling ) {
-              TDLog.v("REFRESH THE DATA LIST");
+            // boolean multi_bad = blk.isMultiBad();
+            // boolean check_sibling = mApp_mData.checkDataSiblings( blk.mId, TDInstance.sid, from, to, blk.mLength, blk.mBearing, blk.mClino ); // FIXME_SIBLING
+            // if ( multi_bad != check_sibling ) {
+            //   TDLog.v("REFRESH THE DATA LIST");
+            // }
+            if ( checkMultiBadShots( mMyBlocks ) ) {
+              TDLog.v("SW notify data set changed [1]");
+              mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
             }
           } },
         null
@@ -2552,7 +2836,7 @@ public class ShotWindow extends MyActivity
   //   if ( blks == null || blks.size() == 0 ) return; // TDUtil.isEmpty(blks)
   //   // now if there is a plot open it
   //   if ( TDInstance.recentPlot != null ) {
-  //     startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
+  //     startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
   //   }
   //   clearMultiSelect( );
   // }
@@ -2572,12 +2856,12 @@ public class ShotWindow extends MyActivity
     }
     mApp_mData.updateShotsColor( blks, TDInstance.sid, color );
     // if ( TDInstance.recentPlot != null ) {
-    //   startExistingPlot( TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
+    //   startExistingPlot( this, TDInstance.recentPlot, TDInstance.recentPlotType, blks.get(0).mFrom );
     // }
     clearMultiSelect( );
     // ... and refresh list
     // TDLog.v( TAG + "update display : color blocks");
-    updateDisplay();
+    updateDisplay( false );
   }
 
   /** update the FROM-TO stations of a shot database record
@@ -2652,7 +2936,7 @@ public class ShotWindow extends MyActivity
     }
     if ( TDString.isNullOrEmpty( from ) ) return;
     if ( TDString.isNullOrEmpty( to ) ) return;
-    if ( mApp_mData.checkSiblings( blk.mId, TDInstance.sid, from, to, d, b, c ) ) { // bad sibling
+    if ( mApp_mData.checkDataSiblings( blk.mId, TDInstance.sid, from, to, d, b, c ) ) { // bad sibling
       TDToast.makeWarn( R.string.bad_sibling );
       blk.setMultiBad( true );
     // } else {
@@ -2794,9 +3078,9 @@ public class ShotWindow extends MyActivity
     if ( blk.isLeg() ) {
       mApp.assignStationsAfter( blk, blks /*, stations */ );
       // TDLog.v( TAG + "update display : renumber assign stations after");
-      updateDisplay();
+      updateDisplay( true );
       // mList.invalidate();
-      checkSiblings( blk, from, to );
+      // checkSiblings( blk, from, to ); // FIXME_SIBLING already in updateDisplay()
     } else if ( blk.isSplay() ) { // FIXME RENUMBER ONLY SPLAYS
       // TDLog.v( TAG + "Block splay " + blk.mId );
       for ( DBlock b : blks ) {
@@ -2850,7 +3134,11 @@ public class ShotWindow extends MyActivity
       // TDLog.v( TAG + "swap block to <" + from + "-" + to + ">" );
       // blk.setBlockName( from, to ); // 2026064 was this instead on the next line
       updateShotBlockName( blk, from, to );
-      checkSiblings( blk, from, to );
+      // checkSiblings( blk, from, to ); // FIXME_SIBLING
+      if ( checkMultiBadShots( mMyBlocks ) ) {
+        TDLog.v("SW notify data set changed [2]");
+        mDataAdapter.notifyDataSetChanged(); // THIS IS USED TO REFRESH THE DATA LIST
+      }
     }
     mApp_mData.updateShotsName( blks, TDInstance.sid );
     // updateDisplay();
@@ -3062,7 +3350,7 @@ public class ShotWindow extends MyActivity
       DrawingSurface.clearManagersCache();
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217 
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed();  // FIXME issue 167
     } else if ( doubleBack ) {
       // TDLog.v( TAG + "on back pressed - double back execute");
@@ -3071,7 +3359,7 @@ public class ShotWindow extends MyActivity
       DrawingSurface.clearManagersCache();
       // new DataStopTask( mApp, this, mDataDownloader ).immediateExecute(); // 20251217 
       // if ( TDSetting.mDataBackup ) TopoDroidApp.doExportDataAsync( getApplicationContext(), TDSetting.mExportShotsFormat, false, false ); // try_save
-      doCloseWindow();
+      TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed(); // FIXME issue 167
     } else {
       // TDLog.v( TAG + "on back pressed - double back post runnable");
@@ -3093,7 +3381,7 @@ public class ShotWindow extends MyActivity
   {
     switch ( code ) {
       // case KeyEvent.KEYCODE_BACK: // HARDWARE BACK (4) issue 167
-      //   doCloseWindow();
+      //   TopoDroidApp.doCloseShotWindow( this, mApp );
       //   onBackPressed();
       //   return true;
       case KeyEvent.KEYCODE_BACK: // HARDWARE BACK (4) // alternative-169
@@ -3116,11 +3404,11 @@ public class ShotWindow extends MyActivity
     int k = 0;
     ArrayAdapter< String > menu_adapter = new ArrayAdapter<>(mActivity, R.layout.menu );
 
-    menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
     menu_adapter.add( res.getString( menus[k++] ) );                // menu_close
+    // menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
     if ( TDLevel.overBasic  ) {                                     // menu_recover
       if ( TDLevel.overAdvanced ) {
-        menu_adapter.add( res.getString( menus[10] ) ); // k + 8
+        menu_adapter.add( res.getString( menus[k+8] ) );
       } else {
         menu_adapter.add( res.getString( menus[k] ) );
       }
@@ -3160,7 +3448,7 @@ public class ShotWindow extends MyActivity
         mShowSplay.add( st );
       }
       // TDLog.v( TAG + "update display : recompute items");
-      updateDisplay( );
+      updateDisplay( true );
       mList.setSelection( (pos>5)? pos-5 : 0 );
     }
   }
@@ -3171,7 +3459,7 @@ public class ShotWindow extends MyActivity
       if ( ! mShowScans.remove( st ) ) {
         mShowScans.add( st );
       }
-      updateDisplay( );
+      updateDisplay( true );
       mList.setSelection( (pos>5)? pos-5 : 0 );
     }
   }
@@ -3239,8 +3527,13 @@ public class ShotWindow extends MyActivity
     TDLog.v("enable Bluetooth Button");
     // if ( TDInstance.hasBleDevice() ) enable = true; // MM replaced with
     enable = enable && ! mApp.isDeviceOperationBusy( );
-    TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetooth : mBMbluetooth_no) );
+    if ( mSurveyAccuracy.checkDeviceCalibration( TDInstance.getDeviceAddress(), mMyBlocks ) ) {
+      TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetooth : mBMbluetooth_no) );
+    } else {
+      TDandroid.setButtonBackground( mButton1[BTN_BLUETOOTH], (enable ? mBMbluetoothCal : mBMbluetoothCal_no) );
+    }
     mButton1[BTN_BLUETOOTH].setEnabled( enable );
+    updateMeasureButton();
   }
 
   // void enableSketchButton( boolean enabled )
@@ -3327,7 +3620,7 @@ public class ShotWindow extends MyActivity
     // mApp.assign Stations( shots );
 
     // TDLog.v( TAG + "update display : renumber shots after");
-    updateDisplay();
+    updateDisplay( true );
   }
 
 
@@ -3340,26 +3633,27 @@ public class ShotWindow extends MyActivity
     if ( id >= 0 && id != blk.mId ) {
       // mDataAdapter.updateBlockName( id, "", "" ); // name has already been updated in DB
       // TDLog.v( TAG + "update display : merge to next leg");
-      updateDisplay(); // FIXME change only block with id and blk.mId
+      updateDisplay( true ); // FIXME change only block with id and blk.mId
     }
     return id;
   }
 
   // ------------------------------------------------------------------
-  public void doProjectionDialog( String name, String start )
+  public void doProjectionDialog( int which, String name, String start ) // FIXME_WHICH
   {
-    new ProjectionDialog( mActivity, this, TDInstance.sid, name, start ).show();
+    new ProjectionDialog( mActivity, this, TDInstance.sid, name, start, which ).show();
   }
 
   /**
+   * @param which   which plot
    * @param name    profile name
    * @param start   origin station
    * @param azimuth plane azimuth
    * @param oblique oblique projection relative to azimuth (0 perpendicular)
    */
-  void doProjectedProfile( String name, String start, int azimuth, int oblique )
+  void doProjectedProfile( int which, String name, String start, int azimuth, int oblique )
   {
-    makeNewPlot( name, start, false, azimuth, oblique );
+    makeNewPlot( which, name, start, false, false, azimuth, oblique );
   }
 
   void deletePlot( long pid1, long pid2 )
@@ -3375,22 +3669,47 @@ public class ShotWindow extends MyActivity
   }
  
   /**
-   * @param name    profile name
-   * @param start   origin station
-   * @param extended whether profile is extended
-   * @param azimuth plane azimuth
-   * @param oblique oblique projection angle relative to azimuth (0 perpendicular)
+   * @param which     0: only-plan, 1: only-profile, 2 (other): both // FIXME_WHICH
+   * @param name      profile name
+   * @param start     origin station
+   * @param extended  whether profile is extended
+   * @param duplicate not used
+   * @param azimuth   plane azimuth
+   * @param oblique   oblique projection angle relative to azimuth (0 perpendicular)
    */
-  public void makeNewPlot( String name, String start, boolean extended, int azimuth, int oblique )
+  public void makeNewPlot( int which, String name, String start, boolean extended, boolean duplicate, int azimuth, int oblique )
   {
+    TDLog.v("Shot Windoe make new plot " + name + ", which " + which + ", start " + start + ", duplicate " + duplicate );
     TopoDroidApp.updateAnalytic( TDAnalytics.PLOT_NEW );
-    long mPIDp = mApp.insert2dPlot( TDInstance.sid, name, start, extended, azimuth, oblique );
+    long mPIDp = -1L;
+    long mPIDs = -1L;
+    String name_p = null;
+    String name_s = null;
+    long type = PlotType.PLOT_PLAN;
+    switch ( which ) {
+      case 0: 
+        name_p = name + "p";
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        break;
+      case 1: // FIXME_WHICH
+        name_s = name + "s";
+        mPIDs = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        type = ( azimuth >= 0 )? PlotType.PLOT_PROJECTED : PlotType.PLOT_EXTENDED;
+        break;
+      default:
+        mPIDp = mApp.insert2dPlot( which, TDInstance.sid, name, start, extended, azimuth, oblique );
+        mPIDs = mPIDp + 1L; // FIXME !!! this is true but not guaranteed
+        name_p = name + "p";
+        name_s = name + "s";
+        break;
+    }
+    TDLog.v("Plot pids " + mPIDp + " " + mPIDs );
+    // mPIDs = mPIDp + 1L; // FXIME_WHICH
 
     if ( mPIDp >= 0 ) {
-      long mPIDs = mPIDp + 1L; // FIXME !!! this is true but not guaranteed
-      startDrawingWindow( start, name+"p", mPIDp, name+"s", mPIDs, PlotType.PLOT_PLAN, start, false ); // default no-landscape
-    // } else {
-    //   TDToast.makeBad( R.string.plot_duplicate_name );
+      startDrawingWindow( this, start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
+    } else if ( mPIDs >= 0 ) {
+      startDrawingWindow( this, start, name_p, mPIDp, name_s, mPIDs, type, start, false ); // default no-landscape
     }
     // updateDisplay( );
   }
@@ -3449,18 +3768,31 @@ public class ShotWindow extends MyActivity
   }
  * END_SKETCH_3D */
 
-  // called either by a long-tap on plot button 
-  //        or a highlights
-  void startExistingPlot( String name, long type, String station ) // name = plot/sketch3d name
+  /** open an existing plor
+   * @param name    plot name (without "p" / "s")
+   * @param type    plot type (PLOT_PLAN, PLOT_EXTENDED or PLOT_PROJECTED)
+   * @param station station where to center the plot on opening (can be null)
+   * if the type is not PLOT_PLAN and there is a profile, its type is used
+   * @note called either by a long-tap on plot button or a highlights
+   */
+  static void startExistingPlot( Activity activity, String name, long type, String station ) // name = plot/sketch3d name
   {
     // TDLog.Log( TDLog.LOG_SHOT, "start Existing Plot \"" + name + "\" type " + type + " sid " + TDInstance.sid );
+    if ( TDInstance.sid < 0 || TDString.isNullOrEmpty( name ) ) return;
     if ( type != PlotType.PLOT_SKETCH_3D ) {
-      PlotInfo plot1 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"p" );
+      PlotInfo plot1 = TopoDroidApp.mData.getPlotInfo( TDInstance.sid, name+"p" );
+      PlotInfo plot2 = TopoDroidApp.mData.getPlotInfo( TDInstance.sid, name+"s" );
       if ( plot1 != null ) {
         TDInstance.setRecentPlot( name, type );
-        PlotInfo plot2 =  mApp_mData.getPlotInfo( TDInstance.sid, name+"s" );
-        startDrawingWindow( plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
+        if ( plot2 != null ) {
+          if ( type != PlotType.PLOT_PLAN ) type = plot2.type;
+          startDrawingWindow( activity, plot1.start, plot1.name, plot1.id, plot2.name, plot2.id, type, station, plot1.isLandscape() );
+        } else {
+          startDrawingWindow( activity, plot1.start, plot1.name, plot1.id, null, -1L, plot1.type, station, plot1.isLandscape() );
+        }
         return;
+      } else if ( plot2 != null ) {
+        startDrawingWindow( activity, plot2.start, null, -1L, plot2.name, plot2.id, plot2.type, station, plot2.isLandscape() );
       } else {
         TDInstance.setRecentPlot( null, 0L );
       }
@@ -3477,19 +3809,23 @@ public class ShotWindow extends MyActivity
   }
 
   /** start the plot-sketching window
+   * @param activity   calling activity
    * @param start      origin station
    * @param plot1_name plan view name
    * @param plot1_id   plan view id
    * @param plot2_name profile view name
    * @param plot2_id   profile view id
    * @param type       type of plot to show in the window
-   * @param station    station where to center the plot on opening
+   * @param station    station where to center the plot on opening (can be null)
    * @param landscape  whether to use landscape presentation
    */
-  private void startDrawingWindow( String start, String plot1_name, long plot1_id,
-                                   String plot2_name, long plot2_id, long type, String station, boolean landscape )
+  static void startDrawingWindow( Activity activity, String start, String plot1_name, long plot1_id, String plot2_name, long plot2_id, long type, String station, boolean landscape )
   {
-    if ( TDInstance.sid < 0 || plot1_id < 0 || plot2_id < 0 ) {
+    if ( TDInstance.sid < 0 ) {
+      TDToast.makeWarn( R.string.no_survey );
+      return;
+    }
+    if ( plot1_id < 0 && plot2_id < 0 ) { // FIXME_WHICH
       TDToast.makeWarn( R.string.no_survey );
       return;
     }
@@ -3505,7 +3841,7 @@ public class ShotWindow extends MyActivity
     // notice when starting the DrawingWindow the remote device is disconnected 
     // FIXME mApp.disconnectRemoteDevice();
     
-    Intent drawIntent = new Intent( Intent.ACTION_VIEW ).setClass( this, DrawingWindow.class );
+    Intent drawIntent = new Intent( Intent.ACTION_VIEW ).setClass( activity, DrawingWindow.class );
     drawIntent.putExtra( TDTag.TOPODROID_SURVEY_ID, TDInstance.sid );
     drawIntent.putExtra( TDTag.TOPODROID_PLOT_NAME, plot1_name );
     drawIntent.putExtra( TDTag.TOPODROID_PLOT_NAME2, plot2_name );
@@ -3519,7 +3855,7 @@ public class ShotWindow extends MyActivity
     // drawIntent.putExtra( TDTag.TOPODROID_PLOT_ID, plot1_id ); // not necessary
     // drawIntent.putExtra( TDTag.TOPODROID_PLOT_ID2, plot2_id ); // not necessary
 
-    startActivity( drawIntent );
+    activity.startActivity( drawIntent );
   }
 
   /** react to a change in the configuration
@@ -3540,7 +3876,8 @@ public class ShotWindow extends MyActivity
   {
     blk.setPaintColor( color );
     mApp_mData.updateShotColor( blk.mId, TDInstance.sid, color );
-    updateShotList( mMyBlocks, mMyPhotos );
+    // updateShotList( mMyBlocks, mMyPhotos ); // FIXME_UPDATE_SHOT_LIST
+    mDataAdapter.updateBlockView( blk.mId );
   }
 
   // ------------------------------------------------------------------
@@ -3779,22 +4116,90 @@ public class ShotWindow extends MyActivity
   void doDeleteScanShot( long id, String st, long leg_type )
   {
     if ( mApp_mData.updateScanSetStatus( id, TDInstance.sid, TDStatus.DELETED  ) ) {
-      updateDisplay();
+      updateDisplay( true );
     }
   }
 
   // ----------------------------------------------------------------
   // TITLE BAR
 
-  @Override
-  public void setTitle( CharSequence t )
+  @Override public void onTitleBarButton( int index ) 
   {
-    ((TextView)findViewById( R.id.title )).setText( t );
+    // only plain buttons (here 0, 2, 3)
+    TDLog.v("Shot Window on title bar button : " + index );
+    if ( index == 1 || index == 2 ) { 
+      if ( mTitleBar.getEntriesCount( index ) == 0 ) {
+        int which = index - 1;
+        int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+        (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
+      }
+    } else if ( index == 3 ) { 
+      startSurveyWindow( this );
+    }
+  }
+
+  @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  {
+    // button == 1,2 item = 0..n-1 start DrawingWindow
+    TDLog.v("Shot Window on title bar menu : " + button + " / " + item + ": " + text );
+    if ( button == 1 || button == 2 ) {
+      int pos = text.indexOf(" ");
+      if ( pos >= 0 ) text = text.substring( 0, pos );
+      int len = text.length();
+      String name = ( len > 1 )? text.substring(0, len-1 ) : text;
+      startExistingPlot( this, name, ( (button == 1)? PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ), null );
+    }
+  }
+
+  private void setTitleButtonMenus( )
+  {
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    mTitleBar.setButtonSelected( 0 );
+    mTitleBar.setOnTitleBarListener( this );
+    mTitleBar.setOnTitleBarMenuListener( this );
+    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
+    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
+    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
+    TDLog.v("plots " + plans.size() + " " + extended.size() + " " + projected.size() );
+    String[] names1 = new String[ plans.size() ];
+    int kk = 0;
+    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 1, names1 );
+    //
+    String[] names2 = new String[ extended.size() + projected.size() ];
+    kk = 0;
+    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
+    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override
-  public void setTitleColor( int color )
+  public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  @Override
+  public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
+  public void setTheTitle()
   {
-    ((TextView)findViewById( R.id.title )).setTextColor( color );
+    updateMeasureButton(); // this is called also when the device is switched
+    StringBuilder sb = new StringBuilder();
+    if ( TDInstance.getDeviceA() != null && TDSetting.canSwitchDevice() ) {
+      sb.append( "{" ).append( TDInstance.getDeviceA().getNickname() ).append( "} " );
+    }
+    // sb.append( mApp.getConnectionStateTitleStr() ); // IF_COSURVEY
+    sb.append( TDInstance.survey );
+
+    if ( onMultiselect ) {
+      sb.append( String.format( getResources().getString( R.string.select_size ), mDataAdapter.getMultiSelectSize() ) );
+    }
+
+    if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
+      mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
+    } else {
+      setTitleColor( StationPolicy.mTitleColor );
+    }
+    mActivity.setTitle( sb.toString() );
   }
+ 
+
 }

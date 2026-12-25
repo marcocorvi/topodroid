@@ -23,6 +23,8 @@ import com.topodroid.util.TDString;
 import com.topodroid.util.CWDfolder;
 import com.topodroid.util.TDAnalytics;
 import com.topodroid.util.TDLock;
+import com.topodroid.util.StringPair;
+import com.topodroid.util.TDio;
 // import com.topodroid.util.TDVersion;
 import com.topodroid.types.ExportInfo;
 
@@ -99,12 +101,18 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 
 import android.view.View;
 import android.view.KeyEvent;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
+
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.PointF;
@@ -146,6 +154,10 @@ public class MainWindow extends Activity
   // private ArrayAdapter<String> mArrayAdapter;
   private ListItemAdapter mArrayAdapter;
 
+  private LinearLayout mSearchLayout; // survey search bar
+  private EditText mSearchText;
+  private final SurveyFilter mSurveyFilter = new SurveyFilter();
+
   private Button[] mButton1;
   /** device buttons */
   private BitmapDrawable  mButtonDistoX0;
@@ -159,6 +171,9 @@ public class MainWindow extends Activity
   private BitmapDrawable  mButtonCavwayX1;
   private BitmapDrawable  mButtonDiscoX;
   private BitmapDrawable  mButtonJedeye;
+
+  private BitmapDrawable  mButtonMenu;
+  private BitmapDrawable  mButtonMenuFilter;
 
   private final  int BTN_DEVICE = 0;
 
@@ -177,6 +192,7 @@ public class MainWindow extends Activity
   private static final int[] menus = {
                           R.string.menu_exit,
                           R.string.menu_cwd,
+                          R.string.menu_search,
                           R.string.menu_palette,
                           // R.string.menu_logs, // NO_LOGS
 			  // R.string.menu_backups, // CLEAR_BACKUPS
@@ -200,6 +216,7 @@ public class MainWindow extends Activity
   private static final int[] help_menus = {
                           R.string.help_close_app,
                           R.string.help_cwd,
+                          R.string.help_search_surveys,
                           R.string.help_symbol,
                           // R.string.help_log, // NO_LOGS
 			  // R.string.help_backups, // CLEAR_BACKUPS
@@ -249,11 +266,22 @@ public class MainWindow extends Activity
   private void updateList( List< String > list )
   {
     mArrayAdapter.clear();
+    list = applySurveyFilter( list );
     if ( list.size() > 0 ) {
       for ( String item : list ) {
         mArrayAdapter.add( item );
       }
     }
+  }
+
+  /** apply the survey filter to a list of surveys
+   * @param list   input list of surveys
+   * @return the filtered list 
+   */
+  public List< String > applySurveyFilter( List<String> list )
+  {
+    if ( mSurveyFilter == null || mSurveyFilter.isEmpty() ) return list;
+    return mSurveyFilter.apply( list );
   }
 
   // ---------------------------------------------------------------
@@ -656,16 +684,17 @@ public class MainWindow extends Activity
 
     menu_adapter.add( res.getString( menus[0] ) ); // CLOSE
     menu_adapter.add( res.getString( menus[1] ) ); // CWD
-    if ( mWithPalette ) menu_adapter.add( res.getString( menus[2] ) ); // PALETTE
+    menu_adapter.add( res.getString( menus[2] ) ); // SEARCH FILTER
+    if ( mWithPalette ) menu_adapter.add( res.getString( menus[3] ) ); // PALETTE
     // if ( mWithLogs )    menu_adapter.add( res.getString( menus[2] ) ); // NO_LOGS
     // if ( mWithBackupsClear ) menu_adapter.add( res.getString( menus[3] ) ); // CLEAR_BACKUPS
     // if ( TDLevel.overExpert && mApp_mCosurvey ) menu_adapter.add( res.getString( menus[2] ) ); // IF_COSURVEY
     // if ( TDLevel.overExpert )   menu_adapter.add( res.getString( menus[3] ) ); // UPDATES
 
-    if ( TDLevel.overExpert && TDSetting.mBulkExport ) menu_adapter.add( res.getString( menus[3] ) ); // EXPORT
-    menu_adapter.add( res.getString( menus[4] ) ); // ABOUT
-    menu_adapter.add( res.getString( menus[5] ) ); // SETTINGS
-    menu_adapter.add( res.getString( menus[6] ) ); // HELP
+    if ( TDLevel.overExpert && TDSetting.mBulkExport ) menu_adapter.add( res.getString( menus[4] ) ); // EXPORT
+    menu_adapter.add( res.getString( menus[5] ) ); // ABOUT
+    menu_adapter.add( res.getString( menus[6] ) ); // SETTINGS
+    menu_adapter.add( res.getString( menus[7] ) ); // HELP
 
     mMenu.setAdapter( menu_adapter );
     mMenu.invalidate();
@@ -677,6 +706,47 @@ public class MainWindow extends Activity
   {
     mMenu.setVisibility( View.GONE );
     onMenu = false;
+  }
+
+  /** show the survey search bar, with the keyboard
+   */
+  private void openSearch()
+  {
+    mSearchLayout.setVisibility( View.VISIBLE );
+    mSearchText.requestFocus();
+    InputMethodManager imm = (InputMethodManager) getSystemService( Context.INPUT_METHOD_SERVICE );
+    if ( imm != null ) imm.showSoftInput( mSearchText, InputMethodManager.SHOW_IMPLICIT );
+    TDandroid.setButtonBackground( mMenuImage, mButtonMenuFilter );
+  }
+
+  /** clear the survey search and hide the search bar
+   */
+  private void closeSearch( boolean clear_search )
+  {
+    hideKeyboard();
+    if ( clear_search ) {
+      mSearchText.setText( "" ); // this updates the survey list
+    }
+    mSearchLayout.setVisibility( View.GONE );
+    setButtonMenu();
+  }
+
+  private void setButtonMenu()
+  {
+    TDandroid.setButtonBackground( mMenuImage, ( /* mSearchText != null && */ mSearchText.length() > 0 )?  mButtonMenuFilter : mButtonMenu );
+  }
+
+  /** @return true if the search line is open
+   */
+  private boolean isSearchOpen() { return mSearchLayout.getVisibility() == View.VISIBLE; }
+
+  /** hide the keyboard of the survey search
+   */
+  private void hideKeyboard()
+  {
+    InputMethodManager imm = (InputMethodManager) getSystemService( Context.INPUT_METHOD_SERVICE );
+    if ( imm != null ) imm.hideSoftInputFromWindow( mSearchText.getWindowToken(), 0 );
+    mSearchText.clearFocus();
   }
 
   /** handle a tap on a menu item
@@ -697,6 +767,12 @@ public class MainWindow extends Activity
       } else if ( p++ == pos ) { // DISTOX_CWD
         intent = new Intent( TDInstance.context, com.topodroid.TDX.CWDActivity.class ); // this
         startActivityForResult( intent, TDRequest.REQUEST_CWD );
+      } else if ( p++ == pos ) { // SEARCH FILTER
+        if ( isSearchOpen() ) {
+          closeSearch( false );
+        } else {
+          openSearch();
+        }
       } else if ( mWithPalette && p++ == pos ) { // PALETTE EXTRA SYMBOLS
         // (new SymbolEnableDialog( mActivity )).show();
         (new SymbolReloadDialog( mActivity, mApp, mWithPalettes )).show();
@@ -771,6 +847,33 @@ public class MainWindow extends Activity
     list.setOnItemLongClickListener( this );
     list.setDividerHeight( 2 );
 
+    mSearchLayout = (LinearLayout) findViewById( R.id.search_layout );
+    mSearchText   = (EditText) findViewById( R.id.search_text );
+    mSearchText.addTextChangedListener( new TextWatcher() {
+      @Override public void beforeTextChanged( CharSequence cs, int start, int count, int after ) { }
+      @Override public void onTextChanged( CharSequence cs, int start, int before, int count ) { }
+      @Override public void afterTextChanged( Editable e ) {
+        mSurveyFilter.setText( e.toString() );
+        updateDisplay();
+        if ( ! mSurveyFilter.isEmpty() ) ((ListView) findViewById( R.id.td_list )).setSelection( 0 ); // best matches first
+      }
+    } );
+    mSearchText.setOnEditorActionListener( new TextView.OnEditorActionListener() {
+      @Override public boolean onEditorAction( TextView v, int action, KeyEvent event ) {
+        hideKeyboard();
+        return true;
+      }
+    } );
+    ((Button) findViewById( R.id.search_clear )).setOnClickListener( new View.OnClickListener() {
+      @Override public void onClick( View v ) {
+        if ( mSearchText.getText().length() > 0 ) {
+          mSearchText.setText( "" );
+        } else {
+          closeSearch( true );
+        }
+      }
+    } );
+
     // TDLog.Profile("Main menu");
     mMenuImage = (Button) findViewById( R.id.handle );
     mMenuImage.setOnClickListener( this );
@@ -794,10 +897,6 @@ public class MainWindow extends Activity
     // TDLog.Profile("Main buttons");
     mListView = (MyHorizontalListView) findViewById(R.id.listview);
     mListView.setEmptyPlaceholder( true );
-
-    // resetButtonBar(); // moved to on Start()
-    // setMenuAdapter( );
-    // closeMenu();
 
     // if ( ! TDandroid.canRun( this, this ) ) {
     //   // TDLog.v("Main PERM " + "cannot run");
@@ -1029,7 +1128,9 @@ public class MainWindow extends Activity
     }
     mButton1 = new Button[ mNrButton1 + 1 ];
 
-    TDandroid.setButtonBackground( mMenuImage, MyButton.getButtonBackground( this, res, R.drawable.iz_menu ) );
+    mButtonMenu = MyButton.getButtonBackground( this, res, R.drawable.iz_menu );
+    mButtonMenuFilter = MyButton.getButtonBackground( this, res, R.drawable.iz_menu_filter );
+    // setButtonMenu(); // 20261218 done by itself
     for (int k=0; k < mNrButton1; ++k ) {
       mButton1[k] = MyButton.getButton( mActivity, this, izons[k] );
       // mButton1[k].setElevation(40);
@@ -1188,16 +1289,14 @@ public class MainWindow extends Activity
         mApp.initEnvironmentFirst( );
         // TDLog.v("Main show init dialogs [1]");
         showInitDialogs( );
-        // resetButtonBar();
       } else {
         // if ( TDandroid.PRIVATE_STORAGE && ! TopoDroidApp.hasTopoDroidDatabase() ) TopoDroidApp.setSayDialogR( true );
-        TDLog.v("Main: has db " + TopoDroidApp.hasTopoDroidDatabase() + " request perms time " + mRequestPermissionTime );
+        // TDLog.v("Main: has db " + TopoDroidApp.hasTopoDroidDatabase() + " request perms time " + mRequestPermissionTime );
         if ( TDandroid.createPermissions( mApp, mActivity, mRequestPermissionTime ) == 0 ) {
           // TDLog.v("Main can run - init envs first [2]");
           mApp.initEnvironmentFirst( );
           // TDLog.v("Main show init dialogs [2]");
           showInitDialogs( );
-          // resetButtonBar();
         // } else {  // the followings are delayed after the permissions have been granted
         //   mApp.initEnvironmentFirst( );
         //   if ( perms == 0 ) showInitDialogs( ); // this had arg "say_dialog_r = ! TopoDroidApp.hasTopoDroidDatabase()"
@@ -1206,13 +1305,9 @@ public class MainWindow extends Activity
     }
 
     TDLocale.resetTheLocale();
-    // if ( TDSetting.isFlagButton() ) {
-      resetButtonBar(); // 6.0.33
-    // }
-    // if ( TDSetting.isFlagMenu() ) {
-       setMenuAdapter( );
-       closeMenu();
-    // }
+    resetButtonBar(); // 6.0.33
+    setMenuAdapter( );
+    closeMenu();
 
     Intent intent = getIntent();
     if ( intent != null ) {
@@ -1261,9 +1356,7 @@ public class MainWindow extends Activity
   {
     super.onResume();
     TDLog.v( "Main on Resume " );
-    // resetButtonBar();  // 6.0.33
-    // setMenuAdapter();
-    // closeMenu();
+    setButtonMenu();
 
     // TODO OPEN DATABASE HERE
     boolean ok_folder = TopoDroidApp.initEnvironmentThird();
@@ -1325,6 +1418,7 @@ public class MainWindow extends Activity
     super.onPause();
     TDLog.v("Main on Pause");
     mApp.suspendComm();
+    if ( mSearchLayout.getVisibility() == View.VISIBLE ) hideKeyboard(); // keep the search, but not the keyboard
   }
 
   @Override
@@ -1376,6 +1470,10 @@ public class MainWindow extends Activity
     // TDLog.v( "Main on back pressed" );
     if ( onMenu ) {
       closeMenu();
+      return;
+    }
+    if ( mSearchLayout.getVisibility() == View.VISIBLE ) {
+      closeSearch( false );
       return;
     }
     if ( TDSetting.mSingleBack ) {
@@ -1516,45 +1614,19 @@ public class MainWindow extends Activity
   {
     Uri uri = intent.getData();   // import uri - may NullPointerException
     String mimetype = TDsafUri.getDocumentType( uri );
-    /*
-	String filename = null;       // import filename
-	if ( mimetype == null ) {
-      // String path = TDsafUri.getDocumentPath(this, uri); // 2025-11-26
-      // if (path == null) {
-        // filename = FilenameUtils.getName(uri.toString());
-        filename = uri.getLastPathSegment();
-        int ros = filename.indexOf(":"); // drop the "content" header
-        if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-          TDLog.v("Main import: path NULL, pathname " + filename );
-        // if ( filename != null ) { // always true
-          int pos = filename.lastIndexOf("/");
-          filename = filename.substring( pos+1 );
-        // }
-        // TDLog.v( "Main URI to import: " + uri.toString() + " null mime, null path, filename <" + filename + ">" );
-      // } else { // 2025-11-26
-      //   // filename = (new File(path)).getName(); // FILE to get the survey name
-      //   int pos = path.lastIndexOf('/');
-      //   filename = ( pos >= 0 )? path.substring(pos+1) : path;
-      //   int ros = filename.indexOf(":"); // drop the "content" header
-      //   if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-      //   TDLog.v("Main import: path " + path + " filename " + filename );
-      //   // TDLog.v( "Main URI to import: " + uri.toString() + " null mime, filename <" + filename + ">" );
-      // }
-    } else { // mime not null
-      filename = uri.getLastPathSegment();
-	*/
     String filename = TDsafUri.getDocumentName( uri ); // import filename [muddymohawk begin]
-    if ( filename != null ) {
-      // TDLog.v( "Main import: uri " + uri.toString() + " mime " + mimetype + " filename <" + filename + ">" );
-      int ros = filename.indexOf(":"); // drop the "content" header
-      if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
-      int slash = filename.lastIndexOf("/");
-      if ( slash >= 0 ) filename = filename.substring( slash + 1 );
-
-      int pos   = filename.lastIndexOf("."); 
-      String ext  = (pos >= 0 )? filename.substring( pos ).toLowerCase( Locale.getDefault() ) : ""; // extension with leading '.'
-      String name = TDString.spacesToUnderscore( (pos > 0 )? filename.substring( 0, pos ) : filename ); // [muddymohawk end]
-
+    StringPair name_ext = TDio.getNameAndExtension( filename );
+    String name = name_ext.getFirst();
+    String ext  = name_ext.getSecond();
+    if ( name != null ) { // if ( filename != null ) 
+      // // TDLog.v( "Main import: uri " + uri.toString() + " mime " + mimetype + " filename <" + filename + ">" );
+      // int ros = filename.indexOf(":"); // drop the "content" header
+      // if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
+      // int slash = filename.lastIndexOf("/");
+      // if ( slash >= 0 ) filename = filename.substring( slash + 1 );
+      // int pos   = filename.lastIndexOf("."); 
+      // String ext  = (pos >= 0 )? filename.substring( pos ).toLowerCase( Locale.getDefault() ) : ""; // extension with leading '.'
+      // String name = TDString.spacesToUnderscore( (pos > 0 )? filename.substring( 0, pos ) : filename ); // [muddymohawk end]
       TDLog.v( "Main import URI: filename " + filename + " mime " + mimetype + " name <" + name + "> ext <" + ext + ">" );
       if ( "application/zip".equals( mimetype ) ) {
         importOneZip( uri, true );
@@ -1568,10 +1640,10 @@ public class MainWindow extends Activity
         } else {
           type = TDPath.checkImportTypeReader( ext );
           if ( type != null ) {
-            TDLog.v( "Main import reader: type " + type + " filename " + filename );
+            TDLog.v( "Main import reader: type " + type + " file " + filename );
             importReader( uri, name, type, mImportData );
           } else {
-            TDLog.e("Main import reader: unsupported type NULL - filename " + filename + " ext " + ext );
+            TDLog.e("Main import reader: unsupported type NULL - file " + filename + " ext " + ext );
             TDToast.makeBad( String.format( getResources().getString( R.string.unsupported_extension ), ext ) );
             return null;
           }
@@ -1592,16 +1664,19 @@ public class MainWindow extends Activity
     ParcelFileDescriptor pfd = TDsafUri.docReadFileDescriptor( uri );
     FileInputStream fis = TDsafUri.docFileInputStream( pfd );
     // if ( fis.markSupported() ) fis.mark();
-    int manifest_ok = Archiver.getOkManifest( mApp, fis );
+    ManifestInfo info = new ManifestInfo();
+    Archiver.getOkManifest( mApp, fis, info );
     try { fis.close(); } catch ( IOException e ) {
       TDLog.e( "Main 1-zip close " + e.getMessage() );
       return false;
     }
     TDsafUri.closeFileDescriptor( pfd );
+
+    int manifest_ok = info.error;
     if ( manifest_ok >= 0 ) {
       ParcelFileDescriptor pfd2 = TDsafUri.docReadFileDescriptor( uri );
       FileInputStream fis2 = TDsafUri.docFileInputStream( pfd2 );
-      int err = Archiver.unArchive( mApp, fis2 ); 
+      int err = Archiver.unArchive( mApp, fis2, info ); 
       try { 
         fis2.close();
         ret = true;
@@ -1609,6 +1684,7 @@ public class MainWindow extends Activity
         TDLog.e( "Main 1-zip close-2 " + e.getMessage() );
       }
       TDsafUri.closeFileDescriptor( pfd2 );
+
       if ( err > 0 && toast ) { // Archiver.ERR_OK_WITH_COLOR_RESET
         TDToast.makeWarn( R.string.archive_reset_color );
       }
@@ -1692,6 +1768,7 @@ public class MainWindow extends Activity
           mApp.initEnvironmentFirst( );
           showInitDialogs( );
           resetButtonBar();
+          setButtonMenu();
         }
       }
     }
@@ -1970,14 +2047,17 @@ public class MainWindow extends Activity
         public void run() {
           // TDLog.v("Main Export Thread run");
           // List< String > survey_list = TopoDroidApp.mData.selectAllSurveys();
-          ExportInfo export_info = new ExportInfo( index, null, null, first );
+          // ExportInfo export_info = new ExportInfo( index, null, null, first ); // fix moved down (a. pologea)
           int cnt = 0; 
           for ( String survey : survey_list ) {
             TDLock.waitSurveyLock( survey );
             String file_name = survey + extension;
             // TDLog.v("Main Export Thread Index " + index + " Exporting " + file_name + " prefix " + prefix );
-            if ( prefix != null ) export_info.prefix = survey;
-            export_info.name = file_name;
+
+            // if ( prefix != null ) export_info.prefix = survey;
+            // export_info.name = file_name;
+            ExportInfo export_info = new ExportInfo( index, ( prefix != null )? survey : null, file_name, first ); // each survey has its own export info (a. pologea)
+
             mApp.setSurveyFromName( survey, SurveyInfo.DATAMODE_NORMAL, false, false ); // all_info = false
             if ( doExportOne( survey, index, file_name, export_info, false ) ) ++cnt;   // false shared
             TDLock.releaseSurveyLock( survey );
@@ -2003,6 +2083,21 @@ public class MainWindow extends Activity
    * @param filename  export filename - short name, eg, "survey.dat"
    * @param prefix    station name prefix (Compass, VTopo, Winkarst)
    * @note called from the public doExport()
+   * @note (a. pologea) the export is run in foreground: the survey is the current survey until its file has been written
+   *
+   * (a. pologea) fix: batch export writes each survey while it is the current survey
+   * The batch export of the main window made each survey the current survey
+   * and queued its export, with one ExportInfo shared by all the surveys. The
+   * queued exports ran when the loop had already moved on, so a file got the
+   * station prefix of a later survey (Compass, WinKarst, VisualTopo), its shots
+   * were read with the data mode (normal or diving) of the survey that was
+   * current by then, and the Therion export looked for notes and sketches in
+   * that survey's folders.
+   * 
+   * Each survey has now its own ExportInfo, and the batch runs the data export
+   * in foreground, as it already did for the ZIP export: doExportDataAsync
+   * honours in_foreground for the data formats too, and returns whether the
+   * file was written. The export from the survey window is unchanged.
    */
   private boolean doExportOne( String survey, int index, String filename, ExportInfo export_info, boolean shared )
   {
@@ -2014,7 +2109,7 @@ public class MainWindow extends Activity
         if ( index == TDConst.SURVEY_FORMAT_ZIP ) { // EXPORT ZIP
           return mApp.doExportDataAsync( getApplicationContext(), export_info, false, true, shared ); // uri = null
         } else {
-          return mApp.doExportDataAsync( getApplicationContext(), export_info, false, false, shared ); // uri = null
+          return mApp.doExportDataAsync( getApplicationContext(), export_info, false, true /* false */, shared ); // uri = null - (a. pologea) false -> true
         }
       }
     // } else {

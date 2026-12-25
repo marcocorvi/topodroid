@@ -28,6 +28,7 @@ import com.topodroid.ui.MyButton;
 import com.topodroid.ui.MyHorizontalListView;
 import com.topodroid.ui.MyHorizontalButtonView;
 import com.topodroid.ui.MotionEventWrap;
+// import com.topodroid.ui.MyTitleBar;
 import com.topodroid.help.HelpDialog;
 import com.topodroid.help.UserManualActivity;
 import com.topodroid.prefs.TDSetting;
@@ -86,12 +87,14 @@ import java.util.ArrayList;
 /**
  */
 public class OverviewWindow extends ItemDrawer
-                             implements View.OnTouchListener
-                                      , View.OnClickListener
-                                      , OnItemClickListener
-                                      , OnZoomListener
-                                      , IZoomer
-				      , IExporter
+                            implements View.OnTouchListener
+                                     , View.OnClickListener
+                                     , OnItemClickListener
+                                     , OnZoomListener
+                                     , IZoomer
+                                     , IExporter
+                                     // , MyTitleBar.OnTitleBarListener
+                                     // // , MyTitleBar.OnTitleBarMenuListener
 {
   private static final int[] izons = {
                         R.drawable.iz_ruler_off,       // iz_measure
@@ -528,14 +531,9 @@ public class OverviewWindow extends ItemDrawer
       mOverviewSurface.setTransform( this, mOffset.x, mOffset.y, mZoom, mLandscape );
 
       // setTitleColor( TDColor.TITLE_NORMAL );
+      // setTitleButtonMenus();
       setTheTitle();
     }
-
-  @Override
-  public void setTheTitle()
-  {
-    setTitle( getResources().getString( ( mType == PlotType.PLOT_PLAN )? R.string.title_plan : R.string.title_profile ) );
-  }
 
   /** react to the activity "resume"
    */
@@ -685,8 +683,8 @@ public class OverviewWindow extends ItemDrawer
       } else {
         long xsection_type = ( type == PlotType.PLOT_PLAN )? PlotType.PLOT_X_SECTION : PlotType.PLOT_XH_SECTION;
         List< PlotInfo > xsection = mApp_mData.selectAllPlotSectionsWithType( TDInstance.sid, 0, xsection_type, plot.name );
-        mOverviewSurface.setStationXSections( xsection, null, type );
-        mOverviewSurface.linkAllSections( plot.name, null );
+        mOverviewSurface.setStationXSections( xsection, null, type, true ); // true overview
+        mOverviewSurface.linkAllSections( plot.name, null, true );
         mOverviewSurface.setAllXSectionOutlines( 3 );
       }
     }
@@ -703,6 +701,8 @@ public class OverviewWindow extends ItemDrawer
     // resetReference( mPlot1 );
   }
 
+  private DrawingCommandManager getManager() { return mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW, true ); }
+
   /** export drawing 
    // * @param uri    URI of the export file
    * @param ext    export type (ie, extension)
@@ -714,8 +714,11 @@ public class OverviewWindow extends ItemDrawer
     TDNum num = mNum;
     final String fullname = TDInstance.survey + ( (mType == PlotType.PLOT_PLAN )? "-p" : "-s" );
     // TDLog.v( "OVERVIEW export plot type " + mType + " with extension " + ext + " " + fullname );
-    DrawingCommandManager manager = mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW );
-
+    DrawingCommandManager manager = getManager( );
+    if ( manager == null ) {
+      TDLog.e("null overview manager");
+      return;
+    }
     // APP_OUT_DIR
     // if ( uri == null ) return;
     String filename = fullname + "." + ext;
@@ -845,8 +848,8 @@ public class OverviewWindow extends ItemDrawer
   {
     String fullname = TDInstance.survey + ( (mType == PlotType.PLOT_PLAN )? "-p" : "-s" );
     if ( fullname != null ) { // always true
-      DrawingCommandManager manager = mOverviewSurface.getManager( DrawingSurface.DRAWING_OVERVIEW );
-      doSavePdf( uri, manager, fullname, shared );
+      DrawingCommandManager manager = getManager( );
+      if ( manager != null ) doSavePdf( uri, manager, fullname, shared );
     } else {
       TDLog.e("ERROR PDF fullname is null");
     }
@@ -1500,6 +1503,36 @@ public class OverviewWindow extends ItemDrawer
   // ----------------------------------------------------------------
   // TITLE BAR
 
+  // @Override public void onTitleBarButton( int index ) 
+  // {
+  //   // only plain buttons (here 0, 2, 3)
+  //   TDLog.v("Shot Window on title bar button : " + index );
+  //   if ( index == 1 || index == 2 ) {
+  //     super.onBackPressed();
+  //   }
+  // }
+
+  // // @Override public void onTitleBarMenuItem( int button, int item, String text ) 
+  // // {
+  // //   // button == 1,2 item = 0..n-1 start DrawingWindow
+  // //   TDLog.v("Fixed Window on title bar menu : " + button + " / " + item + ": " + text );
+  // // }
+
+  // private void setTitleButtonMenus( )
+  // {
+  //   mTitleBar = (MyTitleBar) findViewById( R.id.title );
+  //   mTitleBar.setButtonSelected( 0 );
+  //   mTitleBar.setButtonSelected( 3 );
+  //   mTitleBar.setOnTitleBarListener( this );
+  //   // mTitleBar.setOnTitleBarMenuListener( this );
+  // }
+
+  // @Override
+  // public void setTitle( CharSequence title ) { mTitleBar.setTitle( title ); }
+
+  // @Override
+  // public void setTitleColor( int color ) { mTitleBar.setTitleColor( color ); }
+
   @Override
   public void setTitle( CharSequence t )
   {
@@ -1507,9 +1540,15 @@ public class OverviewWindow extends ItemDrawer
     ((TextView)findViewById( R.id.title )).setText( t );
   }
 
-  // @Override
-  // public void setTitleColor( int color )
-  // {
-  //   ((TextView)findViewById( R.id.title )).setTextColor( color );
-  // }
+
+  /** set the UI title
+   */
+  @Override
+  public void setTheTitle()
+  {
+    setTitle( getResources().getString( ( mType == PlotType.PLOT_PLAN )? R.string.title_plan : R.string.title_profile ) );
+  }
+
+
 }
+

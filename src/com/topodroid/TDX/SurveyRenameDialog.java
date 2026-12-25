@@ -81,6 +81,10 @@ class SurveyRenameDialog extends MyDialog
       if ( ! TDString.checkName( name, mEtName, mContext.getResources() ) ) {
 	return;
       }
+      if ( TDPath.isReservedSurveyName( name ) ) { // refuse survey with reserved name, the survey folder would be the work folder or one of its folders (a. pologea)
+        mEtName.setError( resString( R.string.invalid_name ) );
+        return;
+      }
       if ( ! name.equals( TDInstance.survey ) ) {
         if ( TopoDroidApp.mData.hasSurveyName( name ) ) {
           mEtName.setError( resString( R.string.survey_exists ) );

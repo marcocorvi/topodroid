@@ -376,5 +376,24 @@
     <!-- style name="Theme:PrefActivity" perent="Theme.MaterialComponents.DayNight.NoActionBar">
     </style -->
 
+    <style name="TitleBarButton">
+      <item name="android:layout_width">wrap_content</item>
+      <item name="android:layout_height">24dp</item>
+      <item name="android:minWidth">40dp</item>
+      <item name="android:minHeight">0dp</item>
+      <item name="android:layout_marginLeft">4dp</item>
+      <item name="android:paddingLeft">6dp</item>
+      <item name="android:paddingRight">6dp</item>
+      <item name="android:paddingTop">2dp</item>
+      <item name="android:paddingBottom">2dp</item>
+      <item name="android:includeFontPadding">false</item>
+      <item name="android:gravity">center</item>
+      <item name="android:background">@xml/title_button</item>
+      <item name="android:textSize">14sp</item>
+      <item name="android:textColor">@color/tab_on</item>
+      <item name="android:textAllCaps">false</item>
+    </style>
+
+
 </resources>
 

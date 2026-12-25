@@ -158,7 +158,7 @@ public class PhotoSurface extends SurfaceView
 
   /** clear the drawing
    */
-  void clearDrawing() { mCommandManager.clearDrawing(); }
+  void clearPhotoDrawing( ) { mCommandManager.clearPhotoDrawing(); }
 
   // /** drawing thread
   //  * TODO use com.topodroid.TDX.DrawThread

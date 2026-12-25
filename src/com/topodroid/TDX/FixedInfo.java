@@ -274,10 +274,12 @@ public class FixedInfo extends MagLatLong
     int sp = (int)x;
     int ds = (int)( 100 * (x-sp) + 0.4999 );
     if ( ds == 100 ) { sp += 1; ds = 0; }
-    if (negative) {
-      dp = -dp;
-    }
-    return String.format(Locale.US, "%d°%02d'%02d.%02d\"", dp, mp, sp, ds );
+    // the sign is written apart from the degrees, which are 0 for -1 < x < 0 (a. pologea)
+    return String.format(Locale.US, "%s%d°%02d'%02d.%02d\"", (negative ? "-" : ""), dp, mp, sp, ds );
+    // if (negative) {
+    //   dp = -dp;
+    // }
+    // return String.format(Locale.US, "%d°%02d'%02d.%02d\"", dp, mp, sp, ds );
   }
 
   /** @return degrees with six decimal places (roughly 0.1 m)
@@ -321,7 +323,8 @@ public class FixedInfo extends MagLatLong
     try {
       if ( token.length == 3 ) {
         int degrees = Integer.parseInt( token[0] );
-        boolean isNegative = degrees < 0;
+        boolean isNegative = token[0].startsWith( "-" ); // also for "-0" degrees (a. pologea)
+        // boolean isNegative = degrees < 0;
         degrees = Math.abs(degrees);
         double dd = degrees
                 + Integer.parseInt( token[1] ) / 60.0

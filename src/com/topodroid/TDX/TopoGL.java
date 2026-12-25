@@ -39,6 +39,8 @@ import com.topodroid.util.TDRequest;
 // import com.topodroid.util.TDVersion;
 // import com.topodroid.util.TDVersion;
 import com.topodroid.util.TDsafUri;
+import com.topodroid.util.StringPair;
+import com.topodroid.util.TDio;
 import com.topodroid.math.Vector3D;
 
 // import com.topodroid.TDX.TDandroid;
@@ -1620,19 +1622,14 @@ public class TopoGL extends MyActivity
    */
   private boolean doOpenFile( final Uri uri, final String pathname, boolean asynch )
   {
+    InputStream is = null;
     mFilename = null;
     setSurveyName( pathname );
     doSketches = false;
-    // // setTitle( pathname );
-    // int idx = pathname.lastIndexOf( '/' );
-    // final String path = ( idx >= 0 )? pathname.substring( idx+1 ) : pathname;
     // TDLog.v("TopoGL do open file: " + pathname + " asynch " + asynch );
-
-    InputStream is = null;
     if ( uri == null ) {
-      // String path = Cave3DFile.THCONFIG_PATH + "/" + pathname + ".tdconfig";
       String path = TDPath.getTdconfigDir() + "/" + pathname + ".tdconfig";
-      // TDLog.v("TopoGL input stream from tdconfig " + pathname + " path " + path );
+      analytics( path );
       // synchronized( TDPath.mTdrLock ) // FIXME-THREAD_SAFE ?
       try {
         // final InputStream is = new FileInputStream( path );
@@ -1674,17 +1671,18 @@ public class TopoGL extends MyActivity
         TDLog.e("io error: " + e.getMessage() );
       }
     } else {
-      String pathname_lc = pathname.toLowerCase( Locale.getDefault() );
-      if ( pathname_lc.endsWith( ".th" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TH ); }
-      else if ( pathname_lc.endsWith( "thconfig" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_THCONFIG ); }
-      else if ( pathname_lc.endsWith( "tdconfig" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TDCONFIG ); }
-      else if ( pathname_lc.endsWith( ".lox" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_LOX ); }
-      else if ( pathname_lc.endsWith( ".mak" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_MAK ); }
-      else if ( pathname_lc.endsWith( ".dat" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_DAT ); }
-      else if ( pathname_lc.endsWith( ".tro" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TRO ); }
-      else if ( pathname_lc.endsWith( ".trox" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TROX ); }
-      else if ( pathname_lc.endsWith( ".3d" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_3D ); }
-      else { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D ); }
+      // String mimetype = TDsafUri.getDocumentType( uri );
+      String filename = TDsafUri.getDocumentName( uri ); // import filename [muddymohawk begin]
+      StringPair name_ext = TDio.getNameAndExtension( filename );
+      String name = name_ext.getFirst();
+      String ext  = name_ext.getSecond();
+      TDLog.v("3D import with uri: " + name + " " + ext + " file " + filename );
+      if ( name != null ) {
+        analytics( name + ext );
+      } else {
+        analytics( pathname );
+      }
+
       String path = pathname; // uri.getPath();
       // TDLog.v("TopoGL input stream from uri " + path );
       try { 
@@ -1702,6 +1700,25 @@ public class TopoGL extends MyActivity
       return ( mFilename != null );
     }
     return false;
+  }
+
+  private void analytics( String pathname )
+  {
+    if ( pathname == null ) {
+      TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D );
+      return;
+    }
+    String pathname_lc = pathname.toLowerCase( Locale.getDefault() );
+    if ( pathname_lc.endsWith( ".th" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TH ); }
+    else if ( pathname_lc.endsWith( "thconfig" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_THCONFIG ); }
+    else if ( pathname_lc.endsWith( "tdconfig" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TDCONFIG ); }
+    else if ( pathname_lc.endsWith( ".lox" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_LOX ); }
+    else if ( pathname_lc.endsWith( ".mak" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_MAK ); }
+    else if ( pathname_lc.endsWith( ".dat" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_DAT ); }
+    else if ( pathname_lc.endsWith( ".tro" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TRO ); }
+    else if ( pathname_lc.endsWith( ".trox" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_TROX ); }
+    else if ( pathname_lc.endsWith( ".3d" ) ) { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D_3D ); }
+    else { TopoDroidApp.updateAnalytic( TDAnalytics.IMPORT_3D ); }
   }
 
   // /** start request to get a model file to read

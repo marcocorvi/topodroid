@@ -92,6 +92,7 @@ public class MemoryCavwayTask extends AsyncTask<Void, Integer, Integer>
   {
     if ( result > 0 && mDialog.get() != null ) {
       mDialog.get().updateList( mMemory );
+      if ( result < mHT ) TDToast.makeBad( R.string.read_failed ); // stopped before the last record (a. pologea)
     } else {
       TDToast.makeBad( R.string.read_failed );
     }

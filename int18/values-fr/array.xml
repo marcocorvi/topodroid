@@ -10,9 +10,9 @@
   </string-array>
 
   <string-array name="toolbarUpdate">
-     <item name="oldest">Remplacer anciènne</item>  <!-- TODO Tractuction ? -->
-     <item name="front">Mettre en avant</item>  <!-- TODO Tractuction ? -->
-     <item name="front_oldest">En avant, effacer l\'anciènne</item>  <!-- TODO Tractuction ? -->
+     <item name="oldest">Remplacer l\'ancienne</item>
+     <item name="front">Mettre en avant</item>
+     <item name="front_oldest">En avant, effacer l\'ancienne</item>
   </string-array>
   
   <string-array name="teamNames">

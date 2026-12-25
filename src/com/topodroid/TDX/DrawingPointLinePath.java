@@ -388,13 +388,13 @@ public class DrawingPointLinePath extends DrawingPath
       while ( pt != mLast && pt != null ) {
         LinePoint next = pt.mNext; // pt.mNext != null because pt < mLast
         prev.mNext = next;
-        prev = next;
         if ( next == null ) { 
           TDLog.e("Line reduce. Something went wrong: null next at size " + size + " Interrupt");
           pt = mLast;
           decimation = 0; // no more decimation
         } else {
           next.mPrev = prev; 
+          prev = next;
           pt = prev.mNext;
           ++ size;
         } 
@@ -849,7 +849,7 @@ public class DrawingPointLinePath extends DrawingPath
       } else {
 	delta += TDMath.sqrt( (x3-x0)*(x3-x0) + (y3-y0)*(y3-y0) );
         // TDLog.v( "X " + x3 + " Y " + y3 + " Delta " + delta );
-	if ( delta > TDSetting.mBezierStep ) {
+        if ( delta > TDSetting.mBezierStep || pt.mNext == null ) { // fix: always write the last point (a. pologea)
           pt.toTherion( pw );
 	  delta = 0;
 	}

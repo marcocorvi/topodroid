@@ -9,6 +9,7 @@
  *  See the file COPYING.
  * --------------------------------------------------------
  * mod HB_conv
+ * FIXME should be inport/ParserTh instead of this
  */
 package com.topodroid.c3in;
 
@@ -265,7 +266,7 @@ public class ParserTh extends TglParser
       return ERR_NO_DB; 
     }
 
-    // TDLog.v("TH read survey " + surveyname + " color " + color );
+    // TDLog.v("TH read survey " + surveyname + " color " + color + " use decl " + usd + " survey decl " + sd );
     // Toast.makeText( mApp, "Reading " + surveyname, Toast.LENGTH_SHORT ).show();
 
     SurveyInfo info = mC3Data.getSurveyInfo( surveyname );
@@ -296,7 +297,7 @@ public class ParserTh extends TglParser
     } else if ( usd ) {
       declination = sd;
       TDLog.v("survey does not have declination: using " + declination );
-    } else { // COMPUTE DECLINATION from date nd fix
+    } else { // COMPUTE DECLINATION from date and fix
       fix_year  = TDUtil.dateParseYear( info.date ); // yyyy.mm.dd
       fix_month = TDUtil.dateParseMonth1( info.date ); // yyyy.mm.dd
       fix_day   = TDUtil.dateParseDay( info.date ); // yyyy.mm.dd
@@ -387,7 +388,13 @@ public class ParserTh extends TglParser
         if ( compute_declination && fix_year > 0 ) { // COMPUTE DECLINATION USING THE survey date and the fix coords
           WorldMagneticModel wmm = new WorldMagneticModel( mApp );
           MagElement elem = wmm.computeMagElement( fx.mLatitude, fx.mLongitude, fx.mEllipAlt, fix_year, fix_month, fix_day );
-          declination = elem.Decl;
+          if ( elem != null ) { // null if the date is before the oldest magnetic model (2000) (a. pologea)
+            declination = elem.Decl;
+            TDLog.v("survey computed declination " + declination );
+          } else {
+            declination = 0;
+            TDLog.e("survey date " + fix_year + " out of the magnetic models: declination not computed, using 0" );
+          }
           TDLog.v("survey computed declination " + declination );
           compute_declination = false;
         }
@@ -430,8 +437,8 @@ public class ParserTh extends TglParser
   private int valueType( String s )
   {
     if ( s.equals("length") || s.equals("tape") ) return DIST;
-    if ( s.equals("compass") || s.equals("azimuth") ) return AZI;
-    if ( s.equals("clino") || s.startsWith("incl") ) return INCL;
+    if ( s.equals("compass") || s.equals("azimuth") || s.equals("bearing") ) return AZI; // (a. pologea) add bearing and gradient
+    if ( s.equals("clino") || s.startsWith("incl") || s.equals("gradient") ) return INCL;
     return -1;
   }
   
@@ -463,7 +470,7 @@ public class ParserTh extends TglParser
 
     String surveyname = "--";
     String path = basepath;
-    // TDLog.v( "Th parser: basepath <" + basepath + "> filename <" + filename + "> " );
+    // TDLog.v( "Th parser: basepath <" + basepath + "> filename <" + filename + "> use decl " + usd + " survey decl " + sd );
     Cave3DCS cs = null;
     ThStatus thStatus = new ThStatus( ul, ub, uc );
     int[] survey_pos = new int[50]; // FIXME max 50 levels
@@ -527,6 +534,9 @@ public class ParserTh extends TglParser
                 thStatus.in_centerline = false;
                 use_centerline_declination = false;
                 centerline_declination = 0.0f;
+                thStatus.units_len = ul; // units are local to the centerline (a. pologea)
+                thStatus.units_ber = ub;
+                thStatus.units_cln = uc;
               } else if ( cmd.equals("date") ) {
                 if ( (idx = TDString.nextIndex( vals, idx )) < vals.length ) {
                   String date = vals[idx];
@@ -610,18 +620,23 @@ public class ParserTh extends TglParser
                       isLength = true;
                     } else if ( vals[idx].equals("compass") || vals[idx].equals("bearing") ) { 
                       isBearing = true;
-                    } else if ( vals[idx].equals("clino") ) {
+                    } else if ( vals[idx].equals("clino") || vals[idx].equals("gradient") ) {
                       isClino = true;
                     } else if ( vals[idx].equals("m") || vals[idx].startsWith("meter") || vals[idx].startsWith("metre") ) {
-                      if ( isLength ) ul = factor;
+                      // if ( isLength ) ul = factor;
+                      if ( isLength ) thStatus.units_len = factor;
                     } else if ( vals[idx].equals("cm") || vals[idx].startsWith("centimeter") ) {
-                      if ( isLength ) ul = factor/100;
+                      if ( isLength ) thStatus.units_len = factor/100;
+                    } else if ( vals[idx].startsWith("feet") || vals[idx].equals("ft") ) {
+                      if ( isLength ) thStatus.units_len = factor * TDUtil.FT2M;
+                    } else if ( vals[idx].startsWith("yard") || vals[idx].equals("yd") ) {
+                      if ( isLength ) thStatus.units_len = factor * TDUtil.YD2M;
                     } else if ( vals[idx].startsWith("degree") ) {
-                      if ( isBearing ) ub = factor;
-                      if ( isClino )   uc = factor;
+                      if ( isBearing ) thStatus.units_ber = factor;
+                      if ( isClino )   thStatus.units_cln = factor;
                     } else if ( vals[idx].startsWith("grad") ) {
-                      if ( isBearing ) ub = (factor*360)/400.0f;
-                      if ( isClino )   uc = (factor*360)/400.0f;
+                      if ( isBearing ) thStatus.units_ber = factor * TDUtil.GRAD2DEG;
+                      if ( isClino )   thStatus.units_cln = factor * TDUtil.GRAD2DEG;
                     } else if ( vals[idx].length() > 0 ) {
                       try {
                         factor = Double.parseDouble( vals[idx] );
@@ -644,7 +659,13 @@ public class ParserTh extends TglParser
                     if ( fix_year > 0 && fix.hasWGS84() ) { // COMPUTE DECLINATION
                       WorldMagneticModel wmm = new WorldMagneticModel( mApp );
                       MagElement elem = wmm.computeMagElement( fix.latitude, fix.longitude, fix.a_ellip, fix_year, fix_month, fix_day );
-                      computed_declination = elem.Decl;
+                      if ( elem != null ) { // null if the date is before the oldest magnetic model (2000) (a. pologea)
+                        computed_declination = elem.Decl;
+                        TDLog.v("fix has WGS84: computed declination " + computed_declination );
+                      } else {
+                        computed_declination = 0;
+                        TDLog.e("date " + fix_year + " out of the magnetic models: declination not computed" );
+                      }
                       TDLog.v("fix has WGS84: computed declination " + computed_declination );
                     }
                   }        

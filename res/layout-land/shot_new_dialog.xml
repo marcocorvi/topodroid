@@ -320,7 +320,7 @@
         android:layout_height="wrap_content"
         android:gravity="end"
         >
-        <Button android:id="@+id/button_cancel_name"
+        <Button android:id="@+id/button_cancel"
           style="@style/button_default"
           android:text="@string/button_cancel"
           android:layout_marginEnd="@dimen/marginh"

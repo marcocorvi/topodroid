@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+  <!-- TODO string name="tab_data">DATA</string -->
+  <!-- TODO string name="tab_plan">PLAN</string -->
+  <!-- TODO string name="tab_side">SIDE</string -->
+  <!-- TODO string name="tab_info">INFO</string -->
+
     <!-- UNUSED string name="ai_null_chat">Няма AI чат</string -->
     <!-- UNUSED string name="ai_error">AI грешка %1$s</string -->
     <!-- UNUSED string name="ai_internet">Внимание. Помощта с изкуствен интелект изисква интернет връзка.</string -->
@@ -19,9 +24,9 @@
     <!-- UNUSED string name="string_false">false</string -->
     <!-- UNUSED string name="string_true">true</string -->
 
-    <!-- DONT TRANSLATE string name="tdx_stale" translatable="false">TopoDroid cannot access its old folder.\nClose the app and grant FILES ACCESS using the Settings app.\n\nSee http://marcocorvi.altervista.org/HowtoGrantStorageAccess.pdf</string -->
-    <!-- UNUSED string name="target_sdk" translatable="false">TopoDroid official app is on http://marcocorvi.altervista.com/TopoDroid.html\nFinish ?</string -->
-    <!-- UNUSED string name="target_sdk_stale" translatable="false">TopoDroid official app is on http://marcocorvi.altervista.com/TopoDroid.html\nThis version cannot access the old folder and must stop.\nSee http://marcocorvi.altervista.org/TopoDroidAndAndroid11.html.</string -->
+    <!-- DONT TRANSLATE string name="tdx_stale" translatable="false">TopoDroid cannot access its old folder.\nClose the app and grant FILES ACCESS using the Settings app.\n\nSee https://marcocorvi.altervista.org/HowtoGrantStorageAccess.pdf</string -->
+    <!-- UNUSED string name="target_sdk" translatable="false">TopoDroid official app is on https://marcocorvi.altervista.com/TopoDroid.html\nFinish ?</string -->
+    <!-- UNUSED string name="target_sdk_stale" translatable="false">TopoDroid official app is on https://marcocorvi.altervista.com/TopoDroid.html\nThis version cannot access the old folder and must stop.\nSee https://marcocorvi.altervista.org/TopoDroidAndAndroid11.html.</string -->
 
     <!-- UNUSED string name="desc_user_man">Инструкции</string -->
     <!-- UNUSED string name="desc_points">Точки</string -->
@@ -544,7 +549,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_rename_delete">ОПЕРАЦИИ</string>
     <string name="menu_rename">ПРЕИМЕНУВАНЕ</string>
     <string name="menu_plot_scrap">ОТРЯЗЪЦИ</string>
-    <string name="menu_switch">ПРЕВКЛЮЧВАНЕ/ЗАТВАРЯНЕ</string>
+    <!-- UNUSED string name="menu_switch">ПРЕВКЛЮЧВАНЕ/ЗАТВАРЯНЕ</string -->
     <string name="menu_help">ПОМОЩ</string>
     <!-- UNUSED string name="menu_join_survey">СЪВМЕСТНА КАРТИРОВКА</string -->
     <!-- UNUSED string name="menu_logs">ЛОГОВЕ</string -->
@@ -1237,7 +1242,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_plot_rename">Преименуване/изтриване на скица</string>
     <string name="help_plot_scrap">Отрязъци от скицата</string>
     <string name="help_plot_search">Търсене на репер</string>
-    <string name="help_plot_switch">Смяна на скица</string>
+    <!-- UNUSED string name="help_plot_switch">Смяна на скица</string -->
     <string name="help_search">Търсене на данни</string>
     <string name="help_stats">Статистика за скицата</string>
     <string name="help_save_plot">Експортирай скицата</string>
@@ -2174,7 +2179,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
 \n\nПомощ: меню \"ПОМОЩ\"
 \nРъководство за работа: Иконата с книжка в прозореца \"Помощ\"
 \nДокументи: http://sites.google.com/site/speleoapps
-\nПолитика за поверителност: http://marcocorvi.altervista.org/policy/TopoDroid-PrivacyPolicy.txt
+\nПолитика за поверителност: https://marcocorvi.altervista.org/policy/TopoDroid-PrivacyPolicy.txt
 \nКоментари, сигнали за грешки и предложения за нови функции: marco.corvi@gmail.com
 \nПревод на български език - Анри Хаздай, за коментари и препоръки: anri.m.hazday@gmail.com
     </string>

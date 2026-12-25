@@ -43,6 +43,7 @@ import java.util.ArrayList;
 import java.io.BufferedWriter;
 import java.io.PrintWriter;
 import java.io.DataOutputStream;
+import java.io.IOException;
 
 // import java.util.Locale;
 
@@ -950,12 +951,13 @@ public class DrawingCommandManager
   }
 
   /** clear the sketch items: forward the clear to the scraps
+   * @param media  whether to delete media objects
    * @note called only by clearDrawing
    */
-  private void clearSketchItems()
+  private void clearSketchItems( boolean media )
   {
     synchronized( mSyncScrap ) {
-      for ( Scrap scrap : mScraps ) scrap.clearSketchItems();
+      for ( Scrap scrap : mScraps ) scrap.clearSketchItems( media );
     }
     // FIXME: two lines added 20220916
     mScraps.clear();      // TH2EDIT added
@@ -965,13 +967,14 @@ public class DrawingCommandManager
   }
 
   /** clear the drawing: clear the references and the sketch items
+   * @param media  whether to delete media objects
    * @note called only for th2 drawing import 
    */
-  void clearDrawing()
+  void clearDrawing( boolean media )
   {
     // TDLog.v("COMMAND clear drawing");
     clearReferences();
-    clearSketchItems();
+    clearSketchItems( media );
     // mMatrix = new Matrix(); // identity
   }
 
@@ -2259,7 +2262,7 @@ public class DrawingCommandManager
    * @param proj_dir  direction, for projection profile 
    * @param oblique   oblique angle [degrees] for oblique projection profile
    */
-  void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String fullname, int proj_dir, int oblique )
+  void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String fullname, int proj_dir, int oblique ) throws IOException
   {
     RectF bbox = getBoundingBox( ); // global bbox
     DrawingIO.exportDataStream( type, dos, info, fullname, proj_dir, oblique, bbox, mNorthLine, mScraps, mStations /* , mFixeds */ );

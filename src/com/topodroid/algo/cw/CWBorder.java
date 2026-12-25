@@ -175,9 +175,9 @@ public class CWBorder
    */
   static private double volume( Vector3D v0, Vector3D v1, Vector3D v2, Vector3D v3 )
   {
-    Vector3D u1 = v1.difference(v0);
-    Vector3D u2 = v2.difference(v0);
-    Vector3D u3 = v3.difference(v0);
+    Vector3D u1 = v1.minus(v0);
+    Vector3D u2 = v2.minus(v0);
+    Vector3D u3 = v3.minus(v0);
     return Math.abs( u1.crossProduct(u2).dotProduct(u3) );
   }
 

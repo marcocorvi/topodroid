@@ -410,6 +410,7 @@ public class GlLines extends GlShape
    */
   void prepareDepthBuffer( List<Cave3DShot> legs )
   {
+    if ( legs == null ) return;
     int count = 2 * legs.size();
     if ( count == 0 ) return;
     depthBuffer = null;
@@ -435,6 +436,7 @@ public class GlLines extends GlShape
    */
   void prepareDistanceBuffer( List<Cave3DShot> legs )
   {
+    if ( legs == null ) return;
     int count = 2 * legs.size();
     if ( count == 0 ) return;
     distanceBuffer = null;
@@ -458,6 +460,7 @@ public class GlLines extends GlShape
   // TEMPERATURE
   // void prepareTemperatureBuffer( List<Cave3DShot> legs )
   // {
+  //   if ( legs == null ) return;
   //   int count = 2 * legs.size();
   //   if ( count == 0 ) return;
   //   tempBuffer = null;
@@ -524,6 +527,7 @@ public class GlLines extends GlShape
    */
   void hideOrShow( boolean[] visible )
   {
+    if ( visible == null ) return;
     // TDLog.v("Line hide/show " + lineCount + " vis " + visible.length );
     int k = 6; // index in the dataBuffer
     for ( int i = 0; i<lineCount; ++i ) {
@@ -548,6 +552,7 @@ public class GlLines extends GlShape
 
   void setSurveyColors( List< Cave3DSurvey > surveys )
   {
+    if ( surveys == null || surveys.isEmpty() ) return;
     int max = 0;
     for ( Cave3DSurvey survey : surveys ) {
       // TDLog.v("Survey " + survey.name + " nr " + survey.number + " id " + survey.mId + " color " + survey.getColor() );

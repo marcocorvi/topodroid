@@ -461,6 +461,7 @@ class ParserTopoRobot extends ImportParser
                     right   = Float.parseFloat( token[9] );
                     up      = Float.parseFloat( token[10] );
                     down    = Float.parseFloat( token[11] );
+                    azimuth = checkApplyDeclination( azimuth, mDeclination ); // (a. pologea)
                     // add shot and splays
                     if ( length <= 0.00001f ) {
                       first_from  = from;
@@ -469,7 +470,7 @@ class ParserTopoRobot extends ImportParser
                       first_from  = from;
                     } else {
                       if ( first_from != null ) {
-                        azimuth = checkApplyDeclination( azimuth, mDeclination );
+                        // azimuth = checkApplyDeclination( azimuth, mDeclination ); // moved above (a. pologea) because decl was applied only to the first leg
                         if ( first_left > 0.0f ) {
 	                  float ber = TDMath.in360( azimuth + 180 + 90 * dir_w );
                           extend = ( TDSetting.mLRExtend )? (int)TDAzimuth.computeSplayExtend( ber ) : EXTEND_SPLAY;

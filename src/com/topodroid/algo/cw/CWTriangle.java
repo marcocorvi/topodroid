@@ -285,24 +285,24 @@ public class CWTriangle extends CWFacet
     double a1, a2, a3;
     if ( b1 >= 0 && b1 <= 1 ) {
       a1 = alpha1( v, n );
-      lp1.copy( a1, s1, this, v.sum( n.scaledBy(a1) ) );
+      lp1.copy( a1, s1, this, v.plus( n.scaledBy(a1) ) );
       if ( b2 >= 0 && b2 <= 1 ) {
         a2 = alpha2( v, n );
-        lp2.copy( a2, s3, this, v.sum( n.scaledBy(a2) ) );
+        lp2.copy( a2, s3, this, v.plus( n.scaledBy(a2) ) );
         // TDLog.v( "CW-Hull Tri " + mCnt + " b1 " + b1 + " b2 " + b2 );
         return true;
       } else if ( b3 >= 0 && b3 <= 1 ) {
         a3 = alpha3( v, n );
-        lp2.copy( a3, s2, this, v.sum( n.scaledBy(a3) ) );
+        lp2.copy( a3, s2, this, v.plus( n.scaledBy(a3) ) );
         // TDLog.v( "CW-Hull Tri " + mCnt + " b1 " + b1 + " b3 " + b3 );
         return true;
       }
     } else if ( b2 >= 0 && b2 <= 1 ) {
       a2 = alpha2( v, n );
-      lp1.copy( a2, s3, this, v.sum( n.scaledBy(a2) ) );
+      lp1.copy( a2, s3, this, v.plus( n.scaledBy(a2) ) );
       if ( b3 >= 0 && b3 <= 1 ) {
         a3 = alpha3( v, n );
-        lp2.copy( a3, s2, this, v.sum( n.scaledBy(a3) ) );
+        lp2.copy( a3, s2, this, v.plus( n.scaledBy(a3) ) );
         // TDLog.v( "CW-Hull Tri " + mCnt + " b2 " + b2 + " b3 " + b3 );
         return true;
       }

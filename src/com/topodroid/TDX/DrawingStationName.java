@@ -380,7 +380,7 @@ public class DrawingStationName extends DrawingPointPath
    * @param scrap scrap index
    */
   @Override
-  public void toDataStream( DataOutputStream dos, int scrap )
+  public void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     try {
       dos.write('X');
@@ -398,6 +398,7 @@ public class DrawingStationName extends DrawingPointPath
       }
     } catch ( IOException e ) {
       TDLog.e( "Drawing station nmae: " + e.getMessage() );
+      throw e;
     }
   }
 

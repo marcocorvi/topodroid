@@ -84,10 +84,6 @@ class GraphPaperScaleCommandManager
     changeDensity( 0 );
   }
 
-  // void clearDrawing()
-  // {
-  // }
-
   /** set the transformation matrix
    * @param dx   X translation
    * @param dy   Y translation

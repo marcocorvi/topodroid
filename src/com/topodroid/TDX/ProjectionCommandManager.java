@@ -135,7 +135,7 @@ class ProjectionCommandManager
     }
   }
 
-  void clearDrawing()
+  void clearProjectionDrawing()
   {
     // mGridStack1.clear();
     // mGridStack10.clear();

@@ -125,7 +125,7 @@ public class ProjectionSurface extends SurfaceView
 
     /** clear the drawing
      */
-    void clearDrawing() { mCommandManager.clearDrawing(); }
+    void clearProjectionDrawing() { mCommandManager.clearProjectionDrawing(); }
 
     // /** drawing thread
     //  * TODO use com.topodroid.TDX.DrawThread

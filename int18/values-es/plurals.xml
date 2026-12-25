@@ -40,4 +40,13 @@
     <item quantity="one">Exportado %1$s de 1 levantamiento</item>
     <item quantity="other">Exportados %1$s de %2$d levantamientos</item>
 </plurals>
+  <plurals name="surveys_import">
+    <item quantity="zero">Ninguna topografía importada</item>
+    <item quantity="one">Una topografía importada</item>
+    <item quantity="other">%1$d topografías importadas</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">¿Eliminar una topografía?</item>
+    <item quantity="other">¿Eliminar %1$d topografías?</item>
+  </plurals>
 </resources>

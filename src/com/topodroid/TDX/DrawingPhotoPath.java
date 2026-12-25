@@ -13,6 +13,7 @@ package com.topodroid.TDX;
 
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDFile;
+import com.topodroid.util.TDString;
 import com.topodroid.prefs.TDSetting;
 
 import java.io.PrintWriter;
@@ -177,10 +178,20 @@ public class DrawingPhotoPath extends DrawingPointPath
   {
     StringWriter sw = new StringWriter();
     PrintWriter pw  = new PrintWriter(sw);
-    pw.format(Locale.US, "point %.2f %.2f u:photo -text \"%s\" -photo %d.jpg ",
-         cx*TDSetting.mToTherion, -cy*TDSetting.mToTherion, ((mPointText==null)?"":mPointText), (int)mId );
-    if ( mPicture != null ) {
-      pw.format(Locale.US, "[%.1f %.1f %.1f] ", mPicture.cx*TDSetting.mToTherion, -mPicture.cy*TDSetting.mToTherion, mPicture.mPhotoSize*TDSetting.mToTherion );
+    String subdir = TDInstance.survey + "/photo"; // FIXME using global TDInstance survey
+    String name   = mId + ".jpg"; // Long.toString(mId) + ".jpg"; // FIXME PHOTO_PNG ?
+    // if ( ! TDFile.hasMSfile( subdir, name ) ) { // try PNG
+    //   name = mId + ".png";
+    // }
+    pw.format(Locale.US, "point %.2f %.2f u:photo -text \"%s\" ",
+         cx*TDSetting.mToTherion, -cy*TDSetting.mToTherion,
+         ((mPointText==null)? "" : TDString.escapeQuotes( mPointText ) )
+    );
+    if ( ! TDFile.hasMSfile( subdir, name ) ) {
+      pw.format(Locale.US, "-photo %s ", name );
+      if ( mPicture != null ) {
+        pw.format(Locale.US, "[%.1f %.1f %.1f] ", mPicture.cx*TDSetting.mToTherion, -mPicture.cy*TDSetting.mToTherion, mPicture.mPhotoSize*TDSetting.mToTherion );
+      }
     }
     toTherionOrientation( pw );
     toTherionOptions( pw );
@@ -193,17 +204,23 @@ public class DrawingPhotoPath extends DrawingPointPath
   void toTCsurvey( PrintWriter pw, String survey, String cave, String branch, String bind /* , DrawingUtil mDrawingUtil */ )
   { 
     String subdir = survey + "/photo"; // "photo/" + survey;
-    String name   = mId + ".jpg"; // Long.toString(mId) + ".jpg";
+    String name   = mId + ".jpg"; // Long.toString(mId) + ".jpg"; // FIXME PHOTO_PNG ?
+    String photo_type = "image/jpeg";
+    // if ( ! TDFile.hasMSfile( subdir, name ) ) { // try PNG
+    //   name = mId + ".png";
+    //   photo_type = "image/png";
+    // }
     if ( TDFile.hasMSfile( subdir, name ) ) {
       byte[] buf = TDExporter.readFileBytes( subdir, name );
       if ( buf != null ) {
-        pw.format("<item type=\"point\" name=\"photo\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", cave, branch, ((mPointText == null)? "" : mPointText) );
+        pw.format("<item type=\"point\" name=\"photo\" cave=\"%s\" branch=\"%s\" text=\"%s\" ", cave, branch, ((mPointText == null)? "" : TDExporter.toXml( mPointText ) ) ); // (a. pologea)
         if ( bind != null ) pw.format(" bind=\"%s\" ", bind );
         String options = getExportOptions(); // TDSKETCH
-        pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options   == null)? "" : options) );
-        pw.format(" <attachment dataformat=\"0\" data=\"%s\" name=\"\" note=\"%s\" type=\"image/jpeg\" />\n", 
+        pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options == null)? "" : TDExporter.toXml( options ) ) ); // (a. pologea)
+        pw.format(" <attachment dataformat=\"0\" data=\"%s\" name=\"\" note=\"%s\" type=\"%s\" />\n",  // FIXME PHOTO_PNG ?
           Base64.encodeToString( buf, Base64.NO_WRAP ),
-          ((mPointText==null)?"":mPointText)
+          ((mPointText==null)? "" : TDExporter.toXml( mPointText ) ), // (a. pologea)
+          photo_type
         );
         float x = DrawingUtil.sceneToWorldX( cx, cy ); // convert to world coords.
         float y = DrawingUtil.sceneToWorldY( cx, cy );
@@ -215,7 +232,7 @@ public class DrawingPhotoPath extends DrawingPointPath
   }
 
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     try {
       dos.write( 'Y' );
@@ -245,6 +262,7 @@ public class DrawingPhotoPath extends DrawingPointPath
       }
     } catch ( IOException e ) {
       TDLog.e( "PHOTO out error " + e.toString() );
+      throw e;
     }
   }
 

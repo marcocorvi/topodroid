@@ -16,6 +16,7 @@ import com.topodroid.util.TDUtil;
 import com.topodroid.util.TDAnalytics;
 import com.topodroid.ui.MyDialog;
 import com.topodroid.types.LegType;
+import com.topodroid.types.PlotType;
 // import com.topodroid.types.TDStatus;
 import com.topodroid.prefs.TDSetting;
 
@@ -149,18 +150,42 @@ class UndeleteDialog extends MyDialog
       if ( np > 0 && (np%2) == 0 ) {
         mCanRecover = true;
         mPlots  = new ArrayList< UndeleteItem >();
-        for ( int k=0; k<np; k+=2 ) {
-          PlotInfo plan = plots.get(k);
-          PlotInfo profile = plots.get(k+1);
-          String name = plan.name;
-          // N.B. this assumes that the list of plots contains plan-profile pairs - could assert
+        for ( int k=0; k<np; k++ ) {
+          PlotInfo plot = plots.get(k);
+          String name = plot.name;
           int len = name.length() - 1;
           name = name.substring( 0, len );
-          if ( ! name.equals( profile.name.substring( 0, len) ) ) {
-            TDLog.e("UNDELETE plan-profile name mismatch: " + plan.name + " " + profile.name ); 
-            break;
+          long plan_id    = -1L;
+          long profile_id = -1L;
+          if ( plot.type == PlotType.PLOT_PLAN ) { // look
+            plan_id = plot.id;
+            String name1 = plot.name;
+            if ( k+1 < np ) {
+              plot = plots.get(k);
+              if ( PlotType.isProfile( plot.type ) ) {
+                int len1 = name.length(); 
+                String name2 = plot.name;
+                int len2 = name.length(); 
+                if ( len1 == len2 && name1.substring(0,len1).equals( name2.substring(0,len2) ) ) { // coupled plot pair
+                  profile_id = plot.id;
+                  ++k; // skip profile name;
+                }
+              }
+            }
+          } else { 
+            profile_id = plot.id;
           }
-          mPlots.add( new UndeleteItem( plan.id, profile.id, String.format(Locale.US, "%d-%d <%s>", plan.id, profile.id, name ), UndeleteItem.UNDELETE_PLOT ) );
+          String label = null;
+          if ( plan_id >= 0 ) {
+            if ( profile_id >= 0 ) {
+              label = String.format(Locale.US, "%d-%d <%s>", plan_id, profile_id, name );
+            } else {
+              label = String.format(Locale.US, "%d-. <%s>", plan_id, name );
+            }
+          } else if (  profile_id >= 0 ) {
+            label = String.format(Locale.US, ".-%d <%s>", profile_id, name );
+          }
+          if ( label != null ) mPlots.add( new UndeleteItem( plan_id, profile_id, label, UndeleteItem.UNDELETE_PLOT ) );
         }
       }
     }
@@ -252,8 +277,8 @@ class UndeleteDialog extends MyDialog
       case 0:
         if ( mPlots != null ) {
           for ( UndeleteItem item : mPlots ) if ( item.flag ) {
-            mData.undeletePlot( item.id, mSid );
-            mData.undeletePlot( item.id2, mSid );
+            if ( item.id  >= 0 ) mData.undeletePlot( item.id, mSid );
+            if ( item.id2 >= 0 ) mData.undeletePlot( item.id2, mSid );
           }
         }
         break;

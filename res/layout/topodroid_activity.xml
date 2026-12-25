@@ -50,6 +50,32 @@
       />
    </RelativeLayout>
 
+  <LinearLayout android:id="@+id/search_layout"
+    style="@style/base_padding"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:visibility="gone"
+    >
+    <EditText android:id="@+id/search_text"
+      style="@style/edit_text"
+      android:layout_width="0dp"
+      android:layout_weight="1"
+      android:imeOptions="actionSearch"
+      android:hint="@string/hint_name"
+      android:importantForAutofill="no"
+      android:saveEnabled="false"
+    />
+    <Button android:id="@+id/search_clear"
+      android:layout_width="40dp"
+      android:layout_height="40dp"
+      android:layout_marginStart="@dimen/paddingh"
+      android:background="@drawable/iz_clear"
+      android:contentDescription="@string/desc_search_clear"
+    />
+  </LinearLayout>
+
   <FrameLayout 
     style="@style/base_padding"
     android:layout_width="match_parent" 

@@ -1082,8 +1082,9 @@ public class DrawingIO
    * @param media_type media type
    * @param media_id   media ID
    * @return true if successful
+   * if there is an IOException, it is handled by the caller, PhotoListDialog::dropPhoto
    */
-  static boolean changeTdrFileDropMedia( String old_name, int media_type, long media_id )
+  static boolean changeTdrFileDropMedia( String old_name, int media_type, long media_id ) throws IOException
   {
     File old_file = TDFile.getTopoDroidFile( old_name );
     if ( ! old_file.exists() ) return false;
@@ -1154,50 +1155,50 @@ public class DrawingIO
             break;
           case 'P':
             DrawingPointPath point = DrawingPointPath.loadDataStream( version, dis, dx, dy /*, null */ );
-            point.toDataStream( dos, -1 ); // -1: use point scrap
+            if ( point != null ) point.toDataStream( dos, -1 ); // -1: use point scrap
             break;
           case 'T':
             DrawingLabelPath label = DrawingLabelPath.loadDataStream( version, dis, dx, dy );
-            label.toDataStream( dos, -1 ); // -1: use label scrap
+            if ( label != null ) label.toDataStream( dos, -1 ); // -1: use label scrap
             break;
           case 'L':
             DrawingLinePath line = DrawingLinePath.loadDataStream( version, dis, dx, dy /*, null */ );
-            line.toDataStream( dos, -1 ); // -1:  use line scrap
+            if ( line != null ) line.toDataStream( dos, -1 ); // -1:  use line scrap
             break;
           case 'A':
             DrawingAreaPath area = DrawingAreaPath.loadDataStream( version, dis, dx, dy /*, null */ );
-            area.toDataStream( dos, -1 ); // -1: use area scrap
+            if ( area != null ) area.toDataStream( dos, -1 ); // -1: use area scrap
             break;
           case 'J':
             DrawingSpecialPath special = DrawingSpecialPath.loadDataStream( version, dis, dx, dy );
-            special.toDataStream( dos, -1 ); // -1: use special mScrap
+            if ( special != null ) special.toDataStream( dos, -1 ); // -1: use special mScrap
             break;
           case 'U':
             DrawingStationUser user = DrawingStationUser.loadDataStream( version, dis ); // consume DrawingStationName data
-            user.toDataStream( dos, -1 ); // -1L use station-user scrap
+            if ( user != null ) user.toDataStream( dos, -1 ); // -1L use station-user scrap
             break;
           case 'X':
             DrawingStationName name = DrawingStationName.loadDataStream( version, dis ); // consume DrawingStationName data
-            name.toDataStream( dos, -1 ); // -1: use station-name scrap
+            if ( name != null ) name.toDataStream( dos, -1 ); // -1: use station-name scrap
             break;
           case 'Y':
             DrawingPhotoPath photo = DrawingPhotoPath.loadDataStream( version, dis, dx, dy );
-            if ( media_type == MediaInfo.MEDIA_PHOTO ) {
-              if ( media_id == photo.mId ) {
-                todo = false;
-              } else {
-                photo.toDataStream( dos, -1 ); // -1: use photo mScra
-              }
+            if ( photo == null ) {
+              // unreadable item: skipped
+            } else if ( media_type == MediaInfo.MEDIA_PHOTO && media_id == photo.mId ) {
+              todo = false;
+            } else {
+              photo.toDataStream( dos, -1 ); // -1: use photo mScra
             }
             break;
           case 'Z':
             DrawingAudioPath audio = DrawingAudioPath.loadDataStream( version, dis, dx, dy );
-            if ( media_type == MediaInfo.MEDIA_AUDIO ) {
-              if ( media_id == audio.mId ) {
-                todo = false;
-              } else {
-                audio.toDataStream( dos, -1 ); // -1: use audio mScrap
-              }
+            if ( audio == null ) {
+              // unreadable item: skipped
+            } else if ( media_type == MediaInfo.MEDIA_AUDIO && media_id == audio.mId ) {
+              todo = false;
+            } else {
+              audio.toDataStream( dos, -1 ); // -1: use audio mScrap
             }
             break;
           // case 'W':
@@ -1216,6 +1217,9 @@ public class DrawingIO
           //   break;
           case 'F':
           case 'E':
+            dos.write( what ); // the media point was not found: keep the marker, the rest is copied below
+            todo = false;
+            break;
           default:
             todo = false;
             // TDLog.e( "ERROR " + filename + " bad input (3) " + (int)what );
@@ -1238,8 +1242,9 @@ public class DrawingIO
       e.printStackTrace();
       return false;
     } catch ( IOException e ) {
-      e.printStackTrace();
-      return false;
+      // e.printStackTrace();
+      throw e;
+      // return false;
     }
     return true;
   }
@@ -1254,7 +1259,7 @@ public class DrawingIO
    * @param scrap   scrap index
    */
   public static void exportDataStream( int type, DataOutputStream dos, PlotInfo info, String scrap_name, int proj_dir, int oblique,
-                                RectF bbox, List< DrawingPath > paths, int scrap )
+                                RectF bbox, List< DrawingPath > paths, int scrap ) throws IOException
   {
     try { 
       dos.write( 'V' ); // version
@@ -1330,7 +1335,8 @@ public class DrawingIO
 
       dos.write('E'); // end
     } catch ( IOException e ) {
-      e.printStackTrace();
+      // e.printStackTrace();
+      throw e;
     }
   }
 
@@ -1348,7 +1354,7 @@ public class DrawingIO
       // final List< DrawingStationUser > userstations,
       final List< Scrap > scraps,
       final List< DrawingStationName > stations // , final List< DrawingFixedName > fixeds
-  )
+  ) throws IOException
   {
     // TDLog.v( "cstack size " + cstack.size() );
     try { 
@@ -1438,7 +1444,8 @@ public class DrawingIO
       // }
       dos.write('E'); // end
     } catch ( IOException e ) {
-      e.printStackTrace();
+      // e.printStackTrace();
+      throw e;
     }
   }
 
@@ -2074,8 +2081,8 @@ public class DrawingIO
         DataInputStream dis = TDFile.getTopoDroidFileInputStream( TDPath.getTdrFileWithExt( xsection.name ) );
         if ( dis != null ) {
           dataStreamToTherion( dis, out, null, null, false, true, xsection.x, xsection.y, xsection.name );
+          dis.close(); // fix: it was out of the block (a. pologea)
         }
-        dis.close();
       } catch ( IOException e ) { 
         e.printStackTrace();
       }
@@ -2527,7 +2534,8 @@ public class DrawingIO
             StringWriter sb = new StringWriter();
             PrintWriter  pb = new PrintWriter( sb );
             // special toCsurvey for cross-section points
-            pb.format("sectiontext=\"%s\" sectionname=\"%s\" ", ( ( section.nick == null || section.nick.length() == 0 )? section.name : section.nick ), section.name );
+            pb.format("sectiontext=\"%s\" sectionname=\"%s\" ", 
+              TDExporter.toXml( ( section.nick == null || section.nick.length() == 0 )? section.name : section.nick ), section.name ); // (a. poloega)
             if ( section.name.startsWith("xs-") || section.name.startsWith("xh-") ) {
               pb.format("station=\"%s\" ", section.name.substring(3) ); // == section.start
             } else {
@@ -2850,11 +2858,10 @@ public class DrawingIO
    * @param prefix     xsection name prefix ( survey-xs- or survey-xh- )
    * @return true if success
    */
-  static boolean doRemapStationXSections( String filename, List<StationMap> name_map, String prefix )
+  static boolean doRemapStationXSections( String filename, String filename_tmp, List<StationMap> name_map, String prefix ) throws IOException
   {
     int todo = 1;
     synchronized ( TDPath.mTdrLock ) { // FIXME-THREAD_SAFE
-      String filename_tmp = filename + ".tmp";
       try {
         DataInputStream dis = TDFile.getTopoDroidFileInputStream( filename );
         if ( dis == null ) return false;
@@ -3043,13 +3050,12 @@ public class DrawingIO
         }
         dis.close();
         dos.close();
-        if ( todo == 0 ) { // MOVE FILE
-          TDFile.moveFile( filename_tmp, filename );
-        }
       } catch ( FileNotFoundException e ) {
         // this is OK
+        return false; // storage-full added this return
       } catch ( IOException e ) {
-        e.printStackTrace();
+        // e.printStackTrace();
+        throw e;
       }
       // TDLog.v( "read: " + sb.toString() );
     }

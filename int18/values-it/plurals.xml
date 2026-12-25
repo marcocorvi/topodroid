@@ -38,4 +38,13 @@
     <item quantity="one">Esportato un rilievo di %2$d</item>
     <item quantity="other">Esportati %1$s rilievi di %2$d</item>
   </plurals>
+  <plurals name="surveys_import">
+    <item quantity="zero">Nessun rilievo importato</item>
+    <item quantity="one">Importato un rilievo</item>
+    <item quantity="other">Importati %1$d rilievi</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">Eliminare un rilievo?</item>
+    <item quantity="other">Eliminare %1$d rilievi?</item>
+  </plurals>
 </resources>

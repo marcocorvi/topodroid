@@ -6,7 +6,7 @@ Howto add a translation
 
 [3] add the directory int18/values-XX for your translation (replace "XX" with the two-letter country code of the language)
 
-[4] Copy 
+[4.a] Copy 
        res/values/strings.xml 
        res/values/array.xml 
        res/values/plurals.xml 
@@ -20,7 +20,12 @@ Howto add a translation
           s/ copyable="[a-z ]*"//
   Save the translation files with utf-8 encoding
 
-[4] you can use the PERL script utils/strings_prepare.pl, by R. Severo, to prepare the translation files for your language.
+[4.b] you can use the PERL script utils/strings_prepare.pl, by R. Severo, to prepare the translation files for your language.
+
+[4.c] you can also ask an AI to make the translation files for you
+following the rules in this file and in the readme.
+This saves you a lot of typing, but you should still go over the translations to make sure there is no
+gross mistake.
 
 
 NOTES: 
@@ -53,6 +58,8 @@ make sure they are commented.
 [D] COPIED strings
 it is possible that translated strings are the same as the default (english) strings.
 For example the French for "photo" is again "photo".
+The strings that can be copied are marked with the attribute "copyable" with value the list of languages
+which can copy the string.
 Nevertheless the string must be translated.
 
 [E] PLURALS

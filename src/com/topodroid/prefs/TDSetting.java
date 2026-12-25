@@ -455,6 +455,12 @@ public class TDSetting
   public static float mAutoCalGamma = 0.04f;
   public static float mAutoCalDelta = 0.04f;
 
+  public static boolean mAutoCalib = false;
+  public static float mAutoBadFactor = 3.0f;
+  public static int mAutoMinData   = 64;
+  public static int mAutoMinTime   = 300;
+  public static int mAutoMaxBad    = 32;
+
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
   // DEVICE
   private final static int CONN_MODE_BATCH      = 0; // on-demand connection mode
@@ -488,6 +494,7 @@ public class TDSetting
   public static boolean mSecondDistoX  = false;
   public static boolean mHeadTail      = false; // whether to use readA3HeadTail to download the data (A3 only)
   public static boolean mAutoPair      = false; // FIXME DROP_PAIRING
+  public static boolean mMeasureFAB    = false;
   public static int mConnectSocketDelay = 0; // wait time if not paired [0.1 sec]
 
   public static boolean mFirmwareSanity = true; // enforce firmware sanity checks
@@ -1182,6 +1189,7 @@ public class TDSetting
     key = TDPrefKey.mDevice;
     // DISTOX_DEVICE - UNUSED HERE
     mCheckBT        = tryInt( prefs, key[0].key, key[0].dflt );        // DISTOX_BLUETOOTH choice: 0, 1, 2
+    // mMeasureFAB     = prefs.getBoolean( key[6].key, bool(key[6].dflt) ); // DISTOX_FAB_MEASURE --> later
   }
 
   public static void loadSecondaryPreferences( /* TopoDroidApp my_app, */ TDPrefHelper pref_hlp )
@@ -1242,6 +1250,14 @@ public class TDSetting
     ++k; mAutoCalDelta  = tryFloat( prefs,      key[k].key,     key[k].dflt ); // DISTOX_AUTO_CAL_DELTA
     // TDLog.v("SETTING load calib done");
 
+    key = TDPrefKey.mAutocal;
+    k = 0;
+         mAutoCalib     = prefs.getBoolean( key[k].key,bool(key[k].dflt) ); // DISTOX_AUTO_CALIB
+    ++k; mAutoBadFactor = tryFloat( prefs,      key[k].key,     key[k].dflt ); // DISTOX_AUTO_BADFACTOR
+    ++k; mAutoMinData   = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MINDATA
+    ++k; mAutoMinTime   = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MINTIME
+    ++k; mAutoMaxBad    = tryInt( prefs,        key[k].key,     key[k].dflt ); // DISTOX_AUTO_MAXBAD
+
     key = TDPrefKey.mDevice;
     k = 0; 
          // skip 0
@@ -1254,6 +1270,7 @@ public class TDSetting
     ++k; mConnectFeedback = tryInt( prefs,      key[k].key,       key[k].dflt );   // DISTOX_CONNECT_FEEDBACK
     ++k; mAutoPair        = prefs.getBoolean(   key[k].key,  bool(key[k].dflt) );  // DISTOX_AUTO_PAIR // FIXME DROP_PAIRING
     // TDLog.v("SETTING load device done");
+    ++k; mMeasureFAB      = prefs.getBoolean(   key[k].key,  bool(key[k].dflt) );  // DISTOX_FAB_MEASURE
 
     key = TDPrefKey.mGeekDevice;
     k = 0;
@@ -1682,6 +1699,7 @@ public class TDSetting
       case TDPrefCat.PREF_CATEGORY_SURVEY: return updatePrefSurvey( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_PLOT:   return updatePrefPlot( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_CALIB:  return updatePrefCalib( hlp, k, v );
+      case TDPrefCat.PREF_CATEGORY_AUTOCAL:return updatePrefAutocal( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_DEVICE: return updatePrefDevice( hlp, k, v );
       // case TDPrefCat.PREF_CATEGORY_SKETCH: return updatePrefSketch( hlp, k, v ); // SKETCH_3D --> moved to GEEK SKETCH
       case TDPrefCat.PREF_CATEGORY_EXPORT: return updatePrefExport( hlp, k, v );
@@ -1906,6 +1924,38 @@ public class TDSetting
     return ret;
   }
 
+  private static String updatePrefAutocal( TDPrefHelper hlp, String k, String v )
+  { 
+    int j = -1;
+    float f; 
+    int i;
+    String ret = null;
+    TDPrefKey[] key = TDPrefKey.mAutocal;
+    if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_CALIB
+      mAutoCalib = tryBooleanValue( hlp, k, v, bool(key[j].dflt) );
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_BADFACTOR
+      f = tryFloatValue( hlp, k, v, key[j].dflt );
+      if ( f > 1 ) { mAutoBadFactor = f; }
+      else { ret = String.format( Locale.US, "%.1f", mAutoBadFactor ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MINDATA
+      i = tryIntValue( hlp, k, v, key[j].dflt ); 
+      if ( i > 32 ) { mAutoMinData = i; }
+      else { ret = Integer.toString( mAutoMinData ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MINTIME
+      i = tryIntValue( hlp, k, v, key[j].dflt );
+      if ( i > 60 ) { mAutoMinTime = i; }
+      else { ret = Integer.toString( mAutoMinTime ); }
+    } else if ( k.equals( key[ ++j ].key ) ) { // DISTOX_AUTO_MAXBAD
+      i = tryIntValue( hlp, k, v, key[j].dflt );
+      if ( i > 16 ) { mAutoMaxBad = i; }
+      else { ret = Integer.toString( mAutoMaxBad ); }
+    } else {
+      TDLog.e("missing AUTOCAL key: " + k );
+    }
+    if ( ret != null ) TDPrefHelper.update( k, ret );
+    return ret;
+  }
+        
   private static String updatePrefCalib( TDPrefHelper hlp, String k, String v )
   { 
     int j = -1;
@@ -1989,6 +2039,8 @@ public class TDSetting
     } else if ( k.equals( key[ 5 ].key ) ) { // DISTOX_AUTO_PAIR (bool) // FIXME DROP_PAIRING
       mAutoPair = tryBooleanValue( hlp, k, v, bool(key[5].dflt) );
       TopoDroidApp.checkAutoPairing();
+    } else if ( k.equals( key[ 6 ].key ) ) { // DISTOX_FAB_MEASURE
+      mMeasureFAB = tryBooleanValue( hlp, k, v, bool(key[6].dflt) );
     } else {
       TDLog.e("missing DEVICE key: " + k );
     }
@@ -2208,6 +2260,7 @@ public class TDSetting
   private static String setBeepLength( int length )
   {
     if ( length < 100 ) { mBeepLength = 100; return "100"; }
+    mBeepLength = length; // fix (a. pologea)
     return null;
   }
 
@@ -4044,12 +4097,19 @@ B DISTOX_SAP5_BIT16_BUG true
     if ( flag == 0 ) return true;
     // String[] keyUnits = TDPrefKey.UNITS;
     // String[] defUnits = TDPrefKey.UNITSdef;
+    // File file = TDFile.getSettingsFile(); // PRIVATE FILE - @see data import
+    ParcelFileDescriptor pfd = TDsafUri.docReadFileDescriptor( uri ); // (a. pologea)
+    if ( pfd == null ) {
+      TDLog.e("failed to open settings file");
+      return false;
+    }
+
     Editor editor = prefs.edit();
-    File file = TDFile.getSettingsFile(); // PRIVATE FILE
     int size;
     float fsize;
     try {
-      FileReader fr = new FileReader( file ); // true = append
+      // FileReader fr = new FileReader( file ); // true = append - using pfd (a. pologea)
+      FileReader fr = TDsafUri.docFileReader( pfd ); 
       BufferedReader br = new BufferedReader( fr ); // true = auto-flush
       String line;
       while ( ( line = br.readLine() ) != null ) {
@@ -4060,10 +4120,12 @@ B DISTOX_SAP5_BIT16_BUG true
           // if ( Long.parseLong( value ) < 500053L ) return false;
           continue;
         }
+        if ( vals.length < 2 ) continue; // blank line
         String kay   = vals[1];
-        String value = vals[2];
+        String value = ( vals.length > 2 )? vals[2] : ""; // a string setting can be empty (a. pologea)
         // int group    = TDPrefKey.getKeyGroup( kay ); // FIXME TODO
         if ( TDPrefKey.checkKeyGroup( kay, flag ) ) {
+        try { // a bad value skips its own line, not the rest of the file
           switch ( kay ) {
             case "DISTOX_SIZE_BUTTONS":
               size = Integer.parseInt( value );
@@ -4071,7 +4133,8 @@ B DISTOX_SAP5_BIT16_BUG true
               break;
             case "DISTOX_TEXT_SIZE":
               size = Integer.parseInt( value );
-              if ( size >= 0 ) setTextSize( size ); setPreference( editor, kay, mTextSize );
+              // if ( size >= 0 ) setTextSize( size ); setPreference( editor, kay, mTextSize );
+              if ( size >= 0 ) { setTextSize( size ); setPreference( editor, kay, size ); } // mTextSize is scaled by the display density (a. pologea)
               break;
             case "DISTOX_SYMBOL_SIZE":
               fsize = Float.parseFloat( value );
@@ -4247,6 +4310,9 @@ B DISTOX_SAP5_BIT16_BUG true
             case "DISTOX_AUTO_PAIR": // FIXME DROP_PAIRING
               mAutoPair = Boolean.parseBoolean( value ); setPreference( editor, kay, mAutoPair );
               break;
+            case "DISTOX_FAB_MEASURE": 
+              mMeasureFAB = Boolean.parseBoolean( value ); setPreference( editor, kay, mMeasureFAB );
+              break;
             case "DISTOX_SOCKET_TYPE":
               mSockType = Integer.parseInt( value ); setPreference( editor, kay, mSockType );
               break;
@@ -4286,6 +4352,7 @@ B DISTOX_SAP5_BIT16_BUG true
               break;
             case "DISTOX_ZIP_SAVE":
               mExportZipSave = Boolean.parseBoolean( value ); setPreference( editor, kay, mExportZipSave );
+              break; // fix (a. pologea)
             case "DISTOX_EXPORT_SHOTS":
               mExportShotsFormat = Integer.parseInt( value ); setPreference( editor, kay, mExportShotsFormat );
               break;
@@ -4299,7 +4366,8 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mDataBackup = Boolean.parseBoolean( value ); setPreference( editor, kay, mDataBackup );
             //   break;
             case  "DISTOX_SURVEX_EOL":
-              mSurvexEol = value; setPreference( editor, kay, ( mSurvexEol.equals("\n")? "LF" : "LFCR" ) );
+              mSurvexEol = value.equals("LF")? "\n" : "\r\n"; // the value is the preference, LF or LFCR (a. pologea)
+              setPreference( editor, kay, ( mSurvexEol.equals("\n")? "LF" : "LFCR" ) );
               break;
             case "DISTOX_SURVEX_SPLAY":
               mSurvexSplay = Boolean.parseBoolean( value ); setPreference( editor, kay, mSurvexSplay );
@@ -4450,9 +4518,13 @@ B DISTOX_SAP5_BIT16_BUG true
               mCsvRaw = Boolean.parseBoolean( value ); setPreference( editor, kay, mCsvRaw );
               break;
             case "DISTOX_CSV_SEP":
-              mCsvSeparator = getQuotedChar( line ); 
-              int sep = ( mCsvSeparator == CSV_COMMA )? 0 : ( mCsvSeparator == CSV_PIPE )? 1 : 2; // CSV_TAB
-              setPreference( editor, kay, sep );
+              // mCsvSeparator = getQuotedChar( line ); 
+              // int sep = ( mCsvSeparator == CSV_COMMA )? 0 : ( mCsvSeparator == CSV_PIPE )? 1 : 2; // CSV_TAB
+              int sep = Integer.parseInt( value ); // the value is the index of the separator (a. pologea)
+              if ( sep >= 0 && sep < CSV_SEPARATOR.length ) {
+                mCsvSeparator = CSV_SEPARATOR[ sep ];
+                setPreference( editor, kay, sep );
+              }
               break;
             case "DISTOX_WAIT_LASER":
                 mWaitLaser   = Integer.parseInt( value );  setPreference( editor, kay, mWaitLaser );
@@ -4519,7 +4591,8 @@ B DISTOX_SAP5_BIT16_BUG true
             //   break;
 
             case "DISTOX_TEAM":
-              mDefaultTeam = value; setPreference( editor, kay, mDefaultTeam );
+              mDefaultTeam = line.substring( line.indexOf( kay ) + kay.length() ).trim(); // the team can have spaces and commas (a. pologea)
+              setPreference( editor, kay, mDefaultTeam );
               break;
             case "DISTOX_TEAM_DIALOG":
               mTeamNames = Integer.parseInt( value ); setPreference( editor, kay,   mTeamNames );
@@ -4531,11 +4604,13 @@ B DISTOX_SAP5_BIT16_BUG true
               mCheckExtend   = Boolean.parseBoolean( value ); setPreference( editor, kay,   mCheckExtend );
               break;
             case "DISTOX_UNIT_LOCATION":
-              mUnitLocation = Integer.parseInt( value );
+              mUnitLocation = value.equals("ddmmss")? TDUtil.DDMMSS : TDUtil.DEGREE; // as the preference (a. pologea)
               setPreference( editor, kay, ( mUnitLocation == TDUtil.DDMMSS ? "ddmmss" : "degrees" ) );
               break;
             case "DISTOX_CRS":
-              mCRS = value; setPreference( editor, kay, mCRS );
+              // mCRS = value; setPreference( editor, kay, mCRS );
+              mCRS = line.substring( line.indexOf( kay ) + kay.length() ).trim(); // the CRS name can have spaces and commas (a. pologea)
+              setPreference( editor, kay, mCRS );
               break;
             case "DISTOX_NEG_ALTITUDE":
               mNegAltitude = Boolean.parseBoolean( value ); setPreference( editor, kay,   mNegAltitude );
@@ -4640,7 +4715,7 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mSplayAsDot    = Boolean.parseBoolean( value );      setPreference( editor, kay, mSplayAsDot );
             //   break;
             case "DISTOX_STATION_NAMES":
-              mStationNames = Integer.parseInt( value ); setPreference( editor, kay, mStationNames );
+              mStationNames = value.equals("number")? 1 : 0; setPreference( editor, kay, ( mStationNames == 1 )? "number" : "alpha" ); // (a. pologea)
               break;
             case "DISTOX_INIT_STATION":
               mInitStation  = value; if ( mInitStation.length() > 0 ) setPreference( editor, kay, mInitStation );
@@ -4806,11 +4881,16 @@ B DISTOX_SAP5_BIT16_BUG true
             //   mWallsConcave     = Float.parseFloat( value ); setPreference( editor, kay,      mWallsConcave );
             //   break;
           } // switch ( kay )
+        } catch ( RuntimeException e ) {
+          TDLog.e("import settings: bad value for " + kay + ": " + e.getMessage() );
+        }
         }
       }
       fr.close();
+      TDsafUri.closeFileDescriptor( pfd );
     } catch ( IOException e ) { 
       TDLog.e("failed to import settings"); 
+      TDsafUri.closeFileDescriptor( pfd );
       return false;
     }
     return commitEditor( editor );

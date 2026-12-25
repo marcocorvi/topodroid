@@ -345,10 +345,10 @@ public class DrawingLabelPath extends DrawingPointPath
   { 
     // int size = mScale - PointScale.SCALE_XS;
     pw.format("<item type=\"point\" name=\"label\" cave=\"%s\" branch=\"%s\" text=\"%s\" ",
-      cave, branch, TDString.escapeQuotes( mPointText ) );
+      cave, branch, TDString.escapeQuotes( TDExporter.toXml( mPointText ) ) ); // (a. pologea)
     if ( bind != null ) pw.format( " bind=\"%s\"", bind );
     String options = getExportOptions(); // TDSKETCH
-    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options==null)? "" : options) );
+    pw.format(Locale.US, "scale=\"%d\" orientation=\"%.2f\" options=\"%s\" >\n", mScale, mOrientation, ((options==null)? "" : TDExporter.toXml( options ) ) ); // (a. pologea)
     float x = DrawingUtil.sceneToWorldX( cx, cy ); // convert to world coords.
     float y = DrawingUtil.sceneToWorldY( cx, cy );
     pw.format(Locale.US, " <points data=\"%.2f %.2f \" />\n", x, y );
@@ -360,7 +360,7 @@ public class DrawingLabelPath extends DrawingPointPath
    * @param scrap  scrap index
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     // label has null group
     try {
@@ -380,6 +380,7 @@ public class DrawingLabelPath extends DrawingPointPath
       // TDLog.Log( TDLog.LOG_PLOT, "T " + " " + cx + " " + cy );
     } catch ( IOException e ) {
       TDLog.e( "LABEL out error " + e.toString() );
+      throw e;
     }
   }
 

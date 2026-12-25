@@ -19,6 +19,7 @@ import com.topodroid.TDX.TDPath;
 import com.topodroid.TDX.Archiver;
 import com.topodroid.TDX.TopoDroidApp;
 import com.topodroid.TDX.MainWindow;
+import com.topodroid.TDX.ManifestInfo;
 
 
 // import java.lang.ref.WeakReference;
@@ -26,7 +27,7 @@ import com.topodroid.TDX.MainWindow;
 // import java.util.ArrayList;
 
 // import java.io.InputStream;
-// import java.io.FileInputStream;
+import java.io.FileInputStream;
 // import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -61,14 +62,25 @@ public class ImportZipTask extends ImportTask
       return (long)archiver.unArchive( app, TDPath.getZipFile( filename ), /* name, */ mForce );
     } else {
       long ret = -1L;
-      try {
-        fis = TDsafUri.docFileInputStream( pfd ); // super.fis
-        ret = (long)Archiver.unArchive( app, fis );
-        fis.close(); 
-      } catch ( IOException e ) {
-        TDLog.e("Error " + e.getMessage() );
-      } finally {
-        TDsafUri.closeFileDescriptor( pfd );
+      fis = TDsafUri.docFileInputStream( pfd ); // super.fis
+      ManifestInfo info = new ManifestInfo();
+      Archiver.getOkManifest( app, fis, info );
+      try { fis.close(); } catch ( IOException e ) {
+        TDLog.e( "ImportZipTask 1-zip close " + e.getMessage() );
+        return ret;
+      }
+      TDsafUri.closeFileDescriptor( pfd );
+
+      int manifest_ok = info.error;
+      if ( manifest_ok >= 0 ) {
+        ParcelFileDescriptor pfd2 = TDsafUri.docReadFileDescriptor( mUri );
+        FileInputStream fis2 = TDsafUri.docFileInputStream( pfd2 );
+        int err = Archiver.unArchive( app, fis2, info ); 
+        ret = info.error;
+        try { fis2.close(); } catch ( IOException e ) {
+          TDLog.e( "ImportZipTask 1-zip close " + e.getMessage() );
+        }
+        TDsafUri.closeFileDescriptor( pfd2 );
       }
       return ret;
     }

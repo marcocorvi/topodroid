@@ -319,7 +319,7 @@ public class DrawingSvgWalls extends DrawingSvgBase
         StringWriter sw4 = new StringWriter();
         PrintWriter pw4  = new PrintWriter(sw4);
         // if ( TDSetting.mFixmeClass ) { // FIXME_CLASS
-          pw4.format(Locale.US, "<path id=\"%s\" class=\"legs\" d=\"", id );
+          pw4.format(Locale.US, "<path id=\"%s\" class=\"legs\" d=\"", TDExporter.toXml( id ) ); // (a. pologea)
         // } else {
         //   pw4.format(Locale.US, "<path id=\"%s\" stroke-width=\"%.2f\" stroke=\"black\" d=\"", id, TDSetting.mSvgShotStroke );
         // }
@@ -339,7 +339,7 @@ public class DrawingSvgWalls extends DrawingSvgBase
           StringWriter sw41 = new StringWriter();
           PrintWriter pw41  = new PrintWriter(sw41);
           // if ( TDSetting.mFixmeClass ) { // FIXME_CLASS
-            pw41.format(Locale.US, "<path id=\"%s\" class=\"splays\" d=\"", id );
+            pw41.format(Locale.US, "<path id=\"%s\" class=\"splays\" d=\"", TDExporter.toXml( id ) ); // (a. pologea)
           // } else {
           //   pw41.format(Locale.US, "<path id=\"%s\" stroke-width=\"%.2f\" stroke=\"grey\" d=\"", id, TDSetting.mSvgShotStroke );
           // }

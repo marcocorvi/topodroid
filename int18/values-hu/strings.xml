@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+  <string name="tab_data">ADAT</string>
+  <string name="tab_plan">ALAP</string>
+  <string name="tab_side">OLDAL</string>
+  <string name="tab_info">INFÓ</string>
+
     <!-- UNUSED string name="ai_null_chat">Null MI chat</string -->
     <!-- UNUSED string name="ai_error">MI hiba %1$s</string -->
     <!-- UNUSED string name="ai_internet">Figyelem! MI súgóhoz web kapcsolat szükséges.</string -->
@@ -22,13 +27,18 @@
     <!-- UNUSED string name="string_false">hamis</string -->
     <!-- UNUSED string name="string_true">igaz</string -->
 
-    <!-- DONT TRANSLATE string name="tdx_stale" translatable="false">TopoDroid cannot access its old folder.\nClose the app and grant FILES ACCESS using the Settings app.\n\nSee http://marcocorvi.altervista.org/HowtoGrantStorageAccess.pdf</string -->
+    <!-- DONT TRANSLATE string name="tdx_stale" translatable="false">TopoDroid cannot access its old folder.\nClose the app and grant FILES ACCESS using the Settings app.\n\nSee https://marcocorvi.altervista.org/HowtoGrantStorageAccess.pdf</string -->
 
     <!-- UNUSED string name="desc_user_man">Felhasználói kézikönyv</string -->
     <!-- UNUSED string name="desc_points">Pontok</string -->
     <!-- UNUSED string name="desc_lines">Vonalak</string -->
     <!-- UNUSED string name="desc_areas">Területek</string -->
-    <string name="desc_menu">Menü</string>
+	<string name="desc_measure">Mérés indítás</string>
+    <string name="fab_aim">Célozz, majd koppints újra a méréshez. A megszakításhoz tartsd hosszan lenyomva.</string>
+	<string name="desc_menu">Menü</string>
+    <string name="desc_search_clear">A keresés megszüntetése</string>
+
+
 
     <!-- NO string name="app_name" translatable="false">TopoDroid</string -->
     <string name="tdm_title">TopoDroid Manager</string>
@@ -141,6 +151,11 @@
     <string name="failed_append_to_line">Nem sikerült másik vonalhoz kapcsolni</string>
     <string name="failed_zoomfit">Sikertelen teljes nagyítás</string>
     <string name="fail_forget_device">Az Android nem tudta elfelejteni a BT eszközt</string>
+    <string name="fail_load_both">Nem sikerült betölteni az alaprajzot és az oldalnézetet\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_load_plan">Nem sikerült betölteni az alaprajzot\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_load_profile">Nem sikerült betölteni az oldalnézetet\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_remap_station">Nem sikerült a mérési pontok újraleosztása</string>
+    <string name="fail_drop_photo">Nem sikerült eltávolítani a fényképet</string>
 
     <string name="bric_device">Műszer %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
@@ -546,7 +561,7 @@
     <string name="menu_rename_delete">MŰVELETEK</string>
     <string name="menu_rename">ÁTNEVEZ</string>
     <string name="menu_plot_scrap">SZINTEK</string>
-    <string name="menu_switch">VÁLT/BEZÁR</string>
+    <!-- UNUSED string name="menu_switch">VÁLT/BEZÁR</string -->
     <string name="menu_help">SÚGÓ</string>
     <!-- UNUSED string name="menu_join_survey">EGYÜTTES FELMÉRÉS</string -->
     <!-- UNUSED string name="menu_logs">NAPLÓK</string -->
@@ -1240,7 +1255,7 @@
     <string name="help_plot_rename">Vázlat átnevezése/törlése</string>
     <string name="help_plot_scrap">Vázlat szintek</string>
     <string name="help_plot_search">Alappont keresés</string>
-    <string name="help_plot_switch">Vázlat nézet átváltása</string>
+    <!-- UNUSED string name="help_plot_switch">Vázlat nézet átváltása</string -->
     <string name="help_search">Mérési pont keresése</string>
     <string name="help_stats">Felmérési statisztikák</string>
     <string name="help_save_plot">Vázlat exportálása</string>
@@ -2192,7 +2207,7 @@
 \nSegítség: menü "súgó, ?"
 \nFelhasználói kézikönyv: Könyv ikon a súgó ablakban
 \nDokumentumok: http://sites.google.com/site/speleoapps
-\nLetöltés: http://marcocorvi.altervista.org/caving/speleoapps/speleoapks/TopoDroidApks.html
+\nLetöltés: https://marcocorvi.altervista.org/caving/speleoapps/speleoapks/TopoDroidApks.html
 \nHozzászólások, hiba bejelentés, új funkció igények: marco.corvi@gmail.com
 \nA magyar fordítást Sűrű Péter munkája nyomán
 \nHoll Balázs (holl.balazs.TopoDroid@gmail.com) készítette.

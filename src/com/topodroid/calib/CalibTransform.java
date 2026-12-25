@@ -232,28 +232,46 @@ public class CalibTransform
 
   // public int nrCoeff() { return mNonLinear ? 52 : 48; }
 
-  /** @return the rounded value of a float as unsigned short (16 bits)
-   * @param x     float value 
-   * @note x in [0, 1.365333] is positive
-   *       x in [1.365333, 2.730666] is negative (use complement)
-   */
-  private static long roundV( float x )
+  // /** @return the rounded value of a float as unsigned short (16 bits)
+  //  * @param x     float value 
+  //  * @note x in [0, 1.365333] is positive
+  //  *       x in [1.365333, 2.730666] is negative (use complement)
+  //  */
+  // private static long roundV( float x )
+  // {
+  //   long v = Math.round(x * TDUtil.FV);
+  //   if ( v > TDUtil.ZERO ) v = TDUtil.NEG - v;
+  //   return v;
+  // }
+
+  // /** @return the rounded value of a float as unsigned short (16 bits)
+  //  * @param x     float value
+  //  * @note x in [0, 2] is positive
+  //  *       x in [2, 4] is negative (use complement)
+  //  */
+  // private static long roundM( float x )
+  // {
+  //   long v = Math.round(x * TDUtil.FM);
+  //   if ( v > TDUtil.ZERO ) v = TDUtil.NEG - v;
+  //   return v;
+  // }
+
+  private static void toCoeffV( byte[] coeff, int off, float val ) 
   {
-    long v = Math.round(x * TDUtil.FV);
+    // long v = roundV( val );
+    long v = Math.round( val * TDUtil.FV );
     if ( v > TDUtil.ZERO ) v = TDUtil.NEG - v;
-    return v;
+    coeff[off    ] = (byte)(v & 0xff);
+    coeff[off + 1] = (byte)((v>>8) & 0xff);
   }
 
-  /** @return the rounded value of a float as unsigned short (16 bits)
-   * @param x     float value
-   * @note x in [0, 2] is positive
-   *       x in [2, 4] is negative (use complement)
-   */
-  private static long roundM( float x )
+  private static void toCoeffM( byte[] coeff, int off, float val ) 
   {
-    long v = Math.round(x * TDUtil.FM);
+    // long v = roundM( val );
+    long v = Math.round( val * TDUtil.FM );
     if ( v > TDUtil.ZERO ) v = TDUtil.NEG - v;
-    return v;
+    coeff[off    ] = (byte)(v & 0xff);
+    coeff[off + 1] = (byte)((v>>8) & 0xff);
   }
 
   /** @return the (byte) array of coefficients as for DistoX memory
@@ -262,84 +280,109 @@ public class CalibTransform
   {
     if ( aG == null ) return null;
     byte[] coeff = new byte[ COEFF_DIM ]; // FIXME nrCoeff()
-    long v;
-    v  = roundV( bG.x );
-    coeff[ 0] = (byte)(v & 0xff);
-    coeff[ 1] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.x.x );
-    coeff[ 2] = (byte)(v & 0xff);
-    coeff[ 3] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.x.y );
-    coeff[ 4] = (byte)(v & 0xff);
-    coeff[ 5] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.x.z );
-    coeff[ 6] = (byte)(v & 0xff);
-    coeff[ 7] = (byte)((v>>8) & 0xff);
+    toCoeffV( coeff,  0, bG.x );
+    toCoeffM( coeff,  2, aG.x.x );
+    toCoeffM( coeff,  4, aG.x.y );
+    toCoeffM( coeff,  6, aG.x.z );
+    toCoeffV( coeff,  8, bG.y );
+    toCoeffM( coeff, 10, aG.y.x );
+    toCoeffM( coeff, 12, aG.y.y );
+    toCoeffM( coeff, 14, aG.y.z );
+    toCoeffV( coeff, 16, bG.z );
+    toCoeffM( coeff, 18, aG.z.x );
+    toCoeffM( coeff, 20, aG.z.y );
+    toCoeffM( coeff, 22, aG.z.z );
 
-    v = roundV( bG.y );
-    coeff[ 8] = (byte)(v & 0xff);
-    coeff[ 9] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.y.x );
-    coeff[10] = (byte)(v & 0xff);
-    coeff[11] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.y.y );
-    coeff[12] = (byte)(v & 0xff);
-    coeff[13] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.y.z );
-    coeff[14] = (byte)(v & 0xff);
-    coeff[15] = (byte)((v>>8) & 0xff);
+    toCoeffV( coeff, 24, bM.x );
+    toCoeffM( coeff, 26, aM.x.x );
+    toCoeffM( coeff, 28, aM.x.y );
+    toCoeffM( coeff, 30, aM.x.z );
+    toCoeffV( coeff, 32, bM.y );
+    toCoeffM( coeff, 34, aM.y.x );
+    toCoeffM( coeff, 36, aM.y.y );
+    toCoeffM( coeff, 38, aM.y.z );
+    toCoeffV( coeff, 40, bM.z );
+    toCoeffM( coeff, 42, aM.z.x );
+    toCoeffM( coeff, 44, aM.z.y );
+    toCoeffM( coeff, 46, aM.z.z );
 
-    v = roundV( bG.z );
-    coeff[16] = (byte)(v & 0xff);
-    coeff[17] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.z.x );
-    coeff[18] = (byte)(v & 0xff);
-    coeff[19] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.z.y );
-    coeff[20] = (byte)(v & 0xff);
-    coeff[21] = (byte)((v>>8) & 0xff);
-    v = roundM( aG.z.z );
-    coeff[22] = (byte)(v & 0xff);
-    coeff[23] = (byte)((v>>8) & 0xff);
-    
-    v = roundV(bM.x );
-    coeff[24] = (byte)(v & 0xff);
-    coeff[25] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.x.x );
-    coeff[26] = (byte)(v & 0xff);
-    coeff[27] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.x.y );
-    coeff[28] = (byte)(v & 0xff);
-    coeff[29] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.x.z );
-    coeff[30] = (byte)(v & 0xff);
-    coeff[31] = (byte)((v>>8) & 0xff);
+    // long v  = roundV( bG.x );
+    // coeff[ 0] = (byte)(v & 0xff);
+    // coeff[ 1] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.x.x );
+    // coeff[ 2] = (byte)(v & 0xff);
+    // coeff[ 3] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.x.y );
+    // coeff[ 4] = (byte)(v & 0xff);
+    // coeff[ 5] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.x.z );
+    // coeff[ 6] = (byte)(v & 0xff);
+    // coeff[ 7] = (byte)((v>>8) & 0xff);
 
-    v = roundV( bM.y );
-    coeff[32] = (byte)(v & 0xff);
-    coeff[33] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.y.x );
-    coeff[34] = (byte)(v & 0xff);
-    coeff[35] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.y.y );
-    coeff[36] = (byte)(v & 0xff);
-    coeff[37] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.y.z );
-    coeff[38] = (byte)(v & 0xff);
-    coeff[39] = (byte)((v>>8) & 0xff);
+    // v = roundV( bG.y );
+    // coeff[ 8] = (byte)(v & 0xff);
+    // coeff[ 9] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.y.x );
+    // coeff[10] = (byte)(v & 0xff);
+    // coeff[11] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.y.y );
+    // coeff[12] = (byte)(v & 0xff);
+    // coeff[13] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.y.z );
+    // coeff[14] = (byte)(v & 0xff);
+    // coeff[15] = (byte)((v>>8) & 0xff);
 
-    v = roundV( bM.z );
-    coeff[40] = (byte)(v & 0xff);
-    coeff[41] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.z.x );
-    coeff[42] = (byte)(v & 0xff);
-    coeff[43] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.z.y );
-    coeff[44] = (byte)(v & 0xff);
-    coeff[45] = (byte)((v>>8) & 0xff);
-    v = roundM( aM.z.z );
-    coeff[46] = (byte)(v & 0xff);
-    coeff[47] = (byte)((v>>8) & 0xff);
+    // v = roundV( bG.z );
+    // coeff[16] = (byte)(v & 0xff);
+    // coeff[17] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.z.x );
+    // coeff[18] = (byte)(v & 0xff);
+    // coeff[19] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.z.y );
+    // coeff[20] = (byte)(v & 0xff);
+    // coeff[21] = (byte)((v>>8) & 0xff);
+    // v = roundM( aG.z.z );
+    // coeff[22] = (byte)(v & 0xff);
+    // coeff[23] = (byte)((v>>8) & 0xff);
+    // 
+    // v = roundV(bM.x );
+    // coeff[24] = (byte)(v & 0xff);
+    // coeff[25] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.x.x );
+    // coeff[26] = (byte)(v & 0xff);
+    // coeff[27] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.x.y );
+    // coeff[28] = (byte)(v & 0xff);
+    // coeff[29] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.x.z );
+    // coeff[30] = (byte)(v & 0xff);
+    // coeff[31] = (byte)((v>>8) & 0xff);
+
+    // v = roundV( bM.y );
+    // coeff[32] = (byte)(v & 0xff);
+    // coeff[33] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.y.x );
+    // coeff[34] = (byte)(v & 0xff);
+    // coeff[35] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.y.y );
+    // coeff[36] = (byte)(v & 0xff);
+    // coeff[37] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.y.z );
+    // coeff[38] = (byte)(v & 0xff);
+    // coeff[39] = (byte)((v>>8) & 0xff);
+
+    // v = roundV( bM.z );
+    // coeff[40] = (byte)(v & 0xff);
+    // coeff[41] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.z.x );
+    // coeff[42] = (byte)(v & 0xff);
+    // coeff[43] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.z.y );
+    // coeff[44] = (byte)(v & 0xff);
+    // coeff[45] = (byte)((v>>8) & 0xff);
+    // v = roundM( aM.z.z );
+    // coeff[46] = (byte)(v & 0xff);
+    // coeff[47] = (byte)((v>>8) & 0xff);
 
     if ( mNonLinear ) {
       coeff[48] = floatToByteNL( nL.x );
@@ -408,6 +451,15 @@ public class CalibTransform
     return coeff;
   }
 
+  private static float toFloat( byte[] coeff, int off )
+  {
+    long c0 = (int)(coeff[off   ]); if ( c0 < 0 ) c0 = 256+c0;
+    long c1 = (int)(coeff[off+ 1]); if ( c1 < 0 ) c1 = 256+c1;
+    long v = c0 + (c1<<8 );
+    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    return v;
+  }
+
   /** initialize the A-matrix and B-vector from the byte array of coefficients
    * @param coeff    coefficients
    * @param b        B vector
@@ -416,80 +468,93 @@ public class CalibTransform
    */
   protected static void coeffToBA( byte[] coeff, TDVector b, TDMatrix a, int off )
   {
-    long v;
-    long c0 = (int)(coeff[off/*+ 0*/]); if ( c0 < 0 ) c0 = 256+c0;
-    long c1 = (int)(coeff[off+ 1]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    b.x = v / TDUtil.FV;
+    // long v;
+    // long c0 = (int)(coeff[off/*+ 0*/]); if ( c0 < 0 ) c0 = 256+c0;
+    // long c1 = (int)(coeff[off+ 1]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // b.x = v / TDUtil.FV;
 
-    c0 = (int)(coeff[off+ 2]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+ 3]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.x.x = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+ 2]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+ 3]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.x.x = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+ 4]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+ 5]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.x.y = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+ 4]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+ 5]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.x.y = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+ 6]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+ 7]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.x.z = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+ 6]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+ 7]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.x.z = v / TDUtil.FM;
 
-    // BY
-    c0 = (int)(coeff[off+ 8]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+ 9]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    b.y = v / TDUtil.FV;
+    // // BY
+    // c0 = (int)(coeff[off+ 8]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+ 9]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // b.y = v / TDUtil.FV;
 
-    c0 = (int)(coeff[off+10]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+11]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.y.x = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+10]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+11]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.y.x = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+12]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+13]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.y.y = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+12]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+13]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.y.y = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+14]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+15]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.y.z = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+14]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+15]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.y.z = v / TDUtil.FM;
 
-    // BZ
-    c0 = (int)(coeff[off+16]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+17]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    b.z = v / TDUtil.FV;
+    // // BZ
+    // c0 = (int)(coeff[off+16]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+17]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // b.z = v / TDUtil.FV;
 
-    c0 = (int)(coeff[off+18]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+19]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.z.x = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+18]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+19]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.z.x = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+20]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+21]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.z.y = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+20]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+21]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.z.y = v / TDUtil.FM;
 
-    c0 = (int)(coeff[off+22]); if ( c0 < 0 ) c0 = 256+c0;
-    c1 = (int)(coeff[off+23]); if ( c1 < 0 ) c1 = 256+c1;
-    v = c0 + (c1<<8 );
-    if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
-    a.z.z = v / TDUtil.FM;
+    // c0 = (int)(coeff[off+22]); if ( c0 < 0 ) c0 = 256+c0;
+    // c1 = (int)(coeff[off+23]); if ( c1 < 0 ) c1 = 256+c1;
+    // v = c0 + (c1<<8 );
+    // if ( v > TDUtil.ZERO ) v = v - TDUtil.NEG;
+    // a.z.z = v / TDUtil.FM;
+
+    b.x = toFloat( coeff, off    ) / TDUtil.FV;
+    a.x.x = toFloat( coeff, off+ 2 ) / TDUtil.FM;
+    a.x.y = toFloat( coeff, off+ 4 ) / TDUtil.FM;
+    a.x.z = toFloat( coeff, off+ 6 ) / TDUtil.FM;
+    b.y = toFloat( coeff, off+ 8 ) / TDUtil.FV;
+    a.y.x = toFloat( coeff, off+10 ) / TDUtil.FM;
+    a.y.y = toFloat( coeff, off+12 ) / TDUtil.FM;
+    a.y.z = toFloat( coeff, off+14 ) / TDUtil.FM;
+    b.z = toFloat( coeff, off+16 ) / TDUtil.FV;
+    a.z.x = toFloat( coeff, off+18 ) / TDUtil.FM;
+    a.z.y = toFloat( coeff, off+20 ) / TDUtil.FM;
+    a.z.z = toFloat( coeff, off+22 ) / TDUtil.FM;
   }
 
   /** initialize the A-matrix and B-vector for G from the byte array of coefficients

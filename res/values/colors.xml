@@ -26,6 +26,8 @@
     <color name="symbol_tab">#ff80cbc4</color>
 
     <color name="seekbar">#cccccccc</color>
+    <color name="tab_on">#ff66ccff</color>
+    <color name="tab_off">#ffcccccc</color>
 
 <!-- MATERIAL
     <color name="colorPrimary">#66a8dd</color>

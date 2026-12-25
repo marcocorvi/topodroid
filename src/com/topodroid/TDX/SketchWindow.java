@@ -685,7 +685,7 @@ public class SketchWindow extends ItemDrawer
    */
   private boolean doSave( String filename, String name )
   {
-    boolean ret = false;
+    boolean ret = true;
     DataOutputStream dos = null;
     try {
       dos = TDFile.getTopoDroidFileOutputStream( filename );
@@ -698,11 +698,12 @@ public class SketchWindow extends ItemDrawer
       dos.write( 'E' );
       dos.flush();
     } catch ( IOException e ) {
-      // TODO
+      // TODO IO_EXCEPTION 
+      ret = false;
     } finally {
       try {
         if ( dos != null ) dos.close();
-      } catch ( IOException e ) { /* ignore */ }
+      } catch ( IOException e ) { ret = false; }
     }
     return ret;
   }
@@ -2268,7 +2269,7 @@ public class SketchWindow extends ItemDrawer
             if ( sketchLeg != null ) {
               // TDLog.v("SKETHC switch ...");
               String filename = TDPath.getC3dFile( mSketchName );
-              doSave( filename, mSketchName );
+              doSave( filename, mSketchName ); // TODO handle ret
               makeReference( sketchLeg, true );
               resetStatus();
             }
@@ -2458,7 +2459,7 @@ public class SketchWindow extends ItemDrawer
       super.onBackPressed();
     } else if ( p++ == pos ) { // EXPORT
       String filename = TDPath.getC3dFile( mSketchName );
-      doSave( filename, mSketchName );
+      doSave( filename, mSketchName ); // TODO handle ret
     } else if ( p++ == pos ) { // ZOOM-FIT 
       doZoomFit();
     } else if ( p++ == pos ) { // SECTIONS TYPE

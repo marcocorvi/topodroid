@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="tab_data">DADOS</string>
+  <string name="tab_plan">PLAN.</string>
+  <string name="tab_side">PERF.</string>
+  <string name="tab_info">INFO</string>
 
     <!-- UNUSED string name="ai_null_chat">Null AI chat</string -->
     <!-- UNUSED string name="ai_error">AI error %1$s</string -->
@@ -15,6 +19,8 @@
   <string name="user_man_ok">Manual traduzido instalado</string>
   <string name="user_man_fail">Instalação do manual traduzido falhou [%1$d]</string>
     <string name="db_not_ready">Banco de dados da topo não está pronto</string>
+    <string name="desc_measure">Fazer medição</string>
+    <string name="fab_aim">Aponte e toque novamente para medir. Toque longo para cancelar.</string>
 
   <!-- UNUSED string name="string_false">false</string -->
   <!-- UNUSED string name="string_true">true</string -->
@@ -25,6 +31,7 @@
   <!-- UNUSED string name="desc_lines">Lines</string -->
   <!-- UNUSED string name="desc_areas">Areas</string -->
   <string name="desc_menu">Menu</string>
+    <string name="desc_search_clear">Limpar a busca</string>
   <string name="r_title">Aviso importante Android 13+</string>
   <!-- UNUSED string name="r_dialog_1">
 On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this with the PC program "adb".\nOn Android: enable developer settings and usb-debug.\nConnect Android to the PC with a USB cable.\nOn the PC type "adb shell appops set com.TopoDroidX.TDX MANAGE_EXTERNAL_STORAGE allow".
@@ -57,7 +64,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="setup_buttonsize">Defina o tamanho dos botões.\nPode ser alterado depois na tela principal de configurações.</string>
   <string name="setup_drawingunit">Defina o tamanho dos ícones do croqui.\nPode ser alterado depois na tela de configurações do croqui.</string>
   <string name="setup_done">A configuração básica está terminada.\n\n
-	    Se você tiver problemas com a conexão com a DistoX, experimente a opção "Inseguro" para a configuração "Soquete".\n\n
+	    Se você tiver problemas com a conexão com o dispositivo, experimente a opção "Inseguro" para a configuração "Soquete".\n\n
 	    Há outras configurações que afetam a apresentação na tela de croqui (tamanho dos ícones e rótulos, espessura da linha, etc). Altere-as da maneira que achar mais conveniente.\n\n
     </string>
   <string name="POINT">PONTO</string>
@@ -128,6 +135,11 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="failed_append_to_line">Falha ao conectar a outra linha</string>
   <string name="failed_zoomfit">Falha ao ajustar à tela</string>
     <string name="fail_forget_device">O Android não conseguiu esquecer o dispositivo BT</string>
+    <string name="fail_load_both">Falha ao carregar planta e perfil\\nSe continuar, restaure a partir de um backup</string>
+    <string name="fail_load_plan">Falha ao carregar a planta\\nSe continuar, restaure a partir de um backup</string>
+    <string name="fail_load_profile">Falha ao carregar o perfil\\nSe continuar, restaure a partir de um backup</string>
+    <string name="fail_remap_station">Falha ao remapear as bases</string>
+    <string name="fail_drop_photo">Falha ao descartar a foto</string>
   <string name="bric_device">Dispositivo %1$s</string>
   <string name="bric_ble">BLE %1$s</string>
   <string name="bric_fw">Firmware %1$s</string>
@@ -178,8 +190,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="calib_precision">Precisão</string>
   <string name="calib_iter">Iterações: %1$d</string>
   <string name="calib_dip">Inclinação mag.: %1$.1f °</string>
-  <string name="calib_roll">Mergulho mag. (rotação): %1$.2f °</string>
-  <string name="calib_reset">Reiniciar a calibração da DistoX?</string>
+  <string name="calib_roll">Dif. de rotação: %1$.2f &#xb0;</string>
+  <string name="calib_reset">Reiniciar a calibração do dispositivo?</string>
   <string name="calib_min_error">Erro mínimo</string>
   <string name="calib_delta_dir">Dif. dir.: %1$.2f ± %2$.2f (max %3$.2f)</string>
     <string name="calib_acc_thr">Acel. [&#x25;]</string>
@@ -217,9 +229,9 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="device_model_set">Quer realmente mudar o modelo do dispositivo</string -->
   <!-- UNUSED string name="device_none">Nenhuma DistoX selecionada</string -->
   <!-- UNUSED string name="device_paired">Dispositivo pareado</string -->
-  <string name="device_reset">Reiniciar memória da DistoX</string>
-  <string name="device_clear">Limpar memória da DistoX</string>
-  <string name="device_code">Código da DistoX %1$4d</string>
+  <string name="device_reset">Reiniciar a memória do dispositivo?</string>
+  <string name="device_clear">Limpar a memória do dispositivo</string>
+  <string name="device_code">Código do dispositivo %1$4d</string>
   <string name="device_firmware">Firmware %1$d.%2$d</string>
   <string name="device_hardware">Hardware %1$d.%2$d</string>
   <!-- UNUSED string name="device_memory">Memory  %1$02x.%2$02x</string -->
@@ -261,7 +273,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- lint: unued -->
   <!-- UNUSED string name="few_plots">Esboços não suficientes</string -->
   <string name="few_calibs">Quantidade de calibrações insuficiente</string>
-  <string name="getting_info">Obtendo info DistoX …</string>
+  <string name="getting_info">Obtendo informações do dispositivo &#8230;</string>
   <string name="calib_import_title">Importar calibração</string>
   <string name="import_title">Importar topo</string>
   <!-- UNUSED string name="export_data_title">Exportar dados</string -->
@@ -505,6 +517,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="menu_export">EXPORTAR</string>
     <string name="menu_bulkops">OPER. EM LOTE</string>
   <string name="menu_exit">SAIR</string>
+    <string name="menu_search">FILTRAR</string>
   <string name="menu_firmware">FIRMWARE</string>
   <string name="menu_geopoint_app">APP GNSS</string>
   <string name="menu_recover">RESTAURAR</string>
@@ -513,7 +526,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="menu_rename_delete">OPERAÇÕES</string>
   <string name="menu_rename">RENOMEAR</string>
   <string name="menu_plot_scrap">DESENHOS</string>
-  <string name="menu_switch">MUDAR/FECHAR</string>
+  <!-- UNUSED string name="menu_switch">MUDAR/FECHAR</string -->
   <string name="menu_help">AJUDA</string>
   <!-- UNUSED string name="menu_join_survey">TOPOGRAFIA COLABORATIVA</string -->
   <!-- UNUSED string name="menu_logs">LOGS</string -->
@@ -634,7 +647,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
     <string name="plot_no_backups">Nenhum backup do croqui</string>
   <!-- UNUSED string name="plot_view">Base visualizada</string -->
   <string name="read_fail_with_code">Erro de leitura: código do erro </string>
-  <string name="read_failed">Falha na leitura da DistoX</string>
+  <string name="read_failed">Falha na leitura do dispositivo</string>
   <string name="swap_hotbit_ok">Hot bits de dados trocados</string>
   <!-- UNUSED string name="reading_file_failed">Falha leitura do arquivo</string -->
   <string name="saved_file_1">Arquivo gravado %1$s</string>
@@ -740,8 +753,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="second_device">segundo dispositivo</string>
   <string name="start_station">base inicial [%1$s]</string>
   <!-- UNUSED string name="toggle_device">Alternar estado de calibração do dispositivo</string -->
-  <string name="toggle_failed">Falha ao alternar a DistoX</string>
-  <string name="toggle_ok">Estado de calibração da DistoX trocado</string>
+  <string name="toggle_failed">Falha ao alternar o dispositivo</string>
+  <string name="toggle_ok">Modo de calibração do dispositivo alternado</string>
   <string name="undelete_text">Toque no item para restaurá-lo</string>
     <string name="shot_paste_text">Colar medida</string>
   <string name="undelete_shot">Medidas</string>
@@ -756,7 +769,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
     <string name="calib_write_failed">Envio da calib.: falha na gravação</string>
     <string name="calib_read_failed">Envio da calib.: falha na releitura</string>
     <string name="calib_check_failed">Envio da calib.: falha na verificação</string>
-  <string name="calib_write_ok">Calibração gravada na DistoX</string>
+  <string name="calib_write_ok">Calibração gravada no dispositivo</string>
   <string name="zip_saved">Gravado</string>
   <string name="zip_failed">Falha na compressão da topo</string>
   <string name="zip_share_failed">Falha ao compartilhar arquivo zip</string>
@@ -833,12 +846,13 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="display_refresh">Exibição atualizada</string>
   <string name="plan_view">planta baixa</string>
   <string name="profile_view">perfil</string>
+    <string name="both_view">ambos</string>
     <string name="xsection_view">corte</string>
 
   <string name="distox_err_ok">OK</string>
-  <string name="distox_err_headtail">Falha na leitura da memória da DistoX</string>
-  <string name="distox_err_headtail_io">Erro de I/O na memória da DistoX</string>
-  <string name="distox_err_headtail_eof">Erro de EOF na memória da DistoX</string>
+  <string name="distox_err_headtail">Falha na leitura da memória do dispositivo</string>
+  <string name="distox_err_headtail_io">Erro de I/O na memória do dispositivo</string>
+  <string name="distox_err_headtail_eof">Erro de EOF na memória do dispositivo</string>
   <string name="distox_err_connected">Dispositivo já conectado</string>
   <string name="ask_close_app">Fechar TopoDroidX?</string>
   <!-- UNUSED string name="ask_reset">Reiniciar memória da DistoX?</string -->
@@ -854,6 +868,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="button_apply">Aplicar</string>
   <string name="button_back">Voltar</string>
   <string name="button_cancel">Cancelar</string>
+    <string name="button_continue">Continuar</string>
     <string name="button_forget">Esquecer</string>
   <string name="button_geocode">Geocódigo</string>
   <!-- UNUSED string name="button_change">Alterar</string -->
@@ -1137,11 +1152,11 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_display_calib">Mudar exibição de medidas apagadas</string>
   <string name="help_validate">Validar calibração</string>
   <string name="help_overview">Visualização geral do croqui</string>
-  <string name="help_packets">Pacotes DistoX</string>
+  <string name="help_packets">Pacotes do dispositivo</string>
   <string name="help_plot">Editar croqui</string>
   <string name="help_note">Editar comentários da topo</string>
   <string name="help_bluetooth">Reiniciar conexão Bluetooth</string>
-  <string name="help_remote">Controle remoto da DistoX</string>
+  <string name="help_remote">Controle remoto do dispositivo</string>
   <string name="help_add_shot">Criar uma medida inserindo manualmente os dados</string>
   <string name="help_info_shot">Estatísticas da topo</string>
   <string name="help_gps_surveys">Pontos fixos da topo</string>
@@ -1163,7 +1178,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_plot_rename">Renomear/apagar croqui</string>
   <string name="help_plot_scrap">Trechos croqui</string>
   <string name="help_plot_search">Buscar bases</string>
-  <string name="help_plot_switch">Mudar para outro trecho</string>
+  <!-- UNUSED string name="help_plot_switch">Mudar para outro trecho</string -->
   <string name="help_search">Pesquisar base</string>
   <string name="help_stats">Estatísticas croqui</string>
   <string name="help_save_plot">Exportar croqui</string>
@@ -1203,16 +1218,17 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="help_export_survey">Exportar Topo</string>
   <!-- UNUSED string name="help_export_surveys">Exportar todas as topos</string -->
     <string name="help_bulkops_surveys">Operações em lote nas topos</string>
+    <string name="help_search_surveys">Buscar na lista de topos</string>
   <string name="help_loc">Coordenada GPS</string>
   <string name="help_delete_survey">Apagar topo</string>
   <string name="help_delete_calib">Apagar calibração</string>
-  <string name="help_detach">Limpar escolha atual da DistoX</string>
+  <string name="help_detach">Limpar a escolha do dispositivo atual</string>
   <string name="help_firmware">Atualizador de firmware da DistoX2</string>
   <string name="help_toggle">Alternar modo calibração da DistoX</string>
   <string name="help_sdcard">Funções de memória da DistoX e do BRIC4</string>
-  <string name="help_read">Ler e mostrar os coeficientes de calibração da DistoX</string>
+  <string name="help_read">Ler e mostrar os coeficientes de calibração do dispositivo</string>
   <string name="help_info_device">Informações do dispositivo</string>
-  <string name="help_scan">Procurar por novos dispositivos DistoX</string>
+  <string name="help_scan">Procurar novos dispositivos</string>
   <!-- UNUSED string name="help_scan_ble">Procurar por dispositivos BLE</string -->
   <!-- UNUSED string name="help_pair">Parear o dispositivo DistoX selecionado</string -->
   <string name="help_open_calib">Abrir calibração</string>
@@ -1319,8 +1335,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_pref_search">Busca por configuração</string>
   <string name="title_gm_search">Pesquisa dados calibração</string>
   <string name="title_dangling">Medidas desconectadas</string>
-  <string name="title_device">Dispositivos DistoX</string>
-  <string name="title_device_select">Selecionar o dispositivo DistoX</string>
+  <string name="title_device">Dispositivos de topografia</string>
+  <string name="title_device_select">Selecionar o dispositivo de topografia</string>
   <string name="title_device_add">Incluir dispositivo</string>
   <!-- UNUSED string name="title_discover">Procurando dispositivos DistoX &#8230; Aguardar</string -->
   <!-- UNUSED string name="title_draw">Desenhar</string -->
@@ -1446,8 +1462,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="export_settings_failed">Falha ao exportar configurações</string>
   <string name="pref_export_settings">IMPORT/EXPORT CONFIGURAÇÕES</string>
   <!-- UNUSED string name="pref_tcsx">Exportar cSurvey-1.20 transfer-csx</string -->
-  <string name="pref_bulk_export_title">Exportação de dados brutos</string>
-  <string name="pref_bulk_export_summary">Exportação de dados brutos de todas as topos</string>
+  <string name="pref_bulk_export_title">Operações em lote</string>
+  <string name="pref_bulk_export_summary">Operações em lote com as topos</string>
   <string name="pref_zip_save_title">Auto-gravar ZIP</string>
   <string name="pref_zip_save_summary">Gravar ZIP sempre que a topo for fechada</string>
   <string name="pref_export_plot_title">Form export croqui</string>
@@ -1466,6 +1482,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_cat_exportenable">HABILITAR</string>
   <!-- UNUSED string name="pref_cat_exportpng" translatable="false">PNG</string NO_PNG -->
   <string name="pref_cat_calib">CALIBRAÇÕES</string>
+    <string name="pref_cat_autocal">AUTOCALIB.</string>
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">DISPOSITIVOS</string>
   <string name="pref_cat_cave3d">VISUALIZADOR 3D</string>
@@ -1623,8 +1640,8 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_zip_share_category_title">Cat compart zip</string>
   <string name="pref_zip_share_category_summary">Incluir categoria no pedido de compartilhamento de arquivo zip</string>
   <string name="pref_bt_alias_title">IDs BT</string>
-  <string name="pref_sock_type_title">Soquete DistoX</string>
-  <string name="pref_sock_type_summary">Tipo de soquete bluetooth para DistoX</string>
+  <string name="pref_sock_type_title">Soquete</string>
+  <string name="pref_sock_type_summary">Tipo de soquete bluetooth</string>
   <!-- UNUSED string name="pref_device_type_title">Tipo de DistoX</string -->
   <!-- UNUSED string name="pref_device_type_summary">Modelo de DistoX</string -->
   <!-- UNUSED string name="pref_comm_retry_title">Tentar nova conexão</string -->
@@ -1638,14 +1655,26 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_wait_data_summary">Pausa após download de cada dado [ms]</string>
   <string name="pref_wait_conn_title">Pausa dados prontos</string>
   <string name="pref_wait_conn_summary">Pausa até que os dados estejam prontos para download [ms]</string>
-  <string name="pref_conn_mode_title">Tipo conexão DistoX</string>
-  <string name="pref_conn_mode_summary">Tipo de conexão de dados com DistoX</string>
+  <string name="pref_conn_mode_title">Tipo de conexão</string>
+  <string name="pref_conn_mode_summary">Tipo de conexão com o dispositivo para baixar dados</string>
   <!-- UNUSED string name="pref_auto_reconnect_title">Reconexão automática</string -->
   <!-- UNUSED string name="pref_auto_reconnect_summary">Reconectar automaticamente quando a conexão for perdida</string -->
-  <string name="pref_second_distox_title">2 DistoX</string>
-  <string name="pref_second_distox_summary">Topografando com duas DistoX simultaneamente</string>
+  <string name="pref_second_distox_title">Dois dispositivos</string>
+  <string name="pref_second_distox_summary">Topografando com dois dispositivos</string>
+    <string name="pref_auto_calib_title">Autocalibração</string>
+    <string name="pref_auto_calib_summary">Habilitar a autocalibração</string>
+    <string name="pref_auto_badfactor_title">Fator de verificação da autocalibração</string>
+    <string name="pref_auto_badfactor_summary">Fator limite da verificação de autocalib.</string>
+    <string name="pref_auto_mindata_title">Dados mínimos da autocalibração</string>
+    <string name="pref_auto_mindata_summary">Mínimo de dados para a autocalib.</string>
+    <string name="pref_auto_mintime_title">Intervalo de verificação da autocalibração</string>
+    <string name="pref_auto_mintime_summary">Intervalo entre verificações de autocalib.</string>
+    <string name="pref_auto_maxbad_title">Limite de verificação da autocalibração</string>
+    <string name="pref_auto_maxbad_summary">Limite para passar na verificação de autocalib.</string>
   <string name="pref_auto_pair_title">Pareamento automático</string>
   <string name="pref_auto_pair_summary">Parear automaticamente após a busca com os novos dispositivos encontrados</string>
+    <string name="pref_fab_measure_title">Botão de medição</string>
+    <string name="pref_fab_measure_summary">Habilitar o botão flutuante de medição</string>
   <string name="pref_head_tail_title">Obter qt dados novos</string>
   <string name="pref_head_tail_summary">Obter a quantidade de novos dados antes de baixá-los</string>
   <string name="pref_socket_delay_title">Atraso conexão</string>
@@ -2094,7 +2123,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="ask_upload">Enviar firmware?</string>
   <string name="ask_download">Baixar firmware? (tenha paciência)</string>
   <string name="ask_upload_not_compatible">Arquivo firmware não parece estar correto.\Ainda assim enviar?</string>
-  <string name="firmware_upload_no_sign">Falha na verificação da DistoX</string>
+  <string name="firmware_upload_no_sign">Falha na verificação do hardware do dispositivo</string>
   <string name="firmware_upload_bad_sign">DistoX incompatível</string>
   <!-- UNUSED string name="firmware_file_dumped">Arquivo firmware gravado %1$s tamanho %2$d</string -->
   <string name="firmware_file_uploaded">Arquivo firmware enviado %1$s escrito %2$d / %3$d</string>

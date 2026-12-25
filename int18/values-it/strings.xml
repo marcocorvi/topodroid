@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+  <string name="tab_data">DATI</string>
+  <string name="tab_plan">MAPPA</string>
+  <string name="tab_side">SEZ.</string>
+  <string name="tab_info">INFO</string>
+
     <!-- UNUSED string name="ai_null_chat">Chat IA nulla</string -->
     <!-- UNUSED string name="ai_error">Errore IA: %1$s</string -->
     <!-- UNUSED string name="ai_internet">Warning. l\'help IA richiede connessione web.</string -->
@@ -15,6 +20,8 @@
     <string name="user_man_ok">Installata la traduzione del manuale utente</string>
     <string name="user_man_fail">Errore nella installazione del manuale utente [%1$d]</string>
     <string name="db_not_ready">DB rilievi non pronto</string>
+    <string name="desc_measure">Effettua misura</string>
+    <string name="fab_aim">Mira, poi premi di nuovo per misurare. Premi a lunga per annullare.</string>
 
     <!-- UNUSED string name="string_false">false</string -->
     <!-- UNUSED string name="string_true">true</string -->
@@ -24,6 +31,7 @@
     <!-- UNUSED string name="desc_lines">Linee</string -->
     <!-- UNUSED string name="desc_areas">Aree</string -->
     <string name="desc_menu">Menu</string>
+    <string name="desc_search_clear">Cancella la ricerca</string>
 
   <string name="r_title">Android-13+: avviso importante</string>
   <string name="r_dialog">Con Android-13 TopoDroid deve memorizzare i rilievi in una cartella dell\'appl sotto "Android/data". Attenzione, questa cartella viene cancellata se si disinstalla l\'app. Per confermare digitare\n"%1$s"\nnel campo sotto e premere il bottone.</string>
@@ -60,7 +68,7 @@
     <string name="setup_buttonsize">Imposta la dimensione pulsanti.\nPuoi sempre cambiarla in seguito dalla finestra di configurazione &#8230;</string>
     <string name="setup_drawingunit">Imposta la dimensione delle icone disegno.\nPuoi sempre cambiarla in seguito dalla finestra di configurazione.</string>
     <string name="setup_done">Fine delle impostazioni di base.\n\n
-	    Se hai problemi con la connessione al DistoX, prova ad impostare il socket non sicuro.\n\n
+	    Se hai problemi con la connessione al dispositivo, prova ad impostare il socket non sicuro.\n\n
 	    Altre impostazioni riguardano la presentazione nella finestra di disegno (dimensione icone ed etichette, larghezza linee, etc.). 
 	    Puoi impostarle come preferisci./n/n
     </string>
@@ -73,9 +81,9 @@
     <string name="STATION">CAPOSALDO </string>
     <string name="UP">IN SU</string>
     <string name="DOWN">IN GIU\'</string>
-    <string name="xsplay">Xsplay</string>
-    <string name="hsplay">Ysplay</string>
-    <string name="vsplay">Zsplay</string>
+    <string name="xsplay">X splay</string>
+    <string name="hsplay">H splay</string>
+    <string name="vsplay">V splay</string>
 
     <string name="pref_gen">Generale</string>
     <string name="pref_ui">Interfaccia Utente</string>
@@ -138,6 +146,11 @@
     <string name="failed_append_to_line">Errore: collegamento linee</string>
     <string name="failed_zoomfit">Impossibile riscalare alla dimensione schermo</string>
     <string name="fail_forget_device">Android ha fallito nel dienticare il device BT</string>
+    <string name="fail_load_both">Fallito caricamento pianta e profilo\\nSe continui, ripristina da backup</string>
+    <string name="fail_load_plan">Fallito caricamento pianta\\nSe continui, ripristina da backup</string>
+    <string name="fail_load_profile">Fallito caricamento profilo\\nSe continui, ripristina da backup</string>
+    <string name="fail_remap_station">Fallita rimappatura capisaldi</string>
+    <string name="fail_drop_photo">Fallita eliminazione foto</string>
 
     <string name="bric_device">Dispositivo %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
@@ -150,9 +163,9 @@
     <string name="bric_future_time">Orario nel futuro, reset non possibile</string>
     <string name="bric_ask_memory_clear">Pulisco la memoria BRIC?</string>
     <string name="bric_reset_ok">Reset orario fatto</string>
-    <string name="bric_reset_fail">Reset orario fallito</string>
-    <string name="bric_clear_ok">Pulitura memoria fatta</string>
-    <string name="bric_clear_fail">Pulitura memoria fallita</string>
+    <string name="bric_reset_fail">Fallito reset orario</string>
+    <string name="bric_clear_ok">Memoria cancellata</string>
+    <string name="bric_clear_fail">Fallita cancellazione memoria</string>
 
     <string name="calibration_title">Calibrazione strumenti manuali</string>
     <string name="calibration_length">Fettuccia</string>
@@ -180,25 +193,25 @@
     <!-- UNUSED string name="connect_failed">Comunicazione DistoX fallita</string -->
     <!-- UNUSED string name="data"> dati</string -->
     <string name="using_a">Attivo %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
+    <string name="using_b">Alternativo %1$s</string>
     <string name="cali_err">error: medio %1$.2f&#xb0;, stddev %2$.2f&#xb0;. max. %3$.2f&#xb0;</string>
     <string name="cali_time">Calibrazione: %1$s</string>
-    <string name="calib_error">Errore %1$.2f &#xb0; (BH delta %2$.2f)</string>
+    <string name="calib_error">Errore medio: %1$.2f&#xb0; (BH delta %2$.3f)</string>
     <string name="calib_validate_error">Errore medio: %1$.2f &#xb0;</string>
-    <string name="calib_stddev">Errore stddev: %1$.4f &#xb0;</string>
-    <string name="calib_max_error">Errore massimo %1$.4f &#xb0;</string>
-    <string name="calib_ave_std">Accuratezza: %1$.4f %2$.4f &#xb0;</string>
+    <string name="calib_stddev">Deviazione standard errore: %1$.2f&#xb0;</string>
+    <string name="calib_max_error">Errore massimo: %1$.2f&#xb0;</string>
+    <string name="calib_ave_std">Accuratezza: %1$.2f ± %2$.2f &#xb0;</string>
     <string name="calib_precision">Precisione</string>
     <string name="calib_iter">Iterazioni: %1$d</string>
-    <string name="calib_dip">Dip Magnetica: %1$.1f</string>
+    <string name="calib_dip">Inclinazione magn.: %1$.1f&#xb0;</string>
     <string name="calib_roll">Rot. diff.: %1$.2f &#xb0;</string>
-    <string name="calib_reset">Resetta calibrazione sul DistoX?</string>
+    <string name="calib_reset">Resetta calibrazione sul dispositivo?</string>
     <string name="calib_min_error">Minimo errore</string>
-    <string name="calib_delta_dir">Dir. diff.: %1$.2f ± %2$.2f (max %3$.2f)</string>
+    <string name="calib_delta_dir">Diff. dir.: %1$.2f ± %2$.2f&#xb0; (max %3$.2f&#xb0;)</string>
     <string name="calib_acc_thr">Accel. [&#x25;]</string>
     <string name="calib_mag_thr">Magn. [&#x25;]</string>
     <string name="calib_dip_thr">Dip [&#xb0;]</string>
-    <string name="magn_dip">Dip Magnetica &#8230;</string>
+    <string name="magn_dip">Inclinazione magn.&#xb0;</string>
     <string name="auto_calib">Auto-calibrazione</string>
     <string name="autocalib_not_supported">Richiesto calcolo calibrazione</string>
     <string name="recalibrate_with">Recalcolo dati con %1$s</string>
@@ -214,11 +227,11 @@
    
     <!-- UNUSED string name="device_algo_failed">Fallita determinazione automatica algoritmo\nUso algoritmo lineare</string -->
     <string name="device_address">Indirizzo %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Connessione fallita</string>
+    <string name="device_command_failed">Comando fallito</string>
+    <string name="device_switching">Commuo a dispositivo %1$s</string>
+    <string name="device_operation_busy">Dispositivo occupato</string>
+    <string name="device_pair_duplicate">Coppia di dispositivi doppai</string>
     <string name="address">Indirizzo</string>
     <string name="model_invalid">Numero non valido</string>
     <string name="model_missing">numero mancante</string>
@@ -231,9 +244,9 @@
     <!-- UNUSED string name="device_model_set">Vuoi davvero cambiare il modello del dispositivo</string -->
     <!-- UNUSED string name="device_none">Nessun DistoX selezionato</string -->
     <!-- UNUSED string name="device_paired">Device is paired</string -->
-    <string name="device_reset">Resettare la memoria del DistoX</string>
-    <string name="device_clear">Ripulisci la memoria del DistoX</string>
-    <string name="device_code">Codice DistoX %1$4d</string>
+    <string name="device_reset">Resetta memoria dispositivo?</string>
+    <string name="device_clear">Cancella memoria dispositivo</string>
+    <string name="device_code">Codice dispositivo %1$4d</string>
     <string name="device_firmware">Firmware %1$d.%2$d</string>
     <string name="device_hardware">Hardware %1$d.%2$d</string>
     <!-- UNUSED string name="device_memory">Memory  %1$02x.%2$02x</string -->
@@ -276,7 +289,7 @@
     <string name="regroup">Non riaggruppare</string>
     <!-- UNUSED string name="few_plots">Troppo pochi disegni</string -->
     <string name="few_calibs">Calibrazioni non sufficienti</string>
-    <string name="getting_info">Scaricando info DistoX&#8230;</string>
+    <string name="getting_info">Lettura info dispositivo &#8230;</string>
 
     <string name="calib_import_title">Importa calibrazione</string>
     <string name="import_title">Importazione file</string>
@@ -288,7 +301,7 @@
 
     <!-- UNUSED string name="import_wait">Importazione file&#8230; attendi&#8230;</string -->
     <string name="import_already">Rilievo già presente</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_partial">Importazione parziale</string>
     <string name="import_bad">File di Import non valido</string>
     <string name="import_none">Nessun file da importare</string>
     <string name="import_failed">Importazione file fallita</string>
@@ -348,11 +361,11 @@
     <string name="label_text">Scrivi il testo</string>
     <!-- UNUSED string name="altitude">Alt. </string -->
     <!-- UNUSED string name="h_ellipsoid">H ellissoide </string -->
-    <string name="h_geoid">H geoide </string>
+    <string name="h_geoid">Quota geoide </string>
     <string name="latitude">Lat. </string>
     <string name="longitude">Long. </string>
     <!-- UNUSED string name="h_ellipsoid_hint">H ellissoide [metri]</string -->
-    <string name="h_geoid_hint">H geoide [metri]</string>
+    <string name="h_geoid_hint">Quota geoide [m]</string>
     <string name="accuracy_hint">Precisione [m]</string>
     <string name="latitude_hint">Lat. gg:mm:ss.sss</string>
     <string name="longitude_hint">Long. gg:mm:ss.sss</string>
@@ -364,23 +377,23 @@
     <string name="error_m">Precisione [m]</string>
     <string name="fmt_error_h">Precisione: %1$.1f m</string>
     <string name="fmt_error_m">Precisione: H %1$.1f V %2$.1f m</string>
-    <string name="fmt_h_geoid">Errore %1$.0f m</string>
+    <string name="fmt_h_geoid">Quota geoide: %1$.0f m</string>
     <!-- UNUSED string name="fmt_h_ellipsoid">Errore %1$.0f m</string -->
     <string name="location_start_fine">Inizio affinamento posizione</string>
     <string name="location_enabled">Assicurati che LOCATION sia abilitata</string>
-    <string name="location_no_permission">Localizzazione non abilitata</string>
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_no_permission">Manca permesso localizzazione</string>
+    <string name="location_permission_setting">Attiva permesso LOCATION ?</string>
+    <string name="no_gps_hardware">Nessun hardware GPS</string>
     <!-- UNUSED string name="depth_error">ATTENZIONE. Errore nella profondita\' dei dati</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
+    <string name="bt_scan_in_progress">BT scan in corso. Attendi &#8230;</string>
+    <string name="bt_scan_no_permission">Mancato permesso BT scan</string>
+    <string name="bt_scan_permission_setting">Attiva permesso BT scan ?</string>
     <string name="discovery_error">Errore individuazione BT: %1$s</string>
     <string name="depth_format">Profondita\' %1$.1f</string>
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="camera_no_permission">Mancato permesso CAMERA</string>
+    <string name="camera_permission_setting">Attiva permesso CAMERA ?</string>
+    <string name="audio_no_permission">Mancato permesso AUDIO</string>
+    <string name="audio_permission_setting">Attiva permesso AUDIO ?</string>
 
     <string name="error_azimuth_required">Azimuth mancante</string>
     <string name="error_length_required">Lunghezza mancante</string>
@@ -533,6 +546,7 @@
     <string name="menu_export">ESPORTA</string>
     <string name="menu_bulkops">Opzioni BULK</string>
     <string name="menu_exit">USCITA</string>
+    <string name="menu_search">FILTRA</string>
     <string name="menu_firmware">FIRMWARE</string>
     <string name="menu_geopoint_app">APP GNSS</string>
     <string name="menu_recover">RECUPERA</string>
@@ -540,12 +554,12 @@
     <string name="menu_reload">RICARICA</string>
     <string name="menu_rename_delete">OPERAZIONI</string>
     <string name="menu_rename">RINOMINA</string>
-    <string name="menu_plot_scrap">SCARTI</string>
-    <string name="menu_switch">CAMBIA/CHIUDI</string>
+    <string name="menu_plot_scrap">SCRAPS</string>
+    <!-- UNUSED string name="menu_switch">CAMBIA/CHIUDI</string -->
     <string name="menu_help">AIUTO</string>
     <!-- UNUSED string name="menu_join_survey">CO-RILIEVO</string --> <!-- rilievo cooperativo -->
     <!-- UNUSED string name="menu_logs">LOGS</string -->
-    <string name="menu_manual_calibration">Calibrazione</string>
+    <string name="menu_manual_calibration">OFFSET STRUM.</string>
     <string name="menu_options">OPZIONI</string>
     <string name="menu_overview">PANORAMICA</string>
     <string name="menu_packets">PACCHETTI</string>
@@ -607,7 +621,7 @@
     <string name="popup_store">Salva</string>
     <string name="popup_restore">Riprendi</string>
 
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Inverso</string>
     <string name="popup_erase_all">Cancella tutto</string>
     <string name="popup_erase_point">Cancella punti</string>
     <string name="popup_erase_line">Cancella linee</string>
@@ -620,11 +634,11 @@
     <string name="popup_select_shot">Seleziona tiri</string>
     <string name="popup_select_station">Seleziona caposaldi</string>
 
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Colore di default</string>
+    <string name="popup_color_survey">Colore dei rilievi</string>
+    <string name="popup_color_depth">Per dislivello</string>
+    <string name="popup_color_surface">Per profondità</string>
+    <string name="popup_color_distance">Per distanza da superficie</string>
     <!-- UNUSED string name="popup_cont_none">Nessuno</string -->
     <!-- UNUSED string name="popup_cont_start">Punto inizio</string -->
     <!-- UNUSED string name="popup_cont_end">Punto fine</string -->
@@ -670,7 +684,7 @@
     <string name="plot_no_backups">Nessun backup disegno</string>
     <!-- UNUSED string name="plot_view">Caposaldo puntato</string -->
     <string name="read_fail_with_code">Lettura fallita. Codice </string>
-    <string name="read_failed">Lettura dati DistoX fallita</string>
+    <string name="read_failed">Fallita lettura dispositivo</string>
     <string name="swap_hotbit_ok">Cambiato hot-bit dei dati</string>
     <!-- UNUSED string name="reading_file_failed">Lettura file fallita</string -->
 
@@ -755,9 +769,9 @@
     <string name="disk_io_error">CRITICAL: Errore disco !</string>
     <string name="tdr_load_fail">Lettura file TDR fallita</string>
     
-    <string name="toporobot_warning">TopoRobot e\' sperimentale !</string>
-    <string name="anomaly_warning">La compensazione di anomalia magnetica e\' liv. esperto !</string>
-    <string name="tripod_warning">Tripod e\' liv. avanzato !</string>
+    <string name="toporobot_warning">La policy TopoRobot richiede il livello tester!</string>
+    <string name="anomaly_warning">La compensazione anomalie magnetiche richiede il livello esperto!</string>
+    <string name="tripod_warning">La policy treppiede richiede il livello avanzato!</string>
     <string name="coverage_warning">Copertura angolo sotto %1$d %%\nScrivo coefficienti?</string>
     <string name="delta_warning">Errore medio oltre %1$.1f\nScrivo coefficienti?</string>
     <!-- UNUSED string name="sap_warning">Warning\n\nSAP surveys attain only UISv2 grade 3.</string -->
@@ -783,9 +797,9 @@
     <string name="second_device">secondo dispositivo</string>
     <string name="start_station">Caposaldo iniziale [%1$s]</string>
     <!-- UNUSED string name="toggle_device">Attiva modo calibrazione</string -->
-    <string name="toggle_failed">Attivazione modo calibrazione fallita</string>
-    <string name="toggle_ok">DistoX in modo calibrazione</string>
-    <string name="undelete_text">Seleziona oggetto da recuoperare</string>
+    <string name="toggle_failed">Fallito cambio modalità dispositivo</string>
+    <string name="toggle_ok">Modalità calibrazione dispositivo cambiata</string>
+    <string name="undelete_text">Recupera elementi</string>
     <string name="shot_paste_text">Incolla Tiro</string>
     <string name="undelete_shot">Tiri</string>
     <string name="undelete_overshoot">Tiri lunghi</string>
@@ -799,7 +813,7 @@
     <string name="calib_write_failed">Carica Calib.: scrittura fallita</string>
     <string name="calib_read_failed">Carica Calib.: Rilettura fallita</string>
     <string name="calib_check_failed">Carica Calib.: check fallito</string>
-    <string name="calib_write_ok">Calibrazione scritta sul DistoX</string>
+    <string name="calib_write_ok">Calibrazione scritta sul dispositivo</string>
     <string name="zip_saved">Salvato </string>
     <string name="zip_failed">Archiviazione rilievo fallita</string>
     <string name="zip_share_failed">Impossibile condivisione zip</string>
@@ -881,13 +895,14 @@
     <string name="display_refresh">Aggiornata la visualizzazione</string>
     <string name="plan_view">pianta</string>
     <string name="profile_view">sezione</string>
+    <string name="both_view">entrambe</string>
     <string name="xsection_view">section trasv.</string>
 
     <string name="distox_err_ok">OK</string>
-    <string name="distox_err_headtail">Lettura memoria DistoX fallita</string>
-    <string name="distox_err_headtail_io">Memoria DistoX errore I/O</string>
-    <string name="distox_err_headtail_eof">Memoria DistoX EOF</string>
-    <string name="distox_err_connected">DistoX già connesso</string>
+    <string name="distox_err_headtail">Fallita lettura memoria DistoX</string>
+    <string name="distox_err_headtail_io">Errore I/O nella memoria del DistoX</string>
+    <string name="distox_err_headtail_eof">Errore EOF nella memoria del DistoX</string>
+    <string name="distox_err_connected">Dispositivo già connesso</string>
 
     <string name="ask_close_app">Uscire da TopoDroid?</string>
     <!-- UNUSED string name="ask_reset">Resettare memoria DistoX?</string -->
@@ -903,6 +918,7 @@
     <string name="button_apply"     >Applica</string>
     <string name="button_back"      >Indietro  </string>
     <string name="button_cancel"    >Annulla   </string>
+    <string name="button_continue">Continua</string>
     <string name="button_forget"    >Dimentica</string>
     <string name="button_geocode"   >Codice Geo</string>
     <!-- UNUSED string name="button_change"    >Cambia    </string -->
@@ -916,18 +932,18 @@
     <string name="button_copy"      >Copia</string>
     <string name="button_current"   >Corrente   </string>
     <string name="button_delete"    >Elimina   </string>
-    <string name="button_duplicate" >Duplicato   </string>
+    <string name="button_duplicate" >Duplica</string>
     <string name="button_empty"     >Vuoto</string>
     <string name="button_settime"   >Set orario</string>
-    <string name="button_surface"   >Superfice   </string>
+    <string name="button_surface"   >Superficie</string>
     <string name="button_splay"    copyable="all">Splay</string>
     <string name="button_scan"     copyable="all">Scan</string>
     <string name="button_no_extend" >Manca Extend</string>
-    <string name="button_eval"      >Calcola   </string>
+    <string name="button_eval"      >Grezzi</string>
     <string name="button_evalg"     >G      </string>
     <string name="button_evalm"     >M      </string>
     <string name="button_evalroll"  >Rotazione</string>
-    <string name="button_eval_cal"  >Calcola con calibr.</string>
+    <string name="button_eval_cal"  >Calibrati</string>
     <string name="button_gps_start" >GPS       </string>
     <!-- UNUSED string name="button_gps_stop"  >Stop      </string -->
     <!-- DONT TRANSLATE string name="button_help">?</string -->
@@ -1021,12 +1037,12 @@
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
     <string name="mode_grid">Griglia</string>
     <string name="mode_fixed">[ Bloccati ]</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Referimenti</string>
+    <string name="mode_axes">Solo assi</string>
+    <string name="mode_names">Nomi</string>
+    <string name="mode_endpoints">Punti splay</string>
+    <string name="mode_surface">Superficie</string>
+    <string name="mode_photo">Foto</string>
     <string name="mode_scrap">Solo scrap attivo</string>
     <string name="mode_outline">Solo contorno</string>
     <string name="mode_scale_ref">Scala barra di riferimento</string>
@@ -1186,7 +1202,7 @@
     <string name="help_current_station">Capisaldi salvati</string>
     <string name="help_azimuth">Riferimento per "extend"</string>
     <string name="help_refresh">Aggiorna schermata</string>
-    <string name="help_device">Finestra DistoX</string>
+    <string name="help_device">Finestra dispositivo</string>
     <string name="help_device_add">Aggiunge un dispositivo</string>
     <string name="help_add_topodroid">Nuovo rilievo/calibr.</string>
     <string name="help_import">Importa zip o file dati rilievo</string>
@@ -1205,11 +1221,11 @@
     <string name="help_display_calib">Mostra/Nascondi i tiri cancellati</string>
     <string name="help_validate">Convalida calibrazione</string>
     <string name="help_overview">Vista globale</string>
-    <string name="help_packets">Pacchetti DistoX</string>
+    <string name="help_packets">Finestra pacchetti del dispositivo</string>
     <string name="help_plot">Finestra disegno</string>
     <string name="help_note">Annotazioni rilievo</string>
     <string name="help_bluetooth">Resetta connessione bluetooth</string>
-    <string name="help_remote">Coltrollo DistoX remoto</string>
+    <string name="help_remote">Controllo remoto del dispositivo</string>
     <string name="help_add_shot">Aggiungi un tiro manualmente</string>
     <string name="help_info_shot">Statistiche del rilievo</string>
     <string name="help_gps_surveys">Info rilievo</string>
@@ -1230,8 +1246,8 @@
     <string name="help_plot_rename">Rinomina/Elimina disegno</string>
     <string name="help_plot_scrap">Scarti di disegno</string>
     <string name="help_plot_search">Ricerca capisaldi</string>
-    <string name="help_plot_switch">Scambia disegno</string>
-    <string name="help_search">Cerca caposaldo</string>
+    <!-- UNUSED string name="help_plot_switch">Scambia disegno</string -->
+    <string name="help_search">Ricerca dati</string>
     <string name="help_stats">Statistiche rilievo</string>
     <string name="help_save_plot">Esporta disegno</string>
     <!-- UNUSED string name="help_tdr2th2">Conversione formato disegno da binario a th2</string -->
@@ -1273,16 +1289,17 @@
     <string name="help_export_survey">Esporta rilievo</string>
     <!-- UNUSED string name="help_export_surveys">Esporta tutti i rilievi</string -->
     <string name="help_bulkops_surveys">Operazioni massive Rilievo</string>
+    <string name="help_search_surveys">Cerca nell\'elenco dei rilievi</string>
     <string name="help_loc">Localizzazione GPS</string>
     <string name="help_delete_survey">Elimina rilievo</string>
     <string name="help_delete_calib">Elimina calibrazione</string>
-    <string name="help_detach">Rimuovi selezione DistoX</string>
-    <string name="help_firmware">Aggiornamento firmware DistoX2</string>
+    <string name="help_detach">Rimuovi la scelta del dispositivo attivo</string>
+    <string name="help_firmware">Aggiornamento firmware (DistoX2)</string>
     <string name="help_toggle">Cambia modalità DistoX calibrazione/normal</string>
     <string name="help_sdcard">Funzioni memoria DistoX</string>
-    <string name="help_read">Leggi coefficienti calibrazione dal DistoX</string>
-    <string name="help_info_device">Dati dispositivo DistoX</string>
-    <string name="help_scan">Cerca dispositivi DistoX</string>
+    <string name="help_read">Leggi e mostra i coefficienti di calibrazione dal dispositivo</string>
+    <string name="help_info_device">Dati del dispositivo</string>
+    <string name="help_scan">Cerca nuovi dispositivi</string>
     <!-- UNUSED string name="help_scan_ble">Ricerca dispositivi BTLE</string -->
     <!-- UNUSED string name="help_pair">Associa il DistoX</string -->
     <string name="help_open_calib">Apri calibrazione</string>
@@ -1290,7 +1307,7 @@
     <string name="help_group">Assegna gruppi automaticamente</string>
     <string name="help_cover">Distribuzione angolare dati calibrazione</string>
     <string name="help_compute">Calcola coefficienti calibrazione</string>
-    <string name="help_write">Carica coefficienti calibrazione sul DistoX</string>
+    <string name="help_write">Scrivi i coefficienti di calibrazione sul dispositivo (DistoX)</string>
     <string name="help_splays">Splays come linee o punti</string>
 
     <string name="help_add_project">Aggiungi progetto</string>
@@ -1326,7 +1343,7 @@
     <string name="export_prefix_hint">prefisso</string>
     <string name="export_prefix_set">Imposta</string>
     <string name="export_prefix_reset">Pulisci</string>
-    <string name="export_media">media</string>
+    <string name="export_media">Multimedia</string>
     <!-- UNUSED string name="export_suffix_hint">suffisso</string -->
     <string name="export_series_hint">serie</string>
     <string name="export_roundtrip" copyable="all">Round-trip</string>
@@ -1338,7 +1355,7 @@
     <string name="export_splays">Splay</string>
     <string name="export_splays_named">Splay con nome</string>
     <string name="export_stations">Capisaldi</string>
-    <string name="export_surface">Superfice</string>
+    <string name="export_surface">Superficie</string>
     <string name="export_swap_lr">Scambia L/R</string>
     <string name="export_trox">Formato Trox</string>
     <string name="export_walls">Pareti</string>
@@ -1395,8 +1412,8 @@
     <string name="title_pref_search">Impostazioni ricerca</string>
     <string name="title_gm_search">Ricarca dati calibrazione</string>
     <string name="title_dangling">Tiri non collegati</string>
-    <string name="title_device">Dispositivi DistoX</string>
-    <string name="title_device_select">Seleziona DistoX</string>
+    <string name="title_device">Dispositivi di rilievo</string>
+    <string name="title_device_select">Seleziona il dispositivo di rilievo</string>
     <string name="title_device_add">Aggiunta dispositivo</string>
     <!-- UNUSED string name="title_discover">Ricerca DistoX &#8230; attendi</string -->
     <!-- UNUSED string name="title_draw">Disegno</string -->
@@ -1483,13 +1500,13 @@
     <string name="title_settings_3d">Impostazioni TopoDroid 3d viewer</string>
     <string name="title_settings_dem">Impostazioni TopoDroid DEM</string>
     <string name="title_settings_walls3d">Impostazioni TopoDroid 3d model</string>
-    <string name="title_settings_geek">Flag impostazioni principianti</string>
-    <string name="title_settings_geek_survey">Principianti: impostazioni rilievo</string>
-    <string name="title_settings_geek_splay">Principianti: impostazioni splay</string>
-    <string name="title_settings_geek_plot">Principianti: impostazioni disegno</string>
-    <string name="title_settings_geek_line">Principianti: impostazioni linee</string>
-    <string name="title_settings_geek_device">Principianti: impostazioni disto</string>
-    <string name="title_settings_geek_import">Principianti: impostazioni import</string>
+    <string name="title_settings_geek">Impostazioni secondarie</string>
+    <string name="title_settings_geek_survey">Impostazioni secondarie rilievo</string>
+    <string name="title_settings_geek_splay">Impostazioni secondarie splay</string>
+    <string name="title_settings_geek_plot">Impostazioni secondarie disegno</string>
+    <string name="title_settings_geek_line">Impostazioni secondarie linee</string>
+    <string name="title_settings_geek_device">Impostazioni secondarie dispositivo</string>
+    <string name="title_settings_geek_import">Impostazioni secondarie import/export</string>
     <string name="title_settings_log">Impostazione log</string>
 
     <string name="title_shift">Sposta</string>
@@ -1531,13 +1548,13 @@
   <string name="imported_settings">Impostazioni importate</string>
   <string name="imported_settings_failed">Importazione impostazioni fallita</string>
   <string name="export_settings_failed">Esportazione impostazioni fallita</string>
-  <string name="pref_export_settings">Impostazioni Export</string>
+  <string name="pref_export_settings">Salva/ricarica impostazioni</string>
   <!-- UNUSED string name="pref_tcsx">Export cSurvey-1.20 transfer-csx</string -->
 
-  <string name="pref_bulk_export_title">Esportazione blocco di dati</string>
-  <string name="pref_bulk_export_summary">Esportazione blocco dati di tutti i rilievi</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_bulk_export_title">Operazioni in blocco</string>
+  <string name="pref_bulk_export_summary">Operazioni in blocco sui rilievi</string>
+  <string name="pref_zip_save_title">auto-salvataggio ZIP</string>
+  <string name="pref_zip_save_summary">Salva ZIP quando si chiude il rilievo</string>
   <string name="pref_export_plot_title">Formato export schizzi</string>
   <string name="pref_export_plot_summary">Formato export schizzi di default</string>
   <string name="pref_export_shots_title">Formato export dati</string>
@@ -1565,9 +1582,10 @@
   <!-- NO string name="pref_cat_exportcsv">CSV</string -->
 
   <string name="pref_cat_calib">OPZIONI CALIBRAZIONE</string>
-  <string name="pref_cat_device">OPZIONI DISTOX</string>
+    <string name="pref_cat_autocal">AUTOCALIB.</string>
+  <string name="pref_cat_device">DISPOSITIVI</string>
   <string name="pref_cat_cave3d">VIEWER 3D</string>
-  <string name="pref_cat_geek">FLAG PRINCIPIANTI</string>
+  <string name="pref_cat_geek">IMPOSTAZIONI SECONDARIE</string>
   <string name="pref_cat_sketch">SCHIZZO 3D</string>
   <!-- UNUSED string name="pref_cat_log">Opzioni log</string -->
 
@@ -1640,8 +1658,8 @@
   <string name="pref_connect_feedback_summary">Feedback alla connessione</string>
   <string name="pref_unnamed_device_title">Dispositivi senza nome</string>
   <string name="pref_unnamed_device_summary">Abilita il menu a inserire nome dispositivo</string>
-  <string name="pref_station_prefix_title">Esporta il prefisso dei caposaldi</string>
-  <string name="pref_station_prefix_summary">Esporta caposaldi con prefisso [Compass]</string>
+  <string name="pref_station_prefix_title">Prefisso nei capisaldi</string>
+  <string name="pref_station_prefix_summary">Esporta prefisso nei capisaldi [Compass/cSurvey/WinKarst]</string>
   <string name="pref_with_media_title">Esporta media</string>
   <string name="pref_with_media_summary">Includi media nell\'esportazione [cSurvey]</string>
   <string name="pref_compass_splays_title">Splay Compass</string>
@@ -1651,7 +1669,7 @@
   <string name="pref_ply_lrud_title">Polygon con LRUD</string>
   <string name="pref_ply_lrud_summary">Polygon con LRUD</string>
   <string name="pref_ply_minus_title">Polygon con splay</string>
-  <string name="pref_ply_minus_summary">Polygon con splay</string>
+  <string name="pref_ply_minus_summary">Splay con trattino o numerati in Polygon</string>
   <string name="pref_vtopo_splays_title">Splay VisualTopo</string>
   <string name="pref_vtopo_splays_summary">Esporta splay in VisualTopo</string>
   <string name="pref_vtopo_lrud_title">LRUD al DA</string>
@@ -1735,13 +1753,25 @@
   <string name="pref_wait_conn_title">Ritardo di attesa dati pronti [ms]</string>
   <string name="pref_wait_conn_summary">Attesa che i dati siano pronti [ms]</string>
   <string name="pref_conn_mode_title">Tipo connessione</string>
-  <string name="pref_conn_mode_summary">Tipo di connessione dati col DistoX</string>
+  <string name="pref_conn_mode_summary">Modalità connessione dispositivo per scarico dati</string>
   <!-- UNUSED string name="pref_auto_reconnect_title">Auto reconnessione</string -->
   <!-- UNUSED string name="pref_auto_reconnect_summary">Riconnetti al DistoX quando viene persa</string -->
-  <string name="pref_second_distox_title">Rilievo con 2 DistoX</string>
-  <string name="pref_second_distox_summary">Rilevare con 2 DistoX</string>
+  <string name="pref_second_distox_title">Rilievo con due dispositivi</string>
+  <string name="pref_second_distox_summary">Rilevare con due dispositivi</string>
+    <string name="pref_auto_calib_title">Auto-calibrazione</string>
+    <string name="pref_auto_calib_summary">Abilita l\'auto-calibrazione</string>
+    <string name="pref_auto_badfactor_title">Fattore di controllo auto-calibrazione</string>
+    <string name="pref_auto_badfactor_summary">Fattore di soglia del controllo auto-calibr.</string>
+    <string name="pref_auto_mindata_title">Dati minimi per auto-calibrazione</string>
+    <string name="pref_auto_mindata_summary">Numero minimo di dati per l\'auto-calibr.</string>
+    <string name="pref_auto_mintime_title">Intervallo di controllo auto-calibrazione</string>
+    <string name="pref_auto_mintime_summary">Intervallo tra i controlli di auto-calibr.</string>
+    <string name="pref_auto_maxbad_title">Limite di controllo auto-calibrazione</string>
+    <string name="pref_auto_maxbad_summary">Limite per superare il controllo auto-calibr.</string>
   <string name="pref_auto_pair_title">Associazione automatica</string>
-  <string name="pref_auto_pair_summary">Associazione a DistoX dopo ricerca dispositivi</string>
+  <string name="pref_auto_pair_summary">Associa il dispositivo dopo la ricerca</string>
+    <string name="pref_fab_measure_title">Pulsante per misura</string>
+    <string name="pref_fab_measure_summary">Abilita il pulsante FAB per misura</string>
   <string name="pref_head_tail_title">Numero di nuovi dati</string>
   <string name="pref_head_tail_summary">Ottieni il numero di dati prima di scaricarli</string>
   <string name="pref_socket_delay_title">Ritardo di connessione</string>
@@ -1836,11 +1866,11 @@
   <string name="pref_survey_stations_title">Capisaldi rilievo</string>
   <string name="pref_survey_stations_summary">Capisaldi rilievo automatici</string>
   <string name="pref_accel_thr_title">Tolleranza accelerazione</string>
-  <string name="pref_accel_thr_summary">Tolleranza valori di accelerazione</string>
+  <string name="pref_accel_thr_summary">Tolleranza percentuale sull\'accelerazione delle misure [%]</string>
   <string name="pref_mag_thr_title">Tolleranza campo magnetico</string>
-  <string name="pref_mag_thr_summary">Tolleranza valori di campo magnetico</string>
+  <string name="pref_mag_thr_summary">Tolleranza percentuale sul campo magnetico delle misure [%]</string>
   <string name="pref_dip_thr_title">Tolleranza immersione magnetica</string>
-  <string name="pref_dip_thr_summary">Tolleranza valori di immersione magnetica</string>
+  <string name="pref_dip_thr_summary">Tolleranza sull\'inclinazione magnetica delle misure [g]</string>
   <string name="pref_sibling_thr_title">Soglia di dissimilarità</string>
   <string name="pref_sibling_thr_summary">Soglia per la dissimilarità fra battute [&#37;]</string>
 
@@ -1986,8 +2016,8 @@
   <string name="pref_plane_interpolation_summary">Azione di interpolazione piana</string>
   <string name="pref_plot_split_title">Divisione/Unione disegno</string>
   <string name="pref_plot_split_summary">Azione per dividere o unire disegni</string>
-  <string name="pref_stylus_size_title">Grandezza Stilo</string>
-  <string name="pref_stylus_size_summary">Grandezza Stilo [0: ignora]</string>
+  <string name="pref_stylus_size_title">Disegno solo con stilo</string>
+  <string name="pref_stylus_size_summary">Dimensione massima dello stilo [pxl, 0: ignora]</string>
   <string name="pref_line_ends_title">Taglio fine-linea</string>
   <string name="pref_line_ends_summary">Numero di punti a fine linea da ignorare [0]</string>
   <!-- UNUSED string name="pref_zoom_lower_bound_title">Zoom bound</string -->
@@ -2170,11 +2200,16 @@
     <string name="welcome_db_version">DB v. %1$d, %2$d</string>
     <!-- NO string name="welcome_title">TopoDroid %1$s</string -->
     <string name="welcome_text">
-\nTopoDroid è una app Android open-source per fare rilievi di grotta con il DistoX
-\nNessuna garanzia: usandola sollevi l\'autore da ogni responsabilità per qualsiasi perdita di dati o danno che ne possano conseguire.
-\n\nManuale: tasto MENU
-\nDocumentazione: http://sites.google.com/site/speleoapps
-\nCommenti, segnalazioni bug, richieste: marco.corvi@gmail.com
+\nGrazie per aver scelto TopoDroid.
+\n\nTopoDroid è un\'app Android open source per il rilievo di grotte con strumenti elettronici integrati.
+\nDispositivi supportati: DistoX, Cavway, BRIC, SAP, DiscoX e JedEye.
+\n\nNessuna garanzia: usandola accetti che l\'autore non è responsabile di eventuali perdite di dati o danni.
+\n\nNovità: https://github.com/marcocorvi/topodroid/blob/master/changes/%1$s.md
+\nAiuto: menu "AIUTO"
+\nPagine di manuale: icona del libro nella finestra di aiuto
+\nDocumentazione: https://sites.google.com/site/speleoapps
+\nDownload: https://marcocorvi.altervista.org/caving/speleoapps/speleoapks/TopoDroidApks.html
+\nCommenti, segnalazioni di bug, richieste: marco.corvi@gmail.com
 \n
 \nTraduzione italiana: fabrizio.toso63@gmail.com
     </string>
@@ -2201,10 +2236,10 @@
    <string name="firmware_file_exists">File firmware esistente</string>
    <string name="firmware_file_missing">File firmware mancante</string>
    <!-- UNUSED string name="ask_dump">Salva firmware?</string -->
-   <string name="ask_upload">Carica firmware?</string>
+   <string name="ask_upload">Caricare il firmware? (attendere)</string>
    <string name="ask_download">Download firmware? (sii paziente)</string>
-   <string name="ask_upload_not_compatible">Il file non sembra corretto.\nCaricare ugualmente?</string>
-   <string name="firmware_upload_no_sign">Errore nella verifica dell\'HW del DistoX</string>
+   <string name="ask_upload_not_compatible">Il file del firmware non sembra corretto.\nCaricare ugualmente? (attendere)</string>
+   <string name="firmware_upload_no_sign">Verifica dell\'hardware del dispositivo fallita</string>
    <string name="firmware_upload_bad_sign">HW del DistoX incompatibile</string>
    <!-- UNUSED string name="firmware_file_dumped">iSalvato file %1$s - %2$d B</string -->
    <string name="firmware_file_uploaded">Caricato firmware %1$s scritti %2$d / %3$d B</string>
@@ -2400,14 +2435,14 @@
     <string name="survey_splays"> Splays: </string>
     <string name="survey_splays_length"> Lunghezza splays: </string>
 
-    <string name="cave_east"> E: %1$.1f</string>
-    <string name="cave_north"> N: %1$.1f</string>
-    <string name="cave_vert"> Z: %1$.1f</string>
+    <string name="cave_east"> E: %1$.2f</string>
+    <string name="cave_north"> N: %1$.2f</string>
+    <string name="cave_vert"> Z: %1$.2f</string>
 
     <string name="cave_distance"> 3D distanza: %1$.2f</string>
-    <string name="horz_distance"> 2D distanza orizontale: %1$.1f</string>
-    <string name="cave_length"> Sviluppo totale: %1$.2f %2$.1f %3$.1f</string>
-    <string name="cave_angle"> Azimut: %1$.0f  Inclinazione: %2$.0f</string>
+    <string name="horz_distance"> Distanza orizzontale 2D: %1$.2f</string>
+    <string name="cave_length"> Sviluppo grotta: %1$.1f D+ %2$.1f D- %3$.1f</string>
+    <string name="cave_angle"> Azimut: %1$.1f  Inclinazione: %2$.1f</string>
 
   <string name="east">E</string>
   <string name="north">N</string>
@@ -2596,6 +2631,6 @@
     <!-- UNUSED string name="help_surface_3d">Terreno</string -->
     <string name="help_color_3d">Colori</string>
     <!-- UNUSED string name="help_frame_3d">Cornice</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Display battute</string>
 
 </resources>

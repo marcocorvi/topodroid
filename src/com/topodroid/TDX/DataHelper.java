@@ -167,6 +167,8 @@ public class DataHelper extends DataSetObservable
     { "id", "fStation", "tStation", "distance", "bearing", "clino", "roll", "acceleration", "magnetic", "dip",
       "type", "millis", "address", "extend", "flag", "leg", "status", "comment", "rawMx", "rawMy", "rawMz", "rawGx", "rawGy", "rawGz", "idx", "time"
     };
+  static final private String[] mShotRawFields = // used only by Autocalib
+    { "rawMx", "rawMy", "rawMz", "rawGx", "rawGy", "rawGz" };
 
   static final private String[] mPlotFieldsFull =
     { "id", "name", "type", "status", "start", "view", "xoffset", "yoffset", "zoom", "azimuth", "clino", "hide", "nick",
@@ -269,6 +271,8 @@ public class DataHelper extends DataSetObservable
             // TDToast.makeBad( "Bad DB - Exiting" );
             // TDUtil.slowDown( 1500 ); // wait 1.5 seconds
             // TopoDroidApp.mMainActivity.finish();
+          // } else { // moved to upgrade
+          //   ensureShotStationIndex();
           }
           mDBready = true; // issue 168
           return false;
@@ -287,6 +291,7 @@ public class DataHelper extends DataSetObservable
         // TDLog.v( "DB opened: create tables");
         DistoXOpenHelper.createTables( myDB );
         myDB.setVersion( TDVersion.DATABASE_VERSION );
+        // ensureShotStationIndex(); // moved to upgrade
         mDBready = true; // issue 168
       } else {
         TDLog.e( "ERROR DB " + db_name + " failed open/create" );
@@ -1205,13 +1210,15 @@ public class DataHelper extends DataSetObservable
    * @param sid       survey ID
    * @param created   timestamp (sec) 
    * @param immutable whether the survey data are to be immutable
+   * @param td_version TopoDroid version that created the survey ( 0L no update )
    */
-  private void makeSurveyInfoMutableValues( long sid, long created, boolean immutable )
+  private void makeSurveyInfoMutableValues( long sid, long created, boolean immutable, long td_version )
   {
     // TDLog.v("SURVEY make mutable values: created " + created + " immutable " + immutable );
     ContentValues cv = new ContentValues();
-    cv.put( "created", created );
+    cv.put( "created",   created );
     cv.put( "immutable", (immutable? 1 : 0 ) );
+    if ( td_version > 0 ) cv.put( "tdVersion", td_version );
     myDB.update( SURVEY_TABLE, cv, "id=?", new String[]{ Long.toString(sid) } );
   }
 
@@ -1243,10 +1250,10 @@ public class DataHelper extends DataSetObservable
         time = TDUtil.dateToTimestamp( day );
         if ( time == 0 ) time =  TDUtil.getTimeStamp();
       }
-      makeSurveyInfoMutableValues( sid, time, false );
+      makeSurveyInfoMutableValues( sid, time, false, 0 );
       return false;
     } else if ( ( ! immutable ) && TDUtil.getTimeStamp() - ret > 1296000L ) { // 345600 = four days, 1296000 = 15 days
-      makeSurveyInfoMutableValues( sid, ret, true );
+      makeSurveyInfoMutableValues( sid, ret, true, 0 );
       return true;
     }
     return immutable;
@@ -1863,20 +1870,17 @@ public class DataHelper extends DataSetObservable
     if ( tStation == null ) tStation = TDString.EMPTY;
 
     // TDLog.v("UPDATE shot " + id + " name and data - flag " + flag ); 
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "fStation", fStation );
+    cv.put( "tStation", tStation );
+    cv.put( "extend",   extend );
+    cv.put( "flag",     flag );
+    cv.put( "leg",      leg );
     if ( comment != null ) {
       // TDLog.v("DB update shot. id " + id + " extend " + extend + " leg " + leg + " comment <" + comment + ">" );
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, comment=\"%s\" WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, comment, sid, id );
-    } else {
-      // TDLog.v("DB update shot. id " + id + " extend " + extend + " leg " + leg );
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, sid, id );
+      cv.put( "comment", comment );
     }
-    doExecShotSQL( id, sw );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
 
     // TDLog.v("DB update shot " + fStation + " " + tStation + " success " + success );
     return 0;
@@ -1888,18 +1892,15 @@ public class DataHelper extends DataSetObservable
     // TDLog.v("UPDATE shot " + id + " name and data status - flag " + flag ); 
     // if ( makesCycle( id, sid, fStation, tStation ) ) return -2;
     if ( tStation == null ) tStation = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
-    if ( comment != null ) {
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, comment=\"%s\", status=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, comment, status, sid, id );
-    } else {
-      pw.format( Locale.US,
-        "UPDATE shots SET fStation=\"%s\", tStation=\"%s\", extend=%d, flag=%d, leg=%d, status=%d WHERE surveyId=%d AND id=%d",
-        fStation, tStation, extend, flag, leg, status, sid, id );
-    }
-    doExecShotSQL( id, sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "fStation", fStation );
+    cv.put( "tStation", tStation );
+    cv.put( "extend",   extend );
+    cv.put( "flag",     flag );
+    cv.put( "leg",      leg );
+    if ( comment != null ) cv.put( "comment", comment );
+    cv.put( "status",   status );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
     return 0;
   }
 
@@ -1969,9 +1970,9 @@ public class DataHelper extends DataSetObservable
    * @param blk   block
    * @param sid   survey ID
    */
-  boolean hasBadSiblings( DBlock blk, long sid ) 
+  boolean hasBadSiblings( DBlock blk, long sid ) // FIXME_SIBLING
   {
-    return checkSiblings( blk.mId, sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino );
+    return checkDataSiblings( blk.mId, sid, blk.mFrom, blk.mTo, blk.mLength, blk.mBearing, blk.mClino );
   }
 
   /** check for possible bad siblings (shots with the given stations and conflicting data)
@@ -1984,7 +1985,7 @@ public class DataHelper extends DataSetObservable
    * @param b0     shot bearing to check
    * @param c0     shot clino to check
    */
-  boolean checkSiblings( long id0, long sid, String from, String to, float d0, float b0, float c0 )
+  boolean checkDataSiblings( long id0, long sid, String from, String to, float d0, float b0, float c0 )
   {
     if ( from.length() == 0 || to.length() == 0 ) return false;
     boolean ret = false;
@@ -1995,15 +1996,16 @@ public class DataHelper extends DataSetObservable
       do { 
         if ( cursor.getLong( 0 ) != id0 ) {
           // TDLog.v( "F-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
-          double b1 = Math.abs(cursor.getDouble( 2 ) - b0);
-          if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
-          if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
-            || ( b1 > TDSetting.mSiblingThrA ) 
-            || ( Math.abs( cursor.getDouble( 3 ) - c0 ) > TDSetting.mSiblingThrA ) ) {
-            ret = true;
-            TDLog.v( "Bad for-sibling " + id0 + " " + cursor.getLong(0) );
-            break;
-          }
+          // double b1 = Math.abs(cursor.getDouble( 2 ) - b0);
+          // if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
+          // if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
+          //   || ( b1 > TDSetting.mSiblingThrA ) 
+          //   || ( Math.abs( cursor.getDouble( 3 ) - c0 ) > TDSetting.mSiblingThrA ) ) {
+          //   ret = true;
+          //   TDLog.v( "Bad for-sibling " + id0 + " " + cursor.getLong(0) );
+          //   break;
+          // }
+          if ( DBlock.testBadSibling( d0, b0, c0, cursor.getDouble( 1 ), cursor.getDouble( 2 ), cursor.getDouble( 3 ), false ) ) ret = true;
         }
       } while (cursor.moveToNext());
     }
@@ -2013,16 +2015,17 @@ public class DataHelper extends DataSetObservable
       if ( cursor.moveToFirst() ) {
         do { 
           if ( cursor.getLong( 0 ) != id0 ) {
-            // TDLog.v( "B-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
-            double b1 = Math.abs(cursor.getDouble( 2 ) + 180 - b0);
-            if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
-            if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
-              || ( b1 > TDSetting.mSiblingThrA ) 
-              || ( Math.abs( cursor.getDouble( 3 ) + c0 ) > TDSetting.mSiblingThrA ) ) {
-              ret = true;
-              TDLog.v( "Bad back-sibling " + id0 + " " + cursor.getLong(0) );
-              break;
-            }
+            if ( DBlock.testBadSibling( d0, b0, c0, cursor.getDouble( 1 ), cursor.getDouble( 2 ), cursor.getDouble( 3 ), true ) ) ret = true;
+            // // TDLog.v( "B-sibling " + cursor.getLong(0) + " " + cursor.getDouble(1) + " " + cursor.getDouble(2) + " " + cursor.getDouble(3) );
+            // double b1 = Math.abs(cursor.getDouble( 2 ) + 180 - b0);
+            // if ( b1 > 180 ) b1 = Math.abs( b1 - 360 );
+            // if ( ( Math.abs( cursor.getDouble( 1 ) - d0 ) > d0*TDSetting.mSiblingThrD )
+            //   || ( b1 > TDSetting.mSiblingThrA ) 
+            //   || ( Math.abs( cursor.getDouble( 3 ) + c0 ) > TDSetting.mSiblingThrA ) ) {
+            //   ret = true;
+            //   TDLog.v( "Bad back-sibling " + id0 + " " + cursor.getLong(0) );
+            //   break;
+            // }
           }
         } while (cursor.moveToNext());
       }
@@ -2156,10 +2159,9 @@ public class DataHelper extends DataSetObservable
   {
     // if ( myDB == null ) return;
     if ( comment == null ) comment = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter pw = new PrintWriter( sw );
-    pw.format( Locale.US, "UPDATE shots SET comment=\"%s\" WHERE surveyId=%d AND id=%d", comment, sid, id );
-    doExecShotSQL( id, sw );
+    ContentValues cv = new ContentValues();
+    cv.put( "comment", comment );
+    doUpdate( SHOT_TABLE, cv, sid, id, "sht " + id );
   }
 
   // void updateShotStatus( long id, long sid, long status )
@@ -2682,9 +2684,14 @@ public class DataHelper extends DataSetObservable
       transferPlot( sid, old_sid, plot.id );
       // TDFile.renameFile( TDPath.getTh2File( old_survey_name + "-" + plot.name + ".th2" ),
       //                    TDPath.getTh2File( new_survey_name + "-" + plot.name + ".th2" ) );
-
-      TDFile.renameFile( TDPath.getTdrFile( old_survey_name + "-" + plot.name + ".tdr" ),
-                         TDPath.getTdrFile( new_survey_name + "-" + plot.name + ".tdr" ) );
+      // fix: the tdr folder of the current survey is already the new survey's: use the survey folders (a. pologea)
+      String old_tdr = TDPath.getSurveyTdrDir( old_survey_name ) + "/" + old_survey_name + "-" + plot.name + ".tdr";
+      String new_tdr = TDPath.getSurveyTdrDir( new_survey_name ) + "/" + new_survey_name + "-" + plot.name + ".tdr";
+      TDFile.renameFile( old_tdr, new_tdr );
+      TDFile.renameFile( old_tdr + TDPath.BCK_SUFFIX, new_tdr + TDPath.BCK_SUFFIX ); // and the backups
+      for ( int i = 0; i < TDPath.NR_BACKUP; ++i ) {
+        TDFile.renameFile( old_tdr + TDPath.BCK_SUFFIX + i, new_tdr + TDPath.BCK_SUFFIX + i );
+      }
     }
   }
 
@@ -3084,10 +3091,9 @@ public class DataHelper extends DataSetObservable
     if ( myDB == null ) return; // false;
     // TDLog.Log( TDLog.LOG_DB, "update PlotNick: " + pid + "/" + sid + " nick " + nick );
     if ( nick == null ) nick = TDString.EMPTY;
-    StringWriter sw = new StringWriter();
-    PrintWriter  pw = new PrintWriter( sw );
-    pw.format( Locale.US, "UPDATE plots set nick=\"%s\" WHERE surveyId=%d AND id=%d", nick, sid, pid );
-    doExecSQL( sw, "plt nick" );
+    ContentValues cv = new ContentValues();
+    cv.put( "nick", nick );
+    doUpdate( PLOT_TABLE, cv, sid, pid, "plt nick" );
 
     // if ( updatePlotNickStmt == null ) {
     //   updatePlotNickStmt = myDB.compileStatement( "UPDATE plots set nick=? WHERE surveyId=? AND id=?" );
@@ -4563,7 +4569,7 @@ public class DataHelper extends DataSetObservable
     return ret;
   }
 
-  /** @return the info of a plot
+  /** @return the info of a plot, or null if the plot name is not found
    * @param sid    survey ID
    * @param name   plot name
    */
@@ -5273,7 +5279,7 @@ public class DataHelper extends DataSetObservable
    * @param id     ID of starting shot
    * @param sid    survey ID
    * @param status required shot status
-   * @return list of shots of the survey with the specified status, starting at the given shot
+   * @return list of shots of the survey with the specified status, starting at the given shot - possibly an empty list
    */
   List< DBlock > selectAllShotsAfter( long id, long sid, long status )
   {
@@ -5407,6 +5413,28 @@ public class DataHelper extends DataSetObservable
     // TDLog.Log( TDLog.LOG_DB, "select All Shots after " + id + " list size " + list.size() );
     if ( /* cursor != null && */ !cursor.isClosed()) cursor.close();
     return list;
+  }
+
+  /** select the raw sensor readings of a shot
+   * @param id   shot id
+   * @param sid  survey id
+   * @param raw  output array of raw values (six longs)
+   * @return true if success
+   */
+  public boolean selectShotRawData( long id, long sid, long[] raw )
+  {
+    if ( myDB == null ) return false;
+    boolean ret = false;
+    Cursor cursor = myDB.query(SHOT_TABLE, mShotRawFields,
+                    "id=? and surveyId=?",
+                    new String[] { Long.toString(id), Long.toString(sid) },
+                    null, null, "id" );
+    if (cursor.moveToFirst()) {
+      ret = true;
+      for ( int i=0; i<6; ++i ) raw[i] = cursor.getLong(i); 
+    }
+    if ( /* cursor != null && */ !cursor.isClosed()) cursor.close();
+    return ret;
   }
 
   /** select all shots with a given status
@@ -6646,9 +6674,9 @@ public class DataHelper extends DataSetObservable
     boolean ret = false;
     Cursor cursor = null;
     try {
-      String query = String.format("SELECT name FROM %s WHERE name='%s' COLLATE NOCASE", table, name );
+      String query = String.format("SELECT name FROM %s WHERE name=? COLLATE NOCASE", table );
       // TDLog.v("DB query string <" + query + ">" );
-      cursor = myDB.rawQuery( query, new String[] { } );
+      cursor = myDB.rawQuery( query, new String[] { name } );
       ret = ( cursor != null && cursor.moveToFirst() ); 
     } catch ( SQLiteDiskIOException e ) { handleDiskIOError( e );
     } catch ( RuntimeException e ) { TDLog.e( "DB has name: " + e.getMessage() );
@@ -7046,14 +7074,14 @@ public class DataHelper extends DataSetObservable
        FileWriter fw = TDFile.getFileWriter( filename ); // DistoX-SAF
        PrintWriter pw = new PrintWriter( fw );
        Cursor cursor = myDB.query( SURVEY_TABLE, 
-                            new String[] { "name", "day", "team", "declination", "comment", "init_station", "xsections", "datamode", "extend", "created", "immutable" },
+                            new String[] { "name", "day", "team", "declination", "comment", "init_station", "xsections", "datamode", "extend", "created", "immutable", "tdVersion" },
                             "id=?", new String[] { Long.toString( sid ) },
                             null, null, null );
        if (cursor.moveToFirst()) {
          TDLog.v("dump SURVEY created " + cursor.getLong(9) + " immutable " + cursor.getLong(10) );
          do {
            pw.format(Locale.US,
-                     "INSERT into %s values( %d, \"%s\", \"%s\", \"%s\", %.4f, \"%s\", \"%s\", %d, %d, %d, %d %d );\n",
+                     "INSERT into %s values( %d, \"%s\", \"%s\", \"%s\", %.4f, \"%s\", \"%s\", %d, %d, %d, %d, %d, %d );\n",
                      SURVEY_TABLE,
                      sid,
                      TDString.escape( cursor.getString(0) ),
@@ -7066,7 +7094,8 @@ public class DataHelper extends DataSetObservable
                      (int)cursor.getLong(7),  // datamode
                      (int)cursor.getLong(8),  // extend
                      cursor.getLong(9),       // created
-                     (int)cursor.getLong(10)  // immutable
+                     (int)cursor.getLong(10), // immutable
+                     cursor.getLong(11)       // tdVersion
            );
          } while (cursor.moveToNext());
        }
@@ -7408,6 +7437,7 @@ public class DataHelper extends DataSetObservable
            created = scanline0.longValue( created );
            long temp = scanline0.longValue( 0 ); // immutable is discarded
          }
+         long tdVersion = ( db_version > 60 )? scanline0.longValue( 0L ) : 0L;
          boolean immutable = TDSetting.WITH_IMMUTABLE; // imported surveys are always immutable FIXME_IMMUTABLE
 
          if ( hasSurveyName( name ) ) {
@@ -7426,7 +7456,7 @@ public class DataHelper extends DataSetObservable
            // success &= updateSurveyInfo( sid, date, team, decl, comment, init_station, xsections, false );
            ContentValues cv = makeSurveyInfoContentValues( date, team, decl, comment, init_station, xsections );
            myDB.update( SURVEY_TABLE, cv, "id=?", new String[]{ Long.toString(sid) } );
-           makeSurveyInfoMutableValues( sid, created, immutable );
+           makeSurveyInfoMutableValues( sid, created, immutable, tdVersion );
            // myDB.update( SURVEY_TABLE, cv, "id=?", new String[]{ Long.toString(sid) } );
            // TDLog.v( "DB updateSurveyInfo: " + success );
 
@@ -8180,7 +8210,8 @@ public class DataHelper extends DataSetObservable
             +   " datamode INTEGER, "   // datamode: normal or diving
             +   " extend INTEGER, "     // survey "extend reference"
             +   " created INTEGER default 0, " // survey creation timestamp
-            +   " immutable INTEGER default 0" // whether survey data are immutable (1) or mutable (0)
+            +   " immutable INTEGER default 0, " // whether survey data are immutable (1) or mutable (0)
+            +   " tdVersion INTEGER default 0"   // TopoDroid version that created the survey
             +   ")"
           );
 
@@ -8219,6 +8250,7 @@ public class DataHelper extends DataSetObservable
             // +   " ON DELETE CASCADE "
             +   ")"
           );
+          db.execSQL( "CREATE INDEX idx_shots_siblings ON shots( fStation, tStation, surveyId, status )" );
 
           db.execSQL(
               create_table + FIXED_TABLE
@@ -8583,12 +8615,27 @@ public class DataHelper extends DataSetObservable
            case 59:
              db.execSQL( "ALTER TABLE stations ADD COLUMN photoId INTEGER default 0" );
            case 60:
+             db.execSQL( "ALTER TABLE surveys ADD COLUMN tdVersion INTEGER default 0" );
+           case 61:
+             db.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
+           case 62:
              // TDLog.v( "current version " + oldVersion );
            default:
              break;
          }
       }
    }
+
+  // // Keep station names first so survey-only queries do not start using this index. FIXME move to upgrade (siwei)
+  // private void ensureShotStationIndex()
+  // {
+  //   try {
+  //     myDB.execSQL( "CREATE INDEX IF NOT EXISTS idx_shots_siblings ON shots(fStation, tStation, surveyId, status)" );
+  //   } catch ( SQLiteException e ) {
+  //     // An optional index must not prevent opening a usable survey database.
+  //     TDLog.e( "Cannot create shot station index: " + e.getMessage() );
+  //   }
+  // }
 
   /** reset the survey data ID's wit hincremental values
    * @param sid  survey ID

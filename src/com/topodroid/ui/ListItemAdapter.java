@@ -19,6 +19,9 @@ import android.content.Context;
 
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
+import android.widget.ListAdapter;
+import android.widget.FrameLayout;
+
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.LayoutInflater;
@@ -62,5 +65,22 @@ public class ListItemAdapter extends ArrayAdapter< String >
     return v;
   }
 
+  /** @return the width necessary to hold the entries of an adapter
+   * @param ctx     context
+   * @param adapter string adapter
+   */
+  static public int measureWidth( Context ctx, ListAdapter adapter ) 
+  {
+    int w = 0;
+    View v = null;
+    FrameLayout parent = new FrameLayout( ctx );
+    int spec = View.MeasureSpec.makeMeasureSpec( 0, View.MeasureSpec.UNSPECIFIED );
+    for ( int k=0; k < adapter.getCount(); ++k ) {
+      v = adapter.getView( k, v, parent );
+      v.measure( spec, spec );
+      w = Math.max( w, v.getMeasuredWidth() );
+    }
+    return w;
+  }
 }
 

@@ -34,7 +34,7 @@ public class Point3S extends Vector3D
   // @param cc   3D center (to which refer this point)
   public Point3S( Vector3D vv, Vector3D cc ) 
   {
-    super( vv.difference(cc) );
+    super( vv.minus(cc) );
     id = ++cnt;
     normalized();
     v = vv;

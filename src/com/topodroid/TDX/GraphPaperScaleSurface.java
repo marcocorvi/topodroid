@@ -117,48 +117,6 @@ public class GraphPaperScaleSurface extends SurfaceView
       }
     }
 
-    // private Handler previewDoneHandler = new Handler()
-    // {
-    //   @Override
-    //   public void handleMessage(Message msg) { 
-    //     // TDLog.v( "preview done handler" );
-    //     mIsDrawing = false;
-    //   }
-    // };
-
-    // /** clear the drawing
-    //  */
-    // void clearDrawing() { mCommandManager.clearDrawing(); }
-
-    // /** drawing thread
-    //  * TODO use com.topodroid.TDX.DrawThread
-    //  */
-    // class DrawThread extends  Thread
-    // {
-    //   private volatile boolean mRunning;
-    //   private SurfaceHolder mSurfaceHolder;
-
-    //   DrawThread(SurfaceHolder holder) { mSurfaceHolder = holder; }
-
-    //   void stopRunning() { mRunning = false; }
-
-    //   @Override
-    //   public void run() 
-    //   {
-    //     // TDLog.v( "drawing thread run");
-    //     mRunning = true;
-    //     while ( mRunning ) {
-    //       if ( isDrawing() ) {
-    //         refreshSurface( mSurfaceHolder );
-    //         TDUtil.yieldDown( 20 );
-    //       } else {
-    //         TDUtil.yieldDown( 40 );
-    //       }
-    //     }
-    //     // TDLog.v( "drawing thread exit");
-    //   }
-    // }
-
     // ---------------------------------------------------------------------
     // interface IDrawinGSurface
 

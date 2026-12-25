@@ -243,6 +243,7 @@ public class GlModel
   // dist is to be picked
   boolean addPhoto( String filepath, Vector3D st, float dist ) // PHOTO-3D
   {
+    if ( filepath == null ) return false;
     ExifInfo exif = new ExifInfo( filepath );
     float azimuth = exif.azimuth();
     float clino   = exif.clino();
@@ -273,7 +274,7 @@ public class GlModel
    */
   private void preparePhotos( List< GlPhotoInfo > photos ) // PHOTO-3D
   {
-    if ( photos == null || photos.size() == 0 ) return;
+    if ( photos == null || photos.isEmpty() ) return;
     int cnt = 0;
     for ( GlPhotoInfo photo : photos ) {
       String filepath = photo.mFilename;
@@ -509,6 +510,7 @@ public class GlModel
 
   void hideOrShow( List< Cave3DSurvey > surveys )
   {
+    if ( surveys == null || surveys.isEmpty() ) return;
     int max = 0;
     for ( Cave3DSurvey survey : surveys ) if ( survey.number > max ) max = survey.number;
     boolean[] visible = new boolean[ max + 1 ];
@@ -736,6 +738,7 @@ public class GlModel
 
   boolean setPath( ArrayList< Cave3DStation > path, boolean is_bluetooth )
   {
+    if ( path == null ) return false;
     boolean ret = false;
     // GlPath gl_path_old = glPath;
     if ( path != null && path.size() > 1 ) {
@@ -776,6 +779,7 @@ public class GlModel
   void prepareGridAndFrame( GlLines legs, float grid_size, float delta )
   {
     // TDLog.v("Model BBox " + legs.getBBoxString() );
+    if ( legs == null ) return;
 
     float xmin = (float)legs.getXmin() - delta;
     float xmax = (float)legs.getXmax() + delta;
@@ -870,6 +874,7 @@ public class GlModel
    */
   private void preparePlanAndProfile( PowercrustComputer computer )
   {
+    if ( computer == null ) return;
     if ( computer.hasPlanview() ) {
       // FIXME INCREMENTAL : , 0 );
       GlLines plan = new GlLines( mContext, TglColor.ColorPlan, 0, false );
@@ -934,27 +939,29 @@ public class GlModel
 
   private void prepareDEMDepth( TglParser parser, DEMsurface dem )
   {
+    if ( parser == null || dem == null ) return;
     // glLegs.prepareDepthBuffer( mParser.getShots(), dem );
     double inv_surface_zmax = prepareStationSurfaceDepth( parser, dem );
-    glLegs.prepareDepthBuffer(  legsSurvey );
-    glLegsS.prepareDepthBuffer( legsSurface );
-    glLegsD.prepareDepthBuffer( legsDuplicate );
-    glLegsC.prepareDepthBuffer( legsCommented );
-    glLegsB.prepareDepthBuffer( legsBackshot );
+    if ( glLegs  != null ) glLegs.prepareDepthBuffer(  legsSurvey );
+    if ( glLegsS != null ) glLegsS.prepareDepthBuffer( legsSurface );
+    if ( glLegsD != null ) glLegsD.prepareDepthBuffer( legsDuplicate );
+    if ( glLegsC != null ) glLegsC.prepareDepthBuffer( legsCommented );
+    if ( glLegsB != null ) glLegsB.prepareDepthBuffer( legsBackshot );
   }
 
   private void prepareDEMDistance( TglParser parser, DEMsurface dem )
   {
+    if ( parser == null || dem == null ) return;
     mHasSurfaceDistance = false;
     ( new Thread() {
         public void run() {
           // glLegs.prepareDepthBuffer( mParser.getShots(), dem );
           double inv_surface_zmax = prepareStationSurfaceDistance( parser, dem );
-          glLegs.prepareDistanceBuffer(  legsSurvey );
-          glLegsS.prepareDistanceBuffer( legsSurface );
-          glLegsD.prepareDistanceBuffer( legsDuplicate );
-          glLegsC.prepareDistanceBuffer( legsCommented );
-          glLegsB.prepareDistanceBuffer( legsBackshot );
+          if ( glLegs  != null ) glLegs.prepareDistanceBuffer(  legsSurvey );
+          if ( glLegsS != null ) glLegsS.prepareDistanceBuffer( legsSurface );
+          if ( glLegsD != null ) glLegsD.prepareDistanceBuffer( legsDuplicate );
+          if ( glLegsC != null ) glLegsC.prepareDistanceBuffer( legsCommented );
+          if ( glLegsB != null ) glLegsB.prepareDistanceBuffer( legsBackshot );
           mHasSurfaceDistance = true;
         }
       }
@@ -1559,7 +1566,7 @@ public class GlModel
   // return inverse of max surface depth
   private double prepareStationSurfaceDepth( TglParser parser, DEMsurface surface )
   {
-    if ( surface == null ) return 1.0f;
+    if ( parser == null || surface == null ) return 1.0f;
     // TDLog.v("Model prepare station surface-depth");
     double zmax = 0;
     for ( Cave3DStation st : parser.getStations() ) {
@@ -1582,7 +1589,7 @@ public class GlModel
    */
   private double prepareStationSurfaceDistance( TglParser parser, DEMsurface surface )
   {
-    if ( surface == null ) return 1.0f;
+    if ( parser == null || surface == null ) return 1.0f;
     // TDLog.v("Model prepare station surface-depth");
     double zmax = 0;
     for ( Cave3DStation st : parser.getStations() ) {

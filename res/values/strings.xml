@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources
-  xmlns:tools="http://schemas.android.com/tools"
-  >
+<resources xmlns:tools="http://schemas.android.com/tools" >
+
+  <!-- translatable ??? at most five chars -->
+  <string name="tab_data" copyable="all">DATA</string>
+  <string name="tab_plan" copyable="all">PLAN</string>
+  <string name="tab_side" copyable="all">SIDE</string>
+  <string name="tab_info" copyable="all">INFO</string>
+
     <!-- UNUSED string name="topodroid_man">https://sites.google.com/site/speleoapps/home/topodroid/docs</string -->
     <!-- UNUSED string name="ai" translatable="false">AI</string -->
     <!-- UNUSED string name="ai_null_chat">Null AI chat</string -->
@@ -37,7 +42,10 @@
     <!-- UNUSED string name="desc_points">Points</string -->
     <!-- UNUSED string name="desc_lines">Lines</string -->
     <!-- UNUSED string name="desc_areas">Areas</string -->
+    <string name="desc_measure">Take measurement</string>
+    <string name="fab_aim">Aim, then tap again to measure. Long press to cancel.</string>
     <string name="desc_menu" copyable="fr es it pt sk">Menu</string>
+    <string name="desc_search_clear">Clear the search</string>
 
   <string name="r_title">Android-13+ WARNING</string>
   <!-- UNUSED string name="r_dialog_1">
@@ -154,6 +162,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="failed_append_to_line">Failed to attach to another line</string>
     <string name="failed_zoomfit">Failed to fit to screen</string>
     <string name="fail_forget_device">Android failed to forget BT device</string>
+    <string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string>
+    <string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string>
+    <string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string>
+    <string name="fail_remap_station">Failed to remap stations</string>
+    <string name="fail_drop_photo">Failed to drop photo</string>
 
     <string name="bric_device">Device %1$s</string>
     <string name="bric_ble" copyable="all">BLE %1$s</string>
@@ -556,6 +569,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_export" copyable="cs">EXPORT</string>
     <string name="menu_bulkops">BULK OPS.</string>
     <string name="menu_exit">EXIT</string>
+    <string name="menu_search">FILTER</string>
     <string name="menu_firmware" copyable="all">FIRMWARE</string>
     <string name="menu_geopoint_app" copyable="all">GNSS APP</string>
     <string name="menu_recover">RECOVER</string>
@@ -564,7 +578,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_rename_delete">OPERATIONS</string>
     <string name="menu_rename">RENAME</string>
     <string name="menu_plot_scrap" copyable="cn fr it">SCRAPS</string>
-    <string name="menu_switch">CLOSE | SWITCH</string>
+    <!-- UNUSED string name="menu_switch">CLOSE | SWITCH</string -->
     <string name="menu_help">HELP</string>
     <!-- UNUSED string name="menu_join_survey">CO-SURVEY</string -->
     <!-- UNUSED string name="menu_logs">LOGS</string -->
@@ -921,6 +935,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="display_refresh">Refreshed display</string>
     <string name="plan_view" copyable="fr">plan</string>
     <string name="profile_view">profile</string>
+    <string name="both_view">both</string>
     <string name="xsection_view">x-section</string>
 
     <string name="distox_err_ok" copyable="all">OK</string>
@@ -943,6 +958,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="button_apply"     >Apply</string>
     <string name="button_back"      >Back</string>
     <string name="button_cancel"    >Cancel</string>
+    <string name="button_continue"  >Continue</string>
     <string name="button_forget"    >Forget</string>
     <string name="button_geocode" copyable="all">GeoCode</string>
     <!-- UNUSED string name="button_change"    >Change</string -->
@@ -1272,7 +1288,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_plot_rename">Rename/Delete sketch</string>
     <string name="help_plot_scrap">Sketch scraps</string>
     <string name="help_plot_search">Station search</string>
-    <string name="help_plot_switch">Switch sketch</string>
+    <!-- UNUSED string name="help_plot_switch">Switch sketch</string -->
     <string name="help_search">Data search</string>
     <string name="help_stats">Sketch statistics</string>
     <string name="help_save_plot">Sketch export</string>
@@ -1315,6 +1331,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_export_survey">Export survey</string>
     <!-- UNUSED string name="help_export_surveys">Export all surveys</string -->
     <string name="help_bulkops_surveys">Surveys bulk operations</string>
+    <string name="help_search_surveys">Search the survey list</string>
     <string name="help_loc">GPS location</string>
     <string name="help_delete_survey">Delete survey</string>
     <string name="help_delete_calib">Delete calibration</string>
@@ -1610,6 +1627,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_cat_exportcsv" translatable="false">CSV</string>
 
   <string name="pref_cat_calib">CALIBRATIONS</string>
+  <string name="pref_cat_autocal">AUTOCALIB.</string>
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">DEVICES</string>
   <string name="pref_cat_cave3d" copyable="all">3D VIEWER</string>
@@ -1793,8 +1811,22 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_auto_reconnect_summary">Reconnect when connection is lost</string -->
   <string name="pref_second_distox_title">Two-device survey</string>
   <string name="pref_second_distox_summary">Surveying with two devices</string>
+
+  <string name="pref_auto_calib_title">Auto-calibration</string>
+  <string name="pref_auto_calib_summary">Enable autocalibration</string>
+  <string name="pref_auto_badfactor_title">Autocalibration check factor</string>
+  <string name="pref_auto_badfactor_summary">Threshold factor of autocalib. check</string>
+  <string name="pref_auto_mindata_title">Autocalibration minimum data</string>
+  <string name="pref_auto_mindata_summary">Minimum data for autocalib.</string>
+  <string name="pref_auto_mintime_title">Autocalibration check interval</string>
+  <string name="pref_auto_mintime_summary">Interval between autocalib. check</string>
+  <string name="pref_auto_maxbad_title">Autocalibration check limit</string>
+  <string name="pref_auto_maxbad_summary">Limit to pass autocalib. check</string>
+
   <string name="pref_auto_pair_title">Auto pairing</string>
   <string name="pref_auto_pair_summary">Pair with device after scan</string>
+  <string name="pref_fab_measure_title">Measure FAB</string>
+  <string name="pref_fab_measure_summary">Enable measure FAB</string>
   <string name="pref_head_tail_title">Number of new data</string>
   <string name="pref_head_tail_summary">Get the number of new data before downloading them</string>
   <string name="pref_socket_delay_title">Connection delay</string>
@@ -1962,7 +1994,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_beep_length_title">Timer-beep length</string>
   <string name="pref_beep_length_summary">Duration of beep [msec]</string>
   <string name="pref_extend_frac_title">Fractional extend</string>
-  <string name="pref_extend_frac_summary">"extend" can have a decimal part</string>
+  <string name="pref_extend_frac_summary">Shot \"extend\" with decimal part</string>
   <string name="pref_recent_shot_title">Recent shots</string>
   <string name="pref_recent_shot_summary">Highlight recent shots</string>
   <string name="pref_drawing_unit_title">Point tools scale</string>

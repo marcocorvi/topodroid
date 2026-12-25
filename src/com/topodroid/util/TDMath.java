@@ -51,6 +51,26 @@ public class TDMath
   static public float atan2Fd( double y, double x ) { return (float)( RAD2DEG * Math.atan2( y, x ) ); }
   static public float sqrtF( double x )   { return (float)Math.sqrt( x ); }
 
+  /** @return sqrt(a^2 + b^2) without under/overflow. - from Jama lib
+   * @param a  a
+   * @param b  b
+   * @note used by Eigenvalue
+   */
+  static public float hypot( float a, float b )
+  {
+    float r;
+    if ( abs(a) > abs(b) ) {
+       r = b/a;
+       r = abs(a) * sqrt(1+r*r);
+    } else if (b != 0) {
+       r = a/b;
+       r = abs(b) * sqrt(1+r*r);
+    } else {
+       r = 0;
+    }
+    return r;
+  }
+
   static public float averageDegrees( float d1, float d2 )
   {
     if ( Math.abs( d1 - d2 ) < 180 ) return (d1 + d2)/2;
@@ -213,132 +233,5 @@ public class TDMath
     }
     return false;
   }
-
-// -------------------------------------------------------
-// orthonormalization and ellipsoid fitting are not used
-
-/* ORTHONORMALIZATION
-  // orthonormalize a matrix which is almost orthonormal
-  // @param DIM matrix size
-  static boolean orthonormalize( float[] R, int DIM, float eps, int max )
-  {
-    float delta = 0;
-    float[] V  = new float[ DIM ];
-    for (int iter = 0; iter < max; ++iter ) { 
-      delta = 0;
-      for (int k=0; k<DIM; ++k ) {
-        int kk = k*DIM;
-        for (int h=0; h<DIM; ++h ) V[h] = 0; // reset V[]
-        for (int i=0; i<DIM; ++i ) { // projection of column k on the span of the others
-	  if ( i == k ) continue;
-          int ii = i * DIM;
-	  float s = 0;
-          for (int h=0; h<DIM; ++h ) s += R[kk+h] * R[ii+h];
-	  for (int h=0; h<DIM; ++h ) V[h] += s * R[ii+h];
-	  delta += abs(s);
-	}
-	for (int h=0; h<DIM; ++h ) { // remove half projection and normalize
-	  R[kk+h] -= V[h] / 2;
-	}
-
-        float s = 0; // normalize columns
-        for (int j=0; j<DIM; ++j ) s += R[kk+j] * R[kk+j];
-        s = 1.0f / sqrt(s);
-        delta += abs( 1 - s );
-        for (int j=0; j<DIM; ++j ) R[kk+j] *= s;
-      }
-
-      if ( delta < eps ) return true;
-    }
-    return false;
-  }
-*/
-
-/* ELLIPSOID FITTING
-  static private float applyAB( float[] A, float[] B, float x, float y, float z )
-  {
-    float x1 = B[0] + A[0] * x + A[1] * y + A[2] * z;
-    float y1 = B[1] + A[3] * x + A[4] * y + A[5] * z;
-    float z1 = B[2] + A[6] * x + A[7] * y + A[8] * z;
-    return ( x1*x1 + y1*y1 + z1*z1 );
-  }
-
-  static private float errorAB( float[] A, float[] B, float[] x, float N )
-  {
-    float ret = 0;
-    for ( int n=0; n<N; ++n ) {
-      ret += abs( applyAB( A, B, x[n*3+0], x[n*3+1], x[n*3+2] ) );
-    }
-    return ret;
-  }
-
-  // compute the transform that takes  an ellipsoid to a sphere
-  //     X' = A * X + B
-  // @param x   XYZ coords of N points (array of size 3*N): x[0] = X  of point 0, x[1] = Y of point 0, etc.
-  // @param N   number of points
-  // @param eps exit threshold
-  // @param max max number of iterations
-  // @param A   return A matrix
-  // @param B   return B vector
-  static boolean ellipsoid( float[] x, int N, float eps, int max, float[] A, float[] B )
-  {
-    for ( int i=0; i<3; ++i ) B[i] = 0;
-    for ( int j=0; j<9; ++j ) A[j] = 0;
-    A[0] = A[4] = A[8] = 1;
-
-    float err0 = 0;
-    float delta = 0.01f;
-    for ( int iter = 0; iter < max; ++iter ) {
-      float err;
-      // normalize the A*X+B
-      float s = 0;
-      for ( int n=0; n<N; ++n) {
-        s += applyAB( A, B, x[n*3+0], x[n*3+1], x[n*3+2] );
-      }
-      s = 1.0f / sqrt( s/N );
-      for ( int i=0; i<3; ++i ) B[i] *= s;
-      for ( int j=0; j<9; ++j ) A[j] *= s;
-      err0 = errorAB( A, B, x, N );
-      int change = 0;
-      for ( int i=0; i<3; ++i ) {
-        B[i] += delta;
-        err = errorAB( A, B, x, N );
-        if ( err > err0 ) {
-          B[i] -= 2*delta;
-          err = errorAB( A, B, x, N );
-          if ( err > err0 ) {
-            B[i] += delta;
-          } else {
-            err0 = err;
-            ++ change;
-          }
-        } else {
-          err0 = err;
-          ++ change;
-        }
-      }
-      for ( int i=0; i<9; ++i ) {
-        A[i] += delta;
-        err = errorAB( A, B, x, N );
-        if ( err > err0 ) {
-          A[i] -= 2*delta;
-          err = errorAB( A, B, x, N );
-          if ( err > err0 ) {
-            A[i] += delta;
-          } else {
-            err0 = err;
-            ++ change;
-          }
-        } else {
-          err0 = err;
-          ++ change;
-        }
-      }
-      if ( change < 3 ) delta /= 2;
-      if ( err0 < eps ) return true;
-    }
-    return false; // failed
-  }
-*/
 
 }

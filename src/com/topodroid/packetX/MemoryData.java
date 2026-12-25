@@ -13,6 +13,7 @@ package com.topodroid.packetX;
 
 import com.topodroid.prefs.TDSetting;
 import com.topodroid.util.TDUtil;
+// import com.topodroid.packetX.PacketData;
 
 import java.io.StringWriter;
 import java.io.PrintWriter;
@@ -40,15 +41,16 @@ public class MemoryData
   protected static double toAzimuth( byte b1, byte b2 ) // b1 low, b2 high
   {
     int b = toInt( b2, b1 );
-    return b * 180.0 / 32768.0; // 180/0x8000;
+    return PacketData.bearing( b ); // b * 180.0 / 32768.0; // 180/0x8000;
   }
 
   protected static double toClino( byte b1, byte b2 ) // b1 low, b2 high
   {
     int c = toInt( b2, b1 );
-    double cc = c * 90.0  / 16384.0; // 90/0x4000;
-    if ( c >= 32768 ) { cc = (65536 - c) * (-90.0) / 16384.0; }
-    return cc;
+    return PacketData.clino( c );
+    // double cc = c * 90.0  / 16384.0; // 90/0x4000;
+    // if ( c >= 32768 ) { cc = (65536 - c) * (-90.0) / 16384.0; }
+    // return cc;
   }
 
   public static int toInt( byte b ) 

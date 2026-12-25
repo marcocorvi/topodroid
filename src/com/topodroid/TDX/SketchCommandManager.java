@@ -918,7 +918,7 @@ public class SketchCommandManager
     return paint;
   }
 
-  void toDataStream( DataOutputStream dos ) throws IOException
+  void toDataStream( DataOutputStream dos ) throws IOException 
   {
     // TDLog.v("WRITE manager - nr sections " + mSections.size() );
     dos.write( 'M' );

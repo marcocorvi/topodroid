@@ -172,7 +172,7 @@ public class Vector3D
     v1[off1+2] -= v2[off2+2];
   }
 
-  public void subtracted( Vector3D v )  // sub
+  public void minusEqual( Vector3D v )  // sub
   {
     x -= v.x;
     y -= v.y;
@@ -184,17 +184,17 @@ public class Vector3D
   //   return new Vector3D( x - v.x, y - v.y, z - v.z ); 
   // }
 
-  public Vector3D difference( Vector3D v ) // this.minus.v
+  public Vector3D minus( Vector3D v ) // this.minus.v
   {
     return new Vector3D( x - v.x, y - v.y, z - v.z ); 
   }
 
-  public Vector3D difference( float[] v, int off )
+  public Vector3D minus( float[] v, int off )
   {
     return new Vector3D( x - v[off], y - v[off+1], z - v[off+2] ); 
   }
 
-  public Vector3D difference( double x0, double y0, double z0 )
+  public Vector3D minus( double x0, double y0, double z0 )
   {
     return new Vector3D( x - x0, y - y0, z - z0 ); 
   }
@@ -212,31 +212,31 @@ public class Vector3D
   }
 
   // --------------------- ADD and SUM
-  public void add( Vector3D v ) 
+  public void plusEqual( Vector3D v ) 
   {
     x += v.x;
     y += v.y;
     z += v.z;
   }
 
-  public void add( Vector3D v, double c ) // this.plus( v, c )
+  public void plusEqual( Vector3D v, double c ) // this.plus( v, c )
   {
     x += v.x * c;
     y += v.y * c;
     z += v.z * c;
   }
 
-  public Vector3D sum( Vector3D v ) // this.plus( v )
+  public Vector3D plus( Vector3D v ) // this.plus( v )
   {
     return new Vector3D( x + v.x, y + v.y, z + v.z ); 
   }
 
-  public Vector3D sum( float[] v, int off )
+  public Vector3D plus( float[] v, int off )
   {
     return new Vector3D( x + v[off], y + v[off+1], z + v[off+2] ); 
   }
 
-  public Vector3D sum( double x0, double y0, double z0 )
+  public Vector3D plus( double x0, double y0, double z0 )
   {
     return new Vector3D( x + x0, y + y0, z + z0 ); 
   }

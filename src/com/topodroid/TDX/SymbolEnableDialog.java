@@ -51,9 +51,9 @@ class SymbolEnableDialog extends MyDialog
 
   // private  Button mBTreload;
 
-  // private  Button mBTsave;
   // private  Button mBTcancel;
   // private  Button mBTok;
+  private  Button mBTsave;
 
   private ListView    mList;
   private SymbolAdapter mPointAdapter;
@@ -79,8 +79,9 @@ class SymbolEnableDialog extends MyDialog
     // mList.setOnItemClickListener( this );
     mList.setDividerHeight( 2 );
     
-    // mBTsave    = (Button) findViewById(R.id.symbol_save );
     // mBTcancel  = (Button) findViewById(R.id.symbol_cancel );
+    mBTsave  = (Button) findViewById(R.id.symbol_save );
+    mBTsave.setOnClickListener( this );
 
     mBTline  = (Button) findViewById(R.id.symbol_line );
     mBTpoint = (Button) findViewById(R.id.symbol_point);
@@ -210,6 +211,9 @@ class SymbolEnableDialog extends MyDialog
       type = SymbolType.LINE;
     } else if ( vid == R.id.symbol_area ) {
       if ( TDLevel.overBasic ) type = SymbolType.AREA;
+    } else if ( vid == R.id.symbol_save ) {
+      onBackPressed();
+
     // } else if ( vid == R.id.symbol_reload ) {
     //   String old_version = mApp.mDData.getValue( "symbol_version" );
     //   if ( old_version == null ) old_version = "-";

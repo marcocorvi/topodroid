@@ -16,6 +16,8 @@ import java.io.InputStreamReader;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
+import java.util.Locale;
+
 public class TDio
 {
 
@@ -47,6 +49,23 @@ public class TDio
     if ( pos < 0 ) { pos = 0; } else { ++pos; }
     int ext = filename.lastIndexOf( '.' ); if ( ext < 0 ) ext = filename.length();
     return filename.substring( pos, ext );
+  }
+
+  /** @return <name,extension> from a filename (empty pair if filename is null)
+   * @param filename filename
+   */
+  public static StringPair getNameAndExtension( String filename )
+  {
+    StringPair ret = new StringPair();
+    if ( filename == null ) return ret;
+    int ros = filename.indexOf(":"); // drop the "content" header
+    if ( ros >= 0 ) filename = filename.substring( ros+1 ); 
+    int slash = filename.lastIndexOf("/");
+    if ( slash >= 0 ) filename = filename.substring( slash + 1 );
+    int pos   = filename.lastIndexOf("."); 
+    ret.setSecond( (pos >= 0 )? filename.substring( pos ).toLowerCase( Locale.getDefault() ) : "" ); // extension with leading '.'
+    ret.setFirst( TDString.spacesToUnderscore( (pos > 0 )? filename.substring( 0, pos ) : filename ) ); // [muddymohawk end]
+    return ret;
   }
 
 }

@@ -164,7 +164,7 @@ public class DrawingStationUser extends DrawingPath
    * @param scrap  index of the point scrap
    */
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     try {
       dos.write('U');
@@ -179,6 +179,7 @@ public class DrawingStationUser extends DrawingPath
       dos.writeUTF( mName );
     } catch ( IOException e ) {
       TDLog.e( "ERROR-dos station " + mName );
+      throw e;
     }
   }
 

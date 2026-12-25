@@ -8,10 +8,13 @@
  *  Copyright This software is distributed under GPL-3.0 or later
  *  See the file COPYING.
  * --------------------------------------------------------
+ * FIXME merge with inport/ParsetTrox and use that
  */
 package com.topodroid.c3in;
 
 import com.topodroid.util.TDLog;
+import com.topodroid.util.TDUtil;
+import com.topodroid.util.TDMath;
 
 import com.topodroid.TDX.TopoGL;
 import com.topodroid.TDX.TglParser;
@@ -40,7 +43,7 @@ public class ParserTrox extends TglParser
   public static final int DATA_NORMAL    = 1;
   public static final int DATA_DIMENSION = 2;
 
-  double mDeclination = 0.0;
+  float mDeclination = 0.0f;
   boolean mApplyDeclination = false;
   boolean dmb = false; // whether bearing is DD.MM
   boolean dmc = false;
@@ -112,6 +115,28 @@ public class ParserTrox extends TglParser
     }
     return val;
   }
+
+  /** read a double param from a line, as 'key value"'
+   * @param key   param key
+   * @param line  line
+   * @param val   default value
+   * @return read vaue or default if key not found, end-double-quote not found
+   */
+  static private double getDoubleValue( String key, String line, double val)
+  {
+    int pos = line.indexOf( key );
+    if ( pos < 0 ) return val;
+    pos += key.length();
+    int qos = line.indexOf( "\"", pos );
+    if ( qos <= pos ) return val;
+    try {
+      return Double.parseDouble( line.substring( pos, qos ) );
+    } catch ( NumberFormatException e ) {
+      TDLog.e("Non-number value");
+    }
+    return val;
+  }
+
 
   // @param cs   VTopo Coordinate System
   private void setTroxFix( String entrance, double x, double y, double z, String cs )
@@ -192,7 +217,9 @@ public class ParserTrox extends TglParser
           mLength  = getFloatValue("Long=\"", line, 0) * ul; 
           mBearing = angle( getFloatValue("Az=\"", line, 0), ub, dmb); 
           mClino   = angle( getFloatValue("Pte=\"", line, 0), uc, dmc);
-          if ( mApplyDeclination ) mBearing += mDeclination;
+          if ( dir_b < 0 ) mBearing = TDMath.add180( mBearing ); // inverse compass: reading taken from the TO station (a. pologea)
+          if ( dir_c < 0 ) mClino = -mClino; // inverse clino
+          if ( mApplyDeclination && mDeclination < 720 ) mBearing += mDeclination; // add test decl < 720 (a. pologea)
           while ( mBearing < 0 ) mBearing += 360;
           while ( mBearing >= 360 ) mBearing -= 360;
           if ( ! isSplay ) {
@@ -220,8 +247,8 @@ public class ParserTrox extends TglParser
               ++ cnt_shot;
               if ( mSplayUse > SPLAY_USE_SKIP ) {
                 String station = (splayAtFrom || isSplay)? mFrom : mTo;
-	        if ( mLeft  > 0 ) splays.add( new Cave3DShot( station, station+"-L", mLeft,  mBearing-90, 0, 0, millis, mColor ) );
-	        if ( mRight > 0 ) splays.add( new Cave3DShot( station, station+"-R", mRight, mBearing+90, 0, 0, millis, mColor ) );
+	        if ( mLeft  > 0 ) splays.add( new Cave3DShot( station, station+"-L", mLeft,  mBearing-90*dir_w, 0, 0, millis, mColor ) );
+	        if ( mRight > 0 ) splays.add( new Cave3DShot( station, station+"-R", mRight, mBearing+90*dir_w, 0, 0, millis, mColor ) );
 	        if ( mUp    > 0 ) splays.add( new Cave3DShot( station, station+"-U", mUp,    mBearing,   90, 0, millis, mColor ) );
 	        if ( mDown  > 0 ) splays.add( new Cave3DShot( station, station+"-D", mDown,  mBearing,  -90, 0, millis, mColor ) );
               }
@@ -239,15 +266,15 @@ public class ParserTrox extends TglParser
               ++ cnt_shot;
               if ( mSplayUse > SPLAY_USE_SKIP ) {
                 String station = (splayAtFrom || isSplay)? mFrom : mTo;
-	        if ( mLeft  > 0 ) splays.add( new Cave3DShot( station, station+"-L", mLeft,  mBearing-90, 0, 0, millis, mColor ) );
-	        if ( mRight > 0 ) splays.add( new Cave3DShot( station, station+"-R", mRight, mBearing+90, 0, 0, millis, mColor ) );
+	        if ( mLeft  > 0 ) splays.add( new Cave3DShot( station, station+"-L", mLeft,  mBearing-90*dir_w, 0, 0, millis, mColor ) );
+	        if ( mRight > 0 ) splays.add( new Cave3DShot( station, station+"-R", mRight, mBearing+90*dir_w, 0, 0, millis, mColor ) );
 	        if ( mUp    > 0 ) splays.add( new Cave3DShot( station, station+"-U", mUp,    mBearing,   90, 0, millis, mColor ) );
 	        if ( mDown  > 0 ) splays.add( new Cave3DShot( station, station+"-D", mDown,  mBearing,  -90, 0, millis, mColor ) );
               }
             }
           }
           inVisee = false;
-        } else if ( line.startsWith("<Param>") && inMesures ) {
+        } else if ( line.startsWith("<Param") && inMesures ) { // fix (a. pologea)
           if ( "Deca".equals( getValue( "InstrDist=\"", line ) ) ) {
             ub = 1; dmb = false;
             uc = 1; dmc = false;
@@ -276,9 +303,9 @@ public class ParserTrox extends TglParser
           if ( ( value = getValue( "DeclinAuto=\"", line ) ) != null ) {
             mApplyDeclination = value.equals("M");
           }
-          if ( "Inv".equals( getValue( "SensDir=\"", line ) ) ) dir_b = -1;
-          if ( "Inv".equals( getValue( "SensPte=\"", line ) ) ) dir_c = -1;
-          if ( "Inv".equals( getValue( "SensLar=\"", line ) ) ) dir_w = -1;
+          dir_b = ( "Inv".equals( getValue( "SensDir=\"", line ) ) )? -1 : 1; // (a. pologea)
+          dir_c = ( "Inv".equals( getValue( "SensPte=\"", line ) ) )? -1 : 1;
+          dir_w = ( "Inv".equals( getValue( "SensLar=\"", line ) ) )? -1 : 1;
           if ( ( value = getValue( "DimPt=\"", line ) ) != null ) {
             if ( value.equals("Inc") ) {
               // FIXME isSplay at next station: Which ???
@@ -304,9 +331,9 @@ public class ParserTrox extends TglParser
           String name = getValue("<Nom>", "</Nom>", line );
           if ( name != null ) mName = name;
         } else if ( line.startsWith("<Coordonnees" ) && inCavite ) {
-          mLng = getFloatValue( "X=\"", line, 0 );
-          mLat = getFloatValue( "Y=\"", line, 0 );
-          mAlt = getFloatValue( "Z=\"", line, 0 );
+          mLng = getDoubleValue( "X=\"", line, 0 );
+          mLat = getDoubleValue( "Y=\"", line, 0 );
+          mAlt = getDoubleValue( "Z=\"", line, 0 );
           mCS  = getValue( "Projection=\"", line, "WGS84" ); 
           if ( mEntrance != null ) {
             setTroxFix( mEntrance, mLng, mLat, mAlt, mCS );

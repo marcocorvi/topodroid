@@ -440,7 +440,7 @@ public class SymbolLibrary
   /** serialize the symbols 
    * @param dos   data output stream
    */
-  void toDataStream( DataOutputStream dos ) 
+  void toDataStream( DataOutputStream dos ) throws IOException
   {
     StringBuilder sb = new StringBuilder();
     for ( Symbol symbol : mSymbols ) {
@@ -452,6 +452,7 @@ public class SymbolLibrary
       dos.writeUTF( sb.toString() );
     } catch ( IOException e ) {
       TDLog.e( "Symbol lib " + e.getMessage() );
+      throw e;
     }
   }
 

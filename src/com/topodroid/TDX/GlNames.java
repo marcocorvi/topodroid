@@ -481,7 +481,7 @@ public class GlNames extends GlShape
    */
   void hideOrShow( boolean[] visible )
   {
-    if ( visibilityBuffer == null ) return;
+    if ( visibilityBuffer == null || visible == null ) return;
     // TDLog.v("Name hide/show " + nameCount + " vis " + visible.length );
     int k = 0; // index in the visibility buffer
     for ( int i = 0; i<nameCount; ++i ) {

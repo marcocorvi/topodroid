@@ -544,7 +544,7 @@ public class DrawingAreaPath extends DrawingPointLinePath
     // linetype: 0 spline, 1 bezier, 2 line
     String name = getThName( );
     pw.format(Locale.US, "          <item type=\"area\" name=\"%s\" cave=\"%s\" branch=\"%s\" orientation=\"%.2f\" options=\"%s\" ",
-      name, cave, branch, mOrientation, ( (mOptions== null)? "" : mOptions )
+      name, cave, branch, mOrientation, ( (mOptions== null)? "" : TDExporter.toXml( mOptions ) ) // toXml (a. pologea)
     );
     if ( bind != null ) pw.format(" bind=\"%s\"", bind );
     pw.format(" >\n" );
@@ -569,7 +569,7 @@ public class DrawingAreaPath extends DrawingPointLinePath
   }
 
   @Override
-  void toDataStream( DataOutputStream dos, int scrap )
+  void toDataStream( DataOutputStream dos, int scrap ) throws IOException
   {
     String name  = getThName( );
     if ( name == null ) {
@@ -604,6 +604,7 @@ public class DrawingAreaPath extends DrawingPointLinePath
       // TDLog.Log( TDLog.LOG_PLOT, "A " + name + " " + npt );
     } catch ( IOException e ) {
       TDLog.e( "AREA out error " + e.toString() );
+      throw e;
     }
     // return 'A';
   }

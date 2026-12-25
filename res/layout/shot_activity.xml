@@ -6,14 +6,21 @@
   android:layout_height="match_parent"
   android:fitsSystemWindows="true"
   >
-  <TextView android:id="@+id/title"
+  <!-- TextView android:id="@+id/title"
     style="@style/text_title_base"
+    android:background="?android:attr/colorPrimary"
+  / -->
+  <com.topodroid.ui.MyTitleBar android:id="@+id/title_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/marginnormal" 
+    android:layout_marginTop="@dimen/marginsmall" 
   />
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
   android:layout_width="fill_parent" 
   android:layout_height="match_parent"
   android:orientation="vertical"
-  android:layout_below="@id/title"
+  android:layout_below="@id/title_bar"
   >
   <!-- FIXME-28 
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -73,6 +80,19 @@
         android:dividerHeight="6dp"
       / --> 
     </HorizontalScrollView>
+    <!-- floating button to take a measurement: visible only if the device accepts commands -->
+    <ImageButton android:id="@+id/fab_measure"
+      android:layout_width="@dimen/fab_size"
+      android:layout_height="@dimen/fab_size"
+      android:layout_gravity="bottom|end"
+      android:layout_margin="@dimen/fab_margin"
+      android:background="@drawable/fab_background"
+      android:src="@drawable/ic_fab_measure"
+      android:scaleType="center"
+      android:elevation="6dp"
+      android:contentDescription="@string/desc_measure"
+      android:visibility="gone"
+    />
     <ListView android:id="@+id/menu"
       style="@style/menu_default"
     />
