@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="tab_data">DATOS</string>
+  <string name="tab_plan">PLANO</string>
+  <string name="tab_side">SECC.</string>
+  <string name="tab_info">INFO</string>
 
     <!-- UNUSED string name="ai_null_chat">Chat de IA nulo / sin contenido</string -->
     <!-- UNUSED string name="ai_error">Error de IA: %1$s</string -->
@@ -14,7 +18,9 @@
     <string name="no_manual">No se puede recuperar el manual de usuario de la web</string>
     <string name="user_man_ok">Instalado traducción manual de usuario</string>
     <string name="user_man_fail">Error al instalar la traducción del manual del usuario [%1$d]</string>
-    <!-- TODO string name="db_not_ready">Survey database not ready</string -->
+    <string name="db_not_ready">Base de datos de topografías no preparada</string>
+    <string name="desc_measure">Tomar medida</string>
+    <string name="fab_aim">Apunte y pulse otra vez para medir. Pulsación larga para cancelar.</string>
 	
     <!-- UNUSED string name="string_false">false</string -->
     <!-- UNUSED string name="string_true">true</string -->
@@ -28,6 +34,7 @@
     <!-- UNUSED string name="desc_lines">Lines</string -->
     <!-- UNUSED string name="desc_areas">Areas</string -->
     <string name="desc_menu">Menu</string>
+    <string name="desc_search_clear">Borrar la búsqueda</string>
 	
    <string name="r_title">Android-13+: Aviso importante</string>
    <!-- UNUSED string name="r_dialog_1">
@@ -43,7 +50,7 @@
     <string name="tdm_title">TopoDroid Manager</string>
     <string name="tdm_config_project">proyecto.tdconfig</string>
     <string name="double_back">Para salir presione ATRÁS nuevamente</string>
-    <!-- TODO string name="tdm_disconnected_survey">Disconnected survey</string -->
+    <string name="tdm_disconnected_survey">Topografía desconectada</string>
 
     <string name="new_survey_label">Nueva topografía</string>
     <!-- NO string name="distox_label">DistoX</string -->
@@ -51,7 +58,7 @@
 
     <!-- UNUSED string name="version_ask">Usted va a actualizar a una nueva versión de topodroid.\n¿Quiere volver a instalar los elementos de dibujo?</string -->
     <string name="symbols_ask">¿Quiere instalar simbologías para el croquis v.%1$s?\n(Actualiza v.%2$s)</string>
-    <!-- TODO string name="symbols_recover">Recover drawing tools ?</string -->
+    <string name="symbols_recover">¿Recuperar las herramientas de dibujo?</string>
     <!-- UNUSED string name="version_check">Ultima versión</string -->
     <!-- UNUSED string name="version_check_failed">Comprobación de versión fallida</string -->
     <!-- UNUSED string name="version_check_latest">Esta es la última versión</string -->
@@ -66,7 +73,7 @@
     <string name="setup_buttonsize">Establezca el tamaño del botón. \nPuede cambiarlo más tarde a través de la configuración de la ventana principal.</string>
     <string name="setup_drawingunit">Establezca el tamaño del icono de croquis. \nPuede cambiarlo más tarde a través de la configuración de la ventana de croquis.</string>
     <string name="setup_done">La configuración básica está lista.\n\n
-	    Si tiene problemas con la conexión DistoX, intente configurar el modo de conexión emparejamiento inestable.\n\n Otras configuraciones se refieren a la presentación en la ventana de dibujo (tamaño del icono, tamaño de la etiqueta, ancho de línea, etc.)
+	    Si tiene problemas con la conexión del dispositivo, intente configurar el modo de conexión emparejamiento inestable.\n\n Otras configuraciones se refieren a la presentación en la ventana de dibujo (tamaño del icono, tamaño de la etiqueta, ancho de línea, etc.)
 debe ajustarlos a sus necesidades./n/n </string>
     <!-- NO TRANSLATION string name="lorem_ipsum">Lorem ipsum dolor sit amet</string -->
     <string name="POINT">Punto</string>
@@ -76,9 +83,9 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="STATION">Estación</string>
     <string name="UP">Hacia arriba</string>
     <string name="DOWN">Hacia bajo</string>
-    <string name="xsplay">Xsplay</string>
-    <string name="hsplay">Hsplay</string>
-    <string name="vsplay">Vsplay</string>
+    <string name="xsplay">X</string>
+    <string name="hsplay">H</string>
+    <string name="vsplay">V</string>
 
     <string name="pref_gen">General</string>
     <string name="pref_ui">Interfaz de usuario</string>
@@ -104,7 +111,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="thp_user">Usuario</string>
     <string name="thp_label">Texto</string>
     <string name="thp_section">Sección</string>
-    <!-- TODO string name="thp_section_point">section-point</string -->
+    <string name="thp_section_point">punto de sección</string>
     <string name="thp_picture">Imagen</string>
     <string name="thp_station">Estación</string>
     <!-- UNUSED string name="thp_danger">Peligro</string -->
@@ -141,12 +148,17 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="failed_append_to_line">No se puede agregar a otra línea</string>
     <string name="failed_zoomfit">No se pudo ajustar a la pantalla</string>
     <string name="fail_forget_device">Fallo al olvidar el dispositivo Bluetooth</string>
+    <string name="fail_load_both">Error al cargar planta y perfil\\nSi continúa, restaure desde una copia de seguridad</string>
+    <string name="fail_load_plan">Error al cargar la planta\\nSi continúa, restaure desde una copia de seguridad</string>
+    <string name="fail_load_profile">Error al cargar el perfil\\nSi continúa, restaure desde una copia de seguridad</string>
+    <string name="fail_remap_station">Error al reasignar las estaciones</string>
+    <string name="fail_drop_photo">Error al descartar la foto</string>
 
     <string name="bric_device">Dispositivo %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
     <string name="bric_fw">Firmware %1$s</string>
     <string name="bric_hw">Hardware %1$s</string>
-    <string name="bric_battery">Batería %1$d</string>
+    <string name="bric_battery">Batería %1$d%%</string>
     <string name="bric_battery_wait">Batería &#8230;</string>
     <string name="bric_reset_time">Resetear hora</string>
     <string name="bric_clear_memory">limpiar memoria</string>
@@ -178,30 +190,30 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="calib_read_coeffs">Lectura de coeficientes en curso</string -->
     <string name="calib_write_coeffs">Escritura de coeficientes en curso</string>
     <string name="calib_validation">Validación de %1$s vs %2$s</string>
-    <!-- TODO string name="calib_reset_ok">Resetted calibration</string -->
+    <string name="calib_reset_ok">Calibración restablecida</string>
 
     <!-- UNUSED string name="connect_failed">Fallo de conexión</string -->
     <!-- UNUSED string name="data"> Datos</string -->
     <string name="using_a">Utilizar %1$s</string>
-    <!-- TODO string name="using_b">Alternate %1$s</string -->
-    <!-- TODO string name="cali_err">error: average %1$.2f&#xb0;, stddev %2$.2f&#xb0;. max. %3$.2f&#xb0;</string -->
-    <!-- TODO string name="cali_time">Calibration: %1$s</string -->
+    <string name="using_b">Alternativo %1$s</string>
+    <string name="cali_err">error: promedio %1$.2f&#xb0;, desv. estándar %2$.2f&#xb0;. máx. %3$.2f&#xb0;</string>
+    <string name="cali_time">Calibración: %1$s</string>
     <string name="calib_error">Error: %1$.2f &#xb0; (BH delta %2$.3f)</string>
     <string name="calib_validate_error">Errore medio: %1$.2f &#xb0;</string>
-    <string name="calib_stddev">Error stddev: %1$.4f &#xb0;</string>
-    <string name="calib_max_error">Max. error: %1$.4f &#xb0;</string>
-    <string name="calib_ave_std">Precisión: %1$.4f %2$.4f &#xb0;</string>
+    <string name="calib_stddev">Desv. estándar del error: %1$.2f&#xb0;</string>
+    <string name="calib_max_error">Error máximo: %1$.2f&#xb0;</string>
+    <string name="calib_ave_std">Precisión: %1$.2f ± %2$.2f &#xb0;</string>
     <string name="calib_precision">Precisión</string>
     <string name="calib_iter">Iteraciones: %1$d</string>
-    <string name="calib_dip">Dip Magnetica: %1$.1f</string>
+    <string name="calib_dip">Incl. magnética: %1$.1f&#xb0;</string>
     <string name="calib_roll">Dif. rollo.: %1$.2f &#xb0;</string>
-    <string name="calib_reset">¿Quiere restablecer la calibración DistoX?</string>
+    <string name="calib_reset">¿Restablecer la calibración del dispositivo?</string>
     <string name="calib_min_error">Mínimo error</string>
-    <string name="calib_delta_dir">Dir. difer.: %1$.2f ± %2$.2f (max %3$.2f)</string>
-    <!-- TODO string name="calib_acc_thr">Accel. [&#x25;]</string -->
-    <!-- TODO string name="calib_mag_thr">Magn. [&#x25;]</string -->
-    <!-- TODO string name="calib_dip_thr">Dip [&#xb0;]</string -->
-    <string name="magn_dip">Dip Magnética: &#8230;</string>
+    <string name="calib_delta_dir">Dif. dir.: %1$.2f ± %2$.2f&#xb0; (máx. %3$.2f&#xb0;)</string>
+    <string name="calib_acc_thr">Acel. [&#x25;]</string>
+    <string name="calib_mag_thr">Magn. [&#x25;]</string>
+    <string name="calib_dip_thr">Incl. [&#xb0;]</string>
+    <string name="magn_dip">Incl. magnética&#xb0;</string>
     <string name="auto_calib">Auto Calibración</string>
     <string name="autocalib_not_supported">Cálculo de calibración requerido</string>
     <string name="recalibrate_with">Recalcular disparos con %1$s</string>
@@ -217,11 +229,11 @@ debe ajustarlos a sus necesidades./n/n </string>
    
     <!-- UNUSED string name="device_algo_failed">No se pudo obtener el formulario algoritmo dispositivo\ Use el algoritmo lineal</string -->
     <string name="device_address">Dirección %1$s</string>
-    <!-- TODO string name="device_connection_failed">Device connection failed</string -->
-    <!-- TODO string name="device_command_failed">Device command failed</string -->
-    <!-- TODO string name="device_switching">Switching to device %1$s</string -->
-    <!-- TODO string name="device_operation_busy">Device operation busy</string -->
-    <!-- TODO string name="device_pair_duplicate">Device pair duplicate</string -->
+    <string name="device_connection_failed">Error de conexión con el dispositivo</string>
+    <string name="device_command_failed">Error en el comando del dispositivo</string>
+    <string name="device_switching">Cambiando al dispositivo %1$s</string>
+    <string name="device_operation_busy">Dispositivo ocupado con otra operación</string>
+    <string name="device_pair_duplicate">Par de dispositivos duplicado</string>
     <string name="address">Dirección</string>
     <string name="model_invalid">Número invalido</string>
     <string name="model_missing">Número desconocido</string>
@@ -234,9 +246,9 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="device_model_set">¿Quiere cambiar de dispositivo?</string -->
     <!-- UNUSED string name="device_none">DistoX no seleccionado</string -->
     <!-- UNUSED string name="device_paired">El dispositivo está emparejado</string -->
-    <string name="device_reset">Reseteo memoria de DistoX</string>
-    <string name="device_clear">limpiar memoria del DistoX</string>
-    <string name="device_code">DistoX código %1$4d</string>
+    <string name="device_reset">¿Restablecer la memoria del dispositivo?</string>
+    <string name="device_clear">Borrar la memoria del dispositivo</string>
+    <string name="device_code">Código del dispositivo %1$4d</string>
     <string name="device_firmware">Firmware  %1$d.%2$d</string>
     <string name="device_hardware">Hardware  %1$d.%2$d</string>
     <!-- UNUSED string name="device_memory">Memory  %1$02x.%2$02x</string -->
@@ -279,7 +291,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="regroup">No reagrupar</string>
     <!-- UNUSED string name="few_plots">No hay suficientes dibujos</string -->
     <string name="few_calibs">No hay suficientes calibraciones</string>
-    <string name="getting_info">Obteniendo información DistoX &#8230;</string>
+    <string name="getting_info">Obteniendo información del dispositivo &#8230;</string>
 
     <string name="calib_import_title">Importar calibración</string>
     <string name="import_title">Importar archivo</string>
@@ -290,8 +302,8 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="export_tdconfig_title">Exportar proyecto</string>
 
     <!-- UNUSED string name="import_wait">Importar archivo&#8230; attendi&#8230;</string -->
-    <string name="import_already">Topografía importada con éxito</string>
-    <!-- TODO string name="import_partial">Partial file import</string -->
+    <string name="import_already">Ya existe una topografía con ese nombre</string>
+    <string name="import_partial">Importación parcial del archivo</string>
     <string name="import_bad">Archivo de importación no válido</string>
     <string name="import_none">No hay archivo a importar</string>
     <string name="import_failed">Fallo al importar archivo</string>
@@ -351,11 +363,11 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="label_text">Introducir texto en la etiqueta</string>
     <!-- UNUSED string name="altitude">Alt. </string -->
     <!-- UNUSED string name="h_ellipsoid">H elipsoide </string -->
-    <string name="h_geoid">H geoide </string>
+    <string name="h_geoid">Altura geoide </string>
     <string name="latitude">Lat. </string>
     <string name="longitude">Long. </string>
     <!-- UNUSED string name="h_ellipsoid_hint">H elipsoide [metros]</string -->
-    <string name="h_geoid_hint">H geoide [metros]</string>
+    <string name="h_geoid_hint">Altura geoide [m]</string>
     <string name="accuracy_hint">Precisión [m]</string>
     <string name="latitude_hint">Lat. dd:mm:ss.sss</string>
     <string name="longitude_hint">Long. dd:mm:ss.sss</string>
@@ -367,23 +379,23 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="error_m">Precisión [m]</string>
     <string name="fmt_error_h">Precisión: %1$.1f m</string>
     <string name="fmt_error_m">Precisión: H %1$.1f V %2$.1f m</string>
-    <string name="fmt_h_geoid">Error %1$.0f m</string>
+    <string name="fmt_h_geoid">Altura geoide: %1$.0f m</string>
     <!-- UNUSED string name="fmt_h_ellipsoid">Error %1$.0f m</string -->
     <string name="location_start_fine">Inicio de precisión de posicionamiento</string>
     <string name="location_enabled">Asegúrate de que la UBICACIÓN esté activada</string>
-    <!-- TODO string name="location_no_permission">No LOCATION permision</string -->
-    <!-- TODO string name="location_permission_setting">Set LOCATION permision ?</string -->
-    <!-- TODO string name="no_gps_hardware">No GPS hardware</string -->
+    <string name="location_no_permission">Se necesita el permiso de UBICACIÓN</string>
+    <string name="location_permission_setting">¿Conceder el permiso de UBICACIÓN?</string>
+    <string name="no_gps_hardware">El equipo no tiene GPS</string>
     <!-- UNUSED string name="depth_error">Warning. Data depth error</string -->
-    <!-- TODO string name="bt_scan_in_progress">BT scan in progress. Wait &#8230;</string -->
-    <!-- TODO string name="bt_scan_no_permission">BT scan needs a permission</string -->
-    <!-- TODO string name="bt_scan_permission_setting">Set BT scan permission ?</string -->
+    <string name="bt_scan_in_progress">Búsqueda BT en curso. Espere &#8230;</string>
+    <string name="bt_scan_no_permission">La búsqueda BT necesita un permiso</string>
+    <string name="bt_scan_permission_setting">¿Conceder el permiso de búsqueda BT?</string>
     <string name="discovery_error">Error al buscar dispositivos Bluetooth: %1$s</string>
-    <!-- TODO string name="depth_format">Depth %1$.1f</string -->
-    <!-- TODO string name="camera_no_permission">CAMERA permission needed to take photo</string -->
-    <!-- TODO string name="camera_permission_setting">Set CAMERA permission ?</string -->
-    <!-- TODO string name="audio_no_permission">AUDIO permission needed to record audio</string -->
-    <!-- TODO string name="audio_permission_setting">Set AUDIO permission ?</string -->
+    <string name="depth_format">Profundidad %1$.1f</string>
+    <string name="camera_no_permission">Se necesita el permiso de CÁMARA para hacer fotos</string>
+    <string name="camera_permission_setting">¿Conceder el permiso de CÁMARA?</string>
+    <string name="audio_no_permission">Se necesita el permiso de AUDIO para grabar</string>
+    <string name="audio_permission_setting">¿Conceder el permiso de AUDIO?</string>
 
     <string name="error_azimuth_required">Introducir rumbo</string>
     <string name="error_length_required">Introducir Longitud</string>
@@ -450,7 +462,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="including_splays">incluyendo tomas laterales</string -->
     <string name="with_splays">Con tomas laterales</string>
     <string name="cell_size">Tamaño de la celda [m]</string>
-    <!-- TODO string name="reset_ids">Reset IDs</string -->
+    <string name="reset_ids">Restablecer IDs</string>
 
     <string name="legs">Líneas</string>
     <string name="stations">Estaciones</string>
@@ -534,8 +546,9 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="menu_device">Dispositivo</string>
     <string name="menu_device_add">Añadir dispositivo</string>
     <string name="menu_export">Exportar</string>
-    <!-- TODO string name="menu_bulkops">BULK OPS.</string -->
+    <string name="menu_bulkops">OPS. EN BLOQUE</string>
     <string name="menu_exit">SALIR</string>
+    <string name="menu_search">FILTRAR</string>
     <string name="menu_firmware">Firmware</string>
     <string name="menu_geopoint_app">APP GNSS</string>
     <string name="menu_recover">Tomas eliminadas</string>
@@ -544,7 +557,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="menu_rename_delete">Operaciones</string>
     <string name="menu_rename">Renombrar</string>
     <string name="menu_plot_scrap">Basura</string>
-    <string name="menu_switch">Cerrar/Cambiar</string>
+    <!-- UNUSED string name="menu_switch">Cerrar/Cambiar</string -->
     <string name="menu_help">Ayuda</string>
     <!-- UNUSED string name="menu_join_survey">Unir topografías</string -->
     <!-- UNUSED string name="menu_logs">Registros</string-->
@@ -608,7 +621,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="popup_join">Unirse</string>
     <string name="popup_store">Guardar</string>
     <string name="popup_restore">Restaurar</string>
-    <!-- TODO string name="popup_reverse">Reverse</string -->
+    <string name="popup_reverse">Invertir</string>
     <string name="popup_erase_all">Borrar Todo</string>
     <string name="popup_erase_point">Borrar puntos</string>
     <string name="popup_erase_line">Borrar líneas</string>
@@ -620,11 +633,11 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="popup_select_shot">Seleccionar tomas</string>
     <string name="popup_select_station">Seleccionar estación</string>
 
-    <!-- TODO string name="popup_color_none">Default color</string -->
-    <!-- TODO string name="popup_color_survey">Color by survey</string -->
-    <!-- TODO string name="popup_color_depth">Color by depth</string -->
-    <!-- TODO string name="popup_color_surface">By surface-depth</string -->
-    <!-- TODO string name="popup_color_distance">By surface-distance</string -->
+    <string name="popup_color_none">Color por defecto</string>
+    <string name="popup_color_survey">Color por topografía</string>
+    <string name="popup_color_depth">Color por profundidad</string>
+    <string name="popup_color_surface">Por profundidad a superficie</string>
+    <string name="popup_color_distance">Por distancia a superficie</string>
      <!-- UNUSED string name="popup_cont_none">None</string -->
     <!-- UNUSED string name="popup_cont_start">Start point</string -->
     <!-- UNUSED string name="popup_cont_end">End point</string -->
@@ -657,7 +670,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="scrap_delete">¿Eliminar dibujo?</string>
     <string name="item_delete">¿Quiere eliminar elemento %1$s?</string>
     <string name="splay_delete">¿Quiere eliminar tomas radiales %1$s ?</string>
-    <!-- TODO string name="scanset_delete">Delete scan-set shot at %1$s ?</string -->
+    <string name="scanset_delete">¿Eliminar la toma del conjunto de escaneo en %1$s?</string>
     <string name="plot_duplicate_name">Nombre de dibujo duplicado</string>
     <string name="plot_dangling">dibujo colgado</string>
     <string name="plot_name">Nombre dibujo</string>
@@ -667,10 +680,10 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="plot_null_start">Falta base estación</string -->
     <!-- UNUSED string name="plot_recover">¿Actualizar copia de seguridad de la topografía?</string -->
     <string name="plot_start">Punto de origen</string>
-    <!-- TODO string name="plot_no_backups">No sketch backup</string -->
+    <string name="plot_no_backups">No hay copia de seguridad del dibujo</string>
     <!-- UNUSED string name="plot_view">Punto de referencia</string -->
     <string name="read_fail_with_code">Fallo de lectura: código de error </string>
-    <string name="read_failed">Error al leer DistoX</string>
+    <string name="read_failed">Error al leer el dispositivo</string>
     <string name="swap_hotbit_ok">Bits de acceso rápido de datos modificados</string>
     <!-- UNUSED string name="reading_file_failed">Error al leer el archivo</string -->
 
@@ -688,7 +701,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="section_name">comentario de la sección</string>
     <!-- UNUSED string name="scrap_outline">Contornos de otros croquis</string -->
     <string name="scrap_string">Diseño descartado: %1$d / %2$d</string>
-    <!-- TODO string name="scrap_index">Scrap %1$d</string -->
+    <string name="scrap_index">Scrap: %1$d</string>
     <string name="section_point_not_allowed">Punto de sección no permitido</string>
     <string name="section_line_not_allowed">Línea de sección no permitida</string>
 
@@ -727,7 +740,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="shot_to">Toma hasta</string>
 <!-- Más común y recomendada (neutra y usada en apps técnicas) -->
 <string name="shot_refreshed">Lista de disparos actualizada</string>
-    <!-- TODO string name="scan_type">Scan type</string -->
+    <string name="scan_type">Tipo de escaneo</string>
 
 <!-- Más corta / directa (ideal para notificaciones o toasts) -->
 <!-- string name="shot_refreshed">Disparos actualizados</string -->
@@ -765,13 +778,13 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="saturated_coeffs">ATENCIÓN: coeficientes de calibración saturados</string>
     <string name="out_of_memory">ATENCIÓN: sin memoria!</string>
     <string name="disk_io_error">ERROR CRÍTICO: error de E/S de disco!</string>
-    <!-- TODO string name="tdr_load_fail">Failed to read TDR file</string -->
+    <string name="tdr_load_fail">Error al leer el archivo TDR</string>
     
     <string name="toporobot_warning">¡La política de TopoRobot es experimental!</string>
     <string name="anomaly_warning">¡La compensación de anomalías magnéticas es modo experto!</string>
     <string name="tripod_warning">¡La política de trípode está en modo avanzado!</string>
     <string name="coverage_warning">Ángulo de cobertura por debajo de %1$d %%\nEscribir coeficientes?</string>
-    <string name="delta_warning">Error promedio superior %1$.1f\nEscribir coeficientes?</string>
+    <string name="delta_warning">Error promedio superior a %1$.1f\u00b0\n¿Escribir coeficientes?</string>
     <!-- UNUSED string name="sap_warning">Warning\n\nSAP surveys attain only UISv2 grade 3.</string -->
 
     <string name="cover_data">Distribución de datos sin procesar: %1$.2f %%</string>
@@ -795,10 +808,10 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="second_device">segundo dispositivo</string>
     <string name="start_station">Estación inicial [%1$s]</string>
     <!-- UNUSED string name="toggle_device">Toggle device calibration mode</string -->
-    <string name="toggle_failed">Error al conectar con DistoX</string>
-    <string name="toggle_ok">Cambiar a modo de calibración DistoX</string>
+    <string name="toggle_failed">Error al cambiar el modo del dispositivo</string>
+    <string name="toggle_ok">Modo de calibración del dispositivo cambiado</string>
     <string name="undelete_text">Pulse sobre la toma a recuperar</string>
-    <!-- TODO string name="shot_paste_text">Shot paste</string -->
+    <string name="shot_paste_text">Pegar toma</string>
     <string name="undelete_shot">Toma</string>
     <string name="undelete_overshoot">Exceso</string>
     <string name="undelete_check">Verificar</string>
@@ -808,11 +821,11 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="visible_border">Borde visible</string>
     <!-- UNUSED string name="vthreshold">Precisión</string -->
     <!-- UNUSED string name="wait_scan">Buscando: espere&#8230;</string -->
-    <!-- TODO string name="calib_write_failed">Calib. upload: failed write</string -->
-    <!-- TODO string name="calib_read_failed">Calib. upload: failed read back</string -->
-    <!-- TODO string name="calib_check_failed">Calib. upload: failed check</string -->
-    <string name="calib_write_ok">Calibración Escrita en DistoX</string>
-    <string name="zip_saved">Guardar</string>
+    <string name="calib_write_failed">Carga de calib.: fallo de escritura</string>
+    <string name="calib_read_failed">Carga de calib.: fallo al releer</string>
+    <string name="calib_check_failed">Carga de calib.: fallo de comprobación</string>
+    <string name="calib_write_ok">Calibración escrita en el dispositivo</string>
+    <string name="zip_saved">Archivo ZIP guardado</string>
     <string name="zip_failed">Error al archivar Topografía</string>
     <string name="zip_share_failed">No se puede compartir el archivo zip</string>
     <string name="file_share_failed">No se pudo compartir el archivo</string>
@@ -872,7 +885,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="hide_leg">Visualizar tomas repetidas</string>
     <string name="hide_ids">Visualizar enumeración de las tomas</string>
     <string name="hide_splay">Visualizar las tomas radiales</string>
-    <!-- TODO string name="hide_scan">Scan sets</string -->
+    <string name="hide_scan">Conjuntos de escaneo</string>
     <string name="slope_lside">Pendiente l-lado</string>
 
     <!-- UNUSED string name="plan">Planta</string -->
@@ -893,12 +906,13 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="display_refresh">Pantalla actualizada</string>
     <string name="plan_view">planta</string>
     <string name="profile_view">sección</string>
-    <!-- TODO string name="xsection_view">x-section</string -->
+    <string name="both_view">ambas</string>
+    <string name="xsection_view">sección transversal</string>
 
     <string name="distox_err_ok">OK</string>
-    <string name="distox_err_headtail">Fallo conexión bluetooth</string>
-    <string name="distox_err_headtail_io">Fallo memoria DistoX I/O</string>
-    <string name="distox_err_headtail_eof">Fallo memoria EOF DistoX</string>
+    <string name="distox_err_headtail">Error al leer la memoria del dispositivo</string>
+    <string name="distox_err_headtail_io">Error de E/S en la memoria del dispositivo</string>
+    <string name="distox_err_headtail_eof">Error EOF en la memoria del dispositivo</string>
     <string name="distox_err_connected">Dispositivo conectado con éxito</string>
 
     <string name="ask_close_app">¿Cerrar TopoDroid?</string>
@@ -909,12 +923,13 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="ask_manual_update">¿Actualizar la traducción del manual?\nActual V. %1$d Instalado v. %2$d</string>
     <string name="ask_clear_equates">¿Eliminar todas las equivalencias?</string>
     <string name="ask_forget_device">¿Olvidar el dispositivo %1$s?</string>
-    <!-- TODO string name="ask_scan_delete">Delete scan-set?</string -->
+    <string name="ask_scan_delete">¿Eliminar el conjunto de escaneo?</string>
 
     <string name="button_add"       >Añadir</string>
     <string name="button_apply"     >Aplicar</string>
     <string name="button_back"      >Atrás</string>
     <string name="button_cancel"    >Cancelar</string>
+    <string name="button_continue">Continuar</string>
     <string name="button_forget">Olvidar</string>
     <string name="button_geocode"   >Código geográfico</string>
     <!-- UNUSED string name="button_change">Cambio</string -->
@@ -929,11 +944,11 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="button_current"   >Activa</string>
     <string name="button_delete"    >Eliminar  </string>
     <string name="button_duplicate" >Duplicada </string>
-    <!-- TODO string name="button_empty"     >Empty</string -->
+    <string name="button_empty">Vaciar</string>
     <string name="button_settime">Configurar hora</string>
     <string name="button_surface"   >Superficie   </string>
-    <!-- TODO string name="button_splay"    copyable="all">Splay</string -->
-    <!-- TODO string name="button_scan"     copyable="all">Scan</string -->
+    <string name="button_splay">Splay</string>
+    <string name="button_scan">Escanear</string>
     <string name="button_no_extend" >No extendida </string>
     <string name="button_eval"      >Eval      </string>
     <string name="button_evalg"     >G      </string>
@@ -951,7 +966,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="button_azimuth">Rumbo</string -->
     <string name="button_plot"    >Dibujo</string>
     <string name="button_less"    >Menos</string>
-    <!-- TODO string name="button_fewer"   >Fewer</string -->
+    <string name="button_fewer">Menos</string>
     <string name="button_more"    >Más</string>
     <string name="button_move"    >Mueve</string>
     <string name="button_next"    >Siguiente</string>
@@ -974,7 +989,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="button_reverse"   >Invertir</string>
     <!-- UNUSED string name="button_redo"      >Rehacer    </string -->
     <!-- UNUSED string name="button_regroup"   >Regroup   </string -->
-    <string name="button_dump"      >Enviar    </string>
+    <string name="button_dump"      >Volcar</string>
     <string name="button_renumber"  >Renumerar</string>
     <string name="button_bedding"   >plano de estratificación</string>
     <string name="button_replace"   >Reemplazar</string>
@@ -988,8 +1003,8 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="button_clear_memory">limpiar la memoria</string>
     <string name="button_save"      >Guardar   </string>
     <string name="button_select"    >Seleccionar </string>
-    <!-- TODO string name="button_toggle"    >Toggle</string -->
-    <!-- TODO string name="button_import"    >Import</string -->
+    <string name="button_toggle">Alternar</string>
+    <string name="button_import">Importar</string>
     <string name="button_submit">Enviar</string>
     <string name="button_leg_station">Estación principal</string>
     <string name="button_all_station">Todas las estaciones</string>
@@ -1016,9 +1031,9 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="button_splays">Tomas</string>
     <string name="button_wait">Espere</string>
 
-    <string name="button_write"     >Enviar calibración a distoX</string>
+    <string name="button_write"     >Cargar</string>
     <string name="button_xsection"  >Secciones transversales</string>
-    <!-- TODO string name="button_xpoint">Section-Point</string -->
+    <string name="button_xpoint">Punto de sección</string>
     <string name="xsection">Secciones transversales</string>
     <string name="buffer">búfer</string>
     <string name="buffer_size">Búfer: %1$d datos</string>
@@ -1032,12 +1047,12 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="mode_elevation">Elevation</string -->
     <string name="mode_grid">Cuadrículas</string>
     <string name="mode_fixed">Desplazar objetos</string>
-    <!-- TODO string name="mode_reference">Reference</string -->
-    <!-- TODO string name="mode_axes">Axes only</string -->
-    <!-- TODO string name="mode_names">Names</string -->
-    <!-- TODO string name="mode_endpoints">Endpoints</string -->
-    <!-- TODO string name="mode_surface">Surface</string -->
-    <!-- TODO string name="mode_photo">Photos</string -->
+    <string name="mode_reference">Referencia</string>
+    <string name="mode_axes">Solo ejes</string>
+    <string name="mode_names">Nombres</string>
+    <string name="mode_endpoints">Extremos</string>
+    <string name="mode_surface">Superficie</string>
+    <string name="mode_photo">Fotos</string>
     <string name="mode_scrap">Solo el fragmento actual</string>
     <string name="mode_outline">Solo poligonal</string>
     <string name="mode_scale_ref">Barra de referencia de escala</string>
@@ -1190,13 +1205,13 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_color">Colores claros</string>
     <string name="help_cwd">Carpeta de trabajo actual</string>
     <string name="help_join">Unir líneas</string>
-    <!-- TODO string name="help_text">Insert text</string -->
+    <string name="help_text">Insertar texto</string>
     <!-- UNUSED string name="help_continue">Continuar el dibujo de una línea</string -->
     <!-- UNUSED string name="help_contour">Editar Contorno</string -->
     <string name="help_current_station">Última estación guardada</string>
     <string name="help_azimuth">Asistente referencia del rumbo</string>
     <string name="help_refresh">Actualizar pantalla</string>
-    <string name="help_device">Opciones del dispositivo distoX</string>
+    <string name="help_device">Ventana del dispositivo</string>
     <string name="help_device_add">Agrega un dispositivo</string>
     <string name="help_add_topodroid">Crear nueva Topografía/calibración</string>
     <string name="help_import">Importar archivo zip o Therion</string>
@@ -1215,11 +1230,11 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_display_calib">Cambiar a pantalla de tomas eliminadas</string>
     <string name="help_validate">Validar la calibración</string>
     <string name="help_overview">Editar medición</string>
-    <string name="help_packets">Diálogo de paquetes DistoX </string>
+    <string name="help_packets">Diálogo de paquetes del dispositivo</string>
     <string name="help_plot">Introducir datos en dibujo</string>
     <string name="help_note">Editar notas Topografía</string>
     <string name="help_bluetooth">Reinicio conexión bluetooth</string>
-    <string name="help_remote">Control remoto DistoX</string>
+    <string name="help_remote">Control remoto del dispositivo</string>
     <string name="help_add_shot">Introducir una toma manualmente</string>
     <string name="help_info_shot">Estadísticas de topografía</string>
     <string name="help_gps_surveys">Información de topografía</string>
@@ -1240,7 +1255,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_plot_rename">Eliminar/Renombrar dibujo</string>
     <string name="help_plot_scrap">Residuos de dibujo</string>
     <string name="help_plot_search">Búsqueda de estaciones</string>
-    <string name="help_plot_switch">Activación dibujo</string>
+    <!-- UNUSED string name="help_plot_switch">Activación dibujo</string -->
     <string name="help_search">Búsqueda de estación</string>
     <string name="help_stats">Estadísticas de Topografía</string>
     <string name="help_save_plot">Exportar dibujo</string>
@@ -1282,15 +1297,16 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_save_calib">Guardar cambios en la información de calibración</string>
     <string name="help_export_survey">Exportar topografía</string>
     <!-- UNUSED string name="help_export_surveys">Exportar todas las topografías</string -->
-    <!-- TODO string name="help_bulkops_surveys">Surveys bulk operations</string -->
+    <string name="help_bulkops_surveys">Operaciones en bloque con topografías</string>
+    <string name="help_search_surveys">Buscar en la lista de topografías</string>
     <string name="help_loc">Posicionamiento GPS</string>
     <string name="help_delete_survey">Eliminar topografía</string>
     <string name="help_delete_calib">Eliminar calibración</string>
-    <string name="help_detach">Eliminar el DistoX seleccionado en la lista</string>
+    <string name="help_detach">Quitar el dispositivo activo</string>
     <string name="help_firmware">Actualización del firmware de DistoX2 </string>
     <string name="help_toggle">Cambiar DistoX a modo: Calibración/Normal</string>
     <string name="help_sdcard">Funciones de memoria DistoX</string>
-    <string name="help_read">Descargar calibración de DistoX</string>
+    <string name="help_read">Leer y mostrar los coeficientes de calibración del dispositivo</string>
     <string name="help_info_device">Información del dispositivo</string>
     <string name="help_scan">Buscando nuevos dispositivos</string>
     <!-- UNUSED string name="help_scan_ble">Escanear en busca de dispositivos BTLE</string -->
@@ -1300,7 +1316,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_group">Asignar automáticamente números grupo</string>
     <string name="help_cover">Distribución del ángulo de visualización de los datos de calibración</string>
     <string name="help_compute">Cálculo de calibración</string>
-    <string name="help_write">Enviar calibración a DistoX</string>
+    <string name="help_write">Escribir los coeficientes de calibración en el dispositivo (DistoX)</string>
     <string name="help_splays">Tomas como líneas o puntos</string>
 
     <string name="help_add_project">Agregar topografía</string>
@@ -1314,7 +1330,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="help_add_equate">Agregar relieves similares</string>
     <string name="help_all_equates">Todas las equivalencias posibles</string>
     <string name="help_equates">Lista relieves similares</string>
-    <!-- TODO string name="help_equate_surveys">List equating surveys</string -->
+    <string name="help_equate_surveys">Ver topografías equiparadas</string>
     <string name="help_stations_minus">Mostrar menos estaciones</string>
     <string name="help_stations_plus">Mostrar más estaciones</string>
 
@@ -1348,7 +1364,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="export_splays">Tomas</string>
     <string name="export_splays_named">Mostrar con nombre</string>
     <string name="export_stations">Estaciones</string>
-    <string name="export_surface">Superfice</string>
+    <string name="export_surface">Superficie</string>
     <string name="export_swap_lr">Intercambiar  L/R</string>
     <string name="export_trox">Formato Trox</string>
     <string name="export_walls">Paredes</string>
@@ -1385,7 +1401,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_audio">Comentario de audio</string>
     <string name="title_audio_list">Registros de audio</string>
     <string name="title_recalibrate">Calibraciones</string>
-    <!-- TODO string name="title_calibration">Calibration</string -->
+    <string name="title_calibration">Calibración</string>
     <string name="title_calib">Calibración</string>
     <string name="title_calib_check">Calibración: compruebe las tomas</string>
     <!-- UNUSED string name="title_check">Calibration-check</string -->
@@ -1396,17 +1412,17 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="title_contour">Contorno</string -->
     <!-- UNUSED string name="title_coord">Introduzca las coordenadas del punto:</string -->
     <string name="title_current_station">Última estación guardada</string>
-    <!-- TODO string name="title_scan_shot">Scan shots</string -->
-    <!-- TODO string name="title_scanset">Scan set</string -->
+    <string name="title_scan_shot">Tomas de escaneo</string>
+    <string name="title_scanset">Conjunto de escaneo</string>
 
     <string name="title_search">Búsqueda de estación/toma</string>
-    <!-- TODO string name="title_stations">Stations</string -->
+    <string name="title_stations">Estaciones</string>
     <string name="title_plot_search">Búsqueda de estaciones</string>
     <string name="title_pref_search">Búsqueda de configuración</string>
     <string name="title_gm_search">Búsqueda de datos de Calib</string>
     <string name="title_dangling">Tomas no adjuntadas</string>
-    <string name="title_device">Dispositivo DistoX</string>
-    <string name="title_device_select">Selecciona DistoX</string>
+    <string name="title_device">Dispositivos de topografía</string>
+    <string name="title_device_select">Seleccionar dispositivo de topografía</string>
     <string name="title_device_add">Agrega un dispositivo</string>
     <!-- UNUSED string name="title_discover">Buscar dispositivos DistoX &#8230; espere</string -->
     <!-- UNUSED string name="title_draw">Dibujo</string -->
@@ -1438,8 +1454,8 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_photo_comment">Comentario Foto</string>
     <string name="title_photo_list">Fotos</string>
     <string name="title_photo_view">Foto</string>
-    <!-- TODO string name="title_plan">Plan view</string -->
-    <!-- TODO string name="title_profile">Profile view</string -->
+    <string name="title_plan">Vista de planta</string>
+    <string name="title_profile">Vista de perfil</string>
     <string name="title_plot_save">Guardar dibujo como</string>
     <!-- UNUSED string name="title_plot_merge">Combinar dibujo</string -->
     <!-- UNUSED string name="title_plot_reload">Actualizar dibujo</string -->
@@ -1493,19 +1509,19 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_settings_3d">Configuración del visor 3d de TopoDroid</string>
     <string name="title_settings_dem">Configuración DEM de TopoDroid </string>
     <string name="title_settings_walls3d"> Configuración del modelo 3d de TopoDroid</string>
-    <string name="title_settings_geek">Indicador de configuración para principiantes </string>
-    <string name="title_settings_geek_survey">Frikis: Configuración de la topografía</string>
-    <string name="title_settings_geek_splay">Frikis: configuración de visualización </string>
-    <string name="title_settings_geek_plot">Frikis: configuración de dibujo </string>
-    <string name="title_settings_geek_line">Frikis: configuración de línea </string>
-    <string name="title_settings_geek_device">Frikis: configuración de DistoX</string>
-    <string name="title_settings_geek_import">Frikis: configuración de importación</string>
+    <string name="title_settings_geek">Ajustes secundarios</string>
+    <string name="title_settings_geek_survey">Ajustes secundarios: topografía</string>
+    <string name="title_settings_geek_splay">Ajustes secundarios: tomas laterales</string>
+    <string name="title_settings_geek_plot">Ajustes secundarios: dibujo</string>
+    <string name="title_settings_geek_line">Ajustes secundarios: líneas</string>
+    <string name="title_settings_geek_device">Ajustes secundarios: dispositivo</string>
+    <string name="title_settings_geek_import">Ajustes secundarios: importar/exportar</string>
     <string name="title_settings_log">Ajustes de registro en TopoDroid</string>
 
     <string name="title_shift">Cambio</string>
     <string name="title_shot_delete">¿Quiere eliminar la toma?</string>
-    <!-- TODO string name="title_shot_edit">Shot edit</string -->
-    <!-- TODO string name="title_multishot">Shots operations</string -->
+    <string name="title_shot_edit">Editar toma</string>
+    <string name="title_multishot">Operaciones con tomas</string>
     <string name="title_sensor_edit">Sensor</string>
     <string name="title_sensor_list">Datos Sensor</string>
     <string name="title_split">Dividir dibujo</string>
@@ -1519,14 +1535,14 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_team_dialog">Nombre del grupo</string>
     <string name="title_plot_rename">Operaciones de dibujo</string>
     <string name="title_plot_zoomfit">Ajuste de zoom / Orientación</string>
-    <string name="title_calib_export">Exportar topografía como &#8230;</string>
+    <string name="title_calib_export">Exportar calibración</string>
     <!-- UNUSED string name="title_zoom">Zoom</string -->
 
   <string name="title_read_names">Mapa de nombres de estaciones</string>
   <string name="title_import_shot">Importar Topografía</string>
   <string name="title_import_gps">Importar punto GPS</string>
   <string name="title_import_th2">Archivo Therion th2</string>
-    <!-- TODO string name="title_import_surveys">Surveys folder</string -->
+    <string name="title_import_surveys">Carpeta de topografías</string>
   <string name="title_infos">info topografía</string>
   <string name="title_graph_paper">Papel milimétrico en escala 1: 100</string>
   <string name="graph_paper_scale">Ajusta la línea a 5 cm</string>
@@ -1540,8 +1556,8 @@ debe ajustarlos a sus necesidades./n/n </string>
 
   <string name="pref_bulk_export_title">Exportación masiva de datos</string>
  <string name="pref_bulk_export_summary">Exportación masiva de todas las topografías</string>
-  <!-- TODO string name="pref_zip_save_title">ZIP auto-save</string -->
-  <!-- TODO string name="pref_zip_save_summary">Save ZIP whenever survey is closed</string -->
+  <string name="pref_zip_save_title">Autoguardado ZIP</string>
+  <string name="pref_zip_save_summary">Guardar ZIP al cerrar la topografía</string>
   <string name="pref_export_plot_title">Formato de exportación de croquis</string>
   <string name="pref_export_plot_summary">Formato de exportación de croquis predeterminado</string>
   <string name="pref_export_shots_title">Formato de exportación de datos</string>
@@ -1559,9 +1575,10 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_cat_exportenable">Activar exportaciones</string>
 
   <string name="pref_cat_calib">Ajustes de calibración</string>
-  <string name="pref_cat_device">Ajustes de distoX</string>
+    <string name="pref_cat_autocal">AUTOCALIB.</string>
+  <string name="pref_cat_device">DISPOSITIVOS</string>
   <string name="pref_cat_cave3d">VISOR 3D</string>
-  <string name="pref_cat_geek">Ajustes para principiantes</string>
+  <string name="pref_cat_geek">AJUSTES SECUNDARIOS</string>
   <string name="pref_cat_sketch">Esquizo 3D</string>
 	    
   <!-- UNUSED string name="pref_cat_log">Ajustes de dibujo</string -->
@@ -1574,8 +1591,8 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_single_back_summary">Cerrar ventanas con respaldo simple</string>
   <string name="pref_hide_navbar_title">barra de navegación</string>
   <string name="pref_hide_navbar_summary">Oculto. Se muestra deslizándose hacia arriba.</string>
-  <!-- TODO string name="pref_analytics_title">Share analytics</string -->
-  <!-- TODO string name="pref_analytics_summary">Enable functions analytics sharing</string -->
+  <string name="pref_analytics_title">Compartir analíticas</string>
+  <string name="pref_analytics_summary">Permitir compartir analíticas de uso de funciones</string>
 
   <string name="pref_raw_data_title">Datos sin procesar</string>
   <string name="pref_raw_data_summary">Mostrar datos sin procesar</string>
@@ -1707,7 +1724,7 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_csv_raw_summary">Exportar datos raw a CSV</string>
   <string name="pref_csv_sep_title">Separación CSV</string>
   <string name="pref_csv_sep_summary">Filas separadas CSV</string>
-  <string name="pref_csv_eol_title">CSV conocido</string>
+  <string name="pref_csv_eol_title">Fin de línea CSV</string>
   <string name="pref_csv_eol_summary">Grabar separación CSV</string>
   <string name="pref_gpx_single_track_title">GPX de tramo única</string>
   <string name="pref_gpx_single_track_summary">Proyecto de topografía en un solo track</string>
@@ -1730,15 +1747,27 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_wait_conn_title">Tiempo de espera de datos [ms]</string>
   <string name="pref_wait_conn_summary">Retraso en espera de que los datos estén listos [ms]</string>
   <string name="pref_conn_mode_title">Modo Conexión</string>
-  <string name="pref_conn_mode_summary">Modo conexión con DistoX</string>
+  <string name="pref_conn_mode_summary">Modo de conexión con el dispositivo para descargar datos</string>
 	    
   <!-- UNUSED string name="pref_auto_reconnect_title">Autoconectar</string -->
   <!-- UNUSED string name="pref_auto_reconnect_summary">Vuelva a conectar si se pierde la conexión</string -->
   
-  <string name="pref_second_distox_title">Topografía con 2 DistoX</string>
-  <string name="pref_second_distox_summary">Detectar con 2 DistoX</string>
+  <string name="pref_second_distox_title">Topografía con dos dispositivos</string>
+  <string name="pref_second_distox_summary">Topografiar con dos dispositivos</string>
+    <string name="pref_auto_calib_title">Autocalibración</string>
+    <string name="pref_auto_calib_summary">Activar la autocalibración</string>
+    <string name="pref_auto_badfactor_title">Factor de control de autocalibración</string>
+    <string name="pref_auto_badfactor_summary">Factor umbral del control de autocalib.</string>
+    <string name="pref_auto_mindata_title">Datos mínimos para autocalibración</string>
+    <string name="pref_auto_mindata_summary">Mínimo de datos para la autocalib.</string>
+    <string name="pref_auto_mintime_title">Intervalo de control de autocalibración</string>
+    <string name="pref_auto_mintime_summary">Intervalo entre controles de autocalib.</string>
+    <string name="pref_auto_maxbad_title">Límite de control de autocalibración</string>
+    <string name="pref_auto_maxbad_summary">Límite para superar el control de autocalib.</string>
   <string name="pref_auto_pair_title">Emparejamiento automático</string>
   <string name="pref_auto_pair_summary">Dispositivo emparejado</string>
+    <string name="pref_fab_measure_title">Botón de medida</string>
+    <string name="pref_fab_measure_summary">Activar el botón flotante de medida</string>
   <string name="pref_head_tail_title">Número de datos nuevos</string>
   <string name="pref_head_tail_summary">Obtener el número de datos antes de descargarlos</string>
   <string name="pref_socket_delay_title">Retardo en la conexión</string>
@@ -1769,12 +1798,12 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_bric_index_is_id_summary">Usar el índice BRIC como ID de toma</string>
   <string name="pref_sap5_bit16_bug_title">SAP5: anomalia bit-16</string>
   <string name="pref_sap5_bit16_bug_summary">SAP5: reparar anomalía bit-16</string>
-  <!-- TODO string name="pref_cvwy_abs_title" copyable="all">Cavway ABS threshold</string -->
-  <!-- TODO string name="pref_cvwy_abs_summary" copyable="bg">Cavway shot accuracy ABS threshold</string -->
-  <!-- TODO string name="pref_cvwy_dip_title" copyable="all">Cavway Dip threshold</string -->
-  <!-- TODO string name="pref_cvwy_dip_summary" copyable="bg">Cavway shot accuracy Dip threshold</string -->
-  <!-- TODO string name="pref_cvwy_angle_title" copyable="all">Cavway Angle threshold</string -->
-  <!-- TODO string name="pref_cvwy_angle_summary" copyable="bg">Cavway shot accuracy Angle threshold</string -->
+  <string name="pref_cvwy_abs_title">Cavway: umbral ABS</string>
+  <string name="pref_cvwy_abs_summary">Umbral ABS de precisión de tomas Cavway</string>
+  <string name="pref_cvwy_dip_title">Cavway: umbral Dip</string>
+  <string name="pref_cvwy_dip_summary">Umbral de inclinación magnética de tomas Cavway</string>
+  <string name="pref_cvwy_angle_title">Cavway: umbral de ángulo</string>
+  <string name="pref_cvwy_angle_summary">Umbral angular de precisión de tomas Cavway</string>
   <string name="pref_plot_screen_title">Ajustes de pantalla de croquis</string>
   <string name="pref_tool_line_title">Ajustes de línea</string>
   <string name="pref_tool_point_title">Ajustes de Puntos</string>
@@ -1792,8 +1821,8 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_text_size_summary">Tamaño del texto de las visuales</string>
   <string name="pref_symbol_size_title">Tamaño de símbolos</string>
   <string name="pref_symbol_size_summary">Tamaño de los símbolos en la barra inferior</string>
-  <!-- TODO string name="pref_toolbar_update_title">Toolbar update</string -->
-  <!-- TODO string name="pref_toolbar_update_summary">How to insert symbols in bottom bar</string -->
+  <string name="pref_toolbar_update_title">Actualización de la barra</string>
+  <string name="pref_toolbar_update_summary">Cómo insertar símbolos en la barra inferior</string>
   <!-- UNUSED string name="pref_closeness_title">Selección nodo</string -->
   <!-- UNUSED string name="pref_closeness_message">Sensibilidad para seleccionar punto verde (nodo)</string -->
   <!-- UNUSED string name="pref_eraseness_title">Tamaño goma de borrar</string -->
@@ -1910,8 +1939,8 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_shot_timer_summary">Tiempo en segundos antes de medir la dirección</string>
   <string name="pref_beep_volume_title">Volumen del sonido del contador</string>
   <string name="pref_beep_volume_summary">Nivel %% del volumen del pitido del contador</string>
-  <!-- TODO string name="pref_beep_length_title">Timer-beep length</string -->
-  <!-- TODO string name="pref_beep_length_summary">Duration of beep [msec]</string -->
+  <string name="pref_beep_length_title">Duración del pitido</string>
+  <string name="pref_beep_length_summary">Duración del pitido [ms]</string>
   <string name="pref_extend_frac_title">Extensión fraccional</string>
   <string name="pref_extend_frac_summary">La ampliación puede tener una parte decimal</string>
   <string name="pref_recent_shot_title">Tomas recientes</string>
@@ -1920,8 +1949,8 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_drawing_unit_summary">Escala de símbolos del dibujo</string>
   <string name="pref_unscaled_points_title">Símbolos de punto sin zoom</string>
   <string name="pref_unscaled_points_summary">Símbolos de punto sin aumentar</string>
-  <!-- TODO string name="pref_unscaled_lines_title">Non-zoomed line effects</string -->
-  <!-- TODO string name="pref_unscaled_lines_summary">Line effects are not zoomed</string -->
+  <string name="pref_unscaled_lines_title">Efectos de línea sin zoom</string>
+  <string name="pref_unscaled_lines_summary">Los efectos de línea no se amplían con el zoom</string>
   <string name="pref_segment_title">Precisión de la línea</string>
   <string name="pref_segment_message">Distancia Mínima entre dos puntos de una línea en el dibujo</string>
   <string name="pref_linestyle_title">Nº de puntos en línea</string>
@@ -2070,8 +2099,8 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_plot_shift_summary">Habilitar cambio de croquis y escala</string>
   <string name="pref_splay_alpha_title">Transparencia de tomas secundarias</string>
   <string name="pref_splay_alpha_summary">Transparencia de tomas secundarias [0: transparencia, 100: opaco]</string>
-  <!-- TODO string name="pref_reset_ids_title">ID\'s reset</string -->
-  <!-- TODO string name="pref_reset_ids_summary">Enable reset survey ID\'s</string -->
+  <string name="pref_reset_ids_title">Restablecer IDs</string>
+  <string name="pref_reset_ids_summary">Permitir restablecer los IDs de la topografía</string>
 
   <!-- UNUSED string name="pref_picker_type_title">Selector de simbología</string -->
   <!-- UNUSED string name="pref_picker_type_summary">Tipo de selector de simbología</string -->
@@ -2192,13 +2221,18 @@ debe ajustarlos a sus necesidades./n/n </string>
  <string name="welcome_db_version">DB v. %1$d, %2$d</string>
     <!-- NO string name="welcome_title">TopoDroid %1$s</string -->
     <string name="welcome_text">
-\nTopoDroid es una aplicación de código abierto destinado a dispositivos Android, con la finalidad de hacer topografías en cavidades con el dispositivo DistoX.
-\nNo existen garantías: Al utilizar TopoDoid, usted acepta las condiciones de uso. El autor no se hace responsable de las pédidas de datos que puedan ocurrir.
-\n\nManual: Botón de menú
-\n\nVisite http://sites.google.com/site/speleoapps para las aplicaciones y documentos complementarios.
-\nEnvíe sus comentarios, informes de errores, peticiones de características, a marco.corvi@gmail.com.
+\nGracias por elegir TopoDroid.
+\n\nTopoDroid es una aplicación Android de código abierto para topografiar cuevas con dispositivos electrónicos integrados.
+\nDispositivos compatibles: DistoX, Cavway, BRIC, SAP, DiscoX y JedEye.
+\n\nSin garantía: al usarla acepta que el autor no se hace responsable de ninguna pérdida de datos ni daño alguno.
+\n\nNovedades: https://github.com/marcocorvi/topodroid/blob/master/changes/%1$s.md
+\nAyuda: menú "Ayuda"
+\nPáginas del manual: icono del libro en el diálogo de ayuda
+\nDocumentación: https://sites.google.com/site/speleoapps
+\nDescargas: https://marcocorvi.altervista.org/caving/speleoapps/speleoapks/TopoDroidApks.html
+\nComentarios, informes de errores, peticiones de funciones: marco.corvi@gmail.com
 \n
-\nTraducción al español Manu Guerrero manuguerreros@gmail.com
+\nTraducción al español: Manu Guerrero manuguerreros@gmail.com
     </string>
 
   <!-- LAS CADENAS DE DIÁLOGO DE FIRMWARE SE PUEDEN DEJAR SIN TRADUCIR: marque OK cadenas sin traducir -->
@@ -2223,10 +2257,10 @@ debe ajustarlos a sus necesidades./n/n </string>
    <string name="firmware_file_exists">Existe archivo firmware</string>
    <string name="firmware_file_missing">No hay archivo firmware</string>
    <!-- UNUSED string name="ask_dump">¿Quiere cargar el firmware?</string -->
-   <string name="ask_upload">¿Quiere subir el firmware?</string>
+   <string name="ask_upload">¿Subir el firmware? (tenga paciencia)</string>
    <string name="ask_download">¿Descargar firmware? (ser paciente)</string>
-   <string name="ask_upload_not_compatible">Firmware el archivo no parece correcto. \n¿Quiere probar a cargarlo?</string>
-   <string name="firmware_upload_no_sign">Error al verificar dell\'HW el DistoX</string>
+   <string name="ask_upload_not_compatible">El archivo de firmware no parece correcto.\n¿Cargarlo igualmente? (tenga paciencia)</string>
+   <string name="firmware_upload_no_sign">Error al verificar el hardware del dispositivo</string>
    <string name="firmware_upload_bad_sign">HW DistoX incompatible</string>
    <!-- UNUSED string name="firmware_file_dumped">Archivo de firmware guardado %1$s tamaño %2$d</string -->
    <string name="firmware_file_uploaded">Archivo de firmware cargado %1$s escribir %2$d / %3$d</string>
@@ -2255,7 +2289,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="equate_no_station">No se seleccionó ningún punto de referencia</string -->
     <string name="equate_no_stations">Muy pocos puntos fuertes</string>
     <string name="equate_no_nearby">No hay punto fuerte</string>
-    <!-- TODO string name="equate_exists">Stations already equated</string -->
+    <string name="equate_exists">Estaciones ya equiparadas</string>
     <!-- UNUSED string name="equate_same_station">Cannot equate a station with itself</string -->
 
     <!-- UNUSED string name="menu_new">Nuevo</string -->
@@ -2278,9 +2312,9 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_drop">¿Eliminar relieves? </string>
     <string name="title_tdconfig">Escribir nombre de la Topografía</string>
     <string name="title_surveys">Relieves</string>
-    <!-- TODO string name="title_tdsurveys">Select survey</string -->
-    <!-- TODO string name="title_symbols">Active tools</string -->
-    <!-- TODO string name="title_symbol_choose">Tool selection</string -->
+    <string name="title_tdsurveys">Seleccionar topografía de estaciones</string>
+    <string name="title_symbols">Herramientas activas</string>
+    <string name="title_symbol_choose">Selección de herramientas</string>
 
     <string name="exported">Archivo guardado %1$s</string>
     <string name="export_failed">Exportación fallida</string>
@@ -2374,8 +2408,8 @@ debe ajustarlos a sus necesidades./n/n </string>
 
     <string name="plan_proj">Planta</string>
     <string name="profile_proj">Secciones</string>
-    <string name="dist_no_path">%1$s %2$s: D %3$.1f (%4$.1f %5$.1f %6$.1f) %7$.1f %8$.1f</string>
-    <string name="dist_path">%1$s %2$s: D %3$.1f (%4$.1f %5$.1f %6$.1f) %7$.1f %8$.1f Cueva %9$.1f</string>
+    <string name="dist_no_path">%1$s %2$s: D %3$.2f (%4$.2f %5$.2f %6$.2f) %7$.2f %8$.2f</string>
+    <string name="dist_path">%1$s %2$s: D %3$.2f (%4$.2f %5$.2f %6$.2f) %7$.2f %8$.2f Camino %9$.2f</string>
     <!-- UNUSED string name="measure">medida</string -->
 
     <!-- UNUSED string name="style_stroke">Trazo</string -->
@@ -2423,14 +2457,14 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="survey_splays"> Tomas laterales: </string>
     <string name="survey_splays_length"> Longitud tomas laterales: </string>
 
-    <string name="cave_east"> E: %1$.1f</string>
-    <string name="cave_north"> N: %1$.1f</string>
-    <string name="cave_vert"> Z: %1$.1f</string>
+    <string name="cave_east"> E: %1$.2f</string>
+    <string name="cave_north"> N: %1$.2f</string>
+    <string name="cave_vert"> Z: %1$.2f</string>
 
     <string name="cave_distance">Distancia 3D : %1$.2f</string>
-    <string name="horz_distance">Distancia 2D horizontal: %1$.1f</string>
-    <string name="cave_length">Longitud de la cueva: %1$.2f %2$.1f %3$.1f</string>
-    <string name="cave_angle">Rumbo: %1$.0f  inclinación: %2$.0f</string>
+    <string name="horz_distance"> Distancia horizontal 2D: %1$.2f</string>
+    <string name="cave_length"> Longitud de la cueva: %1$.1f D+ %2$.1f D- %3$.1f</string>
+    <string name="cave_angle"> Rumbo: %1$.1f  Inclinación: %2$.1f</string>
 
   <string name="east">E</string>
   <string name="north">N</string>
@@ -2463,7 +2497,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- NO string name="walls_powercrust">Recubrimiento fuerte</string -->
     <string name="walls_hull">Recubrimiento</string>
     <string name="walls_bubble">Burbuja</string>
-    <string name="walls_tube">condominio</string>
+    <string name="walls_tube">Tubo</string>
     <!-- NO string name="walls_delaunay">Delaunay</string -->
 
     <!-- UNUSED string name="powercrust_few_splays">Recubrimiento fuerte: muy pocas tomas radiales</string -->
@@ -2630,6 +2664,6 @@ debe ajustarlos a sus necesidades./n/n </string>
     <!-- UNUSED string name="help_surface_3d">superficie</string -->
     <string name="help_color_3d">Colores</string>
     <!-- UNUSED string name="help_frame_3d">Cuadrícula</string -->
-    <!-- TODO string name="help_legs">Legs display</string -->
+    <string name="help_legs">Visualización de visuales</string>
 
 </resources>

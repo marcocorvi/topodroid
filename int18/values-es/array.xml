@@ -1,18 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-  <!-- TODO string-array name="scanLegType">
-     <item name="s">Generic</item>
-     <item name="sX">XSection</item>
-     <item name="sH">Horizontal</item>
-     <item name="sV">Vertical</item>
-  </string-array -->
 
-  <!-- TODO string-array name="toolbarUpdate">
-     <item name="oldest">Replace oldest</item>
-     <item name="front">Put at front</item>
-     <item name="front_oldest">At front, drop oldest</item>
-  </string-array -->
 
   <string-array name="teamNames">
      <item name="plain">Texto sin formato</item>
@@ -326,4 +315,53 @@
      <item name="xsection">Sección transversal</item>
   </string-array>
 
+  <string-array name="scanLegType">
+     <item name="s">Genérico</item>
+     <item name="sX">Sección transversal</item>
+     <item name="sH">Horizontal</item>
+     <item name="sV">Vertical</item>
+  </string-array>
+  <string-array name="toolbarUpdate">
+     <item name="oldest">Sustituir el más antiguo</item>
+     <item name="front">Poner al principio</item>
+     <item name="front_oldest">Al principio, quitar el más antiguo</item>
+  </string-array>
+  <string-array name="importDatamode">
+     <item name="normal">normal</item>
+     <item name="diving">buceo</item>
+  </string-array>
+  <string-array name="exportShots">
+     <item name="none">ninguno</item>
+     <item name="therion">Therion</item>
+     <item name="compass">Compass</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="polygon">Polygon</item>
+     <item name="survex">Survex</item>
+     <item name="topo">Topo</item>
+     <item name="toporobot">TopoRobot</item>
+     <item name="visualtopo">VisualTopo</item>
+     <item name="walls">Walls</item>
+     <item name="winkarst">Winkarst</item>
+     <item name="csv">CSV</item>
+     <item name="dxf">DXF</item>
+  </string-array>
+  <string-array name="exportPlot">
+     <item name="none">ninguno</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+     <item name="pdf">PDF</item>
+  </string-array>
+  <string-array name="exportPlotAuto">
+     <item name="none">ninguno</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+  </string-array>
 </resources>

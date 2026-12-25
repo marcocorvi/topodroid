@@ -326,4 +326,42 @@
      <item name="xsection">Sezione cross</item>
   </string-array>
 
+  <string-array name="importDatamode">
+     <item name="normal">normale</item>
+     <item name="diving">immersione</item>
+  </string-array>
+  <string-array name="exportShots">
+     <item name="none">nessuno</item>
+     <item name="therion">Therion</item>
+     <item name="compass">Compass</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="polygon">Polygon</item>
+     <item name="survex">Survex</item>
+     <item name="topo">Topo</item>
+     <item name="toporobot">TopoRobot</item>
+     <item name="visualtopo">VisualTopo</item>
+     <item name="walls">Walls</item>
+     <item name="winkarst">Winkarst</item>
+     <item name="csv">CSV</item>
+     <item name="dxf">DXF</item>
+  </string-array>
+  <string-array name="exportPlot">
+     <item name="none">nessuno</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+     <item name="pdf">PDF</item>
+  </string-array>
+  <string-array name="exportPlotAuto">
+     <item name="none">nessuno</item>
+     <item name="therion">Therion</item>
+     <item name="csurvey">cSurvey</item>
+     <item name="xtherion">xtherion</item>
+     <item name="dxf">DXF</item>
+     <item name="svg">SVG</item>
+     <item name="shp">SHP</item>
+  </string-array>
 </resources>

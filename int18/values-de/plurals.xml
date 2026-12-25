@@ -29,4 +29,18 @@
     <item quantity="one">Eine Vermessung exportiert nach %1$s</item>
     <item quantity="other">%2$d Vermessungen exportiert nach %1$s</item>
   </plurals>
+  <plurals name="surveys_import">
+    <item quantity="zero">Keine Vermessung importiert</item>
+    <item quantity="one">Eine Vermessung importiert</item>
+    <item quantity="other">%1$d Vermessungen importiert</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">Eine Vermessung löschen?</item>
+    <item quantity="other">%1$d Vermessungen löschen?</item>
+  </plurals>
+  <plurals name="found_calib_groups">
+    <item quantity="zero">Keine Gruppe gefunden</item>
+    <item quantity="one">%1$d Gruppe gefunden</item>
+    <item quantity="other">%1$d Gruppen gefunden</item>
+  </plurals>
 </resources>

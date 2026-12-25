@@ -33,4 +33,13 @@
     <item quantity="other">Export d\'%1$s relevé sur %2$d</item>
   </plurals>
   
+  <plurals name="surveys_import">
+    <item quantity="zero">Aucun relevé importé</item>
+    <item quantity="one">Un relevé importé</item>
+    <item quantity="other">%1$d relevés importés</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">Supprimer un relevé ?</item>
+    <item quantity="other">Supprimer %1$d relevés ?</item>
+  </plurals>
 </resources>
