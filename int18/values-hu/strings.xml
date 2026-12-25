@@ -151,6 +151,11 @@
     <string name="failed_append_to_line">Nem sikerült másik vonalhoz kapcsolni</string>
     <string name="failed_zoomfit">Sikertelen teljes nagyítás</string>
     <string name="fail_forget_device">Az Android nem tudta elfelejteni a BT eszközt</string>
+    <string name="fail_load_both">Nem sikerült betölteni az alaprajzot és az oldalnézetet\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_load_plan">Nem sikerült betölteni az alaprajzot\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_load_profile">Nem sikerült betölteni az oldalnézetet\nHa folytatja, a rendszer visszaállítja az adatokat a biztonsági mentésből</string>
+    <string name="fail_remap_station">Nem sikerült a mérési pontok újraleosztása</string>
+    <string name="fail_drop_photo">Nem sikerült eltávolítani a fényképet</string>
 
     <string name="bric_device">Műszer %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
