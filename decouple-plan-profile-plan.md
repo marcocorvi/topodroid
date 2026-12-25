@@ -73,6 +73,7 @@ The maintainer suggested this order (a suggestion, not a requirement):
   - **At most one plan and one profile are open at a time** (confirmed 2026-12-15). Every combination is valid: none, plan only, profile only, or both, not necessarily a pair. A list of slots (two plans at once) is **not** needed, so the static `DrawingSurface` managers keep their current shape.
   - **Both slots empty** is a valid state (e.g. the open sketch was deleted, or a mission C tab has nothing chosen yet). `DrawingWindow` must not crash or close by itself; today `loadFiles` closes the window when a view is missing, and that check is replaced by per-slot handling.
 - **Per-slot survey calculation:** each slot computes station positions from **its own** start station. Today there is one `mNum` (82 uses in `DrawingWindow`) built from `mPlot1.start` (lines 4047, 4377, 8835, 11201); it becomes one `TDNum` per slot, accessed through a helper (`numFor(slot)`).
+  - **Shared calculation (performance):** `TDNum` objects are kept in a small cache keyed by **start station + data version** (the data version changes on any shot edit, data download or settings change that affects the reduction). Slots with the same start share one `TDNum`, and reloading a slot reuses it while nothing has changed. Pairs always have the same start (§3.2 rule 4), so the off-mode switch never recomputes, and the cost stays as today. Only a plan and a profile with different starts, open together, compute twice.
 - **On disk:** the data always stays in the format older releases understand, complete `p` + `s` pairs.
 - **One place:** only `DataHelper` knows about pairs.
 
@@ -187,7 +188,7 @@ The new UI offers these per sketch; the off-mode UI uses the pair versions.
 | 3 | Exporters (§4.3). No visible change for existing pairs | 2 |
 | 4 | Remove the consecutive-id assumption from reading (§4.4) | 1 |
 | 5 | Database sketch methods and companion support (§4.5). The existing pair methods are rewritten on top of them | 4 |
-| 6a | One `TDNum` per slot (`numFor(slot)`), still calculated from the plan's start for both. No visible change | 2 |
+| 6a | One `TDNum` per slot (`numFor(slot)`), still calculated from the plan's start for both, through the shared `TDNum` cache (start station + data version). No visible change, no extra calculation | 2 |
 | 6b | Slot model: `loadSlot(type, pid)`, empty slots (including both empty), each slot from its own start station (§3.2 rule 4 exceptions). No visible change for existing pairs | 6a, 5 |
 | 6c | Off-mode switch loads the same-named sketch into the other slot; companions promote on drawing. **Visible change for all users: the switch reloads** | 6b |
 | 7 | Setting, strings and translation markers (§4.6) | – |
@@ -252,6 +253,7 @@ These test R3, the riskiest requirement now that everyone runs the new code.
 | Plan/profile switch (reload) keeps zoom, offset and current station; no unsaved changes lost | – | ✔ | – |
 | A plan and a profile with different start stations and different base names loaded together: positions, references, data download | – | – | ✔ |
 | Data download while a sketch is open | – | ✔ | ✔ |
+| **Timing** on a large survey (thousands of shots, loops): open a sketch, plan/profile switch, data download. Compare with the current release; no step may be noticeably slower except the first switch after opening | ✔ (baseline) | ✔ | ✔ |
 
 ---
 
@@ -279,6 +281,8 @@ These test R3, the riskiest requirement now that everyone runs the new code.
 | 18 | **Plan-side references to the profile** (`recomputeProfileReference`, projected-profile azimuth) assume the profile is the plan's partner | Medium / Low | Take them from whichever profile is in the profile slot, or show none when the slot is empty |
 | 19 | **A deleted view's drawing reappears** (older release loads it, or the promote rule restores it), or **is lost** (a file operation forgets the `.del.tdr` file) | Medium / Medium | Rename to `<survey>-<name>.del.tdr`; never promote `~td:companion:del`; one `TDPath` helper for the name, used by every file operation listed in §3.4. An older release archiving or renaming the survey drops or orphans it: accepted, it is deleted data |
 | 20 | **Start stations of a linked pair diverge** → older releases show a shifted profile | Medium / Medium | Changing one view's start updates both rows; existing pairs with different starts use the plan's start |
+| 21 | **Slower switching or data download** from extra survey calculations (`TDNum`, including loop closure) | Medium / Medium | Shared `TDNum` cache by start station + data version (§3.1); timing check in the test matrix |
+| 22 | **Stale shared `TDNum`** after a data change that doesn't bump the data version → wrong station positions | Low / Medium | Bump the version in one place (`DataHelper` shot writes, data download, reduction settings); clear the cache when the survey changes |
 
 ---
 
