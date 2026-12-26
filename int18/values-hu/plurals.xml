@@ -36,4 +36,13 @@
     <item quantity="one">Exportált %1$s a %2$d mérésből</item>
     <item quantity="other">Exportált %1$s a %2$d mérésből</item>
   </plurals>
+  <plurals name="surveys_import">
+    <item quantity="zero">Nincs importált felmérés</item>
+    <item quantity="one">Egy felmérés importálva</item>
+    <item quantity="other">%1$d felmérés importálva</item>
+  </plurals>
+  <plurals name="surveys_delete">
+    <item quantity="one">Törli ezt a felmérést?</item>
+    <item quantity="other">Törli a(z) %1$d felmérést?</item>
+  </plurals>
 </resources>
