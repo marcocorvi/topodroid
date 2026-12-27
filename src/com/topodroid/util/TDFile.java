@@ -516,8 +516,8 @@ public class TDFile
       return new DataOutputStream( bos );
     } catch ( FileNotFoundException e ) {
       e.printStackTrace();
+      throw e; // the caller handles it
     }
-    return null;
   }
 
   // ----------------------------------------------------------------------------
