@@ -214,6 +214,7 @@ public class TDFile
       return new DataInputStream( bfis );
     } catch ( FileNotFoundException e ) {
       TDLog.e("file not found " + name );
+      // throw e;
     }
     return null;
   }
@@ -237,6 +238,7 @@ public class TDFile
       return new DataOutputStream( bfos );
     } catch ( FileNotFoundException e ) {
       TDLog.e("file not found " + name );
+      // throw e;
     }
     return null;
   }
@@ -257,6 +259,7 @@ public class TDFile
       return new BufferedReader( fr );
     } catch ( FileNotFoundException e ) {
       TDLog.e("file not found " + name );
+      // throw e;
     }
     return null;
   }
@@ -279,6 +282,7 @@ public class TDFile
       return new BufferedWriter( fr );
     } catch ( FileNotFoundException e ) {
       TDLog.e("file not found " + name );
+      // throw e;
     }
     return null;
   }
@@ -477,6 +481,7 @@ public class TDFile
       return new DataOutputStream( bos );
     } catch ( FileNotFoundException e ) {
       e.printStackTrace();
+      // throw e;
     }
     return null;
   }

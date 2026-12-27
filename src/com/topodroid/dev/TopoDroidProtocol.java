@@ -225,7 +225,6 @@ public class TopoDroidProtocol
 
         mBearing  = PacketData.bearing( b ); // b * 180.0 / 32768.0; // 180/0x8000;
         mClino    = PacketData.clino( c );
-		// mClino    = c * 90.0  / 16384.0; // 90/0x4000;
         // if ( c >= 32768 ) { mClino = (65536 - c) * (-90.0) / 16384.0; }
         mRoll     = PacketData.roll( r ); // r * 180.0 / 128.0;
 
@@ -266,7 +265,6 @@ public class TopoDroidProtocol
           mAcceleration = acc;
           mMagnetic = mag;
           mDip  = PacketData.clino( dip );
-		  // mDip = dip * 90.0  / 16384.0; // 90/0x4000;
           // if ( dip >= 32768 ) { mDip = (65536 - dip) * (-90.0) / 16384.0; }
           mRoll = PacketData.rollHigh( rh ); // mRoll  = rh * 180.0 / 32768.0; // 180/0x8000;
           // if ( LOG ) TDLog.v( TAG + "packet V " + String.format(Locale.US, " %.2f %.2f %.2f roll %.1f", mAcceleration, mMagnetic, mDip, mRoll ) );

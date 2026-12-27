@@ -986,11 +986,7 @@ public class GMActivity extends MyActivity
   {
     super.onCreate( savedInstanceState );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
-    setContentView(R.layout.gm_activity);
+    setContent(R.layout.gm_activity);
     mApp = (TopoDroidApp) getApplication();
     mApp_mDData = TopoDroidApp.mDData;
     mTwoSensors = TDInstance.isDeviceTwoSensors();

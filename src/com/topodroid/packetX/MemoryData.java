@@ -48,9 +48,6 @@ public class MemoryData
   {
     int c = toInt( b2, b1 );
     return PacketData.clino( c );
-    // double cc = c * 90.0  / 16384.0; // 90/0x4000;
-    // if ( c >= 32768 ) { cc = (65536 - c) * (-90.0) / 16384.0; }
-    // return cc;
   }
 
   public static int toInt( byte b ) 

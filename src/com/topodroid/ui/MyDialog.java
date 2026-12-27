@@ -135,6 +135,15 @@ abstract public class MyDialog extends Dialog
     if ( getWindow() != null ) getWindow().setBackgroundDrawable( new ColorDrawable( Color.TRANSPARENT ) );
   }
 
+  /** initialize a layout with no title and no help
+   * @param layout_resource layout resource id
+   */
+  protected void initPlainLayout( int layout_resource )
+  {
+    setContentView( layout_resource );
+    getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT ); // NullPointerException
+  }
+
   /** initialize the layout - utility method for derived classes
    * @param layout_resource layout resource id
    * @param title_resource  title resource id

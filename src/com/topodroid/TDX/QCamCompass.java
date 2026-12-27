@@ -17,6 +17,7 @@ import com.topodroid.util.TDUtil;
 import com.topodroid.ui.MyButton;
 import com.topodroid.ui.TDLayout;
 import com.topodroid.ui.ExifInfo;
+// import com.topodroid.ui.MyDialog;
 import com.topodroid.prefs.TDSetting;
 
 import android.app.Dialog;
@@ -196,6 +197,12 @@ class QCamCompass extends Dialog
     }
   }
 
+  private void initPlainLayout( int layout_resource )
+  {
+    setContentView( layout_resource );
+    getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT );
+  }
+
   @Override
   public void onCreate(Bundle savedInstanceState) 
   {
@@ -204,15 +211,13 @@ class QCamCompass extends Dialog
     // requestWindowFeature( Window.FEATURE_NO_TITLE ); // moved at start of method
     // TDLog.v("QCAM camera " + mCamera );
     if ( mCamera == PhotoInfo.CAMERA_TOPODROID ) {
-      setContentView(R.layout.qcam_compass);
-      getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT );
+      initPlainLayout( R.layout.qcam_compass );
       // lock screen orientation
       mSurface = (QCamDrawingSurface) findViewById( R.id.drawingSurface ); // TEXTURE
       mSurface.mQCam = this;
       // mSurface.setOnTouchListener( this );
     } else {
-      setContentView(R.layout.qcam_compass_two);
-      getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT );
+      initPlainLayout( R.layout.qcam_compass_two );
       // lock screen orientation
       mTexture = (QCamDrawingTexture) findViewById( R.id.drawingTexture );
       mPhotoSurface = (PhotoSurface) findViewById( R.id.drawingSurface );

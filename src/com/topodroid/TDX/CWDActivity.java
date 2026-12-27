@@ -190,11 +190,7 @@ public class CWDActivity extends MyActivity
   {
     super.onCreate( b );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
-    setContentView(R.layout.cwd_activity);
+    setContent(R.layout.cwd_activity);
     // mApp = (TopoDroidApp) getApplication();
     // mBaseName = TDInstance.cbd;
 

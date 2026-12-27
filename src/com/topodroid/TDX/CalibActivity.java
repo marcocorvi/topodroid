@@ -161,12 +161,8 @@ public class CalibActivity extends MyActivity
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
     mApp     = (TopoDroidApp)getApplication();
-    setContentView(R.layout.calib_activity);
+    setContent( R.layout.calib_activity );
     mTwoSensors  = TDInstance.isDeviceTwoSensors();
     // TDLog.v("Calib Activity: two-sensors " + mTwoSensors );
 

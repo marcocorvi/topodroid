@@ -43,8 +43,8 @@ public class MyTitleBar extends LinearLayout implements View.OnClickListener
     void onTitleBarMenuItem( int button, int item, String text );
   }
 
-  private int[] IDS = { R.id.title_btn0, R.id.title_btn1, R.id.title_btn2, R.id.title_btn3 };
-  private boolean[] mEnabled = { true, true, true, true };
+  private int[] IDS = { R.id.title_btn0, R.id.title_btn1, R.id.title_btn2, R.id.title_btn3, R.id.title_btn4 };
+  private boolean[] mEnabled = { true, true, true, true, true };
 
   private TextView mTitle;
   private OnTitleBarListener mListener = null;

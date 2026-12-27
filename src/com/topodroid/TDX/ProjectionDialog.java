@@ -403,7 +403,6 @@ class ProjectionDialog extends MyDialog
 
     // mIsNotMultitouch = ! TDandroid.checkMultitouch( this );
 
-    // setContentView( R.layout.projection_dialog );
     initLayout( R.layout.projection_dialog, getTheTitle() );
 
     mSeekBar   = (SeekBar) findViewById(R.id.seekbar );

@@ -173,10 +173,6 @@ public class FixedActivity extends MyActivity
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
     // mApp = (TopoDroidApp)getApplication();
     mContext = this;
 
@@ -208,7 +204,7 @@ public class FixedActivity extends MyActivity
     // if ( extras != null ) {
     // }
 
-    setContentView(R.layout.fixed_activity);
+    setContent(R.layout.fixed_activity);
 
     // mBtHelp  = (Button) findViewById( R.id.button_help ); // TOOLBAR
     // mBtHelp.setOnClickListener( this );

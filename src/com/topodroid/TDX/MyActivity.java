@@ -14,15 +14,18 @@ package com.topodroid.TDX;
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDRequest;
 import com.topodroid.ui.MyTitleBar;
+import com.topodroid.prefs.TDSetting;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 
 import android.window.OnBackInvokedDispatcher;
 import android.window.OnBackInvokedCallback;
 
 import android.view.KeyEvent;
+import android.view.View;
 
 import androidx.annotation.RequiresApi;
 
@@ -240,6 +243,8 @@ abstract public class MyActivity extends Activity
     }
   }
 
+  // TITLE BAR -----------------------------------------------------
+
   /** switch to another activity
    */
   protected void switchTo( Class<?> target )
@@ -262,5 +267,44 @@ abstract public class MyActivity extends Activity
     finish();
   }
 
+  // CUTOUT -----------------------------------------------------------------
+  protected void padRootView()
+  {
+    final View root = findViewById( R.id.root_view );
+    root.setOnApplyWindowInsetsListener( new View.OnApplyWindowInsetsListener() {
+      @Override
+      public android.view.WindowInsets onApplyWindowInsets( View v, android.view.WindowInsets insets )
+      {
+        int left   = insets.getSystemWindowInsetLeft();
+        int right  = insets.getSystemWindowInsetRight();
+        int top    = insets.getSystemWindowInsetTop();
+        int bottom = insets.getSystemWindowInsetBottom();
+        if ( TDandroid.AT_LEAST_API_28 ) {
+          android.view.DisplayCutout cutout = insets.getDisplayCutout();
+          if ( cutout != null ) {
+            left    = Math.max( left,   cutout.getSafeInsetLeft() );
+            right   = Math.max( right,  cutout.getSafeInsetRight() );
+            top     = Math.max( top,    cutout.getSafeInsetTop() );
+            bottom  = Math.max( bottom, cutout.getSafeInsetBottom() );
+          }
+        }
+        v.setPadding( left, top, right, bottom );
+        return insets;
+      }
+    } );
+  }
+
+  protected void setContent( int res_id )
+  {
+    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
+    TDandroid.setScreenOrientation( this );
+    if ( TDandroid.AT_LEAST_API_28 ) {
+      android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+      lp.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+      getWindow().setAttributes( lp );
+    }
+    setContentView( res_id );
+    padRootView();
+  }
   
 }

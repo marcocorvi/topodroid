@@ -180,7 +180,6 @@ public class BtAliasActivity extends MyActivity
     super.onCreate( b );
 
     TopoDroidApp.updateAnalytic( TDAnalytics.BT_ALIAS );
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
 
     int cnt = 0;
     for ( String name : Device.mAdvertisedNames ) {
@@ -197,9 +196,8 @@ public class BtAliasActivity extends MyActivity
       }
     }
 
-    TDandroid.setScreenOrientation( this );
+    setContent(R.layout.bt_alias_activity);
 
-    setContentView(R.layout.bt_alias_activity);
     // mApp = (TopoDroidApp) getApplication();
     // mBaseName = TDInstance.cbd;
 

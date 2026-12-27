@@ -53,6 +53,10 @@ public class TDUtil
   public static final float IN2M = 0.0254f;
   public static final float YD2M = 0.9144f;
 
+  // public static final long   unsignedToSigned( long x )   { return ( x >= ZERO )? x - NEG : x ; }
+  public static final float  unsignedToSigned( float x )  { return ( x >= ZERO )? x - NEG : x ; }
+  public static final double unsignedToSigned( double x ) { return ( x >= ZERO )? x - NEG : x ; }
+
   // COPIES ---------------------------------------------------------------
 
   /** copy an array of strings, possibly truncating 

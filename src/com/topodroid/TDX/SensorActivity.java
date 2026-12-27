@@ -76,11 +76,7 @@ public class SensorActivity extends MyActivity
     super.onCreate( savedInstanceState );
     TopoDroidApp.updateAnalytic( TDAnalytics.SENSOR );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
-    setContentView(R.layout.sensor_activity);
+    setContent(R.layout.sensor_activity);
     // mApp = (TopoDroidApp) getApplication();
     mSensorManager = (SensorManager)getSystemService( Context.SENSOR_SERVICE );
 

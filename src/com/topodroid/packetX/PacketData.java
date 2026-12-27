@@ -19,18 +19,16 @@ import java.util.Locale;
 
 public class PacketData
 {
-  public final static double A_90  = 16384.0; // 0x4000;
-  public final static double A_180 = 32768.0; // 0x8000;
+  public final static double A_90  = 16384.0;
+  public final static double A_180 = 32768.0;
   public final static double A_360 = 65536.0;
-  public final static int I_180    = 32768;
-  public final static int I_360    = 65536;
   public final static double TO_90  =  90.0 / A_90;
-  public final static double TO_180 = 180.0 / A_180; // 180/0x8000;
-  public final static double TO_360 = 360.0 / A_360; // 360/0x10000;
+  public final static double TO_180 = 180.0 / A_180;
+  public final static double TO_360 = 360.0 / A_360;
 
   static public double bearing( double b ) { return b * TO_180; }
 
-  static public double clino( double c ) { return ( c >= I_180 )? (I_360 - c) * ( - TO_90 ) : c * TO_90; }
+  static public double clino( double c ) { return TDUtil.unsignedToSigned( c ) * TO_90; }
 
   static public double roll( double r ) { return r * 180.0 / 128.0; }
   static public double rollHigh( double r ) { return r * TO_180; }
