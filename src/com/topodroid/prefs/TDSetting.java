@@ -647,8 +647,12 @@ public class TDSetting
   // public static final int PICKER_GRID_3 = 3;
   // public static int mPickerType = PICKER_LIST;
   // public static int mRecentNr     = 4;        // nr. most recent symbols
-  public static boolean mSingleBack = false; // with single back
-  public static boolean mHideNavBar = false; // hide nav_bar
+  public static boolean mSingleBack = false;    // with single back
+  public static boolean mHideNavBar = false;    // hide nav_bar
+  public static boolean mCutoutPadding = false; // add cutout padding
+  public static boolean mMinimalTabs = false;   // true: reduced
+  public static boolean mTitleBar2   = false;   // two-rows title bar
+  // public static int     mTabsStyle = 1; // 0: no, 1: reduced, 2: full
   public static int     mUiVisibility = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN;
   public static boolean mPalettes = false;   // extra tools palettes
   // public static boolean mCompositeActions = false;
@@ -1136,8 +1140,13 @@ public class TDSetting
     // ------------------- GENERAL PREFERENCES
     TDPrefKey[] key = TDPrefKey.mMain;
     int k = 0;
-    int level = Integer.parseInt( prefs.getString( key[k].key, key[k].dflt ) ); ++k; // DISTOX_EXTRA_BUTTONS choice: 0, 1, 2, 3
+    int level = Integer.parseInt( prefs.getString( key[k].key, key[k].dflt ) ); // ++k; // DISTOX_EXTRA_BUTTONS choice: 0, 1, 2, 3
     setActivityBooleans( prefs, level );
+    k = 5; 
+    mCutoutPadding = prefs.getBoolean( key[k].key, bool(key[k].dflt) );  ++k; // DISTOX_CUTOUT_PAD
+    mMinimalTabs = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); ++k; // DISTOX_TITLE_TABS
+    mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_BAR2
+    // mTabsStyle = mMinimalTabs? 1 : 2;
 
     key = TDPrefKey.mGeek;
     k = 0;
@@ -1166,6 +1175,10 @@ public class TDSetting
     setSizeButtons( tryInt( prefs,  key[k].key, key[k].dflt ) ); ++k; // DISTOX_SIZE_BUTTONS
     setSymbolSize( tryFloat( prefs, key[k].key, key[k].dflt ) ); ++k; // DISTOX_SYMBOL_SIZE
     setHideNavBar(                   prefs.getBoolean( key[k].key, bool(key[k].dflt) ) );     ++k; // DISTOX_HIDE_NAVBAR
+    ++k; // mCutoutPadding =                 prefs.getBoolean( key[k].key, bool(key[k].dflt) );       ++k; // DISTOX_CUTOUT_PAD
+    ++k; // mMinimalTabs = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_TABS
+    ++k; // mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_BAR2
+    // mTabsStyle = mMinimalTabs? 1 : 2;
     mOrientation = Integer.parseInt( prefs.getString(  key[k].key, key[k].dflt ) );           ++k; // DISTOX_ORIENTATION choice: 0, 1, 2
     setLocale(                       prefs.getString(  key[k].key, TDString.EMPTY ), false ); ++k; // DISTOX_LOCALE
     handleLocalUserMan(              prefs.getString(  key[k].key, key[k].dflt ), false );    ++k; // DISTOX_LOCAL_MAN
@@ -1771,6 +1784,13 @@ public class TDSetting
       ret = setSymbolSize( tryFloatValue( hlp, k, v, defaultSymbolSize ) );
     } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_HIDE_NAVBAR
       setHideNavBar( tryBooleanValue( hlp, k, v, bool(key[h].dflt) ) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_CUTOUT_PAD
+      mCutoutPadding = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_TABS
+      mMinimalTabs = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+      // mTabsStyle = mMinimalTabs? 1 : 2;
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_BAR2
+      mTitleBar2 = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
     } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_ORIENTATION (choice)
       mOrientation = tryIntValue( hlp, k, v, key[h].dflt );
       TopoDroidApp.setScreenOrientation( );

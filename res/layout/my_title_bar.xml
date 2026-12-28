@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge xmlns:android="http://schemas.android.com/apk/res/android">
+<merge xmlns:android="http://schemas.android.com/apk/res/android" >
   <TextView android:id="@+id/title_text"
     android:layout_width="0dp" android:layout_height="wrap_content"
     android:layout_weight="1"
     android:singleLine="true"
     android:ellipsize="end"
-    android:layout_marginStart="14dp"
   />
 
   <Button android:id="@+id/title_btn0"
@@ -27,7 +26,6 @@
   <Button android:id="@+id/title_btn4"
     style="@style/TitleBarButton"
     android:text="3D"
-    android:layout_marginEnd="14dp"
   />
 </merge>
 

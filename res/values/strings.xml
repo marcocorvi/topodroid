@@ -1643,6 +1643,12 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_single_back_summary">Close windows with single back</string>
   <string name="pref_hide_navbar_title">Navigation bar</string>
   <string name="pref_hide_navbar_summary">Hidden. Shown sliding up</string>
+  <string name="pref_cutout_pad_title">Cutout padding</string>
+  <string name="pref_cutout_pad_summary">Add padding for the cutout</string>
+  <string name="pref_title_tabs_title">Title tabs</string>
+  <string name="pref_title_tabs_summary">Reduced title tabs</string>
+  <string name="pref_title_bar2_title">Title bar with two lines</string>
+  <string name="pref_title_bar2_summary">Two-line title bar</string>
   <string name="pref_analytics_title">Share analytics</string>
   <string name="pref_analytics_summary">Enable functions analytics sharing</string>
 

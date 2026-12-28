@@ -104,14 +104,14 @@ public class SurveyWindow extends MyActivity
   private static final int[] izons = {
                         R.drawable.iz_note,
                         R.drawable.iz_info, // ic_details,
-                        // R.drawable.iz_3d,
+                        R.drawable.iz_3d,
                         R.drawable.iz_location,
                         R.drawable.iz_picture,
                         R.drawable.iz_sensor
 			// R.drawable.iz_empty // EMPTY
                      };
-  // private static final int INDEX_3D = 2; // index of button-3D if any
-  private static final int BTN_PHOTO = 3;
+  private static final int BTN_3D = 2; // index of button-3D if any
+  private static       int BTN_PHOTO = 3;
 
   private static final int[] menus = {
                         R.string.menu_close,
@@ -129,7 +129,7 @@ public class SurveyWindow extends MyActivity
   private static final int[] help_icons = {
                         R.string.help_note,
                         R.string.help_info_shot,
-                        // R.string.help_3d,
+                        R.string.help_3d,
                         R.string.help_loc,
                         R.string.help_photo,
                         R.string.help_sensor
@@ -335,10 +335,15 @@ public class SurveyWindow extends MyActivity
 
     Resources res = getResources();
     mNrButton1 = TDLevel.overNormal ? ( TDSetting.mWithSensors ? 5 : 4 ) : 2;
+    if ( TDSetting.mMinimalTabs ) { // minimal TABS
+      mNrButton1 ++;
+      BTN_PHOTO ++;
+    }
 
     mButton1 = new Button[ mNrButton1 + 1 ];
     int kb = 0;
     for ( int k=0; k < mNrButton1; ++k ) {
+      if ( k == BTN_3D && ! TDSetting.mMinimalTabs ) continue;
       mButton1[kb++] = MyButton.getButton( mActivity, this, izons[k] );
     }
     mNrButton1 = kb;
@@ -472,10 +477,9 @@ public class SurveyWindow extends MyActivity
       } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // INFO STATISTICS
         new SurveyStatDialog( mActivity, mApp.getSurveyStat( TDInstance.sid ) ).show();
       } else if ( TDLevel.overNormal ) {
-        // if ( k < mNrButton1 && b == mButton1[k++] ) {  // 3D
-        //   do3D();
-        // } else 
-        if ( k < mNrButton1 && b == mButton1[k++] ) {  // GPS LOCATION
+        if ( TDSetting.mMinimalTabs && k < mNrButton1 && b == mButton1[k++] ) {  // 3D
+          do3D();
+        } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // GPS LOCATION
           mActivity.startActivity( new Intent( mActivity, FixedActivity.class ) );
           // FIXME update declination
         } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // PHOTO CAMERA
@@ -830,9 +834,12 @@ public class SurveyWindow extends MyActivity
     closeMenu();
     int p = 0;
     if ( p++ == pos ) { // CLOSE
-      TopoDroidApp.doCloseShotWindow( this, mApp );
-      goToMain();
-      // super.onBackPressed(); // issue 167
+      if ( TDSetting.mMinimalTabs ) {
+        super.onBackPressed(); // issue 167
+      } else {
+        TopoDroidApp.doCloseShotWindow( this, mApp );
+        goToMain();
+      }
     } else if ( p++ == pos ) { // EXPORT
       boolean diving = (mDatamode == SurveyInfo.DATAMODE_DIVING );
       String[] types = TDConst.surveyExportTypes( mApp_mData.hasFixed( TDInstance.sid, TDStatus.NORMAL) );

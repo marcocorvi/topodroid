@@ -183,18 +183,18 @@ public class ShotWindow extends MyActivity
 
   private static final int[] menus = { // menu labels
                         R.string.menu_close,
-                        // R.string.menu_survey,
-                        R.string.menu_recover, // 1
+                        R.string.menu_survey,
+                        R.string.menu_recover, // 2
                         R.string.menu_photo,
                         R.string.menu_audio,
-                        R.string.menu_sensor,  // 4
+                        R.string.menu_sensor,  // 5
                         // R.string.menu_3d,
                         R.string.menu_device,
                         R.string.menu_options,
-                        R.string.menu_help,    // 7
+                        R.string.menu_help,    // 8
                         R.string.menu_recover_paste  // 8: extra label
                      };
-  private final static int MENU_OFFSET = 7; // index of R.string.menu_help
+  private final static int MENU_OFFSET = 7; // index of menu_help after menu_recover
 
   private static final int[] help_icons = {
                           R.string.help_download,
@@ -210,7 +210,7 @@ public class ShotWindow extends MyActivity
                         };
    private static final int[] help_menus = {
                           R.string.help_close,
-                          // R.string.help_survey_info,
+                          R.string.help_survey_info,
                           R.string.help_undelete,
                           R.string.help_photo,
                           R.string.help_audio,
@@ -1206,8 +1206,8 @@ public class ShotWindow extends MyActivity
       TopoDroidApp.doCloseShotWindow( this, mApp );
       super.onBackPressed(); // FIXME issue 167
 
-    //} else if ( p++ == pos ) { // SURVEY ACTIVITY
-    //  startSurveyWindow( this );
+    } else if ( TDSetting.mMinimalTabs && p++ == pos ) { // SURVEY ACTIVITY
+      startSurveyWindow( this );
 
     // } else if ( TDLevel.overBasic && p++ == pos ) { // CURRENT STATION
     //   (new CurrentStationDialog( this, this, mApp, mApp.getCurrentOrLastStation() )).show();
@@ -3402,7 +3402,11 @@ public class ShotWindow extends MyActivity
     ArrayAdapter< String > menu_adapter = new ArrayAdapter<>(mActivity, R.layout.menu );
 
     menu_adapter.add( res.getString( menus[k++] ) );                // menu_close
-    // menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
+    if ( TDSetting.mMinimalTabs ) { 
+      menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
+    } else { 
+      ++k;
+    }
     if ( TDLevel.overBasic  ) {                                     // menu_recover
       if ( TDLevel.overAdvanced ) {
         menu_adapter.add( res.getString( menus[MENU_OFFSET + k] ) ); 

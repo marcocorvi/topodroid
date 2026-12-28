@@ -12,6 +12,7 @@
 package com.topodroid.ui;
 
 import com.topodroid.util.TDLog;
+import com.topodroid.prefs.TDSetting;
 import com.topodroid.TDX.R;
 
 import android.content.Context;
@@ -58,9 +59,21 @@ public class MyTitleBar extends LinearLayout implements View.OnClickListener
     super( ctx, attrs );
     setOrientation( HORIZONTAL );
     setGravity( Gravity.CENTER_VERTICAL );
-    LayoutInflater.from( ctx ).inflate( R.layout.my_title_bar, this, true );
+    int pad = (int)( 14 * ctx.getResources().getDisplayMetrics().density + 0.5f );
+    setPaddingRelative( pad, 0, pad, 0);
+    if ( TDSetting.mTitleBar2 ) {
+      setOrientation( VERTICAL );
+      LayoutInflater.from( ctx ).inflate( R.layout.my_title_bar2, this, true );
+    } else {
+      LayoutInflater.from( ctx ).inflate( R.layout.my_title_bar, this, true );
+    }
     mTitle = (TextView) findViewById( R.id.title_text );
     for ( int id : IDS ) findViewById( id ).setOnClickListener( this );
+    if ( TDSetting.mMinimalTabs ) {
+      mEnabled[3] = mEnabled[4] = false;
+      findViewById( IDS[3] ).setVisibility( View.GONE );
+      findViewById( IDS[4] ).setVisibility( View.GONE );
+    }
   }
 
   public void setButtonEnabled( int index, boolean enabled )

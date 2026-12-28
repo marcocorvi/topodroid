@@ -268,8 +268,9 @@ abstract public class MyActivity extends Activity
   }
 
   // CUTOUT -----------------------------------------------------------------
-  protected void padRootView()
+  private void padRootView()
   {
+    
     final View root = findViewById( R.id.root_view );
     root.setOnApplyWindowInsetsListener( new View.OnApplyWindowInsetsListener() {
       @Override
@@ -279,16 +280,56 @@ abstract public class MyActivity extends Activity
         int right  = insets.getSystemWindowInsetRight();
         int top    = insets.getSystemWindowInsetTop();
         int bottom = insets.getSystemWindowInsetBottom();
-        if ( TDandroid.AT_LEAST_API_28 ) {
+        TDLog.v("insets " + left + " " + top + " " + right + " " + bottom );
+        if ( TDandroid.AT_LEAST_API_28 && TDSetting.mCutoutPadding ) {
+          TDLog.v("apply cutout padding");
           android.view.DisplayCutout cutout = insets.getDisplayCutout();
           if ( cutout != null ) {
+            TDLog.v( "cutout " + cutout.getSafeInsetLeft() + " " + cutout.getSafeInsetTop() + " " + cutout.getSafeInsetRight() + " " + cutout.getSafeInsetBottom() );
+
             left    = Math.max( left,   cutout.getSafeInsetLeft() );
             right   = Math.max( right,  cutout.getSafeInsetRight() );
             top     = Math.max( top,    cutout.getSafeInsetTop() );
             bottom  = Math.max( bottom, cutout.getSafeInsetBottom() );
+          } else {
+            TDLog.e("null cutout");
+          }
+        } else {
+          TDLog.v("do not apply cutout padding");
+        }
+        if ( TDSetting.mCutoutPadding ) {
+          if ( TDandroid.AT_LEAST_API_29 ) {
+            android.view.DisplayCutout dc = getWindowManager().getDefaultDisplay().getCutout();
+            if ( dc != null ) {
+              top = Math.max( top, dc.getSafeInsetTop() );
+              TDLog.v("dc " + dc.getSafeInsetTop() + " top " + top );
+            }
+          }
+          if ( top == 0 && TDandroid.AT_LEAST_API_30 ) {
+            int status = insets.getInsetsIgnoringVisibility( android.view.WindowInsets.Type.statusBars() ).top;
+            top = Math.max( top, status );
+            TDLog.v("status " + status + " top " + top );
+          }
+          if ( top == 0 ) {
+            int id = getResources().getIdentifier( "status_bar_height", "dimen", "android" );
+            if ( id > 0 ) top = getResources().getDimensionPixelSize( id );
+            TDLog.v("id " + id + " top " + top );
           }
         }
-        v.setPadding( left, top, right, bottom );
+        if ( TDSetting.mTitleBar2 ) {
+          final int l = left, r = right, t = top, b = bottom;
+          final View view = v;
+          view.post( new Runnable() {
+            @Override public void run() {
+              int[] loc = new int[2];
+              view.getLocationOnScreen( loc );
+              TDLog.v("title bar view loc " + loc[0] + " " + loc[1] );
+              view.setPadding( l, Math.max( 0, t-loc[1]), r, b );
+            }
+          } );
+        } else {
+          v.setPadding( left, top, right, bottom );
+        }
         return insets;
       }
     } );

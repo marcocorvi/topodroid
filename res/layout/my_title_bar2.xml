@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" >
+  <TextView android:id="@+id/title_text"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:singleLine="true"
+    android:ellipsize="end"
+    android:paddingLeft="8dp"
+    android:layout_marginStart="10dp"
+    android:includeFontPadding="false"
+  />
+
+  <LinearLayout
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="end|center_vertical"
+    >
+    <Button android:id="@+id/title_btn0"
+      style="@style/TitleBarButton" 
+      android:text="DATA"
+    />
+    <Button android:id="@+id/title_btn1"
+      style="@style/TitleBarButton"
+      android:text="PLAN"
+    />
+    <Button android:id="@+id/title_btn2"
+      style="@style/TitleBarButton"
+      android:text="SIDE"
+    />
+    <Button android:id="@+id/title_btn3"
+      style="@style/TitleBarButton"
+      android:text="INFO"
+    />
+    <Button android:id="@+id/title_btn4"
+      style="@style/TitleBarButton"
+      android:text="3D"
+    />
+  </LinearLayout>
+</merge>
+
+
