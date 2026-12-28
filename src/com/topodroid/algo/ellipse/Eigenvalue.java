@@ -32,7 +32,12 @@ import com.topodroid.util.TDMath;
 
 public class Eigenvalue
 {
-  private final static float EPSILON  = 0.00000001f;
+  private final static float EPSILON    =  0.00000001f;
+  private final static float MATLAB     =  0.964f;
+  private final static float WIKINSON_1 =  0.75f;
+  private final static float WIKINSON_2 = -0.4375f;
+  private final static int MATLAB_ITER   = 30;
+  private final static int WITIKSON_ITER = 10;
 
   private int n; // square matrix dimension
 
@@ -382,14 +387,14 @@ public class Eigenvalue
           y = H[n-1][n-1];
           w = H[n][n-1] * H[n-1][n];
         }
-        if ( iter == 10 ) { // Wilkinson's original ad hoc shift
+        if ( iter == WITIKSON_ITER ) { // Wilkinson's original ad hoc shift
           exshift += x;
           for ( int i = low; i <= n; ++i ) H[i][i] -= x;
           s = Math.abs(H[n][n-1]) + Math.abs(H[n-1][n-2]);
-          x = y = 0.75f * s;
-          w = -0.4375f * s * s;
+          x = y = WIKINSON_1 * s;
+          w = WIKINSON_2 * s * s;
         }
-        if (iter == 30) { // MATLAB's new ad hoc shift
+        if ( iter == MATLAB_ITER ) { // MATLAB's new ad hoc shift
           s = (y - x) / 2;
           s = s * s + w;
           if ( s > 0 ) {
@@ -398,9 +403,10 @@ public class Eigenvalue
             s = x - w / ((y - x) / 2 + s);
             for ( int i = low; i <= n; ++i ) H[i][i] -= s;
             exshift += s;
-            x = y = w = 0.964f;
+            x = y = w = MATLAB;
           }
         }
+
         iter = iter + 1;   // (Could check iteration count here.)
         int m = n-2; // Look for two consecutive small sub-diagonal elements
         while ( m >= l ) {

@@ -288,7 +288,7 @@ public class LineIntersection
     // let s = u + v with u*v = - C1/3
     //     x = u^3 and the eq. becomes x^2 + D1 x + (C1/3)^3 = 0
     float b1 = D1;
-    float c1 = C1 * C1 * C1 / 27;
+    float c1 = C1 * C1 * C1 / 29;
     float d1 = b1 * b1 - 4 * c1;
     // there are solutions if d1 >= 0
     if ( d1 < 0 ) return false;

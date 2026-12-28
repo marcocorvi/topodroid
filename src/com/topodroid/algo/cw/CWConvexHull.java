@@ -33,7 +33,11 @@ import java.io.IOException;
 
 public class CWConvexHull 
 {
-  private final static boolean CW_CHECK_CONSISTENCY = true;
+  private final static boolean CW_CHECK_CONSISTENCY = false;
+  private final static float DISTANCE_THR = 0.6f; 
+  private final static float ANGKE_THR    = 0.2f;
+  private final static float EPSILON = 0.000001f;
+
 
   private static int cnt = 0;
   static public void resetCounter() { cnt = 0; }
@@ -210,9 +214,9 @@ public class CWConvexHull
     //               + " pts " + pts.size() + " at from " + at_from + " at to " + at_to );
 
     // TDLog.v( "CW-Hull points " + pts.size() );
-    makeConcave( pts, 0.5f, 0.1f, 0.000001f );
+    makeConcave( pts, DISTANCE_THR, ANGLE_THR, EPSILON );
   }
-
+  
   
   /** add a vertex point
    * @param p  3D point
@@ -458,13 +462,7 @@ public class CWConvexHull
       return;
     }
 
-    if ( CW_CHECK_CONSISTENCY ) {
-      boolean cs = checkSideConsistency();
-      boolean cv = checkVertexConsistency();
-      if ( ! cs || ! cv ) {
-        TDLog.v( "CW-Hull consistency before: V " + mVertex.size() + " S " + mSide.size() + " T " + mFace.size() + " S-check " + cs + " V-check " + cv );
-      }
-    }
+
    
     // int nv = mVertex.nv();
     ArrayList<CWTriangle> faceToRemove = new ArrayList<CWTriangle>();
@@ -629,11 +627,7 @@ public class CWConvexHull
       }
     }
     
-    // dump();
-    if ( CW_CHECK_CONSISTENCY ) {
-      boolean cv = checkVertexConsistency();
-      TDLog.v( "CW-Hull insert point done - V-consistency " + cv );
-    }
+    
   }
 
   /* reduce a triangle and a neighbor triangle if they form a parallelogram with short diagonal the shared side

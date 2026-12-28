@@ -63,6 +63,8 @@ public class Point3S extends Vector3D
 
   public boolean coincides( Point3S p ) { return x == p.x && y == p.y && z == p.z; }
 
+  /** make the point unit-length
+   */
   public void normalized()
   {
     double d = 1.0 / Math.sqrt( x*x + y*y + z*z );
@@ -71,15 +73,19 @@ public class Point3S extends Vector3D
     z *= d;
   }
 
-  // cosine between this point and another point
-  // NOTE both this and the other point are supposed of unit length 
+  /** @return the cosine between this point and another point
+   * @param p te other point
+   * @note both this and the other point are supposed of unit length 
+   */
   public double cosine( Point3S p ) 
   { 
     double ret = this.dotProduct( p );
     return ( ret < -1 )? -1 : ( ret > 1 )? 1 : ret;
   }
 
-  // arc-distance between two points on the unit sphere
+  /** @return thr arc-distance between this and another points on the unit sphere
+   * @param p the othe point
+   */
   public double arcDistance( Point3S p ) { return Math.acos( cosine( p ) ) * 180.0 / Math.PI; }
 
 }

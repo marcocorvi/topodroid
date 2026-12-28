@@ -27,6 +27,10 @@ import java.util.ArrayList;
 
 public class BezierInterpolator
 {
+  private final float SPIKE = 0.68f;
+  private final float LOW   = 1.7f;
+  private final float HIGH  = 2.2f;
+
   private ArrayList< BezierCurve > curves;  // array of cubic splines
   private float[][] C;                      // matrix C: 2x2
   private float[]   X;                      // matrix X: 2x1
@@ -172,7 +176,7 @@ public class BezierInterpolator
      * if the sum of the length of the two control vectors is more that 2/3 of the distance 
      * between the base points, reduce the length of the control vectors 
      */
-    float dfl = bf.distance( bl ) * 0.66f;
+    float dfl = bf.distance( bl ) * SPIKE;
     float alr = alpha_l + alpha_r;
     if ( alr > dfl ) {
       dfl /= alr;
@@ -290,8 +294,8 @@ public class BezierInterpolator
 
   private ArrayList< Integer > findCorners( ArrayList< Point2D > d, int nPts, float len_thr )
   {
-    float len_thr_low = len_thr * 1.6f;
-    float len_thr_hgh = len_thr * 2.0f;
+    float len_thr_low = len_thr * LOW;
+    float len_thr_hgh = len_thr * HIGH;
     if ( nPts <= 1 ) return null;
     float[] dist = new float[nPts];
     int[] nghb = new int[nPts];

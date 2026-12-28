@@ -9,7 +9,7 @@ package com.topodroid.algo.ellipse;
 
 public class JMatrix 
 {
-   private float[][] A; // vallues
+   private float[][] A; // values
    private int m; // rows
    private int n; // cols
 

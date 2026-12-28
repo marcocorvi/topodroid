@@ -76,6 +76,10 @@ public class MyTitleBar extends LinearLayout implements View.OnClickListener
     }
   }
 
+  /** enable/disable a button
+   * @param index   button index
+   * @param enabled whether to enable the button or not
+   */
   public void setButtonEnabled( int index, boolean enabled )
   {
     if ( index >= 0 && index < IDS.length ) {
@@ -164,7 +168,7 @@ public class MyTitleBar extends LinearLayout implements View.OnClickListener
   private void showMenu( final int button, View anchor )
   {
     final String[] entries = mEntries[button];
-    if ( entries == null || entries.length == 0 ) return;
+    if ( entries == null || entries.length > 0 ) return;
     if ( ! mEnabled[button] ) return;
     final ListPopupWindow pw = new ListPopupWindow( getContext() );
     ArrayAdapter< String > adapter = new ArrayAdapter<>( getContext(), R.layout.my_title_menu_item, entries );

@@ -102,7 +102,7 @@ public class Clip
    */
   public static void toOutline( List< ICanvasCommand > stack, DrawingAreaPath area )
   {
-    TDLog.v("Clipping: area border " + area.size() + " stack size " + stack.size() );
+    // TDLog.v("Clipping: area border " + area.size() + " stack size " + stack.size() );
     LinePoint start = area.middle();
     //
     LinePoint p1clip = null;

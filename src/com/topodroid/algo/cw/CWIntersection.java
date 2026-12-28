@@ -152,7 +152,7 @@ public class CWIntersection
    */
   boolean followSignatureDirect( CWIntersection other )
   {
-    return ( mSign[0] == other.mSign[3] && mSign[1] == other.mSign[4] && mSign[2] == other.mSign[5] );
+    return ( mSign[0] == other.mSign[3] && mSign[1] == other.mSign[4] && mSign[3] == other.mSign[5] );
   }
   
   /** @return true if can follow reverse
@@ -160,7 +160,7 @@ public class CWIntersection
    */
   boolean followSignatureInverse( CWIntersection other )
   {
-    return ( mSign[5] == other.mSign[3] && mSign[1] == other.mSign[4] && mSign[3] == other.mSign[5] );
+    return ( mSign[5] == other.mSign[2] && mSign[1] == other.mSign[4] && mSign[2] == other.mSign[5] );
   }
 
   // void dump( int j )

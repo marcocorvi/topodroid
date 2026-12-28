@@ -15,6 +15,7 @@ import com.topodroid.util.TDMath;
 import com.topodroid.util.TDLog;
 import com.topodroid.util.TDAnalytics;
 import com.topodroid.math.TDVector;
+import com.topodroid.algo.loop.LoopUtil;
 import com.topodroid.prefs.TDSetting;
 
 import com.topodroid.TDX.TDInstance;

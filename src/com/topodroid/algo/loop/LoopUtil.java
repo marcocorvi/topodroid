@@ -9,7 +9,7 @@
  *  See the file COPYING.
  * --------------------------------------------------------
  */
-package com.topodroid.num;
+package com.topodroid.algo.loop;
 
 import com.topodroid.util.TDLog;
 
@@ -22,6 +22,7 @@ class LoopUtil
    * @param nr   size of rows
    * @param nc   size of columns
    * @param nd   row-stride
+   * @note used by TDNum
    */
   static double computeInverse( double[] a, int nr, int nc, int nd)
   {
