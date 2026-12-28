@@ -81,6 +81,7 @@ import android.content.Context;
 // import android.content.ActivityNotFoundException;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.content.res.Resources;
 import android.content.res.Configuration;
 
@@ -2805,13 +2806,6 @@ public class DrawingWindow extends ItemDrawer
   {
     super.onCreate(savedInstanceState);
 
-    myView = getWindow().getDecorView();
-    myView.setSystemUiVisibility( TDSetting.mUiVisibility );
-    // myView.setFocusable( true ); // these two are not necessary for the keyboard
-    // myView.setFocusableInTouchMode( true );
-
-    TDandroid.setScreenOrientation( this );
-
     // TDLog.TimeStart();
     // TDLog.v( "Drawing Window on create" );
 
@@ -2830,7 +2824,9 @@ public class DrawingWindow extends ItemDrawer
 
     // mIsNotMultitouch = ! TDandroid.checkMultitouch( this );
 
-    setContentView(R.layout.drawing_activity);
+    setContent( R.layout.drawing_activity );
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+
     mDataDownloader   = mApp.mDataDownloader; // new DataDownloader( this, mApp );
     mZoom             = TopoDroidApp.mScaleFactor;    // canvas zoom
 
@@ -2916,7 +2912,7 @@ public class DrawingWindow extends ItemDrawer
     // mEraseScale = 0;  done in makeButtons()
     // mSelectScale = 0;
     makeButtons( mTh2Edit );
-    setTitleBarButtons( "1" ); // called on resume
+    // setTitleBarButtons( "1" ); // called on resume
 
     if ( ! TDLevel.overBasic ) {
       mButton1[2].setVisibility( View.GONE );
@@ -3027,7 +3023,6 @@ public class DrawingWindow extends ItemDrawer
 
     // TDLog.Log( TDLog.LOG_PLOT, "drawing activity on create done");
 
-    setTheTitle();
   }
 
   /** reset the recent toolbars
@@ -3173,7 +3168,7 @@ public class DrawingWindow extends ItemDrawer
     mDrawingSurface.setDisplayMode( mSavedMode );
     // TDLog.v( "pop info " + mType + " " + mName + " from " + mFrom + " A " + mAzimuth + " C " + mClino );
     resetStatus();
-    setTitleBarButtons( "2" ); // called on resetStatus
+    // setTitleBarButtons( "2" ); // called on resetStatus
 
     // DO NOT CALL resetReference( plot ); THIS LINE IS ENOUGH
     // TDLog.v("PLOT INFO pop: " + mOffset.x + " " + mOffset.y + " " + mZoom );
@@ -3224,7 +3219,7 @@ public class DrawingWindow extends ItemDrawer
     // mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION | ( mSavedMode & DisplayMode.DISPLAY_SCALEBAR ) );
     mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION & mSavedMode );
     resetStatus();
-    setTitleBarButtons( "3" ); // called on resetStatus
+    // setTitleBarButtons( "3" ); // called on resetStatus
     doStart( true, tt, center );
     updateSplays( mApp.mSplayMode );
 
@@ -3430,6 +3425,7 @@ public class DrawingWindow extends ItemDrawer
     setButtonRefs();
     setTitleBarButtons( "onResume" );
     setTitleButtonMenus( );
+    setTheTitle();
     // TDLog.TimeEnd( "drawing activity ready" );
     // TDLog.Log( TDLog.LOG_PLOT, "drawing activity on resume done");
   }
@@ -3718,7 +3714,7 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.TimeEnd("do start done");
 
     mDrawingSurface.setSelectMode( mSelectMode );
-    setTitleBarButtons( "doStart" ); // necessary ?
+    // setTitleBarButtons( "doStart" ); // not necessary
   }
 
   // private void makeXSectionLegPoint( float x, float y )
@@ -7591,8 +7587,8 @@ public class DrawingWindow extends ItemDrawer
     // setButton1( BTN_PLAN, mBMextend );
     mDrawingSurface.setManager( DrawingSurface.DRAWING_SECTION, (int)mType );
     resetReference( mPlot3, params );
-    setTheTitle();
     setTitleBarButtons( "set 3"); // necessary ?
+    setTheTitle();
   } 
 
   /** set the plot as of type 2 (profile)
@@ -7621,8 +7617,8 @@ public class DrawingWindow extends ItemDrawer
     // } else {
     //   TDLog.e("Null app mShotWindow on recent plot type2");
     // }
+    setTitleBarButtons( "set 2" ); // necessary
     setTheTitle();
-    setTitleBarButtons( "set 2" ); // necessary ?
   } 
 
   /** set the plot as of type 1 (plan)
@@ -7652,8 +7648,8 @@ public class DrawingWindow extends ItemDrawer
     // } else {
     //   TDLog.e("Null app mShotWindow on recent plot type1");
     // }
+    setTitleBarButtons( "set 1"); // necessary
     setTheTitle();
-    setTitleBarButtons( "set 1"); // necessary ?
   }
 
   /** flip a shot "extend"
@@ -11429,6 +11425,22 @@ public class DrawingWindow extends ItemDrawer
     }
   }
 
+  /** start the 3D viewer on the current survey
+   */
+  private void do3D()
+  {
+    if ( TDInstance.survey == null ) return;
+    try {
+      // FIXME CAVE3D Intent intent = new Intent( "Cave3D.intent.action.Launch" );
+      Intent intent = new Intent( Intent.ACTION_VIEW ).setClass( this, com.topodroid.TDX.TopoGL.class );
+      intent.putExtra( "INPUT_SURVEY", TDInstance.survey );
+      intent.putExtra( "SURVEY_BASE", TDPath.getPathBase() );
+      mActivity.startActivity( intent );
+    } catch ( ActivityNotFoundException e ) {
+      TDToast.makeBad( R.string.no_cave3d );
+    }
+  }
+
   // ----------------------------------------------------------------
   // TITLE BAR
 
@@ -11438,14 +11450,16 @@ public class DrawingWindow extends ItemDrawer
     TDLog.v("Shot Window on title bar button : " + index );
     if ( ! PlotType.isSketch2D( mType ) ) return;
     if ( index == 0 ) {
-      // switchTo( ShotWindow.class );
-      doubleBack = false;
-      onBackPressed();
+      switchTo( ShotWindow.class );
+      // doubleBack = false;
+      // onBackPressed();
     } else if ( index == 3 ) {
       switchTo( SurveyWindow.class );
       // doubleBack = false;
       // onBackPressed();
       // TopoDroidApp.mShotWindow.startSurveyWindow();
+    } else if ( index == 4 ) { 
+      do3D();
     }
   }
 
@@ -11485,7 +11499,7 @@ public class DrawingWindow extends ItemDrawer
 
   private void setTitleButtonMenus( )
   {
-    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    TDLog.v("set title button menus");
     mTitleBar.setOnTitleBarListener( this );
     mTitleBar.setOnTitleBarMenuListener( this );
     List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );

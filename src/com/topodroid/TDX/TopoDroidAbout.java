@@ -54,9 +54,9 @@ class TopoDroidAbout extends MyDialog
   protected void onCreate( Bundle savedInstanceState)
   {
     super.onCreate(savedInstanceState);
-    // initLayout( R.layout.welcome, -1 );
-    setContentView(R.layout.welcome);
-    getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT );
+    // setContentView(R.layout.welcome);
+    // getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT );
+    initPlainLayout( R.layout.welcome );
 
     String title = String.format( mContext.getResources().getString(R.string.welcome_title), TDVersion.fullString() );
     setTitle( title );

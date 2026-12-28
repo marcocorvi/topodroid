@@ -265,17 +265,13 @@ public class PlotReloadWindow extends ItemDrawer
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
     // Display display = getWindowManager().getDefaultDisplay();
     // DisplayMetrics dm = new DisplayMetrics();
     // display.getMetrics( dm );
     // int width = dm widthPixels;
     int width = getResources().getDisplayMetrics().widthPixels;
 
-    setContentView( R.layout.overview_activity );
+    setContent( R.layout.overview_activity );
     mApp = (TopoDroidApp)getApplication();
     mActivity = this;
     Resources res = getResources();

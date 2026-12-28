@@ -143,56 +143,10 @@ class ItemPickerDialog extends MyDialog
     // createAdapters( ( TDSetting.mPickerType == TDSetting.PICKER_LIST /* || TDSetting.mPickerType == TDSetting.PICKER_RECENT */ ) );
     createAdapters( );
     
-    // if ( TDSetting.mPickerType == TDSetting.PICKER_GRID || TDSetting.mPickerType == TDSetting.PICKER_GRID_3 ) {
-    //   setContentView(R.layout.item_picker2_dialog);
-    //   getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT ); // NullPointerException
+    initLayout( R.layout.item_picker_dialog, R.string.title_symbol_choose );
+    getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT ); // NullPointerException
 
-    //   mGrid  = (GridView) findViewById(R.id.item_grid);
-    //   mGridL = (GridView) findViewById(R.id.item_grid_line);
-    //   mGridA = (GridView) findViewById(R.id.item_grid_area);
-    //   if ( TDSetting.mPickerType == TDSetting.PICKER_GRID ) {
-    //     mGridL.setVisibility( View.GONE );
-    //     mGridA.setVisibility( View.GONE );
-    //   } else {
-    //     LinearLayout.LayoutParams params;
-    //     params = new LinearLayout.LayoutParams( LayoutParams.MATCH_PARENT, 0 );
-    //     params.weight = 10 + mPointAdapter.size();
-    //     mGrid.setLayoutParams(  params );
-    //     params = new LinearLayout.LayoutParams( LayoutParams.MATCH_PARENT, 0 );
-    //     params.weight = 10 + mLineAdapter.size();
-    //     mGridL.setLayoutParams( params );
-    //     params = new LinearLayout.LayoutParams( LayoutParams.MATCH_PARENT, 0 );
-    //     params.weight = 10 + mAreaAdapter.size();
-    //     mGridA.setLayoutParams( params );
-    //   }
-    //   // mGrid.setOnItemClickListener( this );
-    //   // mGrid.setDividerHeight( 2 );
-    //   mList = null;
-    // } else { // PICKER_LIST || PICKER_RECENT
-      initLayout( R.layout.item_picker_dialog, R.string.title_symbol_choose );
-      getWindow().setLayout( LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT ); // NullPointerException
-
-      // * mList = (ListView) findViewById(R.id.item_list);
-      mList = (GridView) findViewById(R.id.item_list);
-      // mList.setOnItemClickListener( this );
-      // * mList.setDividerHeight( 1 );
-      // mGrid  = null;
-      // mGridL = null;
-      // mGridA = null;
-
-      // LinearLayout recent_layout = (LinearLayout) findViewById( R.id.layout2 );
-      // mRecent = new ItemButton[ TDSetting.mRecentNr ];
-      // int lw = LinearLayout.LayoutParams.WRAP_CONTENT;
-      // int lh = LinearLayout.LayoutParams.WRAP_CONTENT;
-      // LinearLayout.LayoutParams lllp = new LinearLayout.LayoutParams(lh,lw);
-      // lllp.setMargins(DIMMX, DIMMY, DIMMX, DIMMY);
-      // for ( int k=0; k<TDSetting.mRecentNr; ++k ) {
-      //   mRecent[k] = new ItemButton( mContext );
-      //   mRecent[k].setOnClickListener( this );
-      //   // mRecent[k].setOnLongClickListener( this );
-      //   recent_layout.addView( mRecent[k], lllp );
-      // }
-    // }
+    mList = (GridView) findViewById(R.id.item_list);
     
     mBTpoint = (Button) findViewById(R.id.item_point);
     mBTline  = (Button) findViewById(R.id.item_line );
@@ -205,26 +159,9 @@ class ItemPickerDialog extends MyDialog
     mBTcancel  = (Button) findViewById(R.id.item_cancel );
     // mBTok    = (Button) findViewById(R.id.item_ok   );
 
-    // if ( TDSetting.mPickerType == TDSetting.PICKER_GRID_3 ) {
-    //   mBTpoint.setVisibility( View.GONE );
-    //   mBTline.setVisibility( View.GONE );
-    //   mBTarea.setVisibility( View.GONE );
-    // } else {
-      mBTpoint.setOnClickListener( this );
-      mBTline.setOnClickListener( this );
-      mBTarea.setOnClickListener( this );
-    // }
-    // mBTsize.setOnLongClickListener( new View.OnLongClickListener() {
-    //   @Override
-    //   public boolean onLongClick( View v ) {
-    //     if ( mScale < PointScale.SCALE_XL ) {
-    //       ++mScale;
-    //       mParent.get().setPointScale( mScale );
-    //       setTheTitle();
-    //     }
-    //     return true;
-    //   }
-    // } );
+    mBTpoint.setOnClickListener( this );
+    mBTline.setOnClickListener( this );
+    mBTarea.setOnClickListener( this );
 
     // mBTleft.setOnClickListener( this );
     // mBTright.setOnClickListener( this );

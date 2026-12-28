@@ -73,7 +73,7 @@
     <string name="setup_buttonsize">Állítsa be a gombok méretét.\nEzt később bármikor megváltoztathatja a főablak beállításain keresztül.</string>
     <string name="setup_drawingunit">Állítsa be a vázlat ikonok méretét.\nEzt később bármikor megváltoztathatja a főablak beállításain keresztül.</string>
     <string name="setup_done">Az alapbeállítás kész.\n\n
-	    Ha problémákat tapasztal a DistoX csatlakozással, próbálja meg beállítani a nem biztonságos kapcsolatot.\n\n
+	    Ha problémákat tapasztal a műszer csatlakozással, próbálja meg beállítani a nem biztonságos kapcsolatot.\n\n
 	    A vázlatok bemutatásának más beállításai is vannak (ikonméret, címkeméret, vonalvastagság stb.); később beállíthatja őket.\n
     </string>
     <!-- NO string name="lorem_ipsum" translatable="false">Lorem ipsum dolor sit amet</string -->
@@ -203,15 +203,16 @@
     <string name="cali_time">Kalibráció: %1$s</string>
     <string name="calib_error">Átlagos hiba: %1$.2f &#xb0; (BH delta %2$.3f)</string>
     <string name="calib_validate_error">Átlagos hiba: %1$.2f &#xb0;</string>
-    <string name="calib_stddev">Hiba szórása:  %1$.4f &#xb0;</string>
-    <string name="calib_max_error">Max. hiba: %1$.4f &#xb0;</string>
-    <string name="calib_ave_std">Pontosság: %1$.4f ± %2$.4f &#xb0;</string>
+    <string name="calib_stddev">Hiba szórása:  %1$.2f &#xb0;</string>
+    <string name="calib_max_error">Max. hiba: %1$.2f &#xb0;</string>
+    <string name="calib_ave_std">Pontosság: %1$.2f ± %2$.2f &#xb0;</string>
+
 
     <string name="calib_precision">Precizitás</string>
     <string name="calib_iter">Iterációk száma: %1$d</string>
     <string name="calib_dip">Mágn. lehajlás: %1$.1f</string>
     <string name="calib_roll">Forgás kül.: %1$.2f &#xb0;</string>
-    <string name="calib_reset">Visszaállítja a DistoX kalibrációját?</string>
+    <string name="calib_reset">Visszaállítja a műszer kalibrációját?</string>
     <string name="calib_min_error">Minimális hiba</string>
     <string name="calib_delta_dir">Ir. diff.: %1$.2f ± %2$.2f (max %3$.2f)</string>
     <string name="calib_acc_thr">Gyors. [&#x25;]</string>
@@ -250,9 +251,9 @@
     <!-- UNUSED string name="device_model_set">Valóban meg akarja változtatni a műszer típusát?</string -->
     <!-- UNUSED string name="device_none">Nincs kiválasztva DistoX</string -->
     <!-- UNUSED string name="device_paired">Műszer párosítva</string -->
-    <string name="device_reset">DistoX memóriájának újraindítása</string>
-    <string name="device_clear">DistoX memóriájának törlése</string>
-    <string name="device_code">DistoX kódja %1$4d</string>
+    <string name="device_reset">Visszaállítja a műszer memóriáját?</string>
+    <string name="device_clear">Műszer memóriájának törlése</string>
+    <string name="device_code">Műszer kódja %1$4d</string>
     <string name="device_firmware">Firmware verzió: %1$d.%2$d</string>
     <string name="device_hardware">Hardware verzió: %1$d.%2$d</string>
 	<!-- UNUSED string name="device_memory">Memória  %1$02x.%2$02x</string -->
@@ -294,7 +295,7 @@
     <string name="regroup">Nincs újracsoportosítás</string>
     <!-- UNUSED string name="few_plots">Nincs elég vázlat</string -->
     <string name="few_calibs">Nincs elegendő kalibráció</string>
-    <string name="getting_info">DistoX információk letöltése &#8230;</string>
+    <string name="getting_info">Műszeradatok lekérése &#8230;</string>
 
     <string name="calib_import_title">Kalibráció importálása</string>
     <string name="import_title">Felmérés importálása</string>
@@ -305,7 +306,7 @@
     <string name="export_tdconfig_title">Projekt export</string>
 
     <!-- UNUSED string name="import_wait">Fájl importálása &#8230; kérjük várjál &#8230;</string -->
-    <string name="import_already">A felmérés már importálva</string>
+    <string name="import_already">Ilyen nevű felmérés már létezik</string>
     <string name="import_partial">Részleges fájl import</string>
     <string name="import_bad">Hibás importálható fájl</string>
     <string name="import_none">Nincs importálható fájl</string>
@@ -553,6 +554,7 @@
     <string name="menu_export">EXPORTÁLÁS</string>
 	<string name="menu_bulkops">CSOPORTOS MŰVELETEK</string>
     <string name="menu_exit">KILÉP</string>
+	<string name="menu_search">SZŰRŐ</string>
     <string name="menu_firmware">FIRMWARE</string>
     <string name="menu_geopoint_app">GNSS APP</string>
     <string name="menu_recover">HELYREÁLLÍT</string>
@@ -692,7 +694,7 @@
     <string name="plot_no_backups">Nincs mentett vázlat</string>
     <!-- UNUSED string name="plot_view">Megtekintett pont</string -->
     <string name="read_fail_with_code">Olvasási hiba: hiba kód </string>
-    <string name="read_failed">DistoX kiolvasása nem sikerült</string>
+    <string name="read_failed">Nem sikerült a műszer kiolvasása</string>
 	<string name="swap_hotbit_ok">Kicserélt első bit</string>
     <!-- UNUSED string name="reading_file_failed">Hibás fájl olvasás</string -->
 
@@ -806,8 +808,8 @@
     <string name="second_device">második műszer</string>
     <string name="start_station">induló pont [%1$s]</string>
     <!-- UNUSED string name="toggle_device">Műszer kalibrációs mód váltás</string -->
-    <string name="toggle_failed">Nem sikerült átkapcsolni a DistoX-et</string>
-    <string name="toggle_ok">DistoX kalibrációs üzemmód váltás</string>
+    <string name="toggle_failed">Nem sikerült átkapcsolni a műszert</string>
+    <string name="toggle_ok">Műszer kalibrációs üzemmódja átváltva</string>
     <string name="undelete_text">Érintse meg az elemet a visszaálításhoz</string>
     <string name="shot_paste_text">Mérés beillesztés</string>
     <string name="undelete_shot">Mérések</string>
@@ -822,7 +824,7 @@
     <string name="calib_write_failed">Kalib. feltölt: írás hiba</string>
     <string name="calib_read_failed">Kalib. feltölt: visszaolvasás hiba</string>
     <string name="calib_check_failed">Kalib. feltölt: ellenőrzés hiba</string>
-    <string name="calib_write_ok">DistoX kalibrációja felülírva</string>
+    <string name="calib_write_ok">Kalibráció beírva a műszerbe</string>
     <string name="zip_saved">Zip archívum mentve</string>
     <string name="zip_failed">Nem sikerült a felmérés tömörítése</string>
     <string name="zip_share_failed">Nem lehet megosztani a zip-archívumot</string>
@@ -905,12 +907,13 @@
     <string name="display_refresh">Képernyő frissítés</string>
     <string name="plan_view">alaprajz</string>
     <string name="profile_view">oldalnézet</string>
+	<string name="both_view">mindkettő</string>
     <string name="xsection_view">keresztmetszet</string>
 
     <string name="distox_err_ok">OK</string>
-    <string name="distox_err_headtail">Nem sikerült a DistoX memóriájának kiolvasása</string>
-    <string name="distox_err_headtail_io">A DistoX memóriája nem elérhető (I/O hiba)</string>
-    <string name="distox_err_headtail_eof">DA fájl sérült, vagy nem kompatibilis (EOF hiba)</string>
+    <string name="distox_err_headtail">Nem sikerült a műszer memóriájának kiolvasása</string>
+    <string name="distox_err_headtail_io">A műszer memóriája nem elérhető (I/O hiba)</string>
+    <string name="distox_err_headtail_eof">Műszermemória EOF hiba</string>
     <string name="distox_err_connected">A műszer már kapcsolatban</string>
 
     <string name="ask_close_app">Bezárod a TopoDroid-ot?</string>
@@ -927,6 +930,7 @@
     <string name="button_apply"     >Alkalmaz</string>
     <string name="button_back"      >Vissza</string>
     <string name="button_cancel"    >Mégse</string>
+	<string name="button_continue"  >Folytatás</string>
     <string name="button_forget"    >Elfelejt</string>
     <string name="button_geocode"   >GeoKód</string>
     <!-- UNUSED string name="button_change"    >Változtat</string -->
@@ -1229,11 +1233,11 @@
     <string name="help_display_calib">Törölt mérések láthatóak/nem </string>
     <string name="help_validate">Kalibráció érvényesítése</string>
     <string name="help_overview">Áttekintő ablak</string>
-    <string name="help_packets">DistoX csomag párbeszédpanel</string>
+    <string name="help_packets">Műszer adatcsomagjai</string>
     <string name="help_plot">Vázlat ablak</string>
     <string name="help_note">Felmérési jegyzetek szerkesztése</string>
     <string name="help_bluetooth">Bluetooth kapcsolat újraindítása</string>
-    <string name="help_remote">DistoX távirányítása</string>
+    <string name="help_remote">Műszer távirányítása</string>
     <string name="help_add_shot">Mérés hozzáadása az adatok beírásával</string>
     <string name="help_info_shot">Felmérési statisztikák</string>
     <string name="help_gps_surveys">Mérések GNSS pontjai</string>
@@ -1298,14 +1302,15 @@
     <string name="help_export_survey">Felmérés exportálása</string>
     <!-- UNUSED string name="help_export_surveys">Minden felmérés exportálása</string -->
 	<string name="help_bulkops_surveys">Csoportos mérés műveletek</string>
+	<string name="help_search_surveys">Keresés a felmérések listájában</string>
     <string name="help_loc">GNSS koordináta</string>
     <string name="help_delete_survey">Felmérés törlése</string>
     <string name="help_delete_calib">Kalibráció törlése</string>
-    <string name="help_detach">Jelenleg használt DistoX leválasztása</string>
+    <string name="help_detach">Jelenleg használt műszer leválasztása</string>
     <string name="help_firmware">DistoX firmware feltöltő eszköz</string>
     <string name="help_toggle">Váltás a DistoX kalibrációs és normál módja között</string>
     <string name="help_sdcard">DistoX memória funkciók</string>
-    <string name="help_read">DistoX kalibrációs együtthatójának kiolvasása és megjelenítése</string>
+    <string name="help_read">A műszer kalibrációs együtthatójának kiolvasása és megjelenítése</string>
     <string name="help_info_device">Műszer információ</string>
     <string name="help_scan">Újabb DST-k keresése</string>
     <!-- UNUSED string name="help_scan_ble">BLE műszer keresése</string -->
@@ -1421,7 +1426,7 @@
     <string name="title_gm_search">Kalibrációs adat keresés</string>
     <string name="title_dangling">Csatolatlan mérés</string>
     <string name="title_device">DST Műszerek</string>
-    <string name="title_device_select">Válaszd ki a DistoX-et</string>
+    <string name="title_device_select">Válaszd ki a mérőműszert</string>
     <string name="title_device_add">Műszer hozzáadása</string>
     <!-- UNUSED string name="title_discover">DistoX műszerek keresése &#8230; várj!</string -->
     <!-- UNUSED string name="title_draw">Rajzolás</string -->
@@ -1587,6 +1592,7 @@
   <!-- NO string name="pref_cat_exportcsv" translatable="false">CSV</string -->
 
   <string name="pref_cat_calib">KALIBRÁCIÓK</string>
+  <string name="pref_cat_autocal">AUTOKALIB.</string>
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">MŰSZEREK</string>
   <string name="pref_cat_cave3d">3D MEGJELENÍTŐ</string>
@@ -1763,13 +1769,25 @@
   <string name="pref_wait_conn_title">Adat idő</string>
   <string name="pref_wait_conn_summary">Várakozás az adatok elkészültére [ms]</string>
   <string name="pref_conn_mode_title">Adatkapcsolat típusa</string>
-  <string name="pref_conn_mode_summary">A DistoX-el való kapcsolat típusa adatletöltéshez</string>
+  <string name="pref_conn_mode_summary">A műszerrel való kapcsolat típusa adatletöltéshez</string>
   <!-- UNUSED string name="pref_auto_reconnect_title">Automatikus újrakapcsolódás</string -->
   <!-- UNUSED string name="pref_auto_reconnect_summary">Újrakapcsolódás, ha a kapcsolat megszakad</string -->
   <string name="pref_second_distox_title">Két műszeres mérés</string>
   <string name="pref_second_distox_summary">Mérés két műszerrel</string>
+  <string name="pref_auto_calib_title">Automatikus kalibráció</string>
+  <string name="pref_auto_calib_summary">Automatikus kalibráció engedélyezése</string>
+  <string name="pref_auto_badfactor_title">Autokalibráció ellenőrzési szorzója</string>
+  <string name="pref_auto_badfactor_summary">Az autokalib. ellenőrzés küszöbszorzója</string>
+  <string name="pref_auto_mindata_title">Autokalibráció minimális adatszáma</string>
+  <string name="pref_auto_mindata_summary">Az autokalib. minimális adatszáma</string>
+  <string name="pref_auto_mintime_title">Autokalibráció ellenőrzési időköze</string>
+  <string name="pref_auto_mintime_summary">Az autokalib. ellenőrzések közötti időköz</string>
+  <string name="pref_auto_maxbad_title">Autokalibráció ellenőrzési határértéke</string>
+  <string name="pref_auto_maxbad_summary">Az autokalib. ellenőrzés teljesítésének határa</string>
   <string name="pref_auto_pair_title">Atomatikus párosítás</string>
   <string name="pref_auto_pair_summary">Párosítás a talált műszerrel</string>
+  <string name="pref_fab_measure_title">Mérőgomb</string>
+  <string name="pref_fab_measure_summary">Lebegő mérőgomb engedélyezése</string>
   <string name="pref_head_tail_title">Új adatok száma</string>
   <string name="pref_head_tail_summary">Adatok számának lekérdezése letöltés előtt</string>
   <string name="pref_socket_delay_title">Késleltetés</string>
@@ -2014,7 +2032,7 @@
   <string name="pref_plane_interpolation_summary">Felület illesztés sönökre</string>
   <string name="pref_plot_split_title">Vázlat felosztás / egyesítés</string>
   <string name="pref_plot_split_summary">Vázlat felosztás és egyesítés</string>
-  <string name="pref_stylus_size_title">Toll méret</string>
+  <string name="pref_stylus_size_title">Rajzolás csak érintőtollal</string>
   <string name="pref_stylus_size_summary">Toll méret [pxl, 0: nincs]</string>
   <string name="pref_line_ends_title">Vonal-vég vágás</string>
   <string name="pref_line_ends_summary">A végekről ledobandó vonalpontok száma [0]</string>
@@ -2238,7 +2256,7 @@
    <string name="ask_upload">Feltölti a firmware-t?</string>
    <string name="ask_download">Letöltöd firmware-t? (Legyél türelmes)</string>
    <string name="ask_upload_not_compatible">Firmware fájl nem tűnik megfelelőnek \nMindenképpen feltölti?</string>
-   <string name="firmware_upload_no_sign">DistoX hardware ellenőrzés hiba</string>
+   <string name="firmware_upload_no_sign">A műszer hardverének ellenőrzése nem sikerült</string>
    <string name="firmware_upload_bad_sign">Incompatibilis DistoX hardware</string>
    <!-- UNUSED string name="firmware_file_dumped">Mentett firmware fájl %1$s méret %2$d</string -->
    <string name="firmware_file_uploaded">Feltöltött firmware fájl %1$s írás %2$d / %3$d</string>

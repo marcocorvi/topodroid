@@ -74,11 +74,10 @@ public class GraphPaperScaleActivity extends MyActivity
     super.onCreate(savedInstanceState);
 
     TopoDroidApp.updateAnalytic( TDAnalytics.GRAPH_PAPER );
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
 
-    // mIsNotMultitouch = ! TDandroid.checkMultitouch( this );
-
-    setContentView( R.layout.graph_paper_scale_dialog );
+    // getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
+    // // mIsNotMultitouch = ! TDandroid.checkMultitouch( this );
+    setContent( R.layout.graph_paper_scale_dialog );
 
     mTVdensity = (TextView) findViewById( R.id.graph_paper_density );
 

@@ -184,16 +184,17 @@ public class ShotWindow extends MyActivity
   private static final int[] menus = { // menu labels
                         R.string.menu_close,
                         // R.string.menu_survey,
-                        R.string.menu_recover,
+                        R.string.menu_recover, // 1
                         R.string.menu_photo,
                         R.string.menu_audio,
-                        R.string.menu_sensor,
-                        R.string.menu_3d,
+                        R.string.menu_sensor,  // 4
+                        // R.string.menu_3d,
                         R.string.menu_device,
                         R.string.menu_options,
-                        R.string.menu_help,
-                        R.string.menu_recover_paste  // 9: extra labels
+                        R.string.menu_help,    // 7
+                        R.string.menu_recover_paste  // 8: extra label
                      };
+  private final static int MENU_OFFSET = 7; // index of R.string.menu_help
 
   private static final int[] help_icons = {
                           R.string.help_download,
@@ -214,7 +215,7 @@ public class ShotWindow extends MyActivity
                           R.string.help_photo,
                           R.string.help_audio,
                           R.string.help_sensor,
-                          R.string.help_3d,
+                          // R.string.help_3d,
                           R.string.help_device,
                           R.string.help_prefs,
                           R.string.help_help
@@ -1176,7 +1177,7 @@ public class ShotWindow extends MyActivity
     // } else if ( TDLevel.overNormal && p++ == pos ) { // PHOTO
     // } else if ( TDLevel.overExpert && p++ == pos ) { // AUDIO
     // } else if ( TDSetting.mWithSensors && TDLevel.overNormal && p++ == pos ) { // SENSORS
-    // } else if ( TDLevel.overBasic && p++ == pos ) { // 3D
+    // // } else if ( TDLevel.overBasic && p++ == pos ) { // 3D
     // } else if ( TDLevel.overNormal && (! TDInstance.isDivingMode()) && p++ == pos ) { // DEVICE
     // } else  if ( p++ == pos ) { // OPTIONS
     // } else if ( p++ == pos ) { // HELP
@@ -1250,26 +1251,8 @@ public class ShotWindow extends MyActivity
       }
     } else if ( TDSetting.mWithSensors && TDLevel.overNormal && p++ == pos ) { // SENSORS
       mActivity.startActivity( new Intent( mActivity, SensorListActivity.class ) );
-    } else if ( TDLevel.overBasic && p++ == pos ) { // 3D
-      // if ( TopoDroidApp.exportSurveyAsThSync( ) ) { // make sure to have survey exported as therion
-        // int check = TDVersion.checkCave3DVersion( this );
-        // // TDLog.v( TAG + "check Cave3D version: " + check );
-        // if ( check < 0 ) {
-        //   TDToast.makeBad( R.string.no_cave3d );
-        // } else if ( check == 0 ) {
-          try {
-            // FIXME CAVE3D Intent intent = new Intent( "Cave3D.intent.action.Launch" );
-            Intent intent = new Intent( Intent.ACTION_VIEW ).setClass( this, com.topodroid.TDX.TopoGL.class );
-            intent.putExtra( "INPUT_SURVEY", TDInstance.survey );
-            intent.putExtra( "SURVEY_BASE", TDPath.getPathBase() );
-            mActivity.startActivity( intent );
-          } catch ( ActivityNotFoundException e ) {
-            TDToast.makeBad( R.string.no_cave3d );
-          }
-        // } else {
-        //   TDToast.makeBad( R.string.outdated_cave3d );
-        // }
-      // }
+    // } else if ( TDLevel.overBasic && p++ == pos ) { // 3D
+    //   do3D();
     } else if ( TDLevel.overNormal && (! TDInstance.isDivingMode()) && p++ == pos ) { // DEVICE
       if ( DeviceUtil.isAdapterEnabled() ) {
 	    // referrer ? SIWEI
@@ -1290,6 +1273,22 @@ public class ShotWindow extends MyActivity
     } else if ( p++ == pos ) { // HELP
       // int nn = mNrButton1; //  + ( TDLevel.overNormal ?  mNrButton2 : 0 );
       new HelpDialog(mActivity, mActivity, izons, menus, help_icons, help_menus, mNrButton1, help_menus.length, getResources().getString( HELP_PAGE ) ).show();
+    }
+  }
+
+  /** start the 3D viewer on the current survey
+   */
+  private void do3D()
+  {
+    if ( TDInstance.survey == null ) return;
+    try {
+      // FIXME CAVE3D Intent intent = new Intent( "Cave3D.intent.action.Launch" );
+      Intent intent = new Intent( Intent.ACTION_VIEW ).setClass( this, com.topodroid.TDX.TopoGL.class );
+      intent.putExtra( "INPUT_SURVEY", TDInstance.survey );
+      intent.putExtra( "SURVEY_BASE", TDPath.getPathBase() );
+      mActivity.startActivity( intent );
+    } catch ( ActivityNotFoundException e ) {
+      TDToast.makeBad( R.string.no_cave3d );
     }
   }
 
@@ -1621,9 +1620,7 @@ public class ShotWindow extends MyActivity
   {
     super.onCreate( savedInstanceState );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-    TDandroid.setScreenOrientation( this );
-    setContentView( R.layout.shot_activity );
+    setContent( R.layout.shot_activity );
 
     mApp = (TopoDroidApp) getApplication();
     mApp_mData = TopoDroidApp.mData;
@@ -3408,7 +3405,7 @@ public class ShotWindow extends MyActivity
     // menu_adapter.add( res.getString( menus[k++] ) );                // menu_survey
     if ( TDLevel.overBasic  ) {                                     // menu_recover
       if ( TDLevel.overAdvanced ) {
-        menu_adapter.add( res.getString( menus[k+8] ) );
+        menu_adapter.add( res.getString( menus[MENU_OFFSET + k] ) ); 
       } else {
         menu_adapter.add( res.getString( menus[k] ) );
       }
@@ -4135,6 +4132,8 @@ public class ShotWindow extends MyActivity
       }
     } else if ( index == 3 ) { 
       startSurveyWindow( this );
+    } else if ( index == 4 ) { 
+      do3D();
     }
   }
 

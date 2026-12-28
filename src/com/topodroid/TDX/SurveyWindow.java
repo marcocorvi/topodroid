@@ -104,14 +104,14 @@ public class SurveyWindow extends MyActivity
   private static final int[] izons = {
                         R.drawable.iz_note,
                         R.drawable.iz_info, // ic_details,
-                        R.drawable.iz_3d,
+                        // R.drawable.iz_3d,
                         R.drawable.iz_location,
                         R.drawable.iz_picture,
                         R.drawable.iz_sensor
 			// R.drawable.iz_empty // EMPTY
                      };
-  private static final int BTN_PHOTO = 4;
-  private static final int INDEX_3D = 2; // index of button-3D if any
+  // private static final int INDEX_3D = 2; // index of button-3D if any
+  private static final int BTN_PHOTO = 3;
 
   private static final int[] menus = {
                         R.string.menu_close,
@@ -129,7 +129,7 @@ public class SurveyWindow extends MyActivity
   private static final int[] help_icons = {
                         R.string.help_note,
                         R.string.help_info_shot,
-                        R.string.help_3d,
+                        // R.string.help_3d,
                         R.string.help_loc,
                         R.string.help_photo,
                         R.string.help_sensor
@@ -268,9 +268,6 @@ public class SurveyWindow extends MyActivity
   {
     super.onCreate( savedInstanceState );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
 
     mApp = (TopoDroidApp)getApplication();
     mApp_mData = TopoDroidApp.mData;
@@ -290,8 +287,10 @@ public class SurveyWindow extends MyActivity
     //   // oldId  = extras.getLong( TDTag.TOPODROID_OLDID );
     // }
 
-    setContentView(R.layout.survey_activity);
+    setContent( R.layout.survey_activity );
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
     setTitleButtonMenus( );
+
     setTitle( R.string.title_survey );
     setTitleColor( TDColor.TITLE_NORMAL );
     mTextName    = (EditText) findViewById(R.id.survey_name);
@@ -335,7 +334,7 @@ public class SurveyWindow extends MyActivity
     /* int size = */ TopoDroidApp.setListViewHeight( getApplicationContext(), mListView );
 
     Resources res = getResources();
-    mNrButton1 = TDLevel.overNormal ? ( TDSetting.mWithSensors ? 6 : 5 ) : 2;
+    mNrButton1 = TDLevel.overNormal ? ( TDSetting.mWithSensors ? 5 : 4 ) : 2;
 
     mButton1 = new Button[ mNrButton1 + 1 ];
     int kb = 0;
@@ -376,7 +375,8 @@ public class SurveyWindow extends MyActivity
   void setTheTitle()
   {
     setTitle( // mApp.getConnectionStateTitleStr() + // IF_COSURVEY
-              getResources().getString( R.string.title_survey ) );
+              // getResources().getString( R.string.title_survey ) 
+              TDInstance.survey );
     if ( TDSetting.WITH_IMMUTABLE && ! TDInstance.isSurveyMutable ) { // IMMUTABLE
       mActivity.setTitleColor( TDColor.TITLE_MUTABLE );
     } else {
@@ -472,9 +472,10 @@ public class SurveyWindow extends MyActivity
       } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // INFO STATISTICS
         new SurveyStatDialog( mActivity, mApp.getSurveyStat( TDInstance.sid ) ).show();
       } else if ( TDLevel.overNormal ) {
-        if ( k < mNrButton1 && b == mButton1[k++] ) {  // 3D
-          do3D();
-        } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // GPS LOCATION
+        // if ( k < mNrButton1 && b == mButton1[k++] ) {  // 3D
+        //   do3D();
+        // } else 
+        if ( k < mNrButton1 && b == mButton1[k++] ) {  // GPS LOCATION
           mActivity.startActivity( new Intent( mActivity, FixedActivity.class ) );
           // FIXME update declination
         } else if ( k < mNrButton1 && b == mButton1[k++] ) {  // PHOTO CAMERA
@@ -521,36 +522,23 @@ public class SurveyWindow extends MyActivity
     } );
   }
 
-  // ===============================================================
-
+  /** start the 3D viewer on the current survey
+   */
   private void do3D()
   {
-    // if ( TopoDroidApp.exportSurveyAsThSync( ) ) { // make sure to have survey exported as therion
-      // int check = TDVersion.checkCave3DVersion( this );
-      // // TDLog.v( "check Cave3D version: " + check );
-      // if ( check < 0 ) {
-      //   TDToast.makeBad( R.string.no_cave3d );
-      // } else if ( check == 0 ) {
-        try {
-          // FIXME-CAVE3D Intent intent = new Intent( "Cave3D.intent.action.Launch" );
-          Intent intent = new Intent( Intent.ACTION_VIEW ).setClass( this, com.topodroid.TDX.TopoGL.class );
-          intent.putExtra( "INPUT_SURVEY", TDInstance.survey );   // survey name
-          intent.putExtra( "SURVEY_BASE", TDPath.getPathBase() ); // current work directory - full path
-            // uri string is "/storage/emulated/0/TopoDroid" so the same string as from getPathBase()
-            // Uri.Builder uri_builder = new Uri.Builder();
-            // uri_builder.path( TDPath.getPathBase() ); 
-            // Uri uri = uri_builder.build();
-            // TDLog.v("TopoDroid " + uri.toString() );
-            // intent.putExtra( "BASE_URI", uri.toString() );
-          mActivity.startActivity( intent );
-        } catch ( ActivityNotFoundException e ) {
-          TDToast.makeBad( R.string.no_cave3d );
-        }
-      // } else {
-      //   TDToast.makeBad( R.string.outdated_cave3d );
-      // }
-    // }
+    if ( TDInstance.survey == null ) return;
+    try {
+      // FIXME CAVE3D Intent intent = new Intent( "Cave3D.intent.action.Launch" );
+      Intent intent = new Intent( Intent.ACTION_VIEW ).setClass( this, com.topodroid.TDX.TopoGL.class );
+      intent.putExtra( "INPUT_SURVEY", TDInstance.survey );
+      intent.putExtra( "SURVEY_BASE", TDPath.getPathBase() );
+      mActivity.startActivity( intent );
+    } catch ( ActivityNotFoundException e ) {
+      TDToast.makeBad( R.string.no_cave3d );
+    }
   }
+
+  // ===============================================================
 
   // private void doOpen()
   // {
@@ -1062,6 +1050,8 @@ public class SurveyWindow extends MyActivity
       //   finish();
         TDToast.makeWarn("Survey Window cannot create sketches");
       }
+    } else if ( index == 4 ) { 
+      do3D();
     } 
   }
 
@@ -1081,7 +1071,6 @@ public class SurveyWindow extends MyActivity
 
   private void setTitleButtonMenus( )
   {
-    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
     mTitleBar.setButtonSelected( 3 );
     mTitleBar.setOnTitleBarListener( this );
     mTitleBar.setOnTitleBarMenuListener( this );

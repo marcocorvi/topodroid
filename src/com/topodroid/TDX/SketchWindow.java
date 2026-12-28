@@ -1148,10 +1148,6 @@ public class SketchWindow extends ItemDrawer
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
     // TDLog.TimeStart();
     // TDLog.v( "Drawing Window on create" );
 
@@ -1167,7 +1163,7 @@ public class SketchWindow extends ItemDrawer
 
     // mIsNotMultitouch = ! TDandroid.checkMultitouch( this );
 
-    setContentView( R.layout.sketch_activity );
+    setContent( R.layout.sketch_activity );
 
     mDisplayCenter = new PointF(TopoDroidApp.mDisplayWidth  / 2, TopoDroidApp.mDisplayHeight / 2);
 

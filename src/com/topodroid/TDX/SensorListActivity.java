@@ -115,11 +115,7 @@ public class SensorListActivity extends MyActivity
   {
     super.onCreate( savedInstanceState );
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
-    setContentView(R.layout.sensor_list_activity);
+    setContent(R.layout.sensor_list_activity);
     
     // mApp = (TopoDroidApp) getApplication();
     mDataAdapter = new SensorAdapter( this, R.layout.row, new ArrayList< SensorInfo >() );

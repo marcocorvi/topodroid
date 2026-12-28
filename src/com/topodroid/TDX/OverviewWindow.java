@@ -437,10 +437,6 @@ public class OverviewWindow extends ItemDrawer
     {
       super.onCreate(savedInstanceState);
 
-      getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-      TDandroid.setScreenOrientation( this );
-
       mUnitRuler = TDSetting.mUnitMeasure;
       if ( mUnitRuler < 0 ) mUnitRuler = TDSetting.mUnitGrid;
 
@@ -464,7 +460,7 @@ public class OverviewWindow extends ItemDrawer
       // int width = dm widthPixels;
       int width = getResources().getDisplayMetrics().widthPixels;
 
-      setContentView(R.layout.overview_activity);
+      setContent(R.layout.overview_activity);
       mApp = (TopoDroidApp)getApplication();
       mActivity = this;
       Resources res = getResources();

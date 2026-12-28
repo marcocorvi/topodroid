@@ -129,7 +129,7 @@ import java.util.Locale;
   socket.connect();
 */
 
-public class MainWindow extends Activity
+public class MainWindow extends Activity // MyActivity
                         implements OnItemClickListener
                         , OnItemLongClickListener
                         , View.OnClickListener
@@ -829,6 +829,7 @@ public class MainWindow extends Activity
 
     // TDLog.Profile("Main on create);
     setContentView(R.layout.topodroid_activity);
+	// setContent( R.layout.topodroid_activity ); // if MyActivity
     mApp = (TopoDroidApp) getApplication();
     mActivity = this;
     TopoDroidApp.mMainActivity = this;

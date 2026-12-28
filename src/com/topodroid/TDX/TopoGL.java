@@ -421,7 +421,6 @@ public class TopoGL extends MyActivity
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
 
     // TDLog.v("on create: Not Android 10 " + NOT_ANDROID_10 + " 11 " + NOT_ANDROID_11 );
     // TDLog.v("GL on create - texture root: " + mTextureRoot );
@@ -433,7 +432,8 @@ public class TopoGL extends MyActivity
    
     ((TopoDroidApp)getApplication()).mTopoGL = this;
 
-    setContentView( R.layout.cave3d_activity );
+    // getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
+    setContent( R.layout.cave3d_activity );
     mLayout = (LinearLayout) findViewById( R.id.view_layout );
     // mText   = (TextView) findViewById( R.id.text );
 

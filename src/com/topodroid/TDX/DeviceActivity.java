@@ -463,10 +463,6 @@ public class DeviceActivity extends MyActivity
   {
     super.onCreate(savedInstanceState);
 
-    getWindow().getDecorView().setSystemUiVisibility( TDSetting.mUiVisibility );
-
-    TDandroid.setScreenOrientation( this );
-
     // mReferrer = REFERRER_NONE; // FIXME
     // Bundle extras = getIntent().getExtras();
     // if ( extras != null ) {
@@ -500,7 +496,7 @@ public class DeviceActivity extends MyActivity
     // mAddress = currDeviceA().getAddress();
     // mAddress = getIntent().getExtras().getString(   TDTag.TOPODROID_DEVICE_ADDR );
 
-    setContentView(R.layout.device_activity);
+    setContent(R.layout.device_activity);
     mTvAddress  = (TextView) findViewById( R.id.device_address );
     mTvAddressB = (TextView) findViewById( R.id.device_address_b );
 
