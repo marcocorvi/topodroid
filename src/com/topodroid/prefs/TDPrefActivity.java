@@ -339,6 +339,7 @@ public class TDPrefActivity extends Activity
       case TDPrefCat.PREF_CATEGORY_AUTOCAL:   mPrefs = TDPref.makeAutocalPrefs(  this, hlp ); break;
       case TDPrefCat.PREF_CATEGORY_DEVICE:    mPrefs = TDPref.makeDevicePrefs(   this, hlp ); break;
       case TDPrefCat.PREF_CATEGORY_EXPORT:    mPrefs = TDPref.makeExportPrefs(   this, hlp ); break;
+      case TDPrefCat.PREF_CATEGORY_UI:        mPrefs = TDPref.makeUiPrefs(       this, hlp ); break;
       case TDPrefCat.PREF_CATEGORY_IMPORT:    mPrefs = TDPref.makeImportPrefs(   this, hlp ); break;
       // case TDPrefCat.PREF_CATEGORY_3D:        mPrefs = TDPref.make3DPrefs(       this, hlp ); break; // TODO
       case TDPrefCat.PREF_CATEGORY_EXPORT_ENABLE: mPrefs = TDPref.makeExportEnablePrefs(   this, hlp ); break;
@@ -422,6 +423,7 @@ public class TDPrefActivity extends Activity
       linkPreference( "DISTOX_SURVEY_PREF", TDPrefCat.PREF_CATEGORY_SURVEY );
       linkPreference( "DISTOX_PLOT_PREF",   TDPrefCat.PREF_CATEGORY_PLOT );
       linkPreference( "DISTOX_EXPORT_PREF", TDPrefCat.PREF_CATEGORY_EXPORT );
+      linkPreference( "DISTOX_UI_PREF",     TDPrefCat.PREF_CATEGORY_UI );
       linkPreference( "DISTOX_DEVICE_PREF", TDPrefCat.PREF_CATEGORY_DEVICE );
       linkPreference( "DISTOX_CAVE3D_PREF", TDPrefCat.PREF_CATEGORY_CAVE3D );
       linkPreference( "DISTOX_GEEK_PREF",   TDPrefCat.PREF_CATEGORY_GEEK );

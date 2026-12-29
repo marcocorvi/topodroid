@@ -1142,7 +1142,12 @@ public class TDSetting
     int k = 0;
     int level = Integer.parseInt( prefs.getString( key[k].key, key[k].dflt ) ); // ++k; // DISTOX_EXTRA_BUTTONS choice: 0, 1, 2, 3
     setActivityBooleans( prefs, level );
-    k = 5; 
+    
+    key = TDPrefKey.mUI;
+    k = 0;
+    mSingleBack = prefs.getBoolean(  key[k].key, bool(key[k].dflt) );   ++k; // DISTOX_SINGLE_BACK
+    mOrientation = Integer.parseInt( prefs.getString(  key[k].key, key[k].dflt ) );           ++k; // DISTOX_ORIENTATION choice: 0, 1, 2
+    setHideNavBar(                   prefs.getBoolean( key[k].key, bool(key[k].dflt) ) );     ++k; // DISTOX_HIDE_NAVBAR
     mCutoutPadding = prefs.getBoolean( key[k].key, bool(key[k].dflt) );  ++k; // DISTOX_CUTOUT_PAD
     mMinimalTabs = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); ++k; // DISTOX_TITLE_TABS
     mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_BAR2
@@ -1150,7 +1155,6 @@ public class TDSetting
 
     key = TDPrefKey.mGeek;
     k = 0;
-    mSingleBack = prefs.getBoolean(  key[k].key, bool(key[k].dflt) );   ++k; // DISTOX_SINGLE_BACK
     setPalettes(  prefs.getBoolean(  key[k].key, bool(key[k].dflt) ) ); ++k; // DISTOX_PALETTES
     // setBackupsClear( prefs.getBoolean( key[k], bool(defGeek[k]) ) ); ++k; // DISTOX_BACKUPS_CLEAR CLEAR_BACKUPS
     mKeyboard = prefs.getBoolean(   key[k].key, bool(key[k].dflt) );    ++k; // DISTOX_MKEYBOARD
@@ -1174,12 +1178,6 @@ public class TDSetting
     setTextSize( tryInt(    prefs,  key[k].key, key[k].dflt ) ); ++k; // DISTOX_TEXT_SIZE
     setSizeButtons( tryInt( prefs,  key[k].key, key[k].dflt ) ); ++k; // DISTOX_SIZE_BUTTONS
     setSymbolSize( tryFloat( prefs, key[k].key, key[k].dflt ) ); ++k; // DISTOX_SYMBOL_SIZE
-    setHideNavBar(                   prefs.getBoolean( key[k].key, bool(key[k].dflt) ) );     ++k; // DISTOX_HIDE_NAVBAR
-    ++k; // mCutoutPadding =                 prefs.getBoolean( key[k].key, bool(key[k].dflt) );       ++k; // DISTOX_CUTOUT_PAD
-    ++k; // mMinimalTabs = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_TABS
-    ++k; // mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_BAR2
-    // mTabsStyle = mMinimalTabs? 1 : 2;
-    mOrientation = Integer.parseInt( prefs.getString(  key[k].key, key[k].dflt ) );           ++k; // DISTOX_ORIENTATION choice: 0, 1, 2
     setLocale(                       prefs.getString(  key[k].key, TDString.EMPTY ), false ); ++k; // DISTOX_LOCALE
     handleLocalUserMan(              prefs.getString(  key[k].key, key[k].dflt ), false );    ++k; // DISTOX_LOCAL_MAN
     mAnalytics = prefs.getBoolean(  key[k].key, bool(key[k].dflt) );  ++k; // DISTOX_ANALYTICS
@@ -1782,19 +1780,6 @@ public class TDSetting
       }
     } else if ( k.equals( key[ ++h ].key ) ) {             // DISTOX_SYMBOL_SIZE
       ret = setSymbolSize( tryFloatValue( hlp, k, v, defaultSymbolSize ) );
-    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_HIDE_NAVBAR
-      setHideNavBar( tryBooleanValue( hlp, k, v, bool(key[h].dflt) ) );
-    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_CUTOUT_PAD
-      mCutoutPadding = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
-    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_TABS
-      mMinimalTabs = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
-      // mTabsStyle = mMinimalTabs? 1 : 2;
-    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_BAR2
-      mTitleBar2 = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
-    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_ORIENTATION (choice)
-      mOrientation = tryIntValue( hlp, k, v, key[h].dflt );
-      TopoDroidApp.setScreenOrientation( );
-      TDandroid.setScreenOrientation( TDPrefActivity.mPrefActivityAll );
 
     } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_LOCALE (choice)
       setLocale( tryStringValue( hlp, k, v, key[h].dflt ), true );
@@ -1811,6 +1796,34 @@ public class TDSetting
     */
     } else {
       TDLog.e("missing MAIN key: " + k );
+    }
+    if ( ret != null ) TDPrefHelper.update( k, ret );
+    return ret;
+  }
+
+
+  private static String updatePrefUI( TDPrefHelper hlp, String k, String v )
+  {
+    String ret = null;
+    TDPrefKey[] key = TDPrefKey.mUI;
+    int h = -1;
+    if ( k.equals( key[++h].key ) ) {
+      mSingleBack = tryBooleanValue( hlp, k, v, bool(key[0].dflt) ); // DISTOX_SINGLE_BACK
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_ORIENTATION (choice)
+      mOrientation = tryIntValue( hlp, k, v, key[h].dflt );
+      TopoDroidApp.setScreenOrientation( );
+      TDandroid.setScreenOrientation( TDPrefActivity.mPrefActivityAll );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_HIDE_NAVBAR
+      setHideNavBar( tryBooleanValue( hlp, k, v, bool(key[h].dflt) ) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_CUTOUT_PAD
+      mCutoutPadding = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_TABS
+      mMinimalTabs = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+      // mTabsStyle = mMinimalTabs? 1 : 2;
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_BAR2
+      mTitleBar2 = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else {
+      TDLog.e("missing UIIN key: " + k );
     }
     if ( ret != null ) TDPrefHelper.update( k, ret );
     return ret;
@@ -2178,26 +2191,25 @@ public class TDSetting
     String ret = null;
     // TDLog.v("update pref data: " + k );
     TDPrefKey[] key = TDPrefKey.mGeek;
-    if ( k.equals( key[0].key ) ) {
-      mSingleBack = tryBooleanValue( hlp, k, v, bool(key[0].dflt) ); // DISTOX_SINGLE_BACK
-    } else if ( k.equals( key[ 1 ].key ) ) { // DISTOX_PALETTES
-      setPalettes( tryBooleanValue( hlp, k, v, bool(key[1].dflt) ) );
-    // } else if ( k.equals( key[1] ) ) { // CLEAR_BACKUPS
-    //   setBackupsClear( tryBooleanValue( hlp, k, v, bool(key[1].dflt) ) ); // DISTOX_BACKUPS_CLEAR
-    } else if ( k.equals( key[ 2 ].key ) ) {           // DISTOX_MKEYBOARD (bool)
-      mKeyboard = tryBooleanValue( hlp, k, v, bool(key[2].dflt) );
-    } else if ( k.equals( key[ 3 ].key ) ) {           // DISTOX_NO_CURSOR(bool)
-      mNoCursor = tryBooleanValue( hlp, k, v, bool(key[3].dflt) );
-    } else if ( k.equals( key[ 4 ].key ) ) {
-      mBulkExport = tryBooleanValue( hlp, k, v, bool(key[4].dflt) );
-    } else if ( k.equals( key[ 5 ].key ) ) {
-      mPacketLog = tryBooleanValue( hlp, k, v, bool(key[5].dflt) ); // DISTOX_PACKET_LOGGER
-    } else if ( k.equals( key[ 6 ].key ) ) {
-      mTh2Edit = tryBooleanValue( hlp, k, v, bool(key[6].dflt) ); // DISTOX_TH2_EDIT
+    int h = -1;
+    if ( k.equals( key[ ++h ].key ) ) { // DISTOX_PALETTES
+      setPalettes( tryBooleanValue( hlp, k, v, bool(key[h].dflt) ) );
+    // } else if ( k.equals( key[++h] ) ) { // CLEAR_BACKUPS
+    //   setBackupsClear( tryBooleanValue( hlp, k, v, bool(key[h].dflt) ) ); // DISTOX_BACKUPS_CLEAR
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_MKEYBOARD (bool)
+      mKeyboard = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_NO_CURSOR(bool)
+      mNoCursor = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {
+      mBulkExport = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {
+      mPacketLog = tryBooleanValue( hlp, k, v, bool(key[h].dflt) ); // DISTOX_PACKET_LOGGER
+    } else if ( k.equals( key[ ++h ].key ) ) {
+      mTh2Edit = tryBooleanValue( hlp, k, v, bool(key[h].dflt) ); // DISTOX_TH2_EDIT
       mMainFlag |= FLAG_BUTTON;
-    // } else if ( AIhelper.HAS_AI && k.equals( key[ 7 ].key ) ) {   // DISTOX_GEMINI
+    // } else if ( AIhelper.HAS_AI && k.equals( key[ ++h ].key ) ) {   // DISTOX_GEMINI
     //   TDLog.e("Gemini API key is not set in normal way");
-    //   // mGeminiApiKey = tryStringValue( hlp, k, v, key[7].dflt );
+    //   // mGeminiApiKey = tryStringValue( hlp, k, v, key[h].dflt );
     } else if ( TDLevel.isDebugBuild() && k.equals( key[ key.length - 1 ].key ) ) {
       mWithDebug =  tryBooleanValue( hlp, k, v, bool(key[ key.length - 1 ].dflt) ); // DISTOX_WITH_DEBUG
       TDLevel.setLevelWithDebug( mWithDebug );

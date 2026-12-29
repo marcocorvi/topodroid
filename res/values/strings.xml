@@ -1507,10 +1507,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="select_size" translatable="false">  &lt;&lt; %1$d &gt;&gt;</string>
     <string name="setting" >setting</string>
 
-    <string name="title_settings_main">TopoDroid main settings</string>
-    <string name="title_settings_export">TopoDroid import/export settings</string>
+    <string name="title_settings_main">TopoDroid settings</string>
+    <string name="title_settings_ui">User interface settings</string>
+    <string name="title_settings_export">Import/export settings</string>
     <string name="title_settings_export_enable">Data export enable settings</string>
-    <string name="title_settings_import">TopoDroid import settings</string>
+    <string name="title_settings_import">Import settings</string>
     <string name="title_settings_csv">CSV export settings</string>
     <string name="title_settings_svx">Survex export settings</string>
     <string name="title_settings_th">Therion export settings</string>
@@ -1543,6 +1544,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="title_settings_edit">Sketch edit settings</string>
     <string name="title_settings_device">Devices settings</string>
     <string name="title_settings_calib">Calibration settings</string>
+    <string name="title_settings_autocal">Autocalib. settings</string>
     <string name="title_settings_3d">3d viewer settings</string>
     <string name="title_settings_dem">3d DEM settings</string>
     <string name="title_settings_walls3d">3d model settings</string>
@@ -1605,6 +1607,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_lrud_count_title">LRUD splay count</string>
   <string name="pref_lrud_count_summary">Number of splays used for LRUD</string>
 
+  <string name="pref_cat_ui">USER INTERFACE</string>
   <string name="pref_cat_survey">SURVEY DATA</string>
   <string name="pref_cat_splay">SPLAY DATA</string>
   <string name="pref_cat_drawing">SKETCHING</string>

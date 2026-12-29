@@ -64,8 +64,9 @@ public class TDPrefCat
   public static final int PREF_CATEGORY_CSV       = 41;
   public static final int PREF_CATEGORY_SRV       = 42;
   public static final int PREF_CATEGORY_PLY       = 43;
-  // public static final int PREF_CATEGORY_LOG       = 42; // this must be the last NO_LOGS
-  public static final int PREF_CATEGORY_MAX = 43; // last category
+  public static final int PREF_CATEGORY_UI        = 44;
+  // public static final int PREF_CATEGORY_LOG       = 45; // this must be the last NO_LOGS
+  public static final int PREF_CATEGORY_MAX = 44; // last category
 
   // the order must be the same as TDPrefKey.mKeySet as above
   static int[] mTitleRes = {
@@ -73,48 +74,50 @@ public class TDPrefCat
     R.string.title_settings_survey,
     R.string.title_settings_plot,
     R.string.title_settings_calib,
+    R.string.title_settings_autocal,
     R.string.title_settings_device,
-    R.string.title_settings_sketch,   // 5
+    R.string.title_settings_sketch,   // 6
     R.string.title_settings_shot,     
-    R.string.title_settings_units,    // 7
+    R.string.title_settings_units,    // 8
     R.string.title_settings_accuracy,
     R.string.title_settings_location,
-    R.string.title_settings_screen,   // 10
+    R.string.title_settings_screen,   // 11
     R.string.title_settings_line,
-    R.string.title_settings_point,    // 12
+    R.string.title_settings_point,    // 13
     // R.string.title_settings_walls, // 27 AUTOWALLS
     R.string.title_settings_draw,
-    -1, // R.string.title_settings_erase,    // 14
+    -1, // R.string.title_settings_erase,    // 15
     R.string.title_settings_edit,
     R.string.title_settings_3d,
     R.string.title_settings_dem,
-    R.string.title_settings_walls3d,  // 18
+    R.string.title_settings_walls3d,       // 19
     R.string.title_settings_geek,
-    R.string.title_settings_geek_survey,   // 20
-    R.string.title_settings_geek_splay,    // 21
+    R.string.title_settings_geek_survey,   // 21
+    R.string.title_settings_geek_splay,    // 22
     R.string.title_settings_geek_plot,
-    R.string.title_settings_geek_line,     // 23
+    R.string.title_settings_geek_line,     // 24
     R.string.title_settings_geek_device,   //
-    R.string.title_settings_geek_import,   // 25
+    R.string.title_settings_geek_import,   // 26
     R.string.title_settings_sketch,   // 5 geek_sketch
     R.string.title_settings_export,
     R.string.title_settings_import,
     R.string.title_settings_export_enable,
-    R.string.title_settings_svx,     // 30
+    R.string.title_settings_svx,     // 31
     R.string.title_settings_th,
     R.string.title_settings_dat,
     R.string.title_settings_csx,
     R.string.title_settings_tro,
-    R.string.title_settings_svg,      // 35
+    R.string.title_settings_svg,      // 36
     R.string.title_settings_shp,
     R.string.title_settings_dxf,
     // R.string.title_settings_png, // 17
-    R.string.title_settings_gpx,      // 38
-    R.string.title_settings_kml,      // 39
+    R.string.title_settings_gpx,      // 39
+    R.string.title_settings_kml,      // 40
     R.string.title_settings_csv,
-    R.string.title_settings_srv,      // 41
+    R.string.title_settings_srv,      // 42
     R.string.title_settings_ply,
-    // R.string.title_settings_log       // 43
+    R.string.title_settings_ui,
+    // R.string.title_settings_log       // 4
   };
 
   /** settings categories
@@ -124,47 +127,49 @@ public class TDPrefCat
     "SURVEY",
     "SKETCH",
     "CALIBRATION",
+    "AUTOCALIB.",
     "DEVICE",               // 4 PREF_CATEGORY_DEVICE
     "SKETCH",
     "DATA",
     "UNITS",
     "ACCUACY",
-    "LOCATION",             // 9 PREF_LOCATION
+    "LOCATION",             // 10 PREF_LOCATION
     "CANVAS",
     "LINES",
     "POINTS",
     // R.string.title_settings_walls, // 27 AUTOWALLS
     "SKETCH",
-    "SKETCH",               // 14 UNUSED
-    "SKETCH",               // 15 PREF_PLOT_EDIT
+    "SKETCH",               // 15 UNUSED
+    "SKETCH",               // 16 PREF_PLOT_EDIT
     "3D_VIEWER",
     "3D_VIEWER",
-    "3D_VIEWER",            // 18 PREF_WALLS3D
-    "MAIN",                 // 19 PREF_CATEGORY_GEEK
+    "3D_VIEWER",            // 19 PREF_WALLS3D
+    "MAIN",                 // 20 PREF_CATEGORY_GEEK
     "SURVEY",
     "DATA",
-    "SKETCH",               // 22 PREF_GEEK_PLOT
+    "SKETCH",               // 23 PREF_GEEK_PLOT
     "LINES",
     "DEVICE",
     "IMPORT",
     "SKETCH",
-    "EXPORT",               // 27 PREF_CATEGORY_EXPORT
+    "EXPORT",               // 28 PREF_CATEGORY_EXPORT
     "IMPORT",
     "EXPORT_ENABLE",
-    "EXPORT_SURVEX",        // 30 PREF_CATEGORY_SVX
+    "EXPORT_SURVEX",        // 31 PREF_CATEGORY_SVX
     "EXPORT_THERION",
     "EXPORT_COMPASS",
     "EXPORT_CSURVEY",
-    "EXPORT_VISUALTOPO",
+    "EXPORT_VISUALTOPO",    // 35
     "EXPORT_SVG",
     "EXPORT_SHAPEFILE",
     "EXPORT_DXF",
     // R.string.title_settings_png, // 17
-    "EXPORT_GPX",           // 38 PREF_CATEGORY_GPX
+    "EXPORT_GPX",           // 39 PREF_CATEGORY_GPX
     "EXPORT_KML",
     "EXPORT_CSV",
     "EXPORT_WALLS",
     "EXPORT_POLYGON",
+    "UI",                   // 44
     // R.string.title_settings_log       // 43
   };
 }

@@ -149,14 +149,10 @@ class TDPrefKey
     new TDPrefKey( B, LONG, UI,  "DISTOX_TEXT_SIZE",       R.string.pref_text_size_title,    R.string.pref_text_size_summary,     TDString.TWENTY ),
     new TDPrefKey( B,       UI,  "DISTOX_SIZE_BUTTONS",    R.string.pref_size_buttons_title, R.string.pref_size_buttons_summary,  TDString.ONE, R.array.sizeButtons, R.array.sizeButtonsValue ),
     new TDPrefKey( B, FLT,  UI,  "DISTOX_SYMBOL_SIZE",     R.string.pref_symbol_size_title,  R.string.pref_symbol_size_summary,   "1.8"           ),  
-    new TDPrefKey( N, BOOL, UI,  "DISTOX_HIDE_NAVBAR",     R.string.pref_hide_navbar_title,  R.string.pref_hide_navbar_summary,   FALSE ),
-    new TDPrefKey( N, BOOL, UI,  "DISTOX_CUTOUT_PAD",      R.string.pref_cutout_pad_title,   R.string.pref_cutout_pad_summary,    FALSE ),
-    new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_TABS",      R.string.pref_title_tabs_title,   R.string.pref_title_tabs_summary,    FALSE ),
-    new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_BAR2",      R.string.pref_title_bar2_title,   R.string.pref_title_bar2_summary,    FALSE ),
-    new TDPrefKey( T,       UI,  "DISTOX_ORIENTATION",     R.string.pref_orientation_title,  R.string.pref_orientation_summary,   TDString.ZERO,  R.array.orientation, R.array.orientationValue ),
     new TDPrefKey( N,       GEN, "DISTOX_LOCALE",          R.string.pref_locale_title,       R.string.pref_locale_summary,        TDString.EMPTY, R.array.locale, R.array.localeValue ), 
     new TDPrefKey( A,       GEN, "DISTOX_LOCAL_MAN",       R.string.pref_local_help_title,   R.string.pref_local_help_summary,    TDString.ZERO, R.array.localUserMan, R.array.localUserManValue ),
     new TDPrefKey( B, BOOL, GEN, "DISTOX_ANALYTICS",       R.string.pref_analytics_title,    R.string.pref_analytics_summary,     TRUE ),
+    new TDPrefKey( B,       NON, "DISTOX_UI_PREF",         R.string.pref_cat_ui ),
     new TDPrefKey( B,       NON, "DISTOX_EXPORT_PREF",     R.string.pref_cat_import_export ),
     new TDPrefKey( B,       NON, "DISTOX_SURVEY_PREF",     R.string.pref_cat_survey      ),
     new TDPrefKey( B,       NON, "DISTOX_PLOT_PREF",       R.string.pref_cat_drawing     ),
@@ -164,6 +160,15 @@ class TDPrefKey
     new TDPrefKey( N,       NON, "DISTOX_CAVE3D_PREF",     R.string.pref_cat_cave3d      ),
     new TDPrefKey( A,       NON, "DISTOX_GEEK_PREF",       R.string.pref_cat_geek        ),
     new TDPrefKey( E,       NON, "DISTOX_EXPORT_SETTINGS", R.string.pref_export_settings )
+  };
+
+  static TDPrefKey[] mUI = {
+    new TDPrefKey( A, BOOL, UI,  "DISTOX_SINGLE_BACK",   R.string.pref_single_back_title,   R.string.pref_single_back_summary,   FALSE ),
+    new TDPrefKey( T,       UI,  "DISTOX_ORIENTATION",     R.string.pref_orientation_title,  R.string.pref_orientation_summary,   TDString.ZERO,  R.array.orientation, R.array.orientationValue ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_HIDE_NAVBAR",     R.string.pref_hide_navbar_title,  R.string.pref_hide_navbar_summary,   FALSE ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_CUTOUT_PAD",      R.string.pref_cutout_pad_title,   R.string.pref_cutout_pad_summary,    FALSE ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_TABS",      R.string.pref_title_tabs_title,   R.string.pref_title_tabs_summary,    FALSE ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_BAR2",      R.string.pref_title_bar2_title,   R.string.pref_title_bar2_summary,    FALSE ),
   };
 
   /** survey settings
@@ -854,7 +859,6 @@ class TDPrefKey
    * enable packet logger
    */ 
   static TDPrefKey[] mGeek = {
-    new TDPrefKey( A, BOOL, UI,  "DISTOX_SINGLE_BACK",   R.string.pref_single_back_title,   R.string.pref_single_back_summary,   FALSE ),
     new TDPrefKey( T, BOOL, GEN, "DISTOX_PALETTES",      R.string.pref_palettes_title,      R.string.pref_palettes_summary,      FALSE ),
     new TDPrefKey( T, BOOL, UI,  "DISTOX_MKEYBOARD",     R.string.pref_mkeyboard_title,     R.string.pref_mkeyboard_summary,     FALSE ),
     new TDPrefKey( T, BOOL, UI,  "DISTOX_NO_CURSOR",     R.string.pref_no_cursor_title,     R.string.pref_no_cursor_summary,     TRUE  ), 
@@ -980,8 +984,18 @@ class TDPrefKey
     mExportCsv,
     mExportSrv, // 42
     mExportPly,
+    mUI,
     null
   };
+
+  private final static int KEYSET_CALIB  =  3;
+  private final static int KEYSET_LINE   = 12;
+  private final static int KEYSET_POINT  = 13;
+  private final static int KEYSET_DRAW   = 14;
+  private final static int KEYSET_ERASE  = 15;
+  private final static int KEYSET_EDIT   = 16;
+  private final static int KEYSET_SVX    = 31;
+  private final static int KEYSET_CSX    = 34;
 
   static {
     int cat = 0;
@@ -1119,7 +1133,7 @@ class TDPrefKey
    */
   static TDPrefKey getKey( int j, int k ) { return mKeySet[j][k]; }
 
-  /** @return if the key is a repeatition
+  /** @return if the key is a repetition
    * @param j   index of keyset
    * @param k   index of the key
    * @note repeated keys are not exported
@@ -1128,12 +1142,13 @@ class TDPrefKey
   {
     return false
         // || ( j == 19 && k == 7 ) // DISTOX_GEMINI is not exported
-        || ( j ==  3 && k > 5 )  // mCalib : not repeated but not to export
-        || ( j == 12 && k < 7 )  // mLine
-        || ( j == 13 && k < 3 )  // mPoint
-        || ( j == 15 )           // mErase
-        || ( j == 16 )           // mEdit
-        || ( j == 31 && k < 2 )  // mExportSvx
-        || ( j == 34 && k < 1 ); // mExportCsx
+        || ( j == KEYSET_CALIB  && k > 5 )  // mCalib : not repeated but not to export
+        || ( j == KEYSET_LINE   && k < 7 )  // mLine -> in mDraw
+        || ( j == KEYSET_POINT  && k < 3 )  // mPoint -> in mDraw
+        // || ( j == KEYSET_DRAW )             // mDraw
+        || ( j == KEYSET_ERASE )            // mErase
+        || ( j == KEYSET_EDIT  )            // mEdit
+        || ( j == KEYSET_SVX    && k < 2 )  // mExportSvx
+        || ( j == KEYSET_CSX    && k < 1 ); // mExportCsx
   }
 }
