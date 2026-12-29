@@ -35,7 +35,7 @@ public class CWConvexHull
 {
   private final static boolean CW_CHECK_CONSISTENCY = false;
   private final static float DISTANCE_THR = 0.6f; 
-  private final static float ANGKE_THR    = 0.2f;
+  private final static float ANGLE_THR    = 0.2f;
   private final static float EPSILON = 0.000001f;
 
 
