@@ -13,7 +13,7 @@ package com.topodroid.algo.loop;
 
 import com.topodroid.util.TDLog;
 
-class LoopUtil
+public class LoopUtil
 {
   final static private double EPSILON = 1.e-20; // a small value - no need to be 1.e-53
 
@@ -24,7 +24,7 @@ class LoopUtil
    * @param nd   row-stride
    * @note used by TDNum
    */
-  static double computeInverse( double[] a, int nr, int nc, int nd)
+  public static double computeInverse( double[] a, int nr, int nc, int nd)
   {
     double  det_val = 1.0;                /* determinant value */
     int     ij, jr, ki, kj;
@@ -137,7 +137,7 @@ class LoopUtil
   //   E1 = A2 * C - (A2*B1) * D^-1 * F
   //
   // NOTE the corrections DE are left unchanged if they cannot be computed (a. pologea)
-  static void correctCycles( int[] A, double[] CE, double[] WE, double[] DE, int ne, int nc )
+  public static void correctCycles( int[] A, double[] CE, double[] WE, double[] DE, int ne, int nc )
   {
     A = A.clone(); // the columns are permuted: the caller's matrix is used again for the other coordinates (a. pologea)
     int[] permutation = new int[ ne ];
