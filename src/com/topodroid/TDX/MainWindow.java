@@ -1402,7 +1402,8 @@ public class MainWindow extends Activity // MyActivity
       checkManualTranslation();
     }
 
-    if ( mZipIntent != null ) {
+    if ( mZipIntent != null && ok_folder ) { // the import needs the database: without it the request is kept for a later resume
+      setIntent( new Intent( Intent.ACTION_MAIN ) ); // the import request is served once: onStart reads the activity intent every time
       String filename = importFile( mZipIntent );
       mZipIntent = null;
       if ( filename != null ) {
