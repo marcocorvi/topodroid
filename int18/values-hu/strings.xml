@@ -782,7 +782,7 @@
     <string name="toporobot_warning">A TopoRobot szabályzat tesztelői szintet igényel!</string>
     <string name="anomaly_warning">A mágneses anomália kompenzációja szakértői szintet igényel!</string>
     <string name="tripod_warning">Az állványszabályzat haladó szintet igényel!</string>
-    <string name="coverage_warning">Szögek különbsége %1$d %% alatt van\nFelülírja az eggyütthatókat?</string>
+    <string name="coverage_warning">Az irány lefedettség %1$d %% alatt van\nFelülírja az eggyütthatókat?</string>
     <string name="delta_warning">Átlag hiba %1$.1f alatt van\nFelülírja az eggyütthatókat?</string>
     <!-- UNUSED string name="sap_warning">Figyelem\n\nSAP felmérések csak az UISv2 3 fokozatát érik el.</string -->
 
@@ -1575,7 +1575,7 @@
   <string name="pref_cat_survey">FELMÉRÉSI ADAT</string>
   <string name="pref_cat_splay">SEGÉDMÉRÉS ADAT</string>
   <string name="pref_cat_drawing">VÁZLATKÉSZÍTÉS</string>
-  <string name="pref_cat_import_export" copyable="hu">IMPORT_EXPORT</string>
+  <string name="pref_cat_import_export" copyable="hu">IMPORT-EXPORT</string>
   <string name="pref_cat_exportimport" copyable="hu">IMPORT</string>
   <string name="pref_cat_exportenable">ENDEDÉLYEZ</string>
   <!-- NO string name="pref_cat_exportsvx" translatable="false">Survex</string -->
@@ -1608,6 +1608,12 @@
   <string name="pref_single_back_summary">Ablak bezárása egy vissza gombbal</string>
   <string name="pref_hide_navbar_title">Navigációs sáv</string>
   <string name="pref_hide_navbar_summary">Rejtett. Felfelé csúsztatva látható</string>
+  <string name="pref_cutout_pad_title">Kivágás körüli térköz</string>
+  <string name="pref_cutout_pad_summary">Térköz hozzáadása a kivágásnál</string>
+  <string name="pref_title_tabs_title">Címlapfülek</string>
+  <string name="pref_title_tabs_summary">Kisebb méretű címlapfülek</string>
+  <string name="pref_title_bar2_title">Címsor</string>
+  <string name="pref_title_bar2_summary">Kétsoros címsor</string>
   <string name="pref_analytics_title">Elemzések megosztása</string>
   <string name="pref_analytics_summary">Funkció használat elemzések megosztásának engedélyezése</string>	
 
