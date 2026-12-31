@@ -7693,7 +7693,8 @@ public class DataHelper extends DataSetObservable
                // if ( insertFixed( sid, -1L, station, lng, lat, h_ell, h_geo, comment, status, source, cs, cs_lng, cs_lat, cs_h_geo, cs_n_dec ) < 0 ) {
 	       //   success = false;
 	       // }
-               cv = makeFixedContentValues( sid, -1L, station, lng, lat, h_ell, h_geo, comment, status, source,
+               id = maxId( FIXED_TABLE, sid ); // new id for each fixed: never reuse the id in the archive
+               cv = makeFixedContentValues( sid, id, station, lng, lat, h_ell, h_geo, comment, status, source,
 		     cs, cs_lng, cs_lat, cs_h_geo, cs_n_dec, conv, accur, accur_v, m_to_units, m_to_vunits );
                myDB.insert( FIXED_TABLE, null, cv ); 
              } 
