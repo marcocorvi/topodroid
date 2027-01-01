@@ -1614,7 +1614,7 @@
   <string name="pref_cutout_pad_title">Kivágás körüli térköz</string>
   <string name="pref_cutout_pad_summary">Térköz hozzáadása a kivágásnál</string>
   <string name="pref_title_tabs_title">Címlapfülek</string>
-  <string name="pref_title_tabs_summary">Kisebb méretű címlapfülek</string>
+  <string name="pref_title_tabs_summary">Kevesebb címlapfül</string>
   <string name="pref_title_bar2_title">Címsor</string>
   <string name="pref_title_bar2_summary">Kétsoros címsor</string>
   <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
