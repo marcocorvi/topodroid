@@ -1366,7 +1366,7 @@ public class GMActivity extends MyActivity
     // if ( warning == null ) { // check coverage
       List< CBlock > list = mApp_mDData.selectAllGMs( TDInstance.cid, 0, false ); // include: normal status (0) but no negative-grp (false)
       CalibCoverage coverage = new CalibCoverage( );
-      float cover_value = coverage.evalCoverage( list, null );
+      float cover_value = coverage.evalCoverage( list, mCalibration ); //HB cal distrib null -> mCalibration
       if ( cover_value < 95 ) warning = String.format( getResources().getString( R.string.coverage_warning ), 95 );
     // }
     if ( warning == null ) {
