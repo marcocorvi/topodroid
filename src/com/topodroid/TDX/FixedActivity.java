@@ -94,7 +94,6 @@ public class FixedActivity extends MyActivity
                            // // , MyTitleBar.OnTitleBarMenuListener
 {
   private Context mContext;
-  // private TopoDroidApp mApp; // unused
   private ListView mList;
   private FixedAdapter mFixedAdapter;
 
@@ -228,7 +227,7 @@ public class FixedActivity extends MyActivity
     mList = (ListView) findViewById(R.id.fx_list);
     mList.setOnItemClickListener( this );
 
-    // setTitleButtonMenus();
+    // setTitleButtonMenus( false, 3 );
     setTheTitle();
   }
 
@@ -1041,22 +1040,6 @@ public class FixedActivity extends MyActivity
   //   if ( index == 3 ) {
   //     super.onBackPressed();
   //   }
-  // }
-
-  // // @Override public void onTitleBarMenuItem( int button, int item, String text ) 
-  // // {
-  // //   // button == 1,2 item = 0..n-1 start DrawingWindow
-  // //   TDLog.v("Fixed Window on title bar menu : " + button + " / " + item + ": " + text );
-  // // }
-
-  // private void setTitleButtonMenus( )
-  // {
-  //   mTitleBar = (MyTitleBar) findViewById( R.id.title );
-  //   mTitleBar.setButtonSelected( 0 );
-  //   mTitleBar.setButtonSelected( 1 );
-  //   mTitleBar.setButtonSelected( 2 );
-  //   mTitleBar.setOnTitleBarListener( this );
-  //   // mTitleBar.setOnTitleBarMenuListener( this );
   // }
 
   // @Override

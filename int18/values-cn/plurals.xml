@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- TODO plurals name="surveys_import">
+    <item quantity="zero">No survey imported</item>
+    <item quantity="one">Imported one survey</item>
+    <item quantity="other">Imported %1$d surveys</item>
+  </plurals -->
+  <!-- TODO plurals name="surveys_delete">
+    <item quantity="one">Delete one survey ?</item>
+    <item quantity="other">Delete %1$d surveys ?</item>
+  </plurals -->
   <plurals name="calib_saturated_values">
     <item quantity="one">警告： 一个饱和数据</item>
     <item quantity="other">警告. %1$d 饱和数据</item>

@@ -1384,6 +1384,7 @@
   <!-- UNUSED string name="title_select">Auswählen</string -->
   <string name="setting">Einstellung</string>
   <string name="title_settings_main">TopoDroid Einstellungen</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
   <string name="title_settings_export">Import/Export Einstellungen</string>
   <string name="title_settings_export_enable">Datenexport Aktivierung</string>
   <string name="title_settings_import">Import Einstellungen</string>
@@ -1418,6 +1419,7 @@
   <string name="title_settings_edit">Einstellungen: Elemente Bearbeiten</string>
   <string name="title_settings_device">Einstellungen: Gerät</string>
   <string name="title_settings_calib">Einstellungen: Kalibrierung</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
   <string name="title_settings_3d">TopoDroid 3D Einstellungen</string>
   <string name="title_settings_dem">TopoDroid DEM Einstellungen</string>
   <string name="title_settings_walls3d">TopoDroid 3D Modelleinstellungen</string>
@@ -1474,6 +1476,7 @@
   <string name="pref_auto_plot_export_summary">Format für die automatischen Skizzenexporte</string>
   <string name="pref_lrud_count_title">Anzahl LRUD Hilfszüge</string>
   <string name="pref_lrud_count_summary">Anzahl Hilfszüge die für LRUD benutzt werden</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
   <string name="pref_cat_survey">Vermessung</string>
   <string name="pref_cat_splay">Hilfszüge</string>
   <string name="pref_cat_drawing">Skizzen</string>
@@ -1497,6 +1500,16 @@
   <string name="pref_single_back_summary">Schließt Dialoge mit einem einzelnen Click auf Zurück</string>
   <string name="pref_hide_navbar_title">Navigationsleiste</string>
   <string name="pref_hide_navbar_summary">Versteckt (zeigen durch hochziehen)</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Nutzungsstatistiken teilen</string>
   <string name="pref_analytics_summary">Erlaube das Teilen der Nutzungsstatistiken</string>
 

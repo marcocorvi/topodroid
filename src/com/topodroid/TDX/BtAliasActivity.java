@@ -55,7 +55,6 @@ public class BtAliasActivity extends MyActivity
                          , OnItemClickListener
 
 {
-  // private TopoDroidApp mApp;
   private ListView mList;
   private EditText mETalias;
   private EditText mETcode;

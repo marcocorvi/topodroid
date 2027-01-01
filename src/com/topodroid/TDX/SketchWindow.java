@@ -264,8 +264,6 @@ public class SketchWindow extends ItemDrawer
 
   private static final int HELP_PAGE = R.string.SketchWindow;
 
-  private TopoDroidApp mApp;
-  private DataHelper mApp_mData;
   private TopoGL mTopoGL     = null;
   private Activity mActivity = null;
   private boolean mVertical  = true; // whether sections are vertical (or horizontal)

@@ -89,6 +89,10 @@
      <item name="selective">Selectivo</item>
      <item name="triangles">Triángulos</item>
   </string-array>
+  <!-- TODO string-array name="survexEol">
+     <item name="lf">Linux</item>
+     <item name="lfcr">Windows</item>
+  </string-array -->
 
   <!-- UNUSED string-array name="wallsType">
      <item name="none">Nada</item>

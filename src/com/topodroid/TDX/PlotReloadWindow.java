@@ -97,7 +97,6 @@ public class PlotReloadWindow extends ItemDrawer
   private float mDDtotal = 0;
   private int mTotal = 0;
 
-  private TopoDroidApp mApp;
   // private DrawingUtil mDrawingUtil;
   private String mFilename;
 

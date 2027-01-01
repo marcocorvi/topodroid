@@ -135,9 +135,6 @@ public class DeviceActivity extends MyActivity
                             , OnItemLongClickListener
                             // , RadioGroup.OnCheckedChangeListener
 {
-  private TopoDroidApp mApp;
-  private DeviceHelper mApp_mDData;
-
   private BleScanner mBleScanner = null;
   // private BtScan mBtScan = null;
 

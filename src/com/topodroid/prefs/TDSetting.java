@@ -652,6 +652,8 @@ public class TDSetting
   public static boolean mCutoutPadding = false; // add cutout padding
   public static boolean mMinimalTabs = false;   // true: reduced
   public static boolean mTitleBar2   = false;   // two-rows title bar
+  public static boolean mTitlePlotNew = false;   // menu "NEW" in plan/side tabs
+  public static boolean mScreenAlive = false;   // keep screen alive in data and sketch view
   // public static int     mTabsStyle = 1; // 0: no, 1: reduced, 2: full
   public static int     mUiVisibility = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN;
   public static boolean mPalettes = false;   // extra tools palettes
@@ -1150,7 +1152,9 @@ public class TDSetting
     setHideNavBar(                   prefs.getBoolean( key[k].key, bool(key[k].dflt) ) );     ++k; // DISTOX_HIDE_NAVBAR
     mCutoutPadding = prefs.getBoolean( key[k].key, bool(key[k].dflt) );  ++k; // DISTOX_CUTOUT_PAD
     mMinimalTabs = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); ++k; // DISTOX_TITLE_TABS
-    mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_TITLE_BAR2
+    mTitleBar2   = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); ++k; // DISTOX_TITLE_BAR2
+    mTitlePlotNew = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); ++k; // DISTOX_TITLE_PLOT_NEW
+    mScreenAlive = prefs.getBoolean( key[k].key, bool(key[k].dflt) ); // ++k; // DISTOX_SCREEN_ALIVE
     // mTabsStyle = mMinimalTabs? 1 : 2;
 
     key = TDPrefKey.mGeek;
@@ -1712,6 +1716,7 @@ public class TDSetting
       case TDPrefCat.PREF_CATEGORY_CALIB:  return updatePrefCalib( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_AUTOCAL:return updatePrefAutocal( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_DEVICE: return updatePrefDevice( hlp, k, v );
+      case TDPrefCat.PREF_CATEGORY_UI:     return updatePrefUI( hlp, k, v );
       // case TDPrefCat.PREF_CATEGORY_SKETCH: return updatePrefSketch( hlp, k, v ); // SKETCH_3D --> moved to GEEK SKETCH
       case TDPrefCat.PREF_CATEGORY_EXPORT: return updatePrefExport( hlp, k, v );
       case TDPrefCat.PREF_CATEGORY_IMPORT: return updatePrefImport( hlp, k, v );
@@ -1822,6 +1827,10 @@ public class TDSetting
       // mTabsStyle = mMinimalTabs? 1 : 2;
     } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_BAR2
       mTitleBar2 = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_TITLE_PLOT_NEW
+      mTitlePlotNew = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
+    } else if ( k.equals( key[ ++h ].key ) ) {           // DISTOX_SCREEN_ALIVE
+      mScreenAlive = tryBooleanValue( hlp, k, v, bool(key[h].dflt) );
     } else {
       TDLog.e("missing UIIN key: " + k );
     }

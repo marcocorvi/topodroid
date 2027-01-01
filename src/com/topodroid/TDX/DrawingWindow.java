@@ -159,8 +159,6 @@ public class DrawingWindow extends ItemDrawer
                                     , IPhotoInserter
                                     , IAudioInserter
                                     , MyButtonBar.IButtonBarListener
-                        , MyTitleBar.OnTitleBarListener
-                        , MyTitleBar.OnTitleBarMenuListener
 {
   public static final int ZOOM_TRANSLATION_1 = -50; // was -42
   // public static final int ZOOM_TRANSLATION_3 = -200;
@@ -500,8 +498,6 @@ public class DrawingWindow extends ItemDrawer
   private final static boolean COMPUTE_YES = true;   // compute references
   private final static boolean PARAMS_YES  = true;   // update display params
 
-  private TopoDroidApp mApp;
-  private DataHelper   mApp_mData;
   private DataDownloader mDataDownloader;
   private MediaManager   mMediaManager;
   private boolean mTh2Edit = false;  // whether to skip saving at modifications // TH2EDIT
@@ -2912,7 +2908,7 @@ public class DrawingWindow extends ItemDrawer
     // mEraseScale = 0;  done in makeButtons()
     // mSelectScale = 0;
     makeButtons( mTh2Edit );
-    // setTitleBarButtons( "1" ); // called on resume
+    // setTitleBarButtons( "1", -1 ); // called on resume
 
     if ( ! TDLevel.overBasic ) {
       mButton1[2].setVisibility( View.GONE );
@@ -3168,7 +3164,7 @@ public class DrawingWindow extends ItemDrawer
     mDrawingSurface.setDisplayMode( mSavedMode );
     // TDLog.v( "pop info " + mType + " " + mName + " from " + mFrom + " A " + mAzimuth + " C " + mClino );
     resetStatus();
-    // setTitleBarButtons( "2" ); // called on resetStatus
+    // setTitleBarButtons( "2", -1 ); // called on resetStatus
 
     // DO NOT CALL resetReference( plot ); THIS LINE IS ENOUGH
     // TDLog.v("PLOT INFO pop: " + mOffset.x + " " + mOffset.y + " " + mZoom );
@@ -3219,7 +3215,7 @@ public class DrawingWindow extends ItemDrawer
     // mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION | ( mSavedMode & DisplayMode.DISPLAY_SCALEBAR ) );
     mDrawingSurface.setDisplayMode( DisplayMode.DISPLAY_SECTION & mSavedMode );
     resetStatus();
-    // setTitleBarButtons( "3" ); // called on resetStatus
+    // setTitleBarButtons( "3", -1 ); // called on resetStatus
     doStart( true, tt, center );
     updateSplays( mApp.mSplayMode );
 
@@ -3384,7 +3380,7 @@ public class DrawingWindow extends ItemDrawer
 
       doStart( true, -1, null );
     }
-    setTitleBarButtons( "switch" ); // necessary ?
+    setTitleBarButtons( "switch", -1 ); // necessary ?
   }
 
   // ==============================================================
@@ -3415,6 +3411,7 @@ public class DrawingWindow extends ItemDrawer
   protected synchronized void onResume()
   {
     super.onResume();
+    keepScreenAlive();
     TDLog.v( "Drawing Activity on Resume " );
     // TDLog.v( "Drawing Activity onResume " + ((mDataDownloader!=null)?"with DataDownloader":"") );
     doResume();
@@ -3423,8 +3420,8 @@ public class DrawingWindow extends ItemDrawer
       setConnectionStatus( mDataDownloader.getStatus() );
     }
     setButtonRefs();
-    setTitleBarButtons( "onResume" );
-    setTitleButtonMenus( );
+    setTitleBarButtons( "onResume", -1 );
+    setTitleButtonMenus( true, -1 );
     setTheTitle();
     // TDLog.TimeEnd( "drawing activity ready" );
     // TDLog.Log( TDLog.LOG_PLOT, "drawing activity on resume done");
@@ -3714,7 +3711,7 @@ public class DrawingWindow extends ItemDrawer
     // TDLog.TimeEnd("do start done");
 
     mDrawingSurface.setSelectMode( mSelectMode );
-    // setTitleBarButtons( "doStart" ); // not necessary
+    // setTitleBarButtons( "doStart", -1 ); // not necessary
   }
 
   // private void makeXSectionLegPoint( float x, float y )
@@ -6888,7 +6885,7 @@ public class DrawingWindow extends ItemDrawer
         }
       }
       if ( copied ) {
-        setTitleButtonMenus(); // update title-bar menu
+        setTitleButtonMenus( true, -1 ); // update title-bar menu
         switchNameAndType( to_name, mType );
       } else {
         TDLog.e("tdr " + which + " copy FAILED" );
@@ -7587,7 +7584,7 @@ public class DrawingWindow extends ItemDrawer
     // setButton1( BTN_PLAN, mBMextend );
     mDrawingSurface.setManager( DrawingSurface.DRAWING_SECTION, (int)mType );
     resetReference( mPlot3, params );
-    setTitleBarButtons( "set 3"); // necessary ?
+    setTitleBarButtons( "set 3", -1 ); // necessary ?
     setTheTitle();
   } 
 
@@ -7617,7 +7614,7 @@ public class DrawingWindow extends ItemDrawer
     // } else {
     //   TDLog.e("Null app mShotWindow on recent plot type2");
     // }
-    setTitleBarButtons( "set 2" ); // necessary
+    setTitleBarButtons( "set 2", -1 ); // necessary
     setTheTitle();
   } 
 
@@ -7648,7 +7645,7 @@ public class DrawingWindow extends ItemDrawer
     // } else {
     //   TDLog.e("Null app mShotWindow on recent plot type1");
     // }
-    setTitleBarButtons( "set 1"); // necessary
+    setTitleBarButtons( "set 1", -1); // necessary
     setTheTitle();
   }
 
@@ -10892,7 +10889,7 @@ public class DrawingWindow extends ItemDrawer
     // [1] create the database record
     // [2] save the Tdr for the new plot and remove the items from the commandManager
     if ( pid >= 0 ) {
-      setTitleButtonMenus();
+      setTitleButtonMenus( true, -1 );
     }
   }
 
@@ -11465,11 +11462,19 @@ public class DrawingWindow extends ItemDrawer
 
   @Override public void onTitleBarMenuItem( int button, int item, String text ) 
   {
-    // button == 1, item = 0..n-1
-    TDLog.v("Shot Window on title bar menu : " + button + " / " + item + ": " + text );
+    // button == 1,2 item = 0..n-1 start DrawingWindow
+    TDLog.v("Drawing Window on title bar menu : " + button + " / " + item + ": " + text );
     if ( button == 1 || button == 2 ) {
+      if ( TDSetting.mTitlePlotNew ) {
+        if ( item == 0 ) {
+          int which = button - 1;
+          int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+          (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
+          return;
+        }
+      }
       int pos = text.indexOf(" ");
-      if ( pos > 0 ) text = text.substring( 0, pos );
+      if ( pos >= 0 ) text = text.substring( 0, pos );
       int len = text.length();
       String name = ( len > 1 )? text.substring(0, len-1 ) : text;
       switchNameAndType( name, ( (button == 1)?  PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ) );
@@ -11479,44 +11484,22 @@ public class DrawingWindow extends ItemDrawer
   /** set the title bar buttons according to the plot type
    * @param type    plot type
    */
-  private void setTitleBarButtons( String msg )
+  private void setTitleBarButtons( String msg, int selected )
   { 
     TDLog.v("Set Title Bar Buttons " + msg + " type " + mType );
+	int nr_k = TDSetting/mMinimalTabs ? 3 : 5;
     if ( PlotType.isSketch2D( mType ) ) {
       int k0 = ( mType == PlotType.PLOT_PLAN )? 1 : 2;
-      for ( int k=0; k<4; ++k ) {
+      for ( int k=0; k<nr_k; ++k ) {
         mTitleBar.setButtonEnabled( k, true );
         mTitleBar.setButtonColor( k, (k == k0)? 0xffffffff : 0xff66ccff );
       }
     } else {
-      for ( int k=0; k<4; ++k ) {
+      for ( int k=0; k<nr_k; ++k ) {
         mTitleBar.setButtonEnabled( k, false );
-        mTitleBar.setButtonSelected( k );
       }
+      if ( selected >= 0 ) mTitleBar.setButtonSelected( selected );
     }
-  }
-      
-
-  private void setTitleButtonMenus( )
-  {
-    TDLog.v("set title button menus");
-    mTitleBar.setOnTitleBarListener( this );
-    mTitleBar.setOnTitleBarMenuListener( this );
-    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
-    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
-    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
-    String[] names1 = new String[ plans.size() ];
-    int kk = 0;
-    // names1[kk++] = "NEW";
-    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 1, names1 );
-    //
-    String[] names2 = new String[ extended.size() + projected.size() ];
-    kk = 0;
-    // names2[kk++] = "NEW";
-    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
-    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override

@@ -152,8 +152,8 @@ class TDPrefKey
     new TDPrefKey( N,       GEN, "DISTOX_LOCALE",          R.string.pref_locale_title,       R.string.pref_locale_summary,        TDString.EMPTY, R.array.locale, R.array.localeValue ), 
     new TDPrefKey( A,       GEN, "DISTOX_LOCAL_MAN",       R.string.pref_local_help_title,   R.string.pref_local_help_summary,    TDString.ZERO, R.array.localUserMan, R.array.localUserManValue ),
     new TDPrefKey( B, BOOL, GEN, "DISTOX_ANALYTICS",       R.string.pref_analytics_title,    R.string.pref_analytics_summary,     TRUE ),
-    new TDPrefKey( B,       NON, "DISTOX_UI_PREF",         R.string.pref_cat_ui ),
-    new TDPrefKey( B,       NON, "DISTOX_EXPORT_PREF",     R.string.pref_cat_import_export ),
+    new TDPrefKey( N,       NON, "DISTOX_UI_PREF",         R.string.pref_cat_ui ),
+    new TDPrefKey( N,       NON, "DISTOX_EXPORT_PREF",     R.string.pref_cat_import_export ),
     new TDPrefKey( B,       NON, "DISTOX_SURVEY_PREF",     R.string.pref_cat_survey      ),
     new TDPrefKey( B,       NON, "DISTOX_PLOT_PREF",       R.string.pref_cat_drawing     ),
     new TDPrefKey( B,       NON, "DISTOX_DEVICE_PREF",     R.string.pref_cat_device      ),
@@ -169,6 +169,8 @@ class TDPrefKey
     new TDPrefKey( N, BOOL, UI,  "DISTOX_CUTOUT_PAD",      R.string.pref_cutout_pad_title,   R.string.pref_cutout_pad_summary,    FALSE ),
     new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_TABS",      R.string.pref_title_tabs_title,   R.string.pref_title_tabs_summary,    FALSE ),
     new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_BAR2",      R.string.pref_title_bar2_title,   R.string.pref_title_bar2_summary,    FALSE ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_TITLE_PLOT_NEW",  R.string.pref_title_plot_new_title,   R.string.pref_title_plot_new_summary,    FALSE ),
+    new TDPrefKey( N, BOOL, UI,  "DISTOX_SCREEN_ALIVE",    R.string.pref_screen_alive_title, R.string.pref_screen_alive_summary,  FALSE ),
   };
 
   /** survey settings
@@ -316,7 +318,7 @@ class TDPrefKey
     new TDPrefKey( A, FLT, XP,  "DISTOX_LRUD_HORIZONTAL",   R.string.pref_lrud_horizontal_title,  R.string.pref_lrud_horizontal_summary, TDString.NINETY ),
     new TDPrefKey( E, FLT, XP,  "DISTOX_BEZIER_STEP",       R.string.pref_bezier_step_title,      R.string.pref_bezier_step_summary,     "0.2" ),
     new TDPrefKey( N,      NON, "DISTOX_EXPORT_ENABLE_PREF",R.string.pref_cat_exportenable ),
-    new TDPrefKey( N,      NON, "DISTOX_EXPORT_IMPORT_PREF",R.string.pref_cat_exportimport ), 
+    new TDPrefKey( A,      NON, "DISTOX_EXPORT_IMPORT_PREF",R.string.pref_cat_exportimport ), 
     new TDPrefKey( N,      NON, "DISTOX_EXPORT_SVX_PREF",   R.string.pref_cat_exportsvx ),   
     new TDPrefKey( N,      NON, "DISTOX_EXPORT_TH_PREF",    R.string.pref_cat_exportth  ),    
     new TDPrefKey( N,      NON, "DISTOX_EXPORT_CSX_PREF",   R.string.pref_cat_exportcsx ),   

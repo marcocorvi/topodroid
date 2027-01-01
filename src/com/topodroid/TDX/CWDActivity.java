@@ -57,7 +57,6 @@ public class CWDActivity extends MyActivity
                                   , OnClickListener
 
 {
-  // private TopoDroidApp mApp;
   private ListView mList;
   private EditText mETcwd;
   // private TextView mTVcbd;

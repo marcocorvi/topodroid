@@ -1475,6 +1475,7 @@
     <string name="setting" >beállítás</string>
 
     <string name="title_settings_main">TopoDroid fő beállítások</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">TopoDroid import/export beállítások</string>
     <string name="title_settings_export_enable">Adat export engedélyezés beállításai</string>
     <string name="title_settings_import">TopoDroid import beállítások</string>
@@ -1510,6 +1511,7 @@
     <string name="title_settings_edit">TopoDroid módosítás beállítások</string>
     <string name="title_settings_device">TopoDroid műszer beállítások</string>
     <string name="title_settings_calib">TopoDroid kalibrációs beállítások</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">TopoDroid 3D néző beállítások</string>
     <string name="title_settings_dem">TopoDroid DEM beállítások</string>
     <string name="title_settings_walls3d">TopoDroid 3D modell beállítások</string>
@@ -1571,6 +1573,7 @@
   <string name="pref_auto_plot_export_summary">Vázlatok automatikus export formátuma</string>
   <string name="pref_lrud_count_title">BJFL sün szám</string>
   <string name="pref_lrud_count_summary">A BJFL-hez használt segédmérések száma</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
 
   <string name="pref_cat_survey">FELMÉRÉSI ADAT</string>
   <string name="pref_cat_splay">SEGÉDMÉRÉS ADAT</string>
@@ -1614,6 +1617,10 @@
   <string name="pref_title_tabs_summary">Kisebb méretű címlapfülek</string>
   <string name="pref_title_bar2_title">Címsor</string>
   <string name="pref_title_bar2_summary">Kétsoros címsor</string>
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Elemzések megosztása</string>
   <string name="pref_analytics_summary">Funkció használat elemzések megosztásának engedélyezése</string>	
 

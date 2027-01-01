@@ -20,6 +20,8 @@
     <string name="user_man_ok">Перевод руководства установлен</string>
     <string name="user_man_fail">Не удалось установить перевод руководства [%1$d]</string>
     <string name="db_not_ready">База данных съёмки не готова</string>
+  <!-- TODO string name="desc_measure">Take measurement</string -->
+  <!-- TODO string name="fab_aim">Aim, then tap again to measure. Long press to cancel.</string -->
 
     <!-- UNUSED string name="string_false">неверно</string -->
     <!-- UNUSED string name="string_true">верно</string -->
@@ -31,6 +33,7 @@
     <!-- UNUSED string name="desc_lines">Линии</string -->
     <!-- UNUSED string name="desc_areas">Области</string -->
     <string name="desc_menu">Меню</string>
+  <!-- TODO string name="desc_search_clear">Clear the search</string -->
 
     <!-- NO string name="app_name">TopoDroid</string -->
     <string name="tdm_title">TopoDroid Manager</string>
@@ -144,6 +147,11 @@
     <string name="failed_append_to_line">Не удалось добавить новую линию к существующей</string>
     <string name="failed_zoomfit">Не удалось вместить в экран</string>
     <string name="fail_forget_device">Android не удалось удалить устройство Bluetooth</string>
+  <!-- TODO string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_remap_station">Failed to remap stations</string -->
+  <!-- TODO string name="fail_drop_photo">Failed to drop photo</string -->
 
     <string name="bric_device">Прибор %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
@@ -540,6 +548,7 @@
     <string name="menu_export">Экспорт</string>
     <string name="menu_bulkops">МУЛЬТИ ДЕЙСТВИЯ</string>
     <string name="menu_exit">ВЫХОД</string>
+  <!-- TODO string name="menu_search">FILTER</string -->
     <string name="menu_firmware">Прошивка</string>
     <string name="menu_geopoint_app">ПРИЛОЖЕНИЕ ГЕОПРИВЯЗКИ</string>
     <string name="menu_recover">Восстановить</string>
@@ -887,6 +896,7 @@
     <string name="display_refresh">Обновить дисплей</string>
     <string name="plan_view">план</string>
     <string name="profile_view">разрез</string>
+  <!-- TODO string name="both_view">both</string -->
     <string name="xsection_view">поперечное сечение</string>
 
     <string name="distox_err_ok">OK</string>
@@ -909,6 +919,7 @@
     <string name="button_apply"     >Применить</string>
     <string name="button_back"      >Назад</string>
     <string name="button_cancel"    >Отмена</string>
+  <!-- TODO string name="button_continue"  >Continue</string -->
     <string name="button_forget"    >Удалить</string>
     <string name="button_geocode"   >ГеоКод</string>
     <!-- UNUSED string name="button_change">Изменить</string -->
@@ -1279,6 +1290,7 @@
     <string name="help_export_survey">Экспорт съёмки</string>
     <!-- UNUSED string name="help_export_surveys">Экспорт всех съемок</string -->
     <string name="help_bulkops_surveys">Множественные операции со съёмками</string>
+  <!-- TODO string name="help_search_surveys">Search the survey list</string -->
     <string name="help_loc">GPS привязка</string>
     <string name="help_delete_survey">Удалить съёмку</string>
     <string name="help_delete_calib">Удалить калибровку</string>
@@ -1451,6 +1463,7 @@
     <string name="setting" >настройка</string>
 
     <string name="title_settings_main">TopoDroid Основные настройки</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">TopoDroid настройки импорта/экспорта</string>
     <string name="title_settings_export_enable">Выбрать форматы экспорта данных</string>
     <string name="title_settings_import">TopoDroid настройки импорта</string>
@@ -1486,6 +1499,7 @@
     <string name="title_settings_edit">TopoDroid  настройки редактирования</string>
     <string name="title_settings_device">TopoDroid  настройки приборов DistoX</string>
     <string name="title_settings_calib">TopoDroid  настройки калибровки</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">Настройки 3D вьюера TopoDroid</string>
     <string name="title_settings_dem">Настройки TopoDroid DEM</string>
     <string name="title_settings_walls3d">Настройки 3D модели TopoDroid</string>
@@ -1548,6 +1562,7 @@
   <string name="pref_auto_plot_export_summary">Формат для авоматического экспорта абрисов</string>
   <string name="pref_lrud_count_title">Кол-во сплеев для ЛПВН</string>
   <string name="pref_lrud_count_summary">Кол-во сплеев используемое для расчета ЛПВН</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
 
   <string name="pref_cat_survey">НАСТРОЙКИ ТОПОСЪЁМКИ </string>
   <string name="pref_cat_splay">НАСТРОЙКИ СПЛЕЕВ</string>
@@ -1568,6 +1583,7 @@
   <!-- NO string name="pref_cat_exportcsv">CSV</string -->
 
   <string name="pref_cat_calib">НАСТРОЙКИ КАЛИБРОВКИ</string>
+  <!-- TODO string name="pref_cat_autocal">AUTOCALIB.</string -->
   <!-- UNUSED string name="pref_cat_min_algo">АЛГОРИТМ МИНИМИЗАЦИИ</string -->
   <string name="pref_cat_device">НАСТРОЙКИ УСТРОЙСТВ DistoX</string>
   <string name="pref_cat_cave3d">3D VIEWER</string>
@@ -1585,6 +1601,16 @@
   <string name="pref_single_back_summary">Закрыть окна однократным нажатием кнопки назад</string>
   <string name="pref_hide_navbar_title">Панель навигации</string>
   <string name="pref_hide_navbar_summary">Скрыта. Показать жестом вверх</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Поделиться аналитикой</string>
   <string name="pref_analytics_summary">Включить обмен данными аналитики</string>
 
@@ -1747,8 +1773,20 @@
   <!-- UNUSED string name="pref_auto_reconnect_summary">Переподключиться при потере соединения с DistoX</string -->
   <string name="pref_second_distox_title">Съёмка двумя DistoX</string>
   <string name="pref_second_distox_summary">Топосъёмка с одновременным использованием двух DistoX</string>
+  <!-- TODO string name="pref_auto_calib_title">Auto-calibration</string -->
+  <!-- TODO string name="pref_auto_calib_summary">Enable autocalibration</string -->
+  <!-- TODO string name="pref_auto_badfactor_title">Autocalibration check factor</string -->
+  <!-- TODO string name="pref_auto_badfactor_summary">Threshold factor of autocalib. check</string -->
+  <!-- TODO string name="pref_auto_mindata_title">Autocalibration minimum data</string -->
+  <!-- TODO string name="pref_auto_mindata_summary">Minimum data for autocalib.</string -->
+  <!-- TODO string name="pref_auto_mintime_title">Autocalibration check interval</string -->
+  <!-- TODO string name="pref_auto_mintime_summary">Interval between autocalib. check</string -->
+  <!-- TODO string name="pref_auto_maxbad_title">Autocalibration check limit</string -->
+  <!-- TODO string name="pref_auto_maxbad_summary">Limit to pass autocalib. check</string -->
   <string name="pref_auto_pair_title">Автоматическое сопряжение</string>
   <string name="pref_auto_pair_summary">Автоматическое сопряжение устройства DistoX после сканирования</string>
+  <!-- TODO string name="pref_fab_measure_title">Measure FAB</string -->
+  <!-- TODO string name="pref_fab_measure_summary">Enable measure FAB</string -->
   <string name="pref_head_tail_title">Кол-во новых замеров</string>
   <string name="pref_head_tail_summary">Выяснить кол-во новых измерений перед их скачиванием</string>
   <string name="pref_socket_delay_title">Задержка подключения</string>

@@ -98,8 +98,6 @@ public class SurveyWindow extends MyActivity
                             , ITeamText
                             , OnItemClickListener
                             , View.OnClickListener
-                        , MyTitleBar.OnTitleBarListener
-                        , MyTitleBar.OnTitleBarMenuListener
 {
   private static final int[] izons = {
                         R.drawable.iz_note,
@@ -176,8 +174,6 @@ public class SurveyWindow extends MyActivity
   private int mXSections;
   private int mDatamode;
 
-  private TopoDroidApp mApp;
-  private DataHelper   mApp_mData;
   // private boolean mustOpen; // unused
   private int mNameColor;
 
@@ -289,7 +285,7 @@ public class SurveyWindow extends MyActivity
 
     setContent( R.layout.survey_activity );
     mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
-    setTitleButtonMenus( );
+    setTitleButtonMenus( false, 3 );
 
     setTitle( R.string.title_survey );
     setTitleColor( TDColor.TITLE_NORMAL );
@@ -1074,28 +1070,6 @@ public class SurveyWindow extends MyActivity
       ShotWindow.startExistingPlot( this, name, ( (button == 1)?  PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ), null );
       finish();
     }
-  }
-
-  private void setTitleButtonMenus( )
-  {
-    mTitleBar.setButtonSelected( 3 );
-    mTitleBar.setOnTitleBarListener( this );
-    mTitleBar.setOnTitleBarMenuListener( this );
-    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
-    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
-    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
-    String[] names1 = new String[ plans.size() ];
-    int kk = 0;
-    // names1[kk++] = "NEW";
-    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 1, names1 );
-    //
-    String[] names2 = new String[ extended.size() + projected.size() ];
-    kk = 0;
-    // names2[kk++] = "NEW";
-    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
-    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override

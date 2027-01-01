@@ -48,8 +48,6 @@ import android.view.KeyEvent;
 public class SensorListActivity extends MyActivity
                                 implements OnItemClickListener
 {
-  // private TopoDroidApp mApp;
-
   private ListView mList;
   // private int mListPos = -1;
   // private int mListTop = 0;

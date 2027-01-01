@@ -1471,6 +1471,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="setting" >Configuración</string>
 
     <string name="title_settings_main">Configuración principal de TopoDroid</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">Configuración de importación y exportación de TopoDroid</string>
     <string name="title_settings_export_enable">Configuración de exportación de datos activada</string>
     <string name="title_settings_import">Configuración de importación de TopoDroid</string>
@@ -1506,6 +1507,7 @@ debe ajustarlos a sus necesidades./n/n </string>
     <string name="title_settings_edit">Ajustes de edición en TopoDroid</string>
     <string name="title_settings_device">Ajustes del dispositivo en TopoDroid</string>
     <string name="title_settings_calib">Ajustes de calibración en TopoDroid</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">Configuración del visor 3d de TopoDroid</string>
     <string name="title_settings_dem">Configuración DEM de TopoDroid </string>
     <string name="title_settings_walls3d"> Configuración del modelo 3d de TopoDroid</string>
@@ -1566,6 +1568,7 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_auto_plot_export_summary">Formato de exportación automática de dibujos</string>
   <string name="pref_lrud_count_title">contador de tomas LRUD</string>
   <string name="pref_lrud_count_summary">Número de tomas utilizados para LRUD</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
 	
   <string name="pref_cat_survey">Ajustes de topografía</string>
   <string name="pref_cat_splay">Datos de tomas</string>
@@ -1591,6 +1594,16 @@ debe ajustarlos a sus necesidades./n/n </string>
   <string name="pref_single_back_summary">Cerrar ventanas con respaldo simple</string>
   <string name="pref_hide_navbar_title">barra de navegación</string>
   <string name="pref_hide_navbar_summary">Oculto. Se muestra deslizándose hacia arriba.</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Compartir analíticas</string>
   <string name="pref_analytics_summary">Permitir compartir analíticas de uso de funciones</string>
 

@@ -20,6 +20,8 @@
     <string name="user_man_ok">Преведеното ръководство е инсталирано</string>
     <string name="user_man_fail">Грешка при инсталиране на ръководството [%1$d]</string>
     <string name="db_not_ready">Базата данни за картировката не е готова.</string>
+  <!-- TODO string name="desc_measure">Take measurement</string -->
+  <!-- TODO string name="fab_aim">Aim, then tap again to measure. Long press to cancel.</string -->
 
     <!-- UNUSED string name="string_false">false</string -->
     <!-- UNUSED string name="string_true">true</string -->
@@ -33,6 +35,7 @@
     <!-- UNUSED string name="desc_lines">Линии</string -->
     <!-- UNUSED string name="desc_areas">Площи</string -->
     <string name="desc_menu">Меню</string>
+  <!-- TODO string name="desc_search_clear">Clear the search</string -->
 
   <string name="r_title">Android-13+ ВНИМАНИЕ</string>
   <!-- UNUSED string name="r_dialog_1">
@@ -146,6 +149,11 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="failed_append_to_line">Неуспешно прикачане към друга линия</string>
     <string name="failed_zoomfit">Неуспешно побиране на екрана</string>
     <string name="fail_forget_device">Android не успя да забрави BT устройството</string>
+  <!-- TODO string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_remap_station">Failed to remap stations</string -->
+  <!-- TODO string name="fail_drop_photo">Failed to drop photo</string -->
 
     <string name="bric_device">Устройство %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
@@ -541,6 +549,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="menu_export">ЕКСПОРТИРАНЕ</string>
     <string name="menu_bulkops">МАСОВИ ДЕЙСТВИЯ</string>
     <string name="menu_exit">ИЗХОД</string>
+  <!-- TODO string name="menu_search">FILTER</string -->
     <string name="menu_firmware">ФЪРМУЕР</string>
     <string name="menu_geopoint_app">GNSS ПРИЛОЖЕНИЕ</string>
     <string name="menu_recover">ВЪЗСТАНОВЯВАНЕ</string>
@@ -892,6 +901,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="display_refresh">Обновен дисплей</string>
     <string name="plan_view">план</string>
     <string name="profile_view">профил</string>
+  <!-- TODO string name="both_view">both</string -->
     <string name="xsection_view">напречно сечение</string>
 
     <string name="distox_err_ok">OK</string>
@@ -915,6 +925,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="button_apply">Прилагане</string>
     <string name="button_back">Назад</string>
     <string name="button_cancel">Отказ</string>
+  <!-- TODO string name="button_continue"  >Continue</string -->
     <string name="button_forget">Забрави</string>
     <string name="button_geocode">Геокод</string>
     <!-- UNUSED string name="button_change"    >Change</string -->
@@ -1285,6 +1296,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="help_export_survey">Експортирай картировката</string>
     <!-- UNUSED string name="help_export_surveys">Експорт на всички картировки</string -->
     <string name="help_bulkops_surveys">Групови операции с картировки</string>
+  <!-- TODO string name="help_search_surveys">Search the survey list</string -->
     <string name="help_loc">GPS местоположение</string>
     <string name="help_delete_survey">Изтриване на картировката</string>
     <string name="help_delete_calib">Изтриване на калибрацията</string>
@@ -1457,6 +1469,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="setting" >настройка</string>
 
     <string name="title_settings_main">Основни настройки на TopoDroid</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">Настройки за импортиране/експортиране на TopoDroid</string>
     <string name="title_settings_export_enable">Настройки за активиране на експортирането на данни</string>
     <string name="title_settings_import">Настройки за импортиране на TopoDroid</string>
@@ -1492,6 +1505,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="title_settings_edit">Настройки за редактиране на скица</string>
     <string name="title_settings_device">Настройки на устройствата</string>
     <string name="title_settings_calib">Настройки на калибрирането</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">Настройки на 3D визуализацията</string>
     <string name="title_settings_dem">Настройки за 3D дигитален модел на височините</string>
     <string name="title_settings_walls3d">Настройки на 3D модела</string>
@@ -1553,6 +1567,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_auto_plot_export_summary">Формат на автоматично експортиране на скици</string>
   <string name="pref_lrud_count_title">Брой на страничните измервания ляво/дясно/горе/долу</string>
   <string name="pref_lrud_count_summary">Брой на измерванията, използвани за ляво/дясно/горе/долу</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
 
   <string name="pref_cat_survey">ДАННИ ЗА КАРТИРОВКАТА</string>
   <string name="pref_cat_splay">ДАННИ ЗА СТРАНИЧНИТЕ ИЗМЕРВАНИЯ</string>
@@ -1562,6 +1577,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_cat_exportenable">АКТИВИРАНЕ</string>
 
   <string name="pref_cat_calib">КАЛИБРАЦИИ</string>
+  <!-- TODO string name="pref_cat_autocal">AUTOCALIB.</string -->
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">УСТОЙСТВА</string>
   <string name="pref_cat_cave3d">3D ВИЗУАЛИЗАТОР</string>
@@ -1577,6 +1593,16 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <string name="pref_single_back_summary">Затваряне на прозорците с еднократно натискане на „Назад“</string>
   <string name="pref_hide_navbar_title">Навигационна лента</string>
   <string name="pref_hide_navbar_summary">Скрита. Показване с плъзгане нагоре</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Споделяне на анализи</string>
   <string name="pref_analytics_summary">Активиране на споделянето на анализи</string>
 
@@ -1743,8 +1769,20 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
   <!-- UNUSED string name="pref_auto_reconnect_summary">Reconnect when connection is lost</string -->
   <string name="pref_second_distox_title">Картиране с две DistoX</string>
   <string name="pref_second_distox_summary">Картиране с две устройства DistoX</string>
+  <!-- TODO string name="pref_auto_calib_title">Auto-calibration</string -->
+  <!-- TODO string name="pref_auto_calib_summary">Enable autocalibration</string -->
+  <!-- TODO string name="pref_auto_badfactor_title">Autocalibration check factor</string -->
+  <!-- TODO string name="pref_auto_badfactor_summary">Threshold factor of autocalib. check</string -->
+  <!-- TODO string name="pref_auto_mindata_title">Autocalibration minimum data</string -->
+  <!-- TODO string name="pref_auto_mindata_summary">Minimum data for autocalib.</string -->
+  <!-- TODO string name="pref_auto_mintime_title">Autocalibration check interval</string -->
+  <!-- TODO string name="pref_auto_mintime_summary">Interval between autocalib. check</string -->
+  <!-- TODO string name="pref_auto_maxbad_title">Autocalibration check limit</string -->
+  <!-- TODO string name="pref_auto_maxbad_summary">Limit to pass autocalib. check</string -->
   <string name="pref_auto_pair_title">Автоматично сдвояване</string>
   <string name="pref_auto_pair_summary">Сдвояване с устройството след сканиране</string>
+  <!-- TODO string name="pref_fab_measure_title">Measure FAB</string -->
+  <!-- TODO string name="pref_fab_measure_summary">Enable measure FAB</string -->
   <string name="pref_head_tail_title">Обем нови данни</string>
   <string name="pref_head_tail_summary">Виж обема на новите данните преди изтегляне</string>
   <string name="pref_socket_delay_title">Изчакване на свързването</string>

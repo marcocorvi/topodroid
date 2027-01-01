@@ -20,6 +20,8 @@
     <string name="user_man_ok">已安装用户手册译本</string>
     <string name="user_man_fail">无法安装用户手册译本 [%1$d]</string>
     <!-- TODO string name="db_not_ready">Survey database not ready</string -->
+  <!-- TODO string name="desc_measure">Take measurement</string -->
+  <!-- TODO string name="fab_aim">Aim, then tap again to measure. Long press to cancel.</string -->
 
     <!-- UNUSED string name="string_false">false</string -->
     <!-- UNUSED string name="string_true">true</string -->
@@ -31,6 +33,7 @@
     <!-- UNUSED string name="desc_lines">Lines</string -->
     <!-- UNUSED string name="desc_areas">Areas</string -->
     <string name="desc_menu">菜单</string>
+  <!-- TODO string name="desc_search_clear">Clear the search</string -->
 
     <!-- NO string name="app_name">TopoDroid</string -->
     <string name="tdm_title">TopoDroid管理</string>
@@ -145,6 +148,11 @@
     <string name="failed_append_to_line">未能追加到另一线段</string>
     <string name="failed_zoomfit">适应屏幕失败</string>
     <string name="fail_forget_device">Android系统删除蓝牙配对设备失败</string>
+  <!-- TODO string name="fail_load_both">Fail loading plan and profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_plan">Fail loading plan\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_load_profile">Fail loading profile\nIf you continue restore from backup</string -->
+  <!-- TODO string name="fail_remap_station">Failed to remap stations</string -->
+  <!-- TODO string name="fail_drop_photo">Failed to drop photo</string -->
 
     <string name="bric_device">设备 %1$s</string>
     <string name="bric_ble">BLE %1$s</string>
@@ -543,6 +551,7 @@
     <string name="menu_export">输出</string>
     <string name="menu_bulkops">BULK OPS.</string>
     <string name="menu_exit">推出</string>
+  <!-- TODO string name="menu_search">FILTER</string -->
     <string name="menu_firmware">固件</string>
     <string name="menu_geopoint_app">地理点应用程序</string>
     <string name="menu_recover">恢复</string>
@@ -893,6 +902,7 @@
     <string name="display_refresh">刷新显示</string>
     <string name="plan_view">平面图</string>
     <string name="profile_view">剖面图</string>
+  <!-- TODO string name="both_view">both</string -->
     <!-- TODO string name="xsection_view">x-section</string -->
 
     <string name="distox_err_ok">OK</string>
@@ -915,6 +925,7 @@
     <string name="button_apply"     >应用</string>
     <string name="button_back"      >返回      </string>
     <string name="button_cancel"    >取消    </string>
+  <!-- TODO string name="button_continue"  >Continue</string -->
     <string name="button_forget"    >移除</string>
     <string name="button_geocode"   >地理编码</string>
     <!-- UNUSED string name="button_change"    >更换    </string -->
@@ -1005,6 +1016,8 @@
     <string name="button_station"   >以 为中心</string>
     <string name="button_store"     >存储库     </string>
     <string name="button_swap"      >交换      </string>
+  <!-- TODO string name="button_start" copyable="all">Start</string -->
+  <!-- TODO string name="button_stop"  copyable="all">Stop</string -->
     <!-- UNUSED string name="button_start"     >Start</string -->
     <!-- UNUSED string name="button_stop"      >Stop</string -->
     <string name="button_upload"    >上传</string>
@@ -1285,6 +1298,7 @@
     <string name="help_export_survey">测量输出</string>
     <!-- UNUSED string name="help_export_surveys">Export all surveys</string -->
     <!-- TODO string name="help_bulkops_surveys">Surveys bulk operations</string -->
+  <!-- TODO string name="help_search_surveys">Search the survey list</string -->
     <string name="help_loc">GPS 坐标点</string>
     <string name="help_delete_survey">删除测量</string>
     <string name="help_delete_calib">删除校准</string>
@@ -1457,6 +1471,7 @@
     <string name="setting" >设置</string>
 
     <string name="title_settings_main">TopoDroid主设置</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">TopoDroid输入/输出</string>
     <string name="title_settings_export_enable">数据输出不能设定</string>
     <string name="title_settings_import">TopoDroid输入设置</string>
@@ -1492,6 +1507,7 @@
     <string name="title_settings_edit">TopoDroid编辑设置</string>
     <string name="title_settings_device">TopoDroid设备设置</string>
     <string name="title_settings_calib">TopoDroid校准设置</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">TopoDroid 3D设定</string>
     <string name="title_settings_dem">TopoDroid 模型设定</string>
     <string name="title_settings_walls3d">TopoDroid 3D设定</string>
@@ -1553,6 +1569,7 @@
   <string name="pref_auto_plot_export_summary">草图自动输出的格式</string>
   <string name="pref_lrud_count_title">LRUD侧线数量</string>
   <string name="pref_lrud_count_summary">用于LRUD的侧线数</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
 
   <string name="pref_cat_survey">测量信息</string>
   <string name="pref_cat_splay">侧线数据</string>
@@ -1575,6 +1592,7 @@
   <!-- NO string name="pref_cat_exportcsv">CSV</string -->
 
   <string name="pref_cat_calib">校准</string>
+  <!-- TODO string name="pref_cat_autocal">AUTOCALIB.</string -->
   <!-- UNUSED string name="pref_cat_min_algo">MIN ALGO</string -->
   <string name="pref_cat_device">设备</string>
   <string name="pref_cat_cave3d">3D 查看</string>
@@ -1590,6 +1608,16 @@
   <string name="pref_single_back_summary">单次操作返回关闭窗口</string>
   <string name="pref_hide_navbar_title">导航栏</string>
   <!-- TODO string name="pref_hide_navbar_summary">Hidden. Shown sliding up</string -->
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <!-- TODO string name="pref_analytics_title">Share analytics</string -->
   <!-- TODO string name="pref_analytics_summary">Enable functions analytics sharing</string -->
 
@@ -1754,8 +1782,20 @@
   <!-- UNUSED string name="pref_auto_reconnect_summary">当连接丢失时重新连接</string -->
   <string name="pref_second_distox_title">双DistoX测量</string>
   <string name="pref_second_distox_summary">用两部DistoX进行测量</string>
+  <!-- TODO string name="pref_auto_calib_title">Auto-calibration</string -->
+  <!-- TODO string name="pref_auto_calib_summary">Enable autocalibration</string -->
+  <!-- TODO string name="pref_auto_badfactor_title">Autocalibration check factor</string -->
+  <!-- TODO string name="pref_auto_badfactor_summary">Threshold factor of autocalib. check</string -->
+  <!-- TODO string name="pref_auto_mindata_title">Autocalibration minimum data</string -->
+  <!-- TODO string name="pref_auto_mindata_summary">Minimum data for autocalib.</string -->
+  <!-- TODO string name="pref_auto_mintime_title">Autocalibration check interval</string -->
+  <!-- TODO string name="pref_auto_mintime_summary">Interval between autocalib. check</string -->
+  <!-- TODO string name="pref_auto_maxbad_title">Autocalibration check limit</string -->
+  <!-- TODO string name="pref_auto_maxbad_summary">Limit to pass autocalib. check</string -->
   <string name="pref_auto_pair_title">自动配对</string>
   <string name="pref_auto_pair_summary">扫描后与设备配对</string>
+  <!-- TODO string name="pref_fab_measure_title">Measure FAB</string -->
+  <!-- TODO string name="pref_fab_measure_summary">Enable measure FAB</string -->
   <string name="pref_head_tail_title">新数据数量</string>
   <string name="pref_head_tail_summary">在下载新数据之前获取它们的数量</string>
   <string name="pref_socket_delay_title">连接延时</string>

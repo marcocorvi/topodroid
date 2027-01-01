@@ -52,7 +52,6 @@ class SavePlotFileTask extends AsyncTask<Intent,Void,Boolean>
   private TopoDroidApp mApp = null;
   private String mFormat; 
   private Handler mHandler;
-  // private TopoDroidApp mApp;
   private final WeakReference<DrawingWindow> mParent;
   private final TDNum mNum;
   // private final DrawingUtil mUtil;

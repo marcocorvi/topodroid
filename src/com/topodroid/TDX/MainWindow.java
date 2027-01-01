@@ -140,7 +140,6 @@ public class MainWindow extends Activity // MyActivity
 {
   private TopoDroidApp mApp;
   // private boolean mApp_mCosurvey = false; // IF_COSURVEY
-  // private int mApp_mCheckPerms;
 
   private int mRequestPermissionTime = 0;
 

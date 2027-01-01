@@ -54,7 +54,7 @@ class PlotNewDialog extends MyDialog
   private int mAzimuth;
   private int mOblique;
   private MyKeyboard mKeyboard = null;
-  private int mWhich = 6;
+  private int mWhich = -1;
   private boolean mDuplicate = false;
 
   /** cstr
@@ -78,6 +78,7 @@ class PlotNewDialog extends MyDialog
     mOblique = oblique;
     mDuplicate = duplicate;
     // notDone = true;
+    mWhich = which; // ENNABEL
   }
 
 // -------------------------------------------------------------------

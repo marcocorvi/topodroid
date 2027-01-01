@@ -1502,6 +1502,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="setting" >paramètres</string>
 
     <string name="title_settings_main">Paramètres principaux de TopoDroid</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
     <string name="title_settings_export">Paramètres d\'importation / exportation de TopoDroid</string>
     <string name="title_settings_export_enable">Paramètres d\'activation de l\'exportation des données</string>
     <string name="title_settings_import">Paramètres d\'importation de TopoDroid</string>
@@ -1537,6 +1538,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="title_settings_edit">TopoDroid : paramétrage de l\'édition</string>
     <string name="title_settings_device">TopoDroid : paramétrage du périphérique</string>
     <string name="title_settings_calib">TopoDroid : paramétrage de l\'étalonnage</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
     <string name="title_settings_3d">Paramètres de la visionneuse TopoDroid 3D</string>
     <string name="title_settings_dem">Paramètres MNE TopoDroid</string>
     <string name="title_settings_walls3d">Paramètres des modèles TopoDroid 3D</string>
@@ -1598,6 +1600,7 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="pref_auto_plot_export_summary">Format d\'export automatique des dessins</string>
     <string name="pref_lrud_count_title">Nombre de visées LRUD</string>
     <string name="pref_lrud_count_summary">Nombre de visées d\'habillage utilisées pour LRUD</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
     
     <string name="pref_cat_survey">OPTIONS DU RELEVÉ</string>
     <string name="pref_cat_splay">DONNÉES VISÉES D\'HABILLAGE</string>
@@ -1637,6 +1640,16 @@ On Android-11+ storage access must be granted to TopoDroid.\nYou can do this wit
     <string name="pref_single_back_summary">Fermer la fenêtre avec un seul retour arrière</string>
     <string name="pref_hide_navbar_title">Barre de navigation</string>
     <string name="pref_hide_navbar_summary">Cachée. Montrer en glissant vers le haut</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
     <string name="pref_analytics_title">Partage des analyses</string>
     <string name="pref_analytics_summary">Autoriser le partage des données d\'analyse</string>
 

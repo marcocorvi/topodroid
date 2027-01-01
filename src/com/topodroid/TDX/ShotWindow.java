@@ -122,8 +122,6 @@ public class ShotWindow extends MyActivity
                         , ILister
                         , INewPlot
                         , IPhotoInserter
-                        , MyTitleBar.OnTitleBarListener
-                        , MyTitleBar.OnTitleBarMenuListener
 {
   private static final boolean LOG = false;
   private final static String TAG = "SHOT ";
@@ -138,8 +136,6 @@ public class ShotWindow extends MyActivity
   final static private int BTN_SEARCH    = 8;
   private int boff = 0;
   private int mBTstatus; // status of bluetooth buttons (download and reset)
-
-  private DataHelper mApp_mData;
 
   private static final int[] izons = {
                         R.drawable.iz_download,
@@ -223,7 +219,6 @@ public class ShotWindow extends MyActivity
 
   private static final int HELP_PAGE = R.string.ShotWindow;
 
-  private TopoDroidApp   mApp;
   private Activity       mActivity;
   private DataDownloader mDataDownloader;
   private SurveyAccuracy mSurveyAccuracy;
@@ -1845,8 +1840,9 @@ public class ShotWindow extends MyActivity
   public synchronized void onResume() 
   {
     super.onResume();
+    keepScreenAlive();
     if ( LOG ) TDLog.v( TAG + "on Resume SID " + TDInstance.sid );
-    setTitleButtonMenus( );
+    setTitleButtonMenus( true, 0 );
 
     // FIXME NOTIFY register ILister
     // if ( mApp.mComm != null ) { mApp.mComm.resume(); }
@@ -4129,10 +4125,12 @@ public class ShotWindow extends MyActivity
     // only plain buttons (here 0, 2, 3)
     TDLog.v("Shot Window on title bar button : " + index );
     if ( index == 1 || index == 2 ) { 
-      if ( mTitleBar.getEntriesCount( index ) == 0 ) {
-        int which = index - 1;
-        int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
-        (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
+      if ( ! TDSetting.mTitlePlotNew || mTitleBar.getEntriesCount( index ) == 1 ) {
+        if ( mTitleBar.getEntriesCount( index ) == 0 ) {
+          int which = index - 1;
+          int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+          (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
+        }
       }
     } else if ( index == 3 ) { 
       startSurveyWindow( this );
@@ -4146,34 +4144,20 @@ public class ShotWindow extends MyActivity
     // button == 1,2 item = 0..n-1 start DrawingWindow
     TDLog.v("Shot Window on title bar menu : " + button + " / " + item + ": " + text );
     if ( button == 1 || button == 2 ) {
+      if ( TDSetting.mTitlePlotNew ) {
+        if ( item == 0 ) {
+          int which = button - 1;
+          int idx = 1 + mApp_mData.maxPlotIndex( TDInstance.sid );
+          (new PlotNewDialog( this, mApp, this, idx, null, -1, -1, false, which )).show(); // false duplicate
+          return;
+        }
+      }
       int pos = text.indexOf(" ");
       if ( pos >= 0 ) text = text.substring( 0, pos );
       int len = text.length();
       String name = ( len > 1 )? text.substring(0, len-1 ) : text;
       startExistingPlot( this, name, ( (button == 1)? PlotType.PLOT_PLAN : PlotType.PLOT_EXTENDED ), null );
     }
-  }
-
-  private void setTitleButtonMenus( )
-  {
-    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
-    mTitleBar.setButtonSelected( 0 );
-    mTitleBar.setOnTitleBarListener( this );
-    mTitleBar.setOnTitleBarMenuListener( this );
-    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
-    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
-    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
-    TDLog.v("plots " + plans.size() + " " + extended.size() + " " + projected.size() );
-    String[] names1 = new String[ plans.size() ];
-    int kk = 0;
-    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 1, names1 );
-    //
-    String[] names2 = new String[ extended.size() + projected.size() ];
-    kk = 0;
-    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
-    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
-    mTitleBar.setButtonMenu( 2, names2 );
   }
 
   @Override

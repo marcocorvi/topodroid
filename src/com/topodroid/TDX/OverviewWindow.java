@@ -148,8 +148,6 @@ public class OverviewWindow extends ItemDrawer
 
   private float mUnitRuler = 1;
 
-  private TopoDroidApp mApp;
-  private DataHelper mApp_mData;
   // private DrawingUtil mDrawingUtil;
 
   // long getSID() { return TDInstance.sid; }
@@ -527,7 +525,7 @@ public class OverviewWindow extends ItemDrawer
       mOverviewSurface.setTransform( this, mOffset.x, mOffset.y, mZoom, mLandscape );
 
       // setTitleColor( TDColor.TITLE_NORMAL );
-      // setTitleButtonMenus();
+      // setTitleButtonMenus( false, -1 );
       setTheTitle();
     }
 
@@ -537,6 +535,7 @@ public class OverviewWindow extends ItemDrawer
   protected synchronized void onResume()
   {
     super.onResume();
+    keepScreenAlive();
     // TDLog.v( "Overview Activity on Resume " );
     doResume();
   }
@@ -1506,21 +1505,6 @@ public class OverviewWindow extends ItemDrawer
   //   if ( index == 1 || index == 2 ) {
   //     super.onBackPressed();
   //   }
-  // }
-
-  // // @Override public void onTitleBarMenuItem( int button, int item, String text ) 
-  // // {
-  // //   // button == 1,2 item = 0..n-1 start DrawingWindow
-  // //   TDLog.v("Fixed Window on title bar menu : " + button + " / " + item + ": " + text );
-  // // }
-
-  // private void setTitleButtonMenus( )
-  // {
-  //   mTitleBar = (MyTitleBar) findViewById( R.id.title );
-  //   mTitleBar.setButtonSelected( 0 );
-  //   mTitleBar.setButtonSelected( 3 );
-  //   mTitleBar.setOnTitleBarListener( this );
-  //   // mTitleBar.setOnTitleBarMenuListener( this );
   // }
 
   // @Override

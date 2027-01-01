@@ -123,7 +123,6 @@ public class CalibActivity extends MyActivity
   // private RadioButton mCBAlgoMinimum;
 
 
-  private TopoDroidApp mApp;
   private boolean isSaved; // whether the calibration is saved in the database
   private boolean mTwoSensors = false; // whether the device has two sensor sets
 

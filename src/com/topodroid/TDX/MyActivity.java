@@ -15,6 +15,8 @@ import com.topodroid.util.TDLog;
 import com.topodroid.util.TDRequest;
 import com.topodroid.ui.MyTitleBar;
 import com.topodroid.prefs.TDSetting;
+import com.topodroid.types.PlotType;
+import com.topodroid.types.TDStatus;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -29,8 +31,16 @@ import android.view.View;
 
 import androidx.annotation.RequiresApi;
 
+import java.util.List;
+
 abstract public class MyActivity extends Activity
+                                 implements MyTitleBar.OnTitleBarListener
+                                 , MyTitleBar.OnTitleBarMenuListener
 {
+  protected TopoDroidApp mApp = null;
+  protected DataHelper mApp_mData = null;
+  protected DeviceHelper mApp_mDData = null;
+
   protected Activity mActivity = null;
   protected MyTitleBar mTitleBar = null;
 
@@ -334,6 +344,35 @@ abstract public class MyActivity extends Activity
       }
     } );
   }
+  
+  public void onTitleBarButton( int index ) { }
+
+  public void onTitleBarMenuItem( int button, int item, String text ) { }
+
+  protected void setTitleButtonMenus( boolean with_new, int selected )
+  {
+    mTitleBar = (MyTitleBar) findViewById( R.id.title_bar );
+    mTitleBar.setButtonSelected( selected );
+    mTitleBar.setOnTitleBarListener( this );
+    mTitleBar.setOnTitleBarMenuListener( this );
+    List< PlotInfo > plans     = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PLAN );
+    List< PlotInfo > extended  = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_EXTENDED );
+    List< PlotInfo > projected = mApp_mData.selectAllPlotsWithType( TDInstance.sid, TDStatus.NORMAL, PlotType.PLOT_PROJECTED );
+    TDLog.v("plots " + plans.size() + " " + extended.size() + " " + projected.size() + " with_new " + with_new );
+    int add_new = ( TDSetting.mTitlePlotNew && with_new )? 1 : 0;
+    String[] names1 = new String[ plans.size() + add_new ];
+    int kk = 0;
+    if ( TDSetting.mTitlePlotNew && with_new ) names1[kk++] = "NEW";
+    for ( PlotInfo plot : plans ) names1[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 1, names1 );
+    //
+    String[] names2 = new String[ extended.size() + projected.size() + add_new ];
+    kk = 0;
+    if ( TDSetting.mTitlePlotNew && with_new ) names2[kk++] = "NEW";
+    for ( PlotInfo plot : extended  ) names2[kk++] = plot.name;
+    for ( PlotInfo plot : projected ) names2[kk++] = plot.name;
+    mTitleBar.setButtonMenu( 2, names2 );
+  }
 
   protected void setContent( int res_id )
   {
@@ -348,4 +387,12 @@ abstract public class MyActivity extends Activity
     padRootView();
   }
   
+  protected void keepScreenAlive( )
+  {
+    if ( TDSetting.mScreenAlive ) {
+      getWindow().addFlags( android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON );
+    } else {
+      getWindow().clearFlags( android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON );
+    }
+  }
 }

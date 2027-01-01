@@ -48,7 +48,6 @@ import android.hardware.SensorManager;
 public class SensorActivity extends MyActivity
                             implements View.OnClickListener
 { 
-  // private TopoDroidApp mApp;
   private SensorManager mSensorManager;
   private float[] mValues;
   private float mAlpha = 0.85f;

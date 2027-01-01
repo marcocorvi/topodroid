@@ -88,8 +88,6 @@ public class GMActivity extends MyActivity
                         , OnLongClickListener
                         , OnItemClickListener // only for the menus
 {
-  private TopoDroidApp mApp;
-  private DeviceHelper mApp_mDData;
   private TDVector mBG1, mBM1, mNL1, mBG2, mBM2, mNL2;
   private TDMatrix mAG1, mAM1, mAG2, mAM2;
 
@@ -1366,7 +1364,7 @@ public class GMActivity extends MyActivity
     // if ( warning == null ) { // check coverage
       List< CBlock > list = mApp_mDData.selectAllGMs( TDInstance.cid, 0, false ); // include: normal status (0) but no negative-grp (false)
       CalibCoverage coverage = new CalibCoverage( );
-      float cover_value = coverage.evalCoverage( list, null );
+      float cover_value = coverage.evalCoverage( list, mCalibration ); // HB cl distrib null -> mCalibration
       if ( cover_value < 95 ) warning = String.format( getResources().getString( R.string.coverage_warning ), 95 );
     // }
     if ( warning == null ) {

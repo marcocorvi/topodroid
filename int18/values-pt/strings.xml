@@ -1384,6 +1384,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <!-- UNUSED string name="title_select">Selecionar</string -->
   <string name="setting">configuração</string>
   <string name="title_settings_main">Config principais</string>
+  <!-- TODO string name="title_settings_ui">User interface settings</string -->
   <string name="title_settings_export">Config importação/exportação</string>
   <string name="title_settings_export_enable">Config habilitar export dados</string>
   <string name="title_settings_import">Config importação</string>
@@ -1418,6 +1419,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="title_settings_edit">Config edição</string>
   <string name="title_settings_device">Config dispositivo</string>
   <string name="title_settings_calib">Config calibração</string>
+  <!-- TODO string name="title_settings_autocal">Autocalib. settings</string -->
   <string name="title_settings_3d">Config visualizador 3D</string>
   <string name="title_settings_dem">Config DEM</string>
   <string name="title_settings_walls3d">Config modelagem paredes</string>
@@ -1474,6 +1476,7 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_auto_plot_export_summary">Formato de exportação automática de croquis</string>
   <string name="pref_lrud_count_title">Contar aux EDTC</string>
   <string name="pref_lrud_count_summary">Limitar quantidade de medidas auxiliares usadas como EDTC</string>
+  <!-- TODO string name="pref_cat_ui">USER INTERFACE</string -->
   <string name="pref_cat_survey">DADOS TOPO</string>
   <string name="pref_cat_splay">DADOS MEDIDA AUXILIAR</string>
   <string name="pref_cat_drawing">DESENHO CROQUI</string>
@@ -1497,6 +1500,16 @@ On Android-11+ storage access must be granted to TopoDroidX.\nYou can do this wi
   <string name="pref_single_back_summary">fechar janelas com um único clique no botão \u0022Voltar\u0022 do dispositivo Android</string>
   <string name="pref_hide_navbar_title">Barra navegação</string>
   <string name="pref_hide_navbar_summary">Ocultar. Mostre deslizando para cima.</string>
+  <!-- TODO string name="pref_cutout_pad_title">Cutout padding</string -->
+  <!-- TODO string name="pref_cutout_pad_summary">Add padding for the cutout</string -->
+  <!-- TODO string name="pref_title_tabs_title">Title tabs</string -->
+  <!-- TODO string name="pref_title_tabs_summary">Reduced title tabs</string -->
+  <!-- TODO string name="pref_title_bar2_title">Title bar with two lines</string -->
+  <!-- TODO string name="pref_title_bar2_summary">Two-line title bar</string -->
+  <!-- TODO string name="pref_title_plot_new_title">"NEW" menu in title tabs</string -->
+  <!-- TODO string name="pref_title_plot_new_summary">Tabs Plan and Side with menu "NEW"</string -->
+  <!-- TODO string name="pref_screen_alive_title">keep screen alive</string -->
+  <!-- TODO string name="pref_screen_alive_summary">Screen alive in data and sketch views</string -->
   <string name="pref_analytics_title">Compartilhar estatísticas</string>
   <string name="pref_analytics_summary">Habilitar compartilhamento de estatísticas de uso das funções</string>
   <string name="pref_raw_data_title">Dado bruto</string>
