@@ -118,31 +118,31 @@ public class WorldMagneticModel
     MagModel timedModel = null;
     double dy = date.DecimalYear;
     if ( dy >= 2025 ) {
-      TDLog.v("WMM using 2025");
+      // TDLog.v("WMM using 2025");
       if ( mModel2025 == null ) mModel2025 = loadWMM( mContext, n_terms, "wmm/wmm2025.cof" );
       timedModel = mModel2025.getTimelyModifyModel( date );
     } else if ( dy >= 2020 ) {
-      TDLog.v("WMM using 2020");
+      // TDLog.v("WMM using 2020");
       if ( mModel2020 == null ) mModel2020 = loadWMM( mContext, n_terms, "wmm/wmm2020.cof" );
       timedModel = mModel2020.getTimelyModifyModel( date );
     } else if ( dy >= 2015 ) {
-      TDLog.v("WMM using 2015");
+      // TDLog.v("WMM using 2015");
       if ( mModel2015 == null ) mModel2015 = loadWMM( mContext, n_terms, "wmm/wmm2015.cof" );
       timedModel = mModel2015.getTimelyModifyModel( date );
     } else if ( dy >= 2010 ) {
-      TDLog.v("WMM using 2010");
+      // TDLog.v("WMM using 2010");
       if ( mModel2010 == null ) mModel2010 = loadWMM( mContext, n_terms, "wmm/wmm2010.cof" );
       timedModel = mModel2010.getTimelyModifyModel( date );
     } else if ( dy >= 2005 ) {
-      TDLog.v("WMM using 2005");
+      // TDLog.v("WMM using 2005");
       if ( mModel2005 == null ) mModel2005 = loadWMM( mContext, n_terms, "wmm/wmm2005.cof" );
       timedModel = mModel2005.getTimelyModifyModel( date );
     } else if ( dy >= 2000 ) {
-      TDLog.v("WMM using 2000");
+      // TDLog.v("WMM using 2000");
       if ( mModel2000 == null ) mModel2000 = loadWMM( mContext, n_terms, "wmm/wmm2000.cof" );
       timedModel = mModel2000.getTimelyModifyModel( date );
     } else {
-      // TODO too old
+      TDLog.e( "date too old for WMM" );
       return null;
     }
 

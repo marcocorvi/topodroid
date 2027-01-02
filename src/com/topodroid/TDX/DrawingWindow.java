@@ -11487,7 +11487,7 @@ public class DrawingWindow extends ItemDrawer
   private void setTitleBarButtons( String msg, int selected )
   { 
     TDLog.v("Set Title Bar Buttons " + msg + " type " + mType );
-	int nr_k = TDSetting/mMinimalTabs ? 3 : 5;
+    int nr_k = TDSetting.mMinimalTabs ? 3 : 5;
     if ( PlotType.isSketch2D( mType ) ) {
       int k0 = ( mType == PlotType.PLOT_PLAN )? 1 : 2;
       for ( int k=0; k<nr_k; ++k ) {

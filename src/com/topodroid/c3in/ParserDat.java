@@ -57,7 +57,6 @@ public class ParserDat extends TglParser
     super( app, name );
     // TDLog.v( "Parser MAK " + pathname );
     readFileMak( isr, pathname );
-    // processShots();
     setShotSurveys();
     setSplaySurveys();
     setStationDepths();
@@ -73,7 +72,6 @@ public class ParserDat extends TglParser
 
     // TDLog.v( "Parser DAT " + name );
     readFileDat( isr, name, null, 0.0f, 0.0f, 0.0f );
-    // processShots();
     setShotSurveys();
     setSplaySurveys();
     setStationDepths();

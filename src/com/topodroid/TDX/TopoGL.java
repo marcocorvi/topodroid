@@ -30,6 +30,7 @@
 package com.topodroid.TDX;
 
 import com.topodroid.util.TDLog;
+import com.topodroid.util.TDUtil;
 import com.topodroid.util.TDFile;
 import com.topodroid.util.TDLocale;
 import com.topodroid.util.TDAnalytics;
@@ -1636,7 +1637,8 @@ public class TopoGL extends MyActivity
         // TDLog.v("GL get input stream of path " + path );
         is = TDFile.getTopoDroidFileInputStream( path );
         if ( is == null ) {
-          TDToast.makeBad( R.string.no_file );
+          // TDToast.makeBad( R.string.no_file );
+          TDLog.v( "failed open file " + path );
           return false;
         } else {
           TDToast.make( String.format( getResources().getString( R.string.reading_file ), path ) );

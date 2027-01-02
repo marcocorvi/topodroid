@@ -57,6 +57,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.PriorityQueue;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 
@@ -1036,13 +1037,25 @@ public class ParserTh extends TglParser
     // }
 
     int used_cnt = 0; // number of used shots
+
+    // index the stations by name, and the shots by the names of their endpoints
+    HashMap< String, Cave3DStation > station_map = new HashMap<>();
+    for ( Cave3DStation s : stations ) station_map.put( s.getFullName(), s );
+    HashMap< String, ArrayList< Integer > > shots_at = new HashMap<>();
+    for ( int k = 0; k < shots.size(); ++k ) {
+      Cave3DShot sh = shots.get( k );
+      addShotAt( shots_at, sh.from, k );
+      if ( sh.to != null && ! sh.to.equals( sh.from ) ) addShotAt( shots_at, sh.to, k );
+    }
+    // shots with at least one known endpoint, to be processed in the present pass and in the next one
+    // the passes keep the shots in the same order as repeated scans of the whole list
+    PriorityQueue< Integer > present = new PriorityQueue<>();
+    PriorityQueue< Integer > next    = new PriorityQueue<>();
+    boolean[] queued = new boolean[ shots.size() ];
+
     for ( Cave3DFix fix : ok_fixes ) {
       // TDLog.v( "Th checking fix " + fix.getFullName() );
-      boolean found = false;
-      for ( Cave3DStation s1 : stations ) {
-        if ( fix.hasName( s1.getFullName() ) ) { found = true; break; }
-      }
-      if ( found ) { // skip fixed stations that are already included in the model
+      if ( station_map.containsKey( fix.getFullName() ) ) { // skip fixed stations that are already included in the model
         // TDLog.v( "Th fix " + fix.getFullName() + " already used" );
         continue; // go to next fix
       }
@@ -1050,75 +1063,45 @@ public class ParserTh extends TglParser
       Cave3DStation s0 = new Cave3DStation( fix.getFullName(), fix.x, fix.y, fix.z );
       // TDLog.v("Th parser add start station " + s0.getFullName() + " " + s0.getShortName() + " survey " + s0.getSurvey() );
       stations.add( s0 );
+      station_map.put( s0.getFullName(), s0 );
       conv = fix.mConvergence;  // HB_conv
       // sh.from_station = s0;
       // checkStationPhoto( s0 ); PHOTO-3D TODO
+      queueShots( shots_at.get( s0.getFullName() ), -1, queued, present, next );
 
-      boolean repeat = true;
-      while ( repeat ) {
-        // TDLog.v( "Th scanning the shots");
-        repeat = false;
-        for ( Cave3DShot sh : shots ) {
-          if ( sh.isUsed() ) continue; // go to next sh
-          // TDLog.v( "Th check shot " + sh.from + " " + sh.to );
-          // Cave3DStation sf = sh.from_station;
-          // Cave3DStation st = sh.to_station;
-          Cave3DStation sf = null;
-          Cave3DStation st = null;
-          for ( Cave3DStation s : stations ) {
-            if ( s.hasName( sh.from ) ) {
-              sf = s;
-              if (  sh.from_station == null ) {
-                sh.from_station = s;
-                // TDLog.v( "TH shot found from " + sh.from + " to " + sh.to );
-              } else if ( sh.from_station != s ) {
-                TDLog.e( "Th shot " + sh.from + " " + sh.to + " from-station mismatch ");
-              }
-            } 
-            if ( s.hasName( sh.to ) )   {
-              st = s;
-              if (  sh.to_station == null ) {
-                sh.to_station = s;
-                // TDLog.v( "TH shot found to " + sh.to + " from "  + sh.from );
-              } else if ( sh.to_station != s ) {
-                TDLog.e( "Th shot " + sh.from + " " + sh.to + " to-station mismatch ");
-              }
-            }
-            if ( sf != null && st != null ) break;
-          }
+      while ( ! present.isEmpty() ) {
+        int k = present.poll();
+        Cave3DShot sh = shots.get( k );
+        if ( ! sh.isUsed() ) {
+          Cave3DStation sf = station_map.get( sh.from );
+          Cave3DStation st = station_map.get( sh.to );
+          if ( sf != null ) sh.from_station = sf;
+          if ( st != null ) sh.to_station = st;
           if ( sf != null && st != null ) { // LOOP
-	    ++ used_cnt;
+            ++ used_cnt;
             addToLengthsAndSetUsed( sh );
-            // make a fake station
+            // make a fake station: it is not put in the map, no shot refers to it
             Cave3DStation s = sh.getStationFromStation( sf, conv ); // HB_conv
-            // TDLog.v( "Th using loop-closing shot " + sh.from + " " + sh.to + " : " + sf.getFullName() + " " + st.getFullName() + " add " + s.getFullName() + " " + s.x + " " + s.y );
             stations.add( s );
             s.addToName( mLoopCnt ); // s.name = s.name + "-" + mLoopCnt;
             ++ mLoopCnt;
             // loop_closure += sh.length();
             sh.to_station = s;
-            repeat = true; // unnecessary
-          } else if ( sf != null && st == null ) {
-            // TDLog.v( "TH shot found from " + sh.from + " no station to "  + sh.to );
-            Cave3DStation s = sh.getStationFromStation( sf, conv ); // HB_conv
-            stations.add( s );
-            sh.to_station = s;
-            // checkStationPhoto( s ); // PHOTO-3D TODO
-	    ++ used_cnt;
-            addToLengthsAndSetUsed( sh );
-            repeat = true;
-          } else if ( sf == null && st != null ) {
-            // TDLog.v( "TH shot found to " + sh.to + " no station from "  + sh.from );
-            Cave3DStation s = sh.getStationFromStation( st, conv ); // HB_conv
-            stations.add( s );
-            sh.from_station = s;
-            // checkStationPhoto( s ); // PHOTO-3D TODO
-	    ++ used_cnt;
-            addToLengthsAndSetUsed( sh );
-            repeat = true;
           } else {
-            // TDLog.v( "Th unused shot " + sh.from + " " + sh.to + " : null null" );
+            Cave3DStation s = sh.getStationFromStation( (sf != null)? sf : st, conv ); // HB_conv
+            stations.add( s );
+            station_map.put( s.getFullName(), s );
+            if ( sf != null ) { sh.to_station = s; } else { sh.from_station = s; }
+            // checkStationPhoto( s ); // PHOTO-3D TODO
+            ++ used_cnt;
+            addToLengthsAndSetUsed( sh );
+            queueShots( shots_at.get( s.getFullName() ), k, queued, present, next );
           }
+        }
+        if ( present.isEmpty() ) { // start the next pass
+          PriorityQueue< Integer > tmp = present;
+          present = next;
+          next = tmp;
         }
       }
       // TDLog.v( "Th after " + fix.getFullName() + " used shot " + used_cnt + " loops " + mLoopCnt );
@@ -1143,29 +1126,56 @@ public class ParserTh extends TglParser
 
     if ( mSplayUse > SPLAY_USE_SKIP ) {
       // 3D splay shots
-      Vector3D vert = new Vector3D( 0,0,1 ); // vertical
-
-      for ( Cave3DStation s : stations ) {
-        ArrayList< Vector3D > station_splays = new ArrayList<>();
-        for ( Cave3DShot sh : splays ) {
-          if ( sh.isUsed() || sh.from_station != null ) continue; // go to next sh
-          if ( s.hasName( sh.from ) ) {
-            sh.from_station = s;
-            sh.setUsed();
-            sh.to_station = sh.getStationFromStation( s, conv ); // HB_conv
-            station_splays.add( sh.toPoint3D() );
-          }
+      for ( Cave3DShot sh : splays ) {
+        if ( sh.isUsed() || sh.from_station != null ) continue; // go to next sh
+        Cave3DStation s = station_map.get( sh.from );
+        if ( s != null ) {
+          sh.from_station = s;
+          sh.setUsed();
+          sh.to_station = sh.getStationFromStation( s, conv ); // HB_conv
         }
-        // FIXME XSECTIONS
-        // if ( TglParser.mSplayUse == TglParser.SPLAY_USE_XSECTION && station_splays.size() > 3 ) {
-        //   xsections.add( new Cave3DXSection( s, s, vert, station_splays ) );
-        // }
       }
+      // FIXME XSECTIONS
+      // if ( TglParser.mSplayUse == TglParser.SPLAY_USE_XSECTION ) { ... station splays ... }
     }
 
     computeBoundingBox();
     // TDLog.v("Th stations " + stations.size() + " center " + x0 + " " + y0 + " " + z0 );
     // TDLog.v("Th bbox E " + emin + " " + emax + " N " + nmin + " " + nmax );
+  }
+
+  /** add a shot index to the list of the shots at a station
+   * @param shots_at   list of shots at a station
+   * @param name       station name
+   * @param k          shot index
+   */
+  private static void addShotAt( HashMap< String, ArrayList< Integer > > shots_at, String name, int k )
+  {
+    if ( name == null ) return;
+    ArrayList< Integer > list = shots_at.get( name );
+    if ( list == null ) {
+      list = new ArrayList<>();
+      shots_at.put( name, list );
+    }
+    list.add( k );
+  }
+
+  /** queue the shots at a newly added station
+   * @param list    indices of the shots at the station
+   * @param pos     index of the shot being processed
+   * @param queued  whether a shot has already been queued
+   * @param present shots of the present pass (after pos)
+   * @param next    shots of the next pass (before pos)
+   */
+  private static void queueShots( ArrayList< Integer > list, int pos, boolean[] queued,
+                                  PriorityQueue< Integer > present, PriorityQueue< Integer > next )
+  {
+    if ( list == null ) return;
+    for ( int k : list ) {
+      if ( queued[k] ) continue;
+      queued[k] = true;
+      if ( k > pos ) { present.add( k ); } else { next.add( k ); }
+    }
   }
 
   private void addToLengthsAndSetUsed( Cave3DShot sh ) 
